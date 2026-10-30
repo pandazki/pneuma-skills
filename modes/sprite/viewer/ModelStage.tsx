@@ -42,6 +42,9 @@ export function ModelStage(props: ModelStageProps) {
     (async () => {
       const THREE = await import("three");
       const { GLTFLoader } = await import("three/examples/jsm/loaders/GLTFLoader.js");
+      // Meshopt-compressed models (the seed characters ship that way); the
+      // decoder's WebAssembly is inlined, nothing is fetched.
+      const { MeshoptDecoder } = await import("three/examples/jsm/libs/meshopt_decoder.module.js");
       const { OrbitControls } = await import("three/examples/jsm/controls/OrbitControls.js");
       if (disposed) return;
       const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
@@ -107,7 +110,7 @@ export function ModelStage(props: ModelStageProps) {
       resize();
 
       try {
-        const gltf = await new GLTFLoader().loadAsync(url);
+        const gltf = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(url);
         if (disposed) return;
         const model = gltf.scene;
         // Stand it on the ground, centred, and frame it whole.

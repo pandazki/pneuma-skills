@@ -175,6 +175,15 @@ media("a direction pack, end to end", () => {
     expect(booked.quote.usd).toBe(5.61);
     expect(booked.planned[1].warning).toBeUndefined();
     expect(booked.planned[2].warning).toMatch(/rarely holds eight facings/);
+
+    // A borrowed, storyboarded motion takes its driving clip and its keyframes with it.
+    ok(project(dir, "add-motion", "--id", "dance", "--label", "Dance", "--rows", "1", "--cols", "1", "--fps", "12", "--source", "video"), "add-motion dance");
+    ok(project(dir, "add-driver", "--motion", "dance", "--file", "motions/walk-pack/take.mp4", "--from", "victory-dance"), "add-driver");
+    ok(project(dir, "set-storyboard", "--motion", "dance", "--beat", "0:stands", "--beat", "1.5:jumps", "--keyframe", "1.5=refs/directions.png"), "set-storyboard");
+    const danceAssets = () => doc(dir).assets.map((a: { id: string }) => a.id).filter((id: string) => id.startsWith("dance-")).sort();
+    expect(danceAssets()).toEqual(["dance-beat-1p5", "dance-driver"]);
+    ok(project(dir, "remove-motion", "--motion", "dance"), "remove-motion dance");
+    expect(danceAssets()).toEqual([]);
   }, 300_000);
 });
 

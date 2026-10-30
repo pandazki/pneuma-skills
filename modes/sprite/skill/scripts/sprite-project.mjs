@@ -4573,6 +4573,9 @@ function main() {
         `${motion.id}-keyframe`, `${motion.id}-keyframe-alpha`,
         ...runOwnedIds(doc, motion.id),
         ...(motion.videos ?? []).map((v) => v.asset),
+        // Its borrowed movement and its storyboard's pictures are its own.
+        ...(motion.transfer?.video ? [motion.transfer.video] : []),
+        ...(motion.storyboard?.beats ?? []).map((b) => b.keyframe).filter(Boolean),
         // The character's .riv and Aseprite sheet hold this motion's frames;
         // without them they no longer describe the character.
         ...staleWhole,
