@@ -116,6 +116,8 @@ agent 干活的 30–60 秒里，loading 槽位会变成一段 10 帧的 carouse
 
 Viewer 中以新窗口打开的链接会交给系统浏览器，包括本地预览 URL。会话、项目和导出入口仍使用桌面窗口；关闭预览链接不会终止对话。
 
+其他应用可以用 `pneuma://session/<key>.<createdAt>` 打开这台电脑上已登记的 Skills 会话。会话正在运行时，会直接唤起原窗口。[会话链接格式](docs/reference/project-guide.md#desktop-window-navigation)
+
 按平台下载最新 release：
 
 | 平台 | 下载 |

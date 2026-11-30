@@ -7,6 +7,8 @@ const root = resolve(import.meta.dir, "../../src/main");
 const scenario = process.env.TEST_SCENARIO;
 const windows: FakeWindow[] = [];
 const requests: Array<{ intent: string }> = [];
+const sessionRequests: string[] = [];
+const errors: string[] = [];
 const backgroundSessions: string[] = [];
 const foregroundSessions: string[] = [];
 const launcherNavigations: string[] = [];
@@ -41,8 +43,12 @@ const app = Object.assign(new EventEmitter(), {
 mock.module("electron", () => ({
   app, BrowserWindow: FakeWindow, ipcMain: { handle() {} }, shell: {},
   Menu: { setApplicationMenu() {}, buildFromTemplate: (template: unknown) => template },
-  dialog: { showMessageBox: async () => { throw new Error("Unexpected startup error dialog"); } },
+  dialog: { showMessageBox: async ({ message }: { message: string }) => { errors.push(message); } },
   net: { fetch: async (_url: string, init: { body: string }) => {
+    if (_url.includes("/api/sessions/")) {
+      sessionRequests.push(_url);
+      return _url.includes("bbbb") ? Response.json({ error: "Session gone" }, { status: 410 }) : Response.json({ url: "http://localhost:5678/?session=original" });
+    }
     const body = JSON.parse(init.body);
     requests.push(body);
     return Response.json({ url: `http://localhost:4567/?intent=${body.intent}` });
@@ -63,6 +69,7 @@ mock.module(resolve(root, "window-manager.js"), () => ({
   showLauncherSkeleton: () => { skeletonShown++; prepareLauncher().show(); },
   createLauncherWindow: (url: string) => { launcherNavigations.push(url); prepareLauncher().show(); },
   getLauncherWindow: () => launcher?.isDestroyed() ? null : launcher,
+  findSessionWindow: () => undefined,
   createModeWindow: (url: string) => foregroundSessions.push(url), getAllModeWindows: () => [],
 }));
 mock.module(resolve(root, "tray.js"), () => ({ createTray() {} }));
@@ -70,7 +77,7 @@ mock.module(resolve(root, "ipc-handlers.js"), () => ({ registerIpcHandlers() {} 
 mock.module(resolve(root, "logger.js"), () => ({ initLogger() {} }));
 mock.module(resolve(root, "log-window.js"), () => ({ showLogWindow() {}, revealLogFile() {} }));
 mock.module(resolve(root, "background-sessions.js"), () => ({
-  initBackgroundSessions() {}, revealBackgroundSession() {},
+  initBackgroundSessions() {}, revealBackgroundSession() {}, revealTrackedWindow: () => false,
   startBackgroundSession: ({ url }: { url: string }) => backgroundSessions.push(url),
 }));
 mock.module(resolve(root, "updater.js"), () => ({ initAutoUpdater() {}, checkForUpdatesManual() {}, restartToInstall() {} }));
@@ -81,6 +88,25 @@ mock.module(resolve(root, "build-policy.js"), () => ({
 const handoff = (intent: string) => `pneuma://handoff?mode=doc&intent=${intent}`;
 const openUrl = (url: string) => app.emit("open-url", { preventDefault() {} }, url);
 const secondInstance = (url: string) => app.emit("second-instance", {}, ["pneuma", url]);
+if (scenario === "registered-session") {
+  const link = "pneuma://session/" + "a".repeat(64) + ".1743633467123";
+  process.argv.push(link);
+  await import(resolve(root, "index.ts"));
+  finishElectron();
+  await started;
+  assert.deepEqual(sessionRequests, []);
+  finishLauncher();
+  await Bun.sleep(0);
+  assert.deepEqual(foregroundSessions, ["http://localhost:5678/?session=original"]);
+  assert.deepEqual(sessionRequests, ["http://localhost:1234/api/sessions/" + "a".repeat(64) + ".1743633467123/open"]);
+  secondInstance(link + "?workspace=/elsewhere");
+  openUrl("pneuma://session/" + "b".repeat(64));
+  await Bun.sleep(0);
+  assert.deepEqual(errors, ["Invalid Pneuma session link.", "Session gone"]);
+  assert.equal(sessionRequests.length, 2);
+  assert.equal(foregroundSessions.length, 1);
+  process.exit(0);
+}
 if (scenario === "foreground-cold") {
   // An ordinary launch: the launcher window is on screen with its skeleton
   // while the service starts, and that same window is what navigates.
@@ -127,3 +153,5 @@ secondInstance(handoff("after-ready-windows"));
 assert.deepEqual(requests.map(({ intent }) => intent), [...expectedIntents, "after-ready-macos", "after-ready-windows"]);
 await Bun.sleep(0);
 assert.equal(backgroundSessions.length, 5);
+
+assert.deepEqual(errors, []);

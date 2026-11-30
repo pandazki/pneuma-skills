@@ -221,6 +221,7 @@ publish anything automatically. Brand Studio is the first consumer.
 | **EvolutionConfig** | `core/types/mode-manifest.ts` | Mode `manifest.evolution` | `server/evolution-routes.ts` + Evolution mode |
 | **SharedHistoryPackage** | `core/types/shared-history.ts` | `pneuma history export/share` produces | `pneuma history open` + replay flow consumes |
 | **PluginManifest** | `core/types/plugin.ts` | Each plugin's `manifest.ts` (`plugins/<name>/`) | `core/plugin-registry.ts` (discovery + lifecycle), `core/hook-bus.ts` (waterfall events), `core/settings-manager.ts` (settings) |
+| **Registered session link** | `core/types/session-link.ts` | First-party apps generate `pneuma://session/<key>` from a local registry entry | Desktop asks the launcher to reopen the matching session and focuses its owning window. See [Desktop window navigation](#desktop-window-navigation). |
 | **AppWindowRequest** + **DesktopWindowBridge** | `core/types/desktop-window.d.ts` | App controls call `src/utils/window-navigation.ts::openAppWindow()` with explicit `session` or `export` intent | The preload forwards `pneuma:open-app-window`; main validates the sender and destination, then uses the existing owning-session or non-owning-export constructor. Ordinary viewer popups open in the system browser. |
 | **SessionInfo** + `resolveSessionTitle()` | `core/types/session-info.ts` | `GET /api/session` reads the current session metadata and registry; manual registry `sessionName` wins over persisted `sessionName`, persisted `displayName`, then registry `displayName` | Session shell metadata (`sessionId`, nullable `title`, `workspace`, nullable project context and watcher health), separate from backend `SessionState`. Names are trimmed to one line; missing or malformed metadata yields a fallback or null. The renderer uses this response for window titles and Session state placement. `core/session-state.ts` classifies runtime-owned paths for Gallery emptiness and the file tree, scoped to that placement; nested user files remain content. Pinned by `core/__tests__/session-info.test.ts`, `server/__tests__/session-watcher.test.ts`, and `src/__tests__/workspace-content.test.ts`. |
 | **WatcherHealth** + `WatcherBackendKind` / `parseWatcherBackendKind` (`PNEUMA_WATCHER`) | `core/types/workspace-watcher.ts` | `server/watch/index.ts` — the watcher layer (`createWorkspaceWatcher`: ignore on every notice, `lstat` classification, 200 ms write stability, a file index taken at creation and reconciled after ready, overflow rescan, a reconcile after any other registration on macOS, chokidar fallback) reports `health()`; `resolveWatcherBackend()` picks native on macOS, chokidar elsewhere, unless `PNEUMA_WATCHER` names one | `GET /api/session` → `watcher: { backend, ready, degraded, lastEventAt }` (null without a workspace watcher); `bin/pneuma.ts` primes the project cache (`primeRegisteredProjects`), then creates the session watcher before `startServer` and logs its backend and ready time; `startFileWatcher` / `startProxyWatcher` / `server/projects-cache.ts` subscribe. Pinned by `core/__tests__/workspace-watcher.test.ts`, `server/__tests__/watch-contract.test.ts`, `server/__tests__/session-watcher.test.ts` |
@@ -410,6 +411,23 @@ DOM/load events are separate from usable launcher content or agent readiness;
 do not report any one of them as the others.
 
 ### Desktop window navigation
+
+Other local applications can open an existing session with `pneuma://session/<key>`.
+The key is the lowercase hexadecimal SHA-256 of the exact UTF-8 `id` in
+`~/.pneuma/sessions.json`, including the original case and path spelling.
+Quick-session IDs are `workspace::mode`. Project-session IDs are
+`projectRoot::sessionId`. Use the stored ID when generating the link.
+For a link to the specific work that produced an artifact, append a period
+and the positive integer `createdAt` (Unix milliseconds) from its `session.json`:
+`pneuma://session/<key>.<createdAt>`. Resume preserves that timestamp. A link to
+a superseded generation reports the replacement, including when it is running.
+Plain keys still open the current session at the registered location.
+When a project session falls out of the capped
+recent-session list, the launcher can still match its directory name under a
+registered project. A missing registration or superseded workspace
+produces a native error without creating a replacement. A live session reuses
+its server and foregrounds its owning window. A stopped session resumes with
+its saved backend and viewing/editing state.
 
 Ordinary `window.open(url)` and `target="_blank"` links in launcher, mode, detached-chat, and export windows open in the system browser. This includes loopback URLs from viewer iframes. The desktop never grants session ownership from a popup URL or referrer.
 

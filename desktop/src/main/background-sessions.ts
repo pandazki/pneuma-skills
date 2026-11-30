@@ -158,6 +158,13 @@ export function revealBackgroundSession(id: string): void {
   reveal(id);
 }
 
+export function revealTrackedWindow(win: BrowserWindow): boolean {
+  const record = byWebContentsId.get(win.webContents.id);
+  if (!record) return false;
+  reveal(record.id);
+  return true;
+}
+
 // ── Internal ─────────────────────────────────────────────────────────────────
 
 /** Handle a renderer-reported turn-status change for a tracked record. */

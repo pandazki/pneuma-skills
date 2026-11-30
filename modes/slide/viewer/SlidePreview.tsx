@@ -36,6 +36,7 @@ import { useSource } from "../../../src/hooks/useSource.js";
 import type { Source } from "../../../core/types/source.js";
 import type { Deck, DeckManifest } from "../domain.js";
 import { useSlideThumbnails, sanitizeHtmlQuotes } from "../hooks/useSlideThumbnails.js";
+import { findSlideContent, findSlideTheme, resolveDeckPrefix, slideAssetBase, slideAssetHref } from "./deck-files.js";
 import SlideIframePool from "./SlideIframePool.js";
 import HighlighterCanvas from "./HighlighterCanvas.js";
 import InspirationPool from "./InspirationPool.js";
@@ -65,59 +66,6 @@ function parseManifest(
   if (!mf) return { data: null };
   // Let JSON.parse throw — useResilientParse catches it
   return { data: JSON.parse(mf.content) as SlideManifest, file: mf.path };
-}
-
-/**
- * Find theme.css content from files array, preferring the active
- * content set's theme. Without a content-set-aware lookup the
- * multi-content-set case would pick the first content set's theme.css
- * regardless of which content set the user is viewing.
- */
-function findThemeCSS(
-  files: ViewerFileContent[],
-  contentSet?: string | null,
-): string {
-  if (contentSet) {
-    const fullPath = `${contentSet}/theme.css`;
-    const exact = files.find((f) => f.path === fullPath);
-    if (exact) return exact.content;
-  }
-  const themeFile = files.find(
-    (f) => f.path === "theme.css" || f.path.endsWith("/theme.css"),
-  );
-  return themeFile?.content || "";
-}
-
-/**
- * Find a slide's HTML content by its file path.
- *
- * `slidePath` is the manifest-relative path (e.g. "slides/slide-01.html"),
- * unprefixed. When multiple content sets are present (e.g. `en-dark/` and
- * `zh-light/`) the raw `files` array from `sources.files` contains slides
- * from ALL content sets simultaneously. A naive `endsWith('/' + slidePath)`
- * match would pick whichever content set happens to come first in the
- * array, which can silently deliver the wrong language's slide content
- * under the active content-set header.
- *
- * The fix: take an optional `contentSet` parameter and prefer an exact
- * match against `${contentSet}/${slidePath}`. Fall back to the legacy
- * `endsWith` behavior only when no content set is active (single-content
- * workspaces).
- */
-function findSlideContent(
-  files: ViewerFileContent[],
-  slidePath: string,
-  contentSet?: string | null,
-): string {
-  if (contentSet) {
-    const fullPath = `${contentSet}/${slidePath}`;
-    const file = files.find((f) => f.path === fullPath);
-    if (file) return file.content;
-  }
-  const file = files.find(
-    (f) => f.path === slidePath || f.path.endsWith(`/${slidePath}`),
-  );
-  return file?.content || "";
 }
 
 /**
@@ -356,8 +304,7 @@ const SELECTION_SCRIPT = buildSelectionScript({
  */
 function buildSrcdoc(slideHtml: string, themeCSS: string, contentBase = ""): string {
   slideHtml = sanitizeHtmlQuotes(slideHtml);
-  const baseUrl = import.meta.env.DEV ? `http://${location.hostname}:${import.meta.env.VITE_API_PORT || "17007"}` : "";
-  const baseHref = `${baseUrl}/content/${contentBase}`;
+  const baseHref = slideAssetHref(contentBase);
   const isFullDoc =
     slideHtml.includes("<!DOCTYPE") || slideHtml.includes("<html");
 
@@ -579,25 +526,18 @@ export default function SlidePreview({
   const filesSource = sources.files as Source<ViewerFileContent[]>;
   const { value: filesValue } = useSource(filesSource);
   const files: ViewerFileContent[] = filesValue ?? [];
-  const activeContentSet = useStore((s) => s.activeContentSet);
-  const contentBase = activeContentSet ? activeContentSet + "/" : "";
-  const deckPrefix = activeContentSet ?? "";
-  const manifest = useMemo<DeckManifest | null>(() => {
-    if (!deck) return null;
-    const direct = deck.byContentSet[deckPrefix];
-    if (direct) return direct;
-    // Fallback: pick the first available content set (e.g. activeContentSet
-    // not yet hydrated, or root-only workspace).
-    const first = Object.values(deck.byContentSet)[0];
-    return first ?? null;
-  }, [deck, deckPrefix]);
+  const requestedSet = useStore((s) => s.activeContentSet);
+  const deckPrefix = resolveDeckPrefix(deck, requestedSet);
+  const manifest = deck?.byContentSet[deckPrefix] ?? null;
+  const activeContentSet = deckPrefix || null;
+  const contentBase = slideAssetBase(deckPrefix);
   // Silence unused-variable lint for the legacy resilient parser (kept
   // around for other modes; no longer used here).
   void useResilientParse;
   void parseManifest;
   const themeCSS = useMemo(
-    () => findThemeCSS(files, activeContentSet),
-    [files, activeContentSet],
+    () => findSlideTheme(files, deckPrefix),
+    [files, deckPrefix],
   );
   const boundBuildSrcdoc = useCallback(
     (html: string, css: string) => buildSrcdoc(html, css, contentBase),
@@ -826,7 +766,7 @@ export default function SlidePreview({
     // When targetContentSet is explicitly provided (e.g. agent creating a new theme),
     // use it instead of activeContentSet. For new content sets, skip clearing since
     // the target directory doesn't exist yet.
-    const effectiveContentSet = targetContentSet ?? useStore.getState().activeContentSet ?? undefined;
+    const effectiveContentSet = targetContentSet ?? activeContentSet ?? undefined;
     const effectiveClear = targetContentSet ? [] : clearPatterns;
     try {
       const res = await fetch(`${baseUrl}/api/workspace/scaffold`, {
@@ -847,7 +787,7 @@ export default function SlidePreview({
     } catch (err) {
       return { success: false, message: err instanceof Error ? err.message : "Network error" };
     }
-  }, []);
+  }, [activeContentSet]);
 
   // Handle viewer action requests from agent
   useEffect(() => {
@@ -1061,7 +1001,7 @@ export default function SlidePreview({
   const VIRTUAL_H = (initParams?.slideHeight as number) || 720;
 
   // Capture slide thumbnails as PNG data URL images via snapdom
-  const thumbnailImages = useSlideThumbnails(slides, files, themeCSS, VIRTUAL_W, VIRTUAL_H, contentBase);
+  const thumbnailImages = useSlideThumbnails(slides, files, themeCSS, VIRTUAL_W, VIRTUAL_H, deckPrefix);
 
   // ── Auto content-fit check on file changes ─────────────────────────────
   // When files change, wait for iframes to render, then check if any slide
@@ -1374,7 +1314,7 @@ export default function SlidePreview({
         setShowHighlighter(false);
       }
     },
-    [slides, activeSlideIndex, files, themeCSS, initParams, onSelect],
+    [slides, activeSlideIndex, files, themeCSS, initParams, onSelect, activeContentSet, contentBase],
   );
 
   // Scaffold confirm/cancel handlers (must be before early returns to satisfy Rules of Hooks)
@@ -1453,6 +1393,7 @@ export default function SlidePreview({
     return (
       <div className="flex flex-col h-full">
         <SlideToolbar
+          contentSet={activeContentSet}
           previewMode={previewMode}
           onSetPreviewMode={setPreviewMode}
           slideIndex={0}
@@ -1565,6 +1506,7 @@ export default function SlidePreview({
     return (
       <div ref={fullscreenRef} className="flex flex-col h-full">
         <SlideToolbar
+          contentSet={activeContentSet}
           previewMode={previewMode}
           onSetPreviewMode={setPreviewMode}
           slideIndex={activeSlideIndex}
@@ -1637,6 +1579,7 @@ export default function SlidePreview({
   return (
     <div ref={fullscreenRef} className="flex flex-col h-full">
       <SlideToolbar
+        contentSet={activeContentSet}
         previewMode={previewMode}
         onSetPreviewMode={setPreviewMode}
         slideIndex={activeSlideIndex}
@@ -2001,6 +1944,7 @@ function SlideThumbnail({
 type PreviewMode = "view" | "edit" | "select" | "annotate";
 
 function SlideToolbar({
+  contentSet,
   previewMode,
   onSetPreviewMode,
   slideIndex,
@@ -2022,6 +1966,7 @@ function SlideToolbar({
   onToggleInspirationPool,
   readonly,
 }: {
+  contentSet: string | null;
   previewMode: PreviewMode;
   onSetPreviewMode: (mode: PreviewMode) => void;
   slideIndex: number;
@@ -2085,13 +2030,12 @@ function SlideToolbar({
     setExportError("");
     try {
       const baseUrl = import.meta.env.DEV ? `http://${location.hostname}:${import.meta.env.VITE_API_PORT || "17007"}` : "";
-      const cs = useStore.getState().activeContentSet;
-      const qs = cs ? `?contentSet=${encodeURIComponent(cs)}` : "";
+      const qs = contentSet ? `?contentSet=${encodeURIComponent(contentSet)}` : "";
       await openAppWindow({ kind: "export", url: `${baseUrl}/export/slides${qs}` });
     } catch (error) {
       setExportError(error instanceof Error ? error.message : String(error));
     }
-  }, []);
+  }, [contentSet]);
 
   const navTitle =
     navPosition === "left"

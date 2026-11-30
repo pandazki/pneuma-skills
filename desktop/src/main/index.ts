@@ -9,6 +9,7 @@ import {
   createModeWindow,
   getLauncherWindow,
   getAllModeWindows,
+  findSessionWindow,
 } from "./window-manager.js";
 import {
   spawnLauncherProcess,
@@ -18,9 +19,10 @@ import {
 import { registerIpcHandlers } from "./ipc-handlers.js";
 import { initLogger } from "./logger.js";
 import { showLogWindow, revealLogFile } from "./log-window.js";
-import { initBackgroundSessions, startBackgroundSession, revealBackgroundSession } from "./background-sessions.js";
+import { initBackgroundSessions, startBackgroundSession, revealBackgroundSession, revealTrackedWindow } from "./background-sessions.js";
 import { initAutoUpdater, checkForUpdatesManual, restartToInstall } from "./updater.js";
 import { desktopBuildPolicy } from "./build-policy.js";
+import { parseAppWindowRequest } from "./window-policy.js";
 import { markBoot } from "./boot-profile.js";
 
 // ── App name (fixes "Electron" in macOS menu bar) ────────────────────────────
@@ -108,6 +110,10 @@ function handlePneumaUrl(url: string) {
         }
         break;
       }
+      case 'session': {
+        void openRegisteredSession(url);
+        break;
+      }
       case 'handoff': {
         // pneuma://handoff?intent=...&mode=...&cwd=...&init-project=<0|1>
         //                 &source-agent=...&summary=...&files=a,b,c
@@ -158,6 +164,28 @@ function handlePneumaUrl(url: string) {
     }
   } catch {
     showLauncher();
+  }
+}
+
+/** Session links carry only a local registry key. The launcher owns lookup and resumption. */
+async function openRegisteredSession(link: string): Promise<void> {
+  try {
+    const match = /^pneuma:\/\/session\/([a-z0-9][a-z0-9.]{0,80})$/.exec(link);
+    if (!match) throw new Error("Invalid Pneuma session link.");
+    const launcher = getLauncherUrl();
+    if (!launcher) throw new Error("The Pneuma launcher is unavailable.");
+    const response = await net.fetch(new URL(`/api/sessions/${match[1]}/open`, launcher).href, { method: "POST" });
+    const result = await response.json();
+    if (!response.ok) throw new Error(typeof result?.error === "string" ? result.error : `Launcher returned ${response.status}.`);
+    const { url } = parseAppWindowRequest({ kind: "session", url: result?.url }, launcher);
+    if (isQuitting) return;
+    if (process.platform === "darwin") await app.dock?.show();
+    if (!isQuitting && !focusSessionWindow(url)) createModeWindow(url);
+  } catch (error) {
+    if (!isQuitting) await dialog.showMessageBox({
+      type: "error", title: "Unable to open Pneuma session",
+      message: error instanceof Error ? error.message : String(error), buttons: ["OK"],
+    });
   }
 }
 
@@ -296,6 +324,17 @@ app.on('open-url', (event, url) => {
 function launcherNavigationRequestedBy(url: string): boolean {
   try { return ["open", "import", "mode"].includes(new URL(url).hostname); }
   catch { return false; }
+}
+
+function focusSessionWindow(url: string): boolean {
+  const win = findSessionWindow(url);
+  if (!win) return false;
+  if (!revealTrackedWindow(win)) {
+    if (win.isMinimized()) win.restore();
+    win.show();
+    win.focus();
+  }
+  return true;
 }
 
 async function showLauncher() {
@@ -446,23 +485,7 @@ app.whenReady().then(async () => {
       }
       app.focus({ steal: true });
 
-      if (url) {
-        // Match by port (each session has a unique port)
-        try {
-          const targetPort = new URL(url).port;
-          const windows = getAllModeWindows();
-          for (const w of windows) {
-            if (w.isDestroyed()) continue;
-            const winUrl = (w as any).__url as string | undefined;
-            if (winUrl && new URL(winUrl).port === targetPort) {
-              if (w.isMinimized()) w.restore();
-              w.show();
-              w.focus();
-              return;
-            }
-          }
-        } catch {}
-      }
+      if (url && focusSessionWindow(url)) return;
 
       // Fallback: focus first mode window
       const windows = getAllModeWindows();

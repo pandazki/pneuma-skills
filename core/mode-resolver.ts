@@ -32,6 +32,7 @@ import {
 import { homedir } from "node:os";
 import {
   ensureCatalogMode,
+  isSafeModeName,
   isBundledMode,
   isCatalogMode,
   type CatalogEnv,
@@ -185,7 +186,7 @@ export function parseModeSpecifier(specifier: string, env?: CatalogEnv): {
   // original GitHub specifier or absolute path. Resolve that name from
   // the install cache on resume without fetching or replacing its files.
   // Only one path component is eligible; explicit paths were handled above.
-  if (/^[A-Za-z0-9][A-Za-z0-9._-]*$/.test(specifier)) {
+  if (isSafeModeName(specifier)) {
     const installedPath = join(env?.home ?? homedir(), ".pneuma", "modes", specifier);
     if (existsSync(installedPath) && statSync(installedPath).isDirectory()) {
       return { type: "local", name: specifier, localPath: installedPath };

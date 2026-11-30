@@ -10,6 +10,7 @@
  * while producing lightweight <img> thumbnails instead of N live iframes.
  */
 
+import { findSlideContent, slideAssetBase, slideAssetHref } from "../viewer/deck-files.js";
 import { useState, useEffect, useRef } from "react";
 import { snapdomFor } from "../../../src/utils/iframe-snapdom.js";
 import type { ViewerFileContent } from "../../../core/types/viewer-contract.js";
@@ -46,10 +47,6 @@ export function stripHtmlWrapper(html: string): string {
     .replace(/<head[\s\S]*?<\/head>/gi, "")
     .replace(/<\/?body[^>]*>/gi, "")
     .trim();
-}
-
-export function getBaseUrl(): string {
-  return import.meta.env.DEV ? `http://${location.hostname}:${import.meta.env.VITE_API_PORT || "17007"}` : "";
 }
 
 /**
@@ -211,8 +208,7 @@ export async function captureSlideToSvg(
   contentBase = "",
 ): Promise<string> {
   slideHtml = sanitizeHtmlQuotes(slideHtml);
-  const baseUrl = getBaseUrl();
-  const baseHref = `${baseUrl}/content/${contentBase}`;
+  const baseHref = slideAssetHref(contentBase);
 
   // Pre-fetch and inline external images as data URLs.
   // srcdoc iframes have origin "null" — all localhost images are cross-origin
@@ -274,7 +270,7 @@ export function useSlideThumbnails(
   themeCSS: string,
   virtualWidth: number,
   virtualHeight: number,
-  contentBase = "",
+  deckPrefix = "",
 ): Map<string, string> {
   const [thumbnails, setThumbnails] = useState<Map<string, string>>(new Map());
   const hashesRef = useRef<Map<string, number>>(new Map());
@@ -289,19 +285,10 @@ export function useSlideThumbnails(
     // Determine which slides need re-capture
     const toCapture: { file: string; html: string; hash: number }[] = [];
 
-    // Prefer the content-set-scoped full path to avoid picking a slide from
-    // the wrong content set when multiple sets share the same relative
-    // `slides/slide-01.html` name. `contentBase` is `${activeContentSet}/`
-    // when a content set is active, empty string otherwise.
+    const contentBase = slideAssetBase(deckPrefix);
     for (const slide of slides) {
-      const fullPath = contentBase + slide.file;
-      const fileEntry =
-        files.find((f) => f.path === fullPath) ??
-        files.find(
-          (f) => f.path === slide.file || f.path.endsWith(`/${slide.file}`),
-        );
-      const html = fileEntry?.content || "";
-      const hash = djb2(html + themeCSS);
+      const html = findSlideContent(files, slide.file, deckPrefix);
+      const hash = djb2(contentBase + "\0" + html + themeCSS);
       const prevHash = hashesRef.current.get(slide.file);
       if (prevHash !== hash) {
         toCapture.push({ file: slide.file, html, hash });
@@ -363,7 +350,7 @@ export function useSlideThumbnails(
     return () => {
       controller.abort();
     };
-  }, [slides, files, themeCSS, virtualWidth, virtualHeight, contentBase]);
+  }, [slides, files, themeCSS, virtualWidth, virtualHeight, deckPrefix]);
 
   // Clean up the shared capture iframe on unmount
   useEffect(() => {

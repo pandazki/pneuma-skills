@@ -148,6 +148,16 @@ if (process.env.PNEUMA_APP_WINDOW_UI_TEST !== "1") {
       };
       const Preview = (await previews[mode]()).default;
       const sources: import("../../../core/types/viewer-contract.js").ViewerPreviewProps["sources"] = {};
+      if (mode === "slide") {
+        useStore.setState({ activeContentSet: null });
+        const { loadDeck } = await import("../../../modes/slide/domain.js");
+        const files = [
+          { path: "site one/manifest.json", content: JSON.stringify({ title: "Saved deck", slides: [{ title: "Saved slide", file: "slides/one.html" }] }) },
+          { path: "site one/slides/one.html", content: '<img src="assets/saved.jpg">' },
+        ];
+        sources.deck = new MemorySource({ initial: loadDeck(files)! });
+        sources.files = new MemorySource({ initial: files });
+      }
       if (mode === "eli5") sources.explainer = new MemorySource({ initial: { byContentSet: { "site one": { title: "Topic", audiences: [] } } } });
       if (mode === "brand") {
         const { emptyProject } = await import("../../../modes/brand/skill/scripts/model.js");
@@ -165,6 +175,12 @@ if (process.env.PNEUMA_APP_WINDOW_UI_TEST !== "1") {
           sources, fileChannel: new BrowserFileChannel(), selection: null, onSelect: () => {},
           mode: "view", imageVersion: 0, theme: "dark", locale: "en", readonly: false,
         })));
+        if (mode === "slide") {
+          const frame = host.querySelector<HTMLIFrameElement>('iframe[title="Saved slide"]')!;
+          const doc = new DOMParser().parseFromString(frame.srcdoc, "text/html");
+          expect(doc.querySelector("base")?.getAttribute("href")).toBe("http://localhost:17007/content/site%20one/");
+          expect(doc.querySelector("img")?.getAttribute("src")).toBe("assets/saved.jpg");
+        }
         if (mode === "remotion") await act(async () => { await new Promise((resolve) => setTimeout(resolve, 400)); });
         const control = [...host.querySelectorAll<HTMLElement>("button, a")].find((el) => el.textContent?.trim().startsWith("Export") || el.title.startsWith("Export"));
         expect(control).toBeDefined();
