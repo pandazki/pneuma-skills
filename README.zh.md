@@ -72,7 +72,7 @@
 | **doc** | 带实时预览的 Markdown —— 最简洁的 mode，也是 mode 系统的最小示例 |
 | **draw** | 在 [Excalidraw](https://excalidraw.com) 画布上做图与可视化思考 |
 | **diagram** | 专业级 [draw.io](https://www.drawio.com) 图 —— 流程图、架构、UML、ER，支持流式渲染与手绘风格 |
-| **illustrate** | AI 插画工坊 —— 在分行的画布上生成、整理视觉素材，配合内容集 |
+| **illustrate** | AI 插画工坊 —— 在分行画布上生成和整理图像，也可以用相同构图对比一组吉祥物候选图 |
 | **brand** | 品牌视觉系统 —— 定义品牌规范、核心资产（包括可任意缩放的 SVG 图标组和简单标志图形）与应用示例，导出分页 PDF 或 PNG 品牌手册，支持分享与部署，供后续使用方二次加工 |
 | **remotion** | 基于 [Remotion](https://www.remotion.dev) 的代码驱动视频合成 —— 实时预览、逐帧精准动画、WebCodecs 路线导出 MP4/WebM |
 | **gridboard** | 交互式仪表盘 —— 固定画布上的可拖拽磁贴网格，通过 `defineTile()` 协议定义 React 磁贴，浏览器端 JIT 编译 |

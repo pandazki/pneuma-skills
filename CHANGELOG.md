@@ -2,6 +2,18 @@
 
 All notable changes to this project will be documented in this file.
 
+## [3.63.5] - 2026-11-30
+
+### Improved
+
+- **Webcraft design reviews** check right-to-left layouts, keyboard and hover states, and reduced-motion behavior. The updated Impeccable guidance also covers aligning control labels by eye and generating transparent cutouts.
+- **Kami paper layouts** choose Chinese type by script and publication purpose, align table edges with body text, and put a portfolio introduction or an investment thesis where readers first look for it.
+- **Illustrate mascot batches** use the same lower-left composition across candidates by default, making changes in shape, expression and color easier to compare.
+- **Slide planning** distinguishes a live talk from a deck people will read on their own. Outlines reserve spoken detail for the presenter and keep the evidence a reader needs alongside each chart.
+- **Cosmos guided tours** introduce concepts before their first use and ground each stop in the selected node's source material.
+- **Remotion authoring** identifies which features work in the built-in player and which need standalone Studio or the CLI. Examples cover frame-rate-aware animation, accurate media trims and reading metadata from local files.
+- **Sprite transition reviews** check movement on both sides of an exported Rive transition. This catches an abrupt reversal or extra pause even when the first and last poses match.
+
 ## [3.63.4] - 2026-11-23
 
 ### Improved
