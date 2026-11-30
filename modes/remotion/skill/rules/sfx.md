@@ -5,10 +5,10 @@ metadata:
   tags: sfx, sound, effect, audio
 ---
 
-To include a sound effect, use the `<Audio>` tag:
+In standalone Studio or CLI, use the audio component from `@remotion/media`. For built-in player playback, use `Html5Audio` from `remotion` and render with the CLI.
 
 ```tsx
-import { Audio } from "@remotion/sfx";
+import { Audio } from "@remotion/media";
 
 <Audio src={"https://remotion.media/whoosh.wav"} />;
 ```

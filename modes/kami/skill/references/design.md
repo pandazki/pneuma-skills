@@ -20,7 +20,7 @@ This is not a UI framework. It is a constraint system for print, designed to kee
 4. One serif per page, every language — `--sans` aliases `--serif`. Mono only for code and technical labels
 5. Serif weight locked at 500, no bold
 6. Line-heights: tight headlines 1.1-1.3, dense body 1.4-1.45, reading body 1.5-1.55
-7. Letter-spacing: Chinese body 0.3pt for comfortable reading; English body 0; tracking only for short labels and overlines
+7. Body tracking follows the face: Kai 0.3pt, Source Han Serif SC 0.1pt, English 0
 8. Tag backgrounds must be solid hex, never rgba — alpha over padding vs glyph areas prints as a visible double rectangle
 9. Surfaces are flat by default. No decorative ticks, short rules, or side accents: every line must encode separation, state, or a relationship. A whisper shadow is reserved for a real floating screenshot
 10. **No italic anywhere**. No `font-style: italic` in any template or demo. No italic @font-face declarations needed
@@ -35,7 +35,7 @@ Anthropic's `frontend-design` skill lists "a warm cream background with a high-c
 - **Ink-blue, never clay.** The single accent is `#1B365D`, kept under 5% of the surface and spent on numbers and distinctive phrases. Terracotta and warm clay are not in the palette, and no second accent is added for warmth.
 - **Serif for reading length.** Documents are read top to bottom at length, which is what the serif and the 500 weight are for. Display contrast stays modest; hierarchy comes from size and space, not a fashion display face.
 - **Rules separate data.** A hairline appears only where it divides rows, regions, or states («Subtractive rule»); a broadsheet frame for its own sake is out.
-- **No chrome without information.** One eyebrow on a cover at most, never one over every heading. Numbering only for real sequences (chapters, slides, steps). A middle dot only between data fields of one line (author and date, phone and email), never as a decorative joiner. To test an eyebrow, cover it: if the title alone still says what the section is, cut it; keep one that adds what the title lacks (a version, a date, an error code, the slide's place in a sequence). To test a middle dot, swap its two sides: if both keep their meaning in either order they are parallel facts and take ` · `; otherwise it is a sentence and takes the language's comma.
+- **No chrome without information.** One eyebrow on a cover at most, never one over every heading. Numbering only for real sequences (chapters, slides, steps). A middle dot only between data fields of one line (author and date, phone and email), never as a decorative joiner. To test an eyebrow, cover it: if the title alone still says what the section is, cut it; keep one that adds what the title lacks (a version, a date, an error code, the slide's place in a sequence). To test a middle dot, swap its two sides: if both keep their meaning in either order they are parallel facts and take ` · `; otherwise write one phrase. A list item's name reads with its qualifier. A heading can pair a name with a distinct qualifier, and can drop a translation that merely repeats the name.
 - **Few sizes, few rungs.** Sizes come from the pt scale in §2. Text takes two colour rungs to read (primary, secondary), one for meta and one for disabled or decoration. Hierarchy comes from weight, rung and space before a new size.
 - **Concentric corners.** A rounded shape inside another shares its centre: inner radius = outer radius - the inset between them. Radius follows role (page card, row, tag), so a new radius means a new role.
 
@@ -118,7 +118,7 @@ it everywhere, rather than inlining a one-off hex on the element.
 font-family: Charter, Georgia, Palatino,
              "Times New Roman", serif;
 
-/* Chinese */
+/* Personal Simplified Chinese documents */
 font-family: "TsangerJinKai02",
              "Source Han Serif SC", "Source Han Serif CN",
              "Noto Serif CJK SC", "Noto Serif SC",
@@ -145,6 +145,46 @@ font-family: "JetBrains Mono", "SF Mono", "Fira Code",
              "TsangerJinKai02", "Source Han Serif SC",
              monospace;
 ```
+
+**Chinese documents.** Set the document's root language and put the chosen
+font rules in its own stylesheet, after the shared sheet. Use the personal
+Kai stack above for Simplified Chinese resumes, cover letters and personal
+portfolios. For a document published by a company or meant for commercial
+use, choose Source Han Serif SC. For Traditional Chinese, choose a Ming
+face with centered full-width punctuation, including in a personal letter.
+
+```css
+/* Company publication with <html lang="zh-CN" data-serif="source-han"> */
+html[data-serif="source-han"]:is(:lang(zh-CN), :lang(zh-Hans), :lang(zh-SG)) {
+  --serif: "Source Han Serif SC", "Source Han Serif CN",
+           "Noto Serif CJK SC", "Noto Serif SC", serif;
+}
+html[data-serif="source-han"]:is(:lang(zh-CN), :lang(zh-Hans), :lang(zh-SG)) body {
+  letter-spacing: 0.1pt;
+}
+
+/* Traditional Chinese in any document genre */
+html:is(:lang(zh-Hant), :lang(zh-TW), :lang(zh-HK), :lang(zh-MO)) {
+  --serif: "Source Han Serif TC", "Noto Serif CJK TC", "Noto Serif TC",
+           "Songti TC", "PMingLiU", serif;
+}
+```
+
+Headings and body text use `font-family: var(--serif)`. Replace hard-coded
+Kai declarations in the content set. Keep Latin code in mono and give its
+stack the selected Chinese serif as the CJK fallback. For inline diagrams
+and charts, set the prose label font in the page stylesheet, e.g.
+`svg text[font-family*="TsangerJinKai02"]:not([font-family*="Mono"]) { font-family: var(--serif); }`
+for Kai prose labels. Preserve a technical label's mono face. Styling labels
+in the page leaves generated chart markup reproducible. An external SVG
+loaded through an image element needs its own font rules.
+
+Only Kai and JetBrains Mono ship with the mode. Confirm the actual face for
+a Chinese text run in the browser's rendered-fonts inspector. If the
+requested Source Han or Noto serif is missing, install the corresponding
+regional face or use a licensed font supplied for the document. Recheck
+punctuation in a capture and reread the page fit after a font change.
+Bundled Kai requires a separate license for commercial use.
 
 Any font-family that may render Chinese, Japanese, or Korean must include a CJK fallback, including `@page` footer text, `pre`, `code`, and SVG labels. A pure mono stack can render missing glyph boxes in print.
 
@@ -220,8 +260,9 @@ Print documents are **tighter** than English web body. English web typically run
 ### Letter-spacing
 
 - Body text: **0**
-- Chinese and Japanese body text with TsangerJinKai02: **0.3pt** — the baseline `_shared/styles.css` sets on `body`, and what every seed inherits; section titles and Mincho samples: **0**
+- Chinese and Japanese body text with TsangerJinKai02: **0.3pt** — the baseline `_shared/styles.css` sets on `body`; section titles and Mincho samples: **0**
 - Chinese lede text (14–22pt) with TsangerJinKai02: **0.03–0.06em** to open up large-body paragraphs without breaking density; EN and JA lede: **0** (only TsangerJinKai02 needs density compensation)
+- Source Han Serif SC body **0.1pt**, ledes **0**. Keep the existing line-height and check the page fit after switching.
 - Chinese and Japanese display text (24pt+): **0.2–1pt** optical spacing for visual breathing room at large sizes; scale with font size
 - English headings may use subtle optical tightening when needed; keep it localized, never inherited by body copy
 - Small labels (< 10pt): +0.2 to +0.5pt for readability
@@ -480,6 +521,8 @@ table.compact th, .kami-table.compact th {
 table.compact td, .kami-table.compact td {
   padding: 2.5pt 6pt; font-size: 8pt; line-height: 1.4;
 }
+table:not(.striped) :is(th, td):first-child { padding-inline-start: 0; }
+table:not(.striped) :is(th, td):last-child { padding-inline-end: 0; }
 table .total td, .kami-table .total td {
   font-weight: 500; border-top: 0.6pt solid var(--border);
   border-bottom: none; color: var(--near-black);
@@ -960,7 +1003,7 @@ Global parameters for the slide body:
 body {
   font-size: 13pt;
   line-height: 1.65;
-  letter-spacing: 0.3pt;   /* CJK: critical for breathing room */
+  letter-spacing: 0.3pt;   /* Kai body tracking; use 0.1pt for Source Han Serif SC */
 }
 ```
 
@@ -1045,7 +1088,7 @@ table.data td:first-child {
 | Content overflows to next page | Add `max-height` or trim content |
 | 2×2 columns misaligned | Switch from CSS Grid to `table.t2x2` |
 | Large blank at slide bottom | First check item count (target 3-5 items per slide). Merge or remove a weak slide before changing layout. If the whole deck is uniformly sparse, it is a content problem, not a geometry one. |
-| CJK text looks tight | Add `letter-spacing: 0.3pt` |
+| CJK text looks tight | Check the rendered face and its tracking in §2 |
 
 ### Core principles
 

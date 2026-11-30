@@ -7,6 +7,11 @@ metadata:
 
 # Using videos in Remotion
 
+The examples below use `@remotion/media` in a standalone Studio or CLI
+project. For playback inside Pneuma, import `Html5Video` from `remotion`.
+Use the CLI to render that composition. The browser exporter rejects
+`Html5Video` and its compiler does not provide `@remotion/media`.
+
 ## Prerequisites
 
 First, the @remotion/media package needs to be installed.  

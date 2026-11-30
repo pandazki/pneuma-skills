@@ -412,7 +412,8 @@ frame 0 and ends on the other's. Every loop of a character was shot from its
 own keyframe at the same camera and scale, so their plates already agree; the
 clip only has to invent the in-between. As with a loop, the ends are a target,
 not a guarantee: `transition` measures `startGap` and `endGap` against the
-clip's own `step`, and that number is what says it lands.
+clip's own `step`. Those gaps measure the endpoint poses. Play the joined
+route to check motion through each endpoint (see `loops.md`, Workflow F).
 
 > One continuous movement of the [subject], from the pose in the first image
 > to the pose in the last image. The camera is locked off: no pan, no tilt, no

@@ -8,8 +8,9 @@ import { loadDeck, saveDeck } from "./domain.js";
 
 const slideManifest: ModeManifest = {
   name: "slide",
-  version: "1.3.3",
+  version: "1.3.4",
   changelog: {
+    "1.3.4": ["New deck outlines plan for live delivery or independent reading, with pacing and supporting evidence suited to the audience"],
     "1.3.3": ["Images now use GPT Image 2.6 through OpenRouter at the same price: Flare for new images, Sunburst for edits, and transparent backgrounds now work"],
     "1.3.2": ["Prefer OpenRouter with GPT Image 2.5 Flare for new images, Sunburst for edits, and an explicit Sunburst generation upgrade"],
     "1.3.1": ["Canvas dimensions come from contentWidth and contentHeight template params instead of hard-coded 592px figures; duplicate overflow self-check removed"],

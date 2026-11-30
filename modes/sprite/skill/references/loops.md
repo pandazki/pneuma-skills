@@ -347,9 +347,14 @@ transitions are registered; these steps make them.
    saw, and offer a real exit take at the price of an entry.
 8. **Export, and look through the preview.** `rive <character>
    --include-loops`, registered (SKILL.md, **Exporting**). In the Export
-   tab's Rive preview, press a loop's button and watch the state line: idle →
-   idle-to-coffee → coffee. Report from the file's `stateMachine`: the routes,
-   each loop's wait, and every direct cut with its `poseGap`.
+   tab's Rive preview, press a loop's button and watch the whole route
+   (idle → idle-to-coffee → coffee). At each join, follow the body or prop
+   for a few frames on either side. Two matching images can catch a paw at
+   the same height as it rises in one clip and falls in the next. Judge the
+   change of direction or a hold against the intended action. Name the join
+   if playback shows an unexpected reversal or pause, even when both endpoint
+   gaps pass. Report the routes, each loop's wait, and every direct cut with
+   its `poseGap` from the file's `stateMachine`.
 
 **Say the limits plainly.** Leaving a loop waits for the end of its cycle
 (`stateMachine.waits`; tanka's loops run 3.8–5.1 s). Routes go through the

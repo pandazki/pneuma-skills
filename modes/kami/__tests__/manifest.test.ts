@@ -31,8 +31,8 @@ const DIAGRAM_FILES = [
 ];
 
 describe("kami version + changelog contract", () => {
-  it("follows the V1.18.0 sync", () => {
-    expect(kamiManifest.version).toBe("1.9.1");
+  it("follows the V1.20.0 sync", () => {
+    expect(kamiManifest.version).toBe("1.10.0");
   });
 
   it("carries a changelog entry for the current version", () => {

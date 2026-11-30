@@ -55,6 +55,10 @@ Do not stack techniques for spectacle. One strong material idea, carried through
 
 Sibling stagger is appropriate when a list appears as a list. Cap the total delay, and never reinterpret every scrolled section as a staggered list.
 
+## Hover
+
+Keep the pointer's hit area stationary and animate a child. When the hit area itself lifts, the pointer can leave its edge and trigger a hover loop. Delay optional previews on entry so passing over a control leaves it quiet. Remove the delay on exit.
+
 ## Timing and easing
 
 Timing should express distance and consequence:
@@ -93,5 +97,7 @@ Every web animation needs a `prefers-reduced-motion` path with an intentional al
 - The `prefers-reduced-motion` path reduces movement without erasing meaningful feedback or state changes.
 - Expensive effects stay smooth on the target device.
 - Removing an animation would lose meaning or authored character, not merely decoration.
+
+A viewer capture shows one instant. To verify continuity, inspect a recording or frame sequence of the same region and interaction with normal and reduced motion. Include the opening and closing transitions, surrounding elements and the settled state. Check for flicker, clipping, sudden shadow or layer changes, and state feedback that disappears with reduced motion. When only a still and source code are available, report which paths you inspected and leave timing and smoothness unverified.
 
 When motion earns its place, hand off to the `polish` command (see [cmd-polish](cmd-polish.md)) for the final pass.

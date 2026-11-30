@@ -139,8 +139,8 @@ Branded documents should first make the subject recognizable, then use decoratio
 ### Portfolio
 
 **Structure**:
-1. **Cover** (name + one-line positioning + contact)
-2. **About** (half-page introduction)
+1. **Cover** with name, one-line positioning, a two- or three-line introduction and contact details
+2. **About**, only when the supplied experience, focus and project index support a full page. Fold a short introduction into the cover
 3. **Per-project 1-2 pages**:
  - Project title + type tag + date range
  - One-line description
@@ -303,7 +303,7 @@ Structure is necessary but not sufficient. These bars define what separates comp
 | Vague "risks include competition" | "BYD's 35% unit cost advantage in the $20-30K segment threatens 15% of addressable volume by 2027" |
 
 **Rules**:
-1. Investment thesis on page 1, above the fold. Rating + price target (if applicable) + 3-5 bullet thesis drivers
+1. Put the supplied rating beside the page-one thesis heading. Support it with the material figure, what would change the call, and the price target when supplied
 2. Every claim backed by a number or a source. No unquantified superlatives
 3. At least two valuation methods with sensitivity ranges. Single-method valuation is amateur
 4. Catalysts must have dates and expected magnitude: "Robotaxi launch in Dallas, June 2025, adding estimated $X to revenue run-rate by Q4"
@@ -312,6 +312,7 @@ Structure is necessary but not sufficient. These bars define what separates comp
 7. Professional tone: "we estimate" / "our base case" / "we see upside to". Never "this stock will moon" or "buy the dip"
 8. Acknowledge counter-arguments before dismissing them. One-sided analysis signals bias, not conviction
 9. Separate GAAP from non-GAAP clearly. Flag one-time items (warranty reserves, tax benefits, restructuring charges)
+10. Set the closing verdict under a hairline. State the core assumption, bull and bear cases, and the source-backed implications for existing holders and new buyers. Omit a call the source does not support
 
 ### Long Document
 

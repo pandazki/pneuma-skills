@@ -7,7 +7,11 @@ metadata:
 
 A `<Composition>` defines the component, width, height, fps and duration of a renderable video.
 
-It normally is placed in the `src/Root.tsx` file.
+In Pneuma, register each independently viewable composition in `src/Root.tsx`
+using the literal dimensions, frame rate and duration shown below. The player
+uses the component’s own default values. The Studio features later in this
+reference (`defaultProps`, `Still`, schemas and dynamic metadata) apply in a
+standalone Studio or CLI project.
 
 ```tsx
 import { Composition } from "remotion";

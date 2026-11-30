@@ -12,6 +12,15 @@ holds nothing for this mode is a complete outcome that changes nothing here.
 Upstream moves fast (260 commits in its first six weeks); counting commits
 past the pin measures its pace, not a debt of ours.
 
+## Transition review at 0.8.2
+
+The Rive transition review in `skill/references/loops.md` adopts the join
+criterion from `sprite_gen/video/chain.py` in sprite-gen v4.4.0
+(`774933335a7ecc7eeb8b81a77699d4ffdc9bef87`). Inspect the moving
+subject on both sides of a cut because two similar poses can have different
+directions of travel. Pneuma uses its existing Rive playback and endpoint
+measurements. The upstream chain builder and interpolator stay upstream.
+
 ## New adaptations at 0.8.0
 
 The older ports and inspirations below remain pinned to `fbd1a08`. This round

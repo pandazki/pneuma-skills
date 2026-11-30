@@ -7,6 +7,8 @@ metadata:
 
 # Using calculateMetadata
 
+Pneuma reads numeric JSX literals from the root composition declaration. Resolve media metadata during preparation and write those values into `Root.tsx`. Standalone Studio and CLI can run the callback below.
+
 Use `calculateMetadata` on a `<Composition>` to dynamically set duration, dimensions, and transform props before rendering.
 
 ```tsx
@@ -93,7 +95,7 @@ const calculateMetadata: CalculateMetadataFunction<Props> = async ({
   props,
 }) => {
   return {
-    defaultOutName: `video-${props.id}.mp4`,
+    defaultOutName: `video-${props.id}`,
   };
 };
 ```

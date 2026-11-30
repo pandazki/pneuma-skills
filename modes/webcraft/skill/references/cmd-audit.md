@@ -64,7 +64,9 @@ Run comprehensive checks across 5 dimensions. Score each dimension 0-4 using the
 - **Text scaling**: Layouts that break when text size increases
 - **Missing breakpoints**: No mobile/tablet variants
 
-**Score 0-4**: 0=Desktop-only (breaks on mobile), 1=Major issues (some breakpoints, many failures), 2=Partial (works on mobile, rough edges), 3=Good (responsive, minor touch target or overflow issues), 4=Excellent (fluid, all viewports, proper touch targets, gestures work under touch)
+On a page or region with `dir="rtl"`, inspect spacing, positioned controls and directional icons in the rendered layout. A physical left or right value is a lead to inspect. A centered element using `left: 50%` with `translateX(-50%)` works in both directions. Check that a mirrored override clears any conflicting base spacing, and that a navigation arrow points toward its destination. A language tag alone does not set the base direction. If an RTL-language page lacks an explicit direction, check the reading order.
+
+**Score 0-4**: 0=Desktop-only (breaks on mobile), 1=Major issues (some breakpoints, many failures), 2=Partial (works on mobile, rough edges), 3=Good (responsive, minor touch target or overflow issues), 4=Excellent (fluid, all viewports, proper touch targets, gestures work under touch). For pervasive verified RTL failures, lower the responsive score by one point, to a minimum of zero
 
 ### 5. Implementation Integrity (CRITICAL)
 
@@ -146,3 +148,7 @@ Keep P3s few: a long tail of minor issues buries the ones that matter.
 - Skip positive findings (celebrate what works)
 - Forget to prioritize (everything can't be P0)
 - Report false positives without verification
+
+## Keep the audit locally
+
+Deliver the score table, findings and recommended actions in chat. In a writable workspace, save the same report under `.impeccable/audit/<YYYYMMDD-HHMMSS>__<target-slug>.md` at the workspace root. Derive the slug from the content-set name and page path, or use `project` for a whole-workspace audit. Give the user its path after writing it. If saving fails, report the error alongside the findings. Honor a request for a read-only audit by returning the report in chat.

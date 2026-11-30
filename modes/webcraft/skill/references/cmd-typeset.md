@@ -76,6 +76,10 @@ After Matthew Butterick's *Practical Typography*, paraphrased; where his numbers
 - Break a heading by hand only between phrases, and check the break at every width the heading renders at. A hard break that lands mid-line on a phone is worse than the default wrap.
 - An uneven break can carry meaning: a headline that lands on one word for weight, a poster line, a pull quote. Make it deliberate with a hard break or a wrap set on that element, and keep it rare. So a paragraph that ends on one lonely word (a straggler) or a heading whose last line is a stub is a defect only when nobody meant it; say which breaks are intended.
 
+## Optical alignment
+
+Trim button labels on a block-level span inside the flex button. The wrapper gives `text-box: trim-both cap alphabetic` a text box of its own. To match a fallback face, set its `@font-face` `size-adjust` to the ratio of the two fonts’ cap heights measured per em. Check real mixed-case labels at every control size. Most of their ink may sit below the midpoint even when the capitals are centered.
+
 ## Verify
 
 - Primary, secondary, body, and metadata roles are recognizable without reading the copy.

@@ -158,7 +158,13 @@ Present this outline and wait for confirmation before coding. Changing direction
 
 The Pneuma viewer automatically compiles and previews compositions as files are edited (1-second debounce). No dev server startup needed.
 
-**Supported in preview:** All core `remotion` APIs (`useCurrentFrame`, `interpolate`, `spring`, `AbsoluteFill`, `Sequence`, `Series`, etc.) and local file imports within `src/`.
+The player and browser export compile relative source modules in `src/` and
+provide `react`, `react/jsx-runtime` and `remotion` 4.0.438. Write a named
+component per composition. Declare its ID as a quoted string and its frame
+count, fps, width and height as integer literals on a self-closing
+`<Composition />` in `src/Root.tsx`. The viewer reads those declarations
+directly. Calculate dynamic metadata before writing the literals and supply
+any default values in the component itself.
 
 **Static assets** go in `public/` and are referenced with `staticFile()`:
 ```tsx
@@ -166,7 +172,13 @@ import { Img, staticFile } from "remotion";
 <Img src={staticFile("logo.png")} />  // → public/logo.png
 ```
 
-**Not supported in preview:** External packages like `@remotion/google-fonts`, `@remotion/three`, `@remotion/motion-blur`. These require running `npx remotion studio` separately.
+Package-based recipes (including `@remotion/media`, `@remotion/transitions`,
+`@remotion/google-fonts`, Three.js and Zod) run in a standalone Studio or CLI
+project with its dependencies installed. Installing a package in the workspace
+does not add it to the viewer or browser export. For built-in preview, use
+`Html5Audio` or `Html5Video` from `remotion` for media playback. The bundled
+web renderer rejects those components and `OffthreadVideo`. Render compositions
+containing them with the seed's `remotion render` CLI.
 
 ### Project Structure
 
@@ -310,7 +322,7 @@ Write the chosen direction as a comment at the top of each composition file. Thi
 ### Video-Specific Design Tips
 
 **Typography** — often the primary visual element in video:
-- Avoid the most common AI-default fonts (Inter, Roboto, Arial, Open Sans, Lato, Montserrat, Poppins). These immediately signal "generated." Load distinctive fonts via `@remotion/google-fonts` — see [rules/fonts.md](rules/fonts.md) and [references/typography.md](references/typography.md).
+- Avoid the most common AI-default fonts (Inter, Roboto, Arial, Open Sans, Lato, Montserrat, Poppins). These immediately signal "generated." For the built-in player, load the typeface using the font gate in the seed’s `src/theme.tsx`. See [rules/fonts.md](rules/fonts.md) and [references/typography.md](references/typography.md).
 - Use a 3:1+ heading-to-body size ratio (5:1 often works better for video than for web).
 
 **Color** — see [references/color-and-contrast.md](references/color-and-contrast.md):
@@ -366,7 +378,11 @@ Remotion drives all animation through frame counting, not CSS:
 
 ### Remotion API Rules
 
-Read individual rule files on demand when the topic is relevant:
+Use the rules below for the target you are authoring. In a live Pneuma
+composition, use the core frame, sequence, image, text and layout patterns.
+Examples importing add-on packages or configuring the Studio bundle belong
+to standalone Studio/CLI projects. Run media inspection and transcription as
+preparation outside `src/` and pass their results into the composition.
 
 **Fundamentals**
 - [rules/animations.md](rules/animations.md) — `useCurrentFrame`, `interpolate` patterns
@@ -409,7 +425,7 @@ Read individual rule files on demand when the topic is relevant:
 - [rules/voiceover.md](rules/voiceover.md) — ElevenLabs TTS voiceover
 
 **Advanced**
-- [rules/ffmpeg.md](rules/ffmpeg.md) — FFmpeg operations
+- [rules/ffmpeg.md](rules/ffmpeg.md) — CLI media preparation, exact trimming and silence detection
 - [rules/can-decode.md](rules/can-decode.md) — Video decode capability
 - [rules/extract-frames.md](rules/extract-frames.md) — Frame extraction
 - [rules/get-audio-duration.md](rules/get-audio-duration.md) — Audio duration

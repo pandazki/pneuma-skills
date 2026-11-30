@@ -442,14 +442,14 @@ Image or chart dominates, minimal text:
 
 ## Presentation Writing
 
-Every word on a slide should earn its place. Presentations are a spoken medium — the slides support the speaker, they don't replace them.
+For a speaker-led deck, check that the audience can grasp the headline and visual while listening. For a reading-first deck, check that someone opening the slide alone can tell what happened and how the evidence supports the claim.
 
 ### Core Rules
 
 - **One idea per slide** — if you can't summarize the slide's point in one sentence, it's trying to do too much
-- **Bullet points**: Max 5-6 per slide, max 8-10 words each. If bullets are full sentences, they're paragraphs pretending to be bullets.
+- **Lists.** Keep live talking points to a few short phrases. In a reading deck, use a table for comparisons and an annotation for evidence tied to a chart. If either needs smaller body text to fit, give the detail another slide.
 - **Headings are statements, not labels**: "Revenue grew 40% YoY" beats "Revenue Overview". The heading should deliver the takeaway.
-- **Cut, then cut again**: Write your text, cut it in half, then cut it in half again. What remains is what matters.
+- **Edit for the reader.** Cut wording that repeats the heading. Keep units, comparison periods and qualifications that change how to interpret the result.
 - **Active voice**: "We launched in 12 markets" not "The product was launched in 12 markets"
 
 ### Consistency

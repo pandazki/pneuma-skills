@@ -9,13 +9,9 @@
  *     `s1dashu/ip-as-logo-skill` (MIT). Before 0.5.0 it recorded no pin, so
  *     nobody could tell what it had been synced against and every re-sync
  *     started by re-reading the whole upstream history. The pin line is pinned.
- *  2. **A half-applied sync.** Guidance lives in three files that are read at
- *     different moments — the playbook by the agent mid-task, the routing blurb
- *     in `SKILL.md` when it decides to open the playbook at all, and the seed
- *     prompts by whoever starts from the `ip-mascots` content set. A rule
- *     changed in one and left stale in another is invisible until an agent
- *     follows the stale copy. So each end-state rule is asserted in every file
- *     that states it, and the superseded numbers are asserted absent.
+ *  2. **A half-applied sync.** The routing blurb in `SKILL.md` and the prompt
+ *     in the playbook must agree on how to generate new candidates. The seed
+ *     records the prompts and framing used for its existing images.
  *
  * What is deliberately NOT synced is pinned too — see the rubric block at the
  * bottom. Upstream deleted candidate evaluation outright; Illustrate keeps it
@@ -70,7 +66,7 @@ const GENERATION_PROMPTS: [string, string][] = [
 describe("upstream provenance", () => {
   test("the playbook header records the commit it was synced against", () => {
     const header = PLAYBOOK.slice(0, PLAYBOOK.indexOf("## "));
-    expect(header).toContain("s1dashu/ip-as-logo-skill@acb834c");
+    expect(header).toContain("s1dashu/ip-as-logo-skill@6e808f3");
     // The attribution is a licence obligation, not decoration.
     expect(header).toContain("@s1dashu");
     expect(header).toContain("MIT");
@@ -118,10 +114,10 @@ describe("prompt hygiene", () => {
 // ── composition: a dominant corner, not a prescribed crop ───────────────────
 
 describe("dominant corner composition", () => {
-  test("the playbook asks for 85-95% out of an assigned corner", () => {
+  test("the prompt fills 85-95% of the canvas from the lower left", () => {
     expect(PLAYBOOK).toMatch(/85[-–]95%/);
     expect(SKELETON).toMatch(/85[-–]95%/);
-    expect(PLAYBOOK).toContain("assigned corner");
+    expect(SKELETON).toContain("emerging from the lower-left corner");
     expect(PLAYBOOK).toContain("do not prescribe an exact edge contact or a fixed crop");
   });
 
@@ -137,20 +133,19 @@ describe("dominant corner composition", () => {
     // The 0.3.0 changelog entry still says "corner-crop composition"; it is a
     // historical record and must not be retro-edited. The routing blurb is not.
     expect(SKILL).not.toContain("corner-crop composition");
-    expect(SKILL).toContain("dominant corner composition");
+    expect(SKILL).toContain("lower-left composition");
   });
 
-  test("a batch assigns corners rather than leaving the side to the model", () => {
+  test("every new candidate uses the lower-left corner unless the user chooses otherwise", () => {
     const workflow = PLAYBOOK.slice(
       PLAYBOOK.indexOf("## Identity workflow"),
       PLAYBOOK.indexOf("## Complexity budget"),
     );
-    expect(workflow).toContain("assign every candidate a corner");
-    expect(workflow).toContain("lower-left");
-    expect(workflow).toContain("lower-right");
+    expect(workflow).toMatch(/lower-left corner for every candidate unless the user specifies/i);
+    expect(workflow).not.toContain("lower-right");
   });
 
-  test("every seed candidate names its corner in both prompt and title", () => {
+  test("the historical seed records the corner used for each image in its prompt and title", () => {
     expect(SEED_ITEMS).toHaveLength(6);
     const sides = SEED_ITEMS.map((item) => {
       expect([item.title, /lower-(left|right)/.test(item.title)]).toEqual([
@@ -260,8 +255,8 @@ describe("candidate evaluation (deliberately not synced)", () => {
 // ── the version that carries all of it ──────────────────────────────────────
 
 describe("skill version", () => {
-  test("ships the image upgrade and preserves the upstream sync changelog", () => {
-    expect(illustrateManifest.version).toBe("0.6.3");
+  test("ships the current mascot guidance and preserves earlier sync history", () => {
+    expect(illustrateManifest.version).toBe("0.6.4");
     // A bump without a same-key entry ships a silent update — the launcher's
     // skill-update prompt reads its bullets straight out of this map.
     expect(illustrateManifest.changelog?.[illustrateManifest.version!]).toBeDefined();

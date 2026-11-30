@@ -8,8 +8,9 @@ import { loadStudio, saveStudio } from "./domain.js";
 
 const illustrateManifest: ModeManifest = {
   name: "illustrate",
-  version: "0.6.3",
+  version: "0.6.4",
   changelog: {
+    "0.6.4": ["Mascot candidates share a lower-left composition by default so you can compare silhouettes, colors and expressions across a batch"],
     "0.6.3": ["Images now use GPT Image 2.6 through OpenRouter at the same price: Flare for new images, Sunburst for edits, and transparent backgrounds now work"],
     "0.6.2": ["Prefer OpenRouter with GPT Image 2.5 Flare for new images, Sunburst for edits, and an explicit Sunburst generation upgrade"],
     "0.6.1": ["Prompt guide drops quality-modifier padding, the icon example follows the identity playbook, manifest row rule matches the row lifecycle"],

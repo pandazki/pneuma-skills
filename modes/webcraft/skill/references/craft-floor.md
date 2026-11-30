@@ -34,7 +34,7 @@ These are the category's defaults, not decisions: the brief's own words can earn
 
 - Gradient text (`background-clip: text` over a gradient). Emphasis comes from weight or size.
 - Glass and blur as decoration rather than as a specific effect.
-- A colored `border-left` or `border-right` above 1px on cards, list items, callouts, alerts, or a table's status rows and cells — hard-coded colors and CSS variables alike. Rewrite with full borders, background tints, leading numbers or icons, or nothing. Swapping to an inset box-shadow is the same stripe wearing a different property.
+- A bar along one side of a rounded card, list item, callout, alert, or table status row or cell. Check borders, inset shadows and pseudo-elements in every state. Use a full border, a background tint, a leading icon or a label.
 - Hard offset shadows (`box-shadow: 4px 4px 0`) outside a world that is actually neobrutalist. The zero-blur block shadow is a costume, not a depth system.
 - Radial glow halos, accent spotlights, and glowing edges painted behind a section to imply light that no material in the scene emits.
 - Marquee scrollers and infinitely sliding logo belts, and blinking terminal cursors, as decoration for "energy" or "technical".

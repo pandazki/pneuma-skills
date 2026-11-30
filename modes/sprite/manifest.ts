@@ -23,8 +23,9 @@ import { loadRoster, saveRoster } from "./domain.js";
 
 const spriteManifest: ModeManifest = {
   name: "sprite",
-  version: "0.8.1",
+  version: "0.8.2",
   changelog: {
+    "0.8.2": ["Transition review checks how the character moves across each join in the exported Rive animation, including reversals and unexpected pauses between matching poses"],
     "0.8.1": [
       "Animated GIF downloads keep retrying for about 90 seconds when the fal.ai file host is slow, instead of failing a paid take",
     ],

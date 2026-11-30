@@ -7,6 +7,11 @@ metadata:
 
 # Using audio in Remotion
 
+The examples below use `@remotion/media` in a standalone Studio or CLI
+project. For playback inside Pneuma, import `Html5Audio` from `remotion`.
+Use the CLI to render that composition. The browser exporter rejects
+`Html5Audio` and its compiler does not provide `@remotion/media`.
+
 ## Prerequisites
 
 First, the @remotion/media package needs to be installed.

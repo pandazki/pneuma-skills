@@ -73,7 +73,7 @@ Use the `delay` parameter to delay the animation by a number of frames.
 
 ```tsx
 const entrance = spring({
-  frame: frame - ENTRANCE_DELAY,
+  frame,
   fps,
   delay: 20,
 });
@@ -85,7 +85,7 @@ A `spring()` has a natural duration based on the physical properties.
 To stretch the animation to a specific duration, use the `durationInFrames` parameter.
 
 ```tsx
-const spring = spring({
+const progress = spring({
   frame,
   fps,
   durationInFrames: 40,
@@ -138,7 +138,7 @@ Easing can be added to the `interpolate` function:
 import { interpolate, Easing } from "remotion";
 
 const value1 = interpolate(frame, [0, 100], [0, 1], {
-  easing: Easing.inOut(Easing.quad),
+  easing: Easing.inOut(Easing.cubic),
   extrapolateLeft: "clamp",
   extrapolateRight: "clamp",
 });
@@ -154,6 +154,7 @@ There are various other convexities:
 and curves (sorted from most linear to most curved):
 
 - `Easing.quad`
+- `Easing.cubic`
 - `Easing.sin`
 - `Easing.exp`
 - `Easing.circle`
@@ -162,7 +163,7 @@ Convexities and curves need be combined for an easing function:
 
 ```ts
 const value1 = interpolate(frame, [0, 100], [0, 1], {
-  easing: Easing.inOut(Easing.quad),
+  easing: Easing.inOut(Easing.cubic),
   extrapolateLeft: "clamp",
   extrapolateRight: "clamp",
 });
@@ -177,3 +178,8 @@ const value1 = interpolate(frame, [0, 100], [0, 1], {
   extrapolateRight: "clamp",
 });
 ```
+
+For an entrance that settles into place, start with `Easing.out(Easing.cubic)`.
+For an exit that accelerates away, use `Easing.in(Easing.cubic)`. When two
+properties follow the same beat, calculate one clamped progress value from
+the frame. Map it to each property’s own range to keep the motions together.

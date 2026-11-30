@@ -1,7 +1,7 @@
 # Genre Playbook — Logos & Mascots
 
 > Inspired by [ip-as-logo](https://github.com/s1dashu/ip-as-logo-skill) by **@s1dashu** (MIT).
-> Synced against s1dashu/ip-as-logo-skill@acb834c (2026-08-22).
+> Synced against s1dashu/ip-as-logo-skill@6e808f3 (2026-11-06).
 > Adapted for Illustrate's content-set / row workflow and its built-in generation scripts.
 
 Read this playbook when the user asks for a logo, app icon, mascot, or brand identity —
@@ -31,19 +31,13 @@ expensive to compare in wasted generations — so propose before you generate.
    End with a direct proposal to generate six independent candidates. Keep this phase short —
    no branding workshop unless the user asks for one. Do not generate until the user agrees,
    unless the request already explicitly authorized a batch.
-3. **Interpret the answer exactly, and assign every candidate a corner.** The subject
-   emerges from a corner (see composition); which corner is a decision you make up front, not
-   something you leave to the model, so the batch tests both sides evenly.
-   - All three directions accepted → two variants per direction, titled `A1 A2 B1 B2 C1 C2`.
-     `A1 B1 C1` take the lower-left, `A2 B2 C2` the lower-right — every direction is seen
-     once from each side.
-   - One direction chosen → six controlled variants `A1`–`A6`, odd numbers lower-left and
-     even numbers lower-right, each varying one further deliberate dimension (secondary color
-     region, defining feature, expression, silhouette treatment).
-   - Any other even batch splits evenly between the two corners. An odd batch gives its extra
-     candidate to one side deliberately — and you say which side got it.
-   - The user overrides quantity, directions, or distribution → follow their replacement
-     without arguing for the default.
+3. **Use the lower-left corner for every candidate unless the user specifies a different composition.**
+   - If all three directions are approved, make two variants per direction, labeled
+     `A1 A2 B1 B2 C1 C2`. Vary a feature such as the silhouette or expression.
+   - If one direction is approved for six images, label its variations `A1` through `A6`.
+     Vary one feature per image so the user can compare them.
+   - Apply the same corner to batches of any size. Follow the user's requested quantity,
+     distribution and framing when specified.
 4. **One row per direction.** The row label carries the direction line (e.g.
    `Direction A — fox — swift search — one sweeping tail`); item titles carry the variant
    labels and their assigned corner (`A1 — lower-left, tail sweep`). Write ALL placeholder
@@ -78,7 +72,7 @@ expensive to compare in wasted generations — so propose before you generate.
   smiles, narrow gaps, and acute flame or feather tips. Every necessary tip gets a visibly
   blunt, rounded end.
 - Show **both** members of paired identifying features — ears, horns, wings, gills, bells.
-- Let the subject emerge from its **assigned corner** — lower-left or lower-right — filling
+- Let the subject emerge from the **lower-left corner** by default, filling
   about **85–95%** of the canvas, so the mark stays visually dominant.
 - Cropping at the bottom or the assigned side is welcome when it strengthens that sense of
   emerging from the corner, but do not prescribe an exact edge contact or a fixed crop — let
@@ -157,8 +151,8 @@ expensive to compare in wasted generations — so propose before you generate.
 
 ## Prompt skeleton
 
-Fill in `<subject>`, `<background>`, the assigned corner, and the color choices; keep the
-section labels. Store the filled prompt verbatim in the manifest item.
+Fill in `<subject>`, `<background>` and the colors. If the user requested another
+composition, replace the framing instructions in the skeleton. Store the filled prompt verbatim in the manifest item.
 
 **Never tell the generator what the image is for.** The words `logo`, `brand mark`,
 `app icon`, and `icon asset` bias these models toward badges, frames, mask shapes, and flat
@@ -172,7 +166,7 @@ Background: fill the entire square with solid <background>. Keep <background> vi
 Subject: place one highly simplified <subject> character on the background, reduced to one rounded continuous silhouette and one defining feature.
 Complexity: use 6-10 broad basic shapes, at most two broad internal color regions, and a face with two eyes and one mouth. Keep the character readable at 32 x 32.
 Color behavior: use exactly three semantic colors in the complete image: exactly two base character colors plus the background color. Organize both character colors into broad purposeful masses and reuse them for facial marks. Unless the user asks for vivid color, lower the background saturation slightly so it feels gently muted and restrained while staying clearly chromatic, clean, and intentional rather than gray or muddy. Keep the character, its facial marks, and the background clearly separated. Tonal variation within either character color stays inside that color and is not an additional semantic color.
-Composition: keep the character upright and emerging from the assigned <lower-left or lower-right>, filling about 85-95% of the square so it stays visually dominant. Cropping at the bottom or the assigned side is welcome when it strengthens that corner emergence. Preserve both members of every paired identifying feature. Never center or bottom-center the character.
+Composition: keep the character upright and emerging from the lower-left corner, filling about 85-95% of the square so it stays visually dominant. Cropping at the bottom or left edge is welcome when it strengthens that corner emergence. Preserve both members of every paired identifying feature. Never center or bottom-center the character.
 Style: use an ultra-clean flat graphic treatment with minimal broad masses, thick rounded contours, and one clear shape in place of several explanatory details. Add an extremely, extremely subtle, almost imperceptible sense of depth through a barely-there neo-skeuomorphic treatment.
 Finish: show only the character on the full-canvas background, with clean geometric surfaces and normal square outer corners.
 Constraints: Use no text or watermark. Add no borders, frames, cards, or presentation masks. Include one character only, with no extra subjects or scenery. Keep the contours thick and rounded, without fragile lines or sharp tips. Add no photorealistic material, dramatic bevel, glossy hotspot, deep occlusion, extrusion, strong three-dimensional rendering, or external cast shadow. Keep the background solid and uniform, with no texture, vignette, or lighting variation.
@@ -228,7 +222,7 @@ over with a substitute.
 - `style`: `"flat-logo"` on every candidate — keeps series grouping intact.
 - `tags`: `["logo", "identity"]` plus a per-direction tag like `"direction-a"`.
 - Item `title`: variant label + assigned corner + the varied dimension —
-  `"A2 — fox, lower-right, tail sweep"`.
+  `"A2 — fox, lower-left, tail sweep"`.
 - Item `prompt`: the full filled skeleton, verbatim — reproducibility is the point.
 - After the batch: drop a `rowId` locator per direction row, report each candidate's assigned
   corner alongside its verdict, then ask which candidate the user wants to refine.

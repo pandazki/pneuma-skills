@@ -30,7 +30,7 @@ const SAFE_MARGINS_MM: Record<string, { top: number; side: number; bottom: numbe
 
 const kamiManifest: ModeManifest = {
   name: "kami",
-  version: "1.9.1",
+  version: "1.10.0",
   displayName: {
     en: "Kami",
     "zh-CN": "Kami",
@@ -50,6 +50,12 @@ const kamiManifest: ModeManifest = {
     de: "Webdesign auf Papier-Leinwand mit warmer Pergament-Ästhetik —— Designsprache übernommen von tw93/kami (MIT)",
   },
   changelog: {
+    "1.10.0": [
+      "Chinese document guidance selects Kai for personal Simplified Chinese papers, Source Han Serif SC for company publications and a Ming face for Traditional Chinese",
+      "Portfolio introductions move to the cover and equity reports place the rating beside the thesis",
+      "Unstriped tables align their outside columns with the surrounding text",
+      "Inline diagrams use distinct accessible names when several figures share a page",
+    ],
     "1.9.1": ["Images now use GPT Image 2.6 through OpenRouter at the same price: Flare for new images, Sunburst for edits, and transparent backgrounds now work"],
     "1.9.0": [
       "Synced upstream tw93/kami V1.16.0 to V1.18.0 (Clean Finish / Charted Pages)",

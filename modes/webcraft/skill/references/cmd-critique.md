@@ -53,6 +53,8 @@ Sub-agent gate:
 
 On Codex backends (whose permission model requires asking before spawning): asking is the normal path, not a degradation. If sub-agent spawning is exposed but the user has not explicitly allowed it, ask exactly once: "Impeccable critique is designed to run two independent sub-agents for an unanchored assessment. May I use sub-agents for this critique?" Then stop until the user answers. If allowed, spawn A and B. If declined, run sequentially and lead the report with `⚠️ DEGRADED: single-context (sub-agents declined by user)`. If spawning is not exposed, do not ask; run sequentially with the degraded banner.
 
+For a delegated review that cannot ask questions, return both assessments and the combined report to the caller. If this run lacks a sub-agent tool, perform A before B and identify the single-context review in its banner. Use provided viewer captures when the live viewer is unavailable and state which views they cover. A read-only review skips the snapshot and records the reason. Close with `Questions skipped: delegated run` when the caller owns the user conversation.
+
 ## Assessment A: Design Review
 
 Read the relevant source files (HTML, CSS, JS/TS) and visually inspect the live page via the Pneuma viewer's `capture` action. Think like a design director.
@@ -61,6 +63,7 @@ Evaluate:
 - **Design specificity**: Is the composition, interaction, and visual language grounded in this product, or could an unrelated product use it unchanged? Check it against the ban list in [craft-floor.md](craft-floor.md), and make the judgment from your own reading — Assessment B's catalog must not anchor it.
 - **Holistic design**: hierarchy, IA, emotional fit, discoverability, composition, typography, color, accessibility, states, copy, and edge cases.
 - **Cognitive load**: consult the [Cognitive Load Assessment](#cognitive-load-assessment) section below; report checklist failures and decision points with >4 visible options.
+- **Persona walkthrough**: choose two or three relevant readers of this surface from the persona table below. Add one or two from the users named in `PRODUCT.md`, when available, and trace the primary action for each.
 - **Emotional journey**: peak-end rule, emotional valleys, reassurance at high-stakes moments.
 - **Nielsen heuristics**: consult the [Heuristics Scoring Guide](#heuristics-scoring-guide) section below; score all 10 heuristics 0-4, marking any heuristic the mode-applicability rule allows as `n/a` instead of forcing a number.
 
@@ -74,7 +77,7 @@ For large targets (many files), prioritize: pages referenced in the content set'
 
 Where the target is a viewable page, supplement the file scan with visual evidence: use the `capture` viewer action to screenshot the rendered page (full and per-section as needed) and note visually detectable tells (contrast failures, text overflow, layout breakage at the current viewport).
 
-Return: file-based findings catalog with counts and locations, visual-evidence notes, and any ambiguous cases flagged as potential false positives.
+Return the files and viewports inspected, the findings with counts and locations, and any ambiguous matches. A scan with zero hits covers only the patterns and views actually checked.
 
 After Assessment B returns usable findings, reuse them. Do not redo the scan in the parent unless Assessment B failed, was truncated, or omitted counts, rule names, or file locations.
 
@@ -143,7 +146,7 @@ For each issue, tag with **P0-P3 severity** (see [Issue Severity below](#issue-s
 ### Persona Red Flags
 > *Consult the [Personas reference](#persona-based-design-testing) below.*
 
-Auto-select 2-3 personas most relevant to this interface type (use the selection table in the reference). If `{{config_file}}` contains a `## Design Context` section from a prior `init` run, also generate 1-2 project-specific personas from the audience/brand info.
+Report the walkthroughs from Assessment A. Tie each finding to the action that persona tried to complete.
 
 For each selected persona, walk through the primary user action and list specific red flags found:
 
@@ -182,7 +185,7 @@ Persistence is not the end of the run either. After it, the response continues w
 
 Once the report above is delivered, write a copy to `.impeccable/critique/` so the user can refer back, and so the `polish` command can pick up the priority issues without a copy-paste.
 
-Skip this step if Setup couldn't produce a stable slug (vague or root-level target).
+Skip this step for a read-only review or when Setup could not identify a stable target. State the reason alongside the report.
 
 1. **Compose the snapshot.** Take the full report body (heuristic table, design-specificity verdict, priority issues, persona red flags) and stop before the "Ask the User" / "Recommended Actions" sections that come later. This is a copy of the report you already delivered above, for later commands to read; it is not delivery. If you find yourself composing the report for the first time here, you have skipped Deliver the Report — go back and send it.
 
@@ -242,9 +245,9 @@ Ask questions along these lines (adapt to the specific findings; do NOT ask gene
 - Every question must reference specific findings from the report. Never ask generic "who is your audience?" questions.
 - Keep it to 2-4 questions maximum. Respect the user's time.
 - Offer concrete options, not open-ended prompts.
-- Skipping is allowed only when the report listed **fewer than 3 Priority Issues**. Count them; do not judge the findings "straightforward" by feel. At 3 or more, the questions are required.
+- Skip questions when the caller owns the user conversation or the report lists **fewer than 3 Priority Issues**. At three or more issues in an interactive review, ask which findings to prioritize.
 
-**Final-question gate.** The user-visible response must either include the targeted questions or carry the literal line `Questions skipped: <reason>` naming the count that permitted the skip. Each question must include 2-3 concrete answer options tied to the actual critique findings. Do not end with only open-ended questions, and do not end with neither: stopping after the report, having asked nothing and printed no skip line, is the most common way this command fails.
+**Final-question gate.** The user-visible response must either include the targeted questions or carry the literal line `Questions skipped: <reason>` naming the count or delegated run that permitted the skip. Each question must include 2-3 concrete answer options tied to the actual critique findings. Do not end with only open-ended questions, and do not end with neither: stopping after the report, having asked nothing and printed no skip line, is the most common way this command fails.
 
 ## Recommended Actions
 
@@ -790,7 +793,7 @@ Choose personas based on the interface type:
 
 #### Project-Specific Personas
 
-If `{{config_file}}` contains a `## Design Context` section (generated by the `init` command), derive 1–2 additional personas from the audience and brand information:
+If `PRODUCT.md` names users, or the legacy `.impeccable.md` records its audience under Design Context, derive one or two additional personas from those users and their goals:
 
 1. Read the target audience description
 2. Identify the primary user archetype not covered by the 5 predefined personas

@@ -6,10 +6,11 @@ metadata:
 ---
 
 All animations are driven by the `useCurrentFrame()` hook.  
+Read the frame in the smallest animated component so its static siblings can skip frame updates. Keep that component inside the same `Sequence` when extracting it: a sequence starts its children’s clock at zero.
 Write animations in seconds and multiply them by the `fps` value from `useVideoConfig()`.
 
 ```tsx
-import { useCurrentFrame } from "remotion";
+import { interpolate, useCurrentFrame, useVideoConfig } from "remotion";
 
 export const FadeIn = () => {
   const frame = useCurrentFrame();

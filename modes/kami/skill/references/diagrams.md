@@ -342,12 +342,20 @@ Extract **only the `<svg>...</svg>` block** from the template (leave the frame /
 
 ```html
 <figure>
-  <svg viewBox="0 0 960 460" xmlns="http://www.w3.org/2000/svg">
+  <svg viewBox="0 0 960 460" xmlns="http://www.w3.org/2000/svg"
+       role="img" aria-labelledby="order-flow-title" aria-describedby="order-flow-desc">
+    <title id="order-flow-title">Order processing</title>
+    <desc id="order-flow-desc">Payment approval releases the order to fulfillment.</desc>
     <!-- svg content copied from architecture.html -->
   </svg>
   <figcaption>Figure 1. {{Short editorial caption in serif.}}</figcaption>
 </figure>
 ```
+
+Give each figure its own ID prefix when embedding multiple SVGs on a page.
+Use it for the title and description as well as markers, masks and their
+`url(#…)` references. Set the accessible name to the subject and the description
+to the relationship the reader should take away.
 
 `long-doc.html` already styles `figure` and `figcaption`. No extra CSS required.
 
@@ -633,4 +641,4 @@ and the exclusions.
 
 ## 12. Credit
 
-This capability is inspired by Cathryn Lavery's [diagram-design](https://github.com/cathrynlavery/diagram-design) (a Claude Code skill with 13 editorial diagram types). kami borrowed the **approach** (inline SVG, semantic tokens, complexity budget, anti-slop table). Not the full catalog.
+Kami draws on Cathryn Lavery's [diagram-design](https://github.com/cathrynlavery/diagram-design) for its inline SVG approach, semantic tokens, complexity budget and editorial checks. The embedding example also adapts the per-figure accessible IDs in [revision 795eec4](https://github.com/cathrynlavery/diagram-design/tree/795eec47fd376e5dda0b9e056a49520060cd2f13).

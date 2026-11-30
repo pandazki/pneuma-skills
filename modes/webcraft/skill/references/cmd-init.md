@@ -122,7 +122,7 @@ web
 [Known user needs or required standard. Omit when no product-specific requirement was established.]
 ```
 
-Platform is the bare value `web` — webcraft renders web pages in the viewer, so there is no other value to record. Preserve useful legacy headings. Write the file before any visual-world or surface-concept work.
+Platform is the bare value `web` — webcraft renders web pages in the viewer, so there is no other value to record. Preserve useful legacy headings. In a Git workspace, point out which existing files carry shared design decisions: the product context, `DESIGN.md` and its sidecar, surface briefs, and the curated critique ignore list. Keep these available to collaborators when choosing ignore patterns. Write the file before any visual-world or surface-concept work.
 
 Copy the `impeccable:product-schema` comment verbatim, including when you update an older file. It records which version of the product record this file follows, so a later version can tell a deliberately short record from one written before a section existed, and never proposes an interview the user has already sat through. Change the number only when this reference's template changes it.
 

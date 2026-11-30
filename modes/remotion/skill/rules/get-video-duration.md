@@ -9,52 +9,26 @@ metadata:
 
 Mediabunny can extract the duration of a video file. It works in browser, Node.js, and Bun environments.
 
-## Getting video duration
+Pneuma compositions take the measured values as input. Run the helper in
+a preparation script or in standalone Studio with Mediabunny installed
+(`bunx remotion add mediabunny` in the seed project).
 
-```tsx
-import { Input, ALL_FORMATS, UrlSource } from "mediabunny";
+```ts
+import { ALL_FORMATS, Input, type Source, UrlSource } from "mediabunny";
 
-export const getVideoDuration = async (src: string) => {
+export async function getVideoDuration(source: Source | string) {
   const input = new Input({
     formats: ALL_FORMATS,
-    source: new UrlSource(src, {
-      getRetryDelay: () => null,
-    }),
+    source: typeof source === "string" ? new UrlSource(source) : source,
   });
-
-  const durationInSeconds = await input.computeDuration();
-  return durationInSeconds;
-};
+  try {
+    return await input.computeDuration();
+  } finally {
+    input.dispose();
+  }
+}
 ```
 
-## Usage
-
-```tsx
-const duration = await getVideoDuration("https://remotion.media/video.mp4");
-console.log(duration); // e.g. 10.5 (seconds)
-```
-
-## Video files from the public/ directory
-
-Make sure to wrap the file path in `staticFile()`:
-
-```tsx
-import { staticFile } from "remotion";
-
-const duration = await getVideoDuration(staticFile("video.mp4"));
-```
-
-## In Node.js and Bun
-
-Use `FileSource` instead of `UrlSource`:
-
-```tsx
-import { Input, ALL_FORMATS, FileSource } from "mediabunny";
-
-const input = new Input({
-  formats: ALL_FORMATS,
-  source: new FileSource(file), // File object from input or drag-drop
-});
-
-const durationInSeconds = await input.computeDuration();
-```
+For a local path in Bun or Node, import `FilePathSource` from `mediabunny`
+and pass `new FilePathSource("public/video.mp4")`. In a browser, pass a URL
+or wrap an uploaded `File` in `new BlobSource(file)` from the same package.

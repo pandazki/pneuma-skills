@@ -21,7 +21,7 @@ Use this template when creating a new presentation deck. Fill in each section ba
 - **Color scheme**: [Dark/Light mode, primary color, accent color]
 - **Typography**: [Heading font, body font — or "use theme defaults"]
 - **Visual elements**: [Charts, icons, photography, illustrations, diagrams]
-- **Density**: [Sparse/spacious vs. information-dense]
+- **Delivery and density**: [Speaker-led or reading-first. Identify what the speaker will explain live or what evidence readers need on the slide.]
 
 ## Slide Structure
 
@@ -72,8 +72,8 @@ For each slide, plan the **content → composition → visual** as one spatial d
 ## Tips for Writing Good Outlines
 
 1. **Be specific about content**: Don't just write "data slide" — specify which data points, what chart type, what conclusion to draw
-2. **Think about flow**: Each slide should logically lead to the next. The narrative should work without a presenter
-3. **Plan density carefully**: One key idea per slide for presentations; more density OK for read-along decks
+2. **Plan the sequence.** Give each slide one takeaway and establish concepts before using them.
+3. **Set the pace for delivery.** In a live talk, give a difficult idea its own slide and let the speaker supply the explanation. For an independent reader, keep the claim and its evidence together. A labeled comparison or caption can carry the context a speaker would otherwise provide.
 4. **Composition is a per-slide decision**: Think about how much content you have and where it belongs in the {{contentHeight}}px vertical space. A slide with 2 cards needs different spatial treatment than one with 8 items. See `{SKILL_PATH}/references/layout-patterns.md` → Composition
 5. **Plan visuals alongside layout**: A "split: text left, chart right" slide needs to know the chart exists at outline time — the visual is part of the composition, not an afterthought
 6. **Use image generation when available**: If you have access to AI image generation (check the Image Handling section in SKILL.md), proactively plan generated images in the outline — cover hero images, section mood visuals, illustrative photos. Write concrete descriptions in "Images to generate" rather than defaulting to "none". A deck with well-chosen images is significantly more engaging than CSS-only.

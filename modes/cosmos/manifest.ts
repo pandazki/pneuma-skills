@@ -12,8 +12,9 @@ import { normalizeCosmos, type Cosmos } from "./types.js";
 
 const cosmosManifest: ModeManifest = {
   name: "cosmos",
-  version: "0.5.2",
+  version: "0.5.3",
   changelog: {
+    "0.5.3": ["Guided tours introduce prerequisites before the steps that use them and ground each stop in its source material"],
     "0.5.2": ["Perspective lens catalog rewritten to the steps[] shape, schema reference gains locator and excerpt on every source ref kind, visual-anchoring prose in present tense"],
     "0.5.1": ["Make skill discovery and guidance portable across Claude Code and Codex"],
     "0.5.0": [

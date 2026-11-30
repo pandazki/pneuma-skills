@@ -7,6 +7,14 @@ metadata:
 
 # Using fonts in Remotion
 
+## Built-in player and browser export
+
+Use the installed seed’s `src/theme.tsx` font gate. It loads the fonts,
+waits for the required weights, and holds the render until they are ready.
+For local files, place the licensed face in `public/` and resolve its URL
+with `staticFile()`. The package examples below require standalone Studio
+or CLI.
+
 ## Google Fonts with @remotion/google-fonts
 
 The recommended way to use Google Fonts. It's type-safe and automatically blocks rendering until the font is ready.

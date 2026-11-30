@@ -6,22 +6,29 @@ This mode's visual language, tokens, seed templates, and reference documents
 are adapted from [tw93/kami](https://github.com/tw93/kami), an open-source
 typesetting design system.
 
-Kami is distributed under the MIT License. See the upstream repository for
-the full license text. Excerpt:
+Upstream license:
 
 > MIT License
 >
-> Copyright (c) 2024 Tw93
+> Copyright (c) 2026 Tw93
 >
-> Permission is hereby granted, free of charge, to any person obtaining a
-> copy of this software and associated documentation files (the "Software"),
-> to deal in the Software without restriction, including without limitation
-> the rights to use, copy, modify, merge, publish, distribute, sublicense,
-> and/or sell copies of the Software, and to permit persons to whom the
-> Software is furnished to do so, subject to the following conditions:
+> Permission is hereby granted, free of charge, to any person obtaining a copy
+> of this software and associated documentation files (the "Software"), to deal
+> in the Software without restriction, including without limitation the rights
+> to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+> copies of the Software, and to permit persons to whom the Software is
+> furnished to do so, subject to the following conditions:
 >
-> The above copyright notice and this permission notice shall be included
-> in all copies or substantial portions of the Software.
+> The above copyright notice and this permission notice shall be included in all
+> copies or substantial portions of the Software.
+>
+> THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+> IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+> FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+> AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+> LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+> OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+> SOFTWARE.
 
 ## Fonts
 
@@ -59,10 +66,25 @@ it mirrors upstream V1.7.0's "Korean Paper" without bundling the font.
 ## Tracked upstream version
 
 Diagrams and reference docs in this mode are synced against
-[tw93/kami **V1.18.0**](https://github.com/tw93/Kami/releases/tag/V1.18.0)
-("Charted Pages") up to main commit `210f3bc` (2026-10-27). Upstream moved
-its skill into `skills/kami/` in V1.15.0; the file-level mapping is
-unchanged. The previous pin was V1.16.0 + `a489e39`.
+[tw93/kami **V1.20.0**](https://github.com/tw93/Kami/releases/tag/V1.20.0)
+through [`ad1de19`](https://github.com/tw93/Kami/commit/ad1de19)
+(2026-11-25). The previous pin was V1.18.0 plus `210f3bc`.
+
+Changes adopted from V1.19.0, V1.20.0 and the following commits:
+
+- The writing reference puts the portfolio introduction on the cover, reserves
+  an About page for substantial material, and places an equity report's rating
+  beside its thesis. The concluding verdict identifies the cases and assumptions.
+- The design reference aligns the outer columns of unstriped tables to the
+  text edges and keeps a row name with its qualifier.
+- Chinese paper typography follows script and purpose. Content-local browser
+  CSS selects Source Han Serif SC for a company publication and a TC Ming
+  face for Traditional Chinese. Only the personal Simplified Chinese Kai is
+  bundled. New font selection entails checking actual glyphs and page fit.
+- The populated gallery examples keep their existing content and styling.
+  The upstream Python font rewriters, PDF gates, site and pixel-sized social
+  carousel templates target other rendering and distribution paths. Kami
+  workspaces use browser print and a physical paper size fixed at creation.
 
 Adopted from V1.17.0 – V1.18.0 and the main commits after it:
 

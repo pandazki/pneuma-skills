@@ -16,23 +16,29 @@ bunx remotion ffprobe input.mp4
 
 ### Trimming videos
 
-You have 2 options for trimming videos:
+Keep the source intact when only the composition needs a shorter clip.
+For example, use frames `5 * fps` through `10 * fps` (exclusive) as
+`trimBefore` and `trimAfter` on a 4.0.438 media component. See
+[videos.md](videos.md) for the playback and export targets.
 
-1. Use the FFmpeg command line. You MUST re-encode the video to avoid frozen frames at the start of the video.
+For a standalone file starting at five seconds and lasting five seconds,
+re-encode so the cut can start between source keyframes:
 
 ```bash
-# Re-encodes from the exact frame
-bunx remotion ffmpeg -ss 00:00:05 -i public/input.mp4 -to 00:00:10 -c:v libx264 -c:a aac public/output.mp4
+bunx remotion ffmpeg -ss 5 -i public/input.mp4 -t 5 -c:v libx264 -c:a aac public/trimmed.mp4
 ```
 
-2. Use the `trimBefore` and `trimAfter` props of the `<Video>` component. The benefit is that this is non-destructive and you can change the trim at any time.
+### Find silence before trimming a recording
 
-```tsx
-import { Video } from "@remotion/media";
+Measure the audio stream, then use the measured `input_thresh` from the
+JSON output as the noise threshold. For example, if the value is `-42`:
 
-<Video
-  src={staticFile("video.mp4")}
-  trimBefore={5 * fps}
-  trimAfter={10 * fps}
-/>;
+```bash
+bunx remotion ffmpeg -i public/input.mp4 -map 0:a:0 -af loudnorm=print_format=json -f null -
+bunx remotion ffmpeg -i public/input.mp4 -map 0:a:0 -af silencedetect=noise=-42dB:d=0.5 -f null -
 ```
+
+The bundled FFmpeg includes both filters. Inspect the detected
+intervals alongside the file duration. Trim a leading or trailing interval
+only if it reaches that edge and the pause can be removed. Keep internal
+pauses unless the edit calls for removing them.

@@ -7,9 +7,9 @@ metadata:
 
 To make a video parametrizable, a Zod schema can be added to a composition.
 
-First, `zod` must be installed .
-
-Install it with the project's package manager (`bun i zod`, or the `npm` / `yarn` / `pnpm` equivalent).
+For a standalone Studio project, run `bunx remotion add zod` in the project
+directory so the installed CLI selects its supported version. For the
+Pneuma player, use typed component props and component-level defaults.
 
 Then, a Zod schema can be defined alongside the component:
 
@@ -20,7 +20,7 @@ export const MyCompositionSchema = z.object({
   title: z.string(),
 });
 
-const MyComponent: React.FC<z.infer<typeof MyCompositionSchema>> = () => {
+export const MyComponent: React.FC<z.infer<typeof MyCompositionSchema>> = (props) => {
   return (
     <div>
       <h1>{props.title}</h1>
@@ -33,7 +33,7 @@ In the root file, the schema can be passed to the composition:
 
 ```tsx title="src/Root.tsx"
 import { Composition } from "remotion";
-import { MycComponent, MyCompositionSchema } from "./MyComposition";
+import { MyComponent, MyCompositionSchema } from "./MyComposition";
 
 export const RemotionRoot = () => {
   return (

@@ -282,7 +282,7 @@ All subsequent files (`manifest.json`, `theme.css`, `slides/`, `assets/`) go ins
 
 Before writing any slide HTML, create `design_outline.md`:
 
-1. **Understand the brief**: What is the presentation about? Who is the audience? What tone?
+1. **Understand the brief.** Identify the subject, audience, tone and how people will use the deck. A conference talk is speaker-led. A report circulated for review is reading-first. If the brief leaves this open and the choice would change the outline, ask which use comes first.
 2. **Gather information**: Read any source files the user provides (documents, data, links)
 3. **Write the outline**: Create `design_outline.md` — reference `{SKILL_PATH}/references/design-outline.md` for the full template structure
 

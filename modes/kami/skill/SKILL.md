@@ -192,21 +192,23 @@ machine-readable check — capture is for visual judgement.
 | Canvas | `#f5f4ed` parchment. Never pure white. |
 | Accent | Ink blue `#1B365D` only. No second chromatic hue. |
 | Neutrals | Warm-toned (yellow-brown undertone). No cool blue-grays. |
-| Serif | **One serif per page.** CN: `TsangerJinKai02`. EN: `Charter` (system). JA: `YuMincho` (system). KO: `Source Han Serif K` → `AppleMyungjo` (system). Weight 400 body / 500 headings. Never bold. |
-| Letter-spacing | CN body 0.3pt (locks in TsangerJinKai02 density). EN body 0. Tracking only on small labels and overlines. |
+| Serif | **One serif per page.** Simplified Chinese: Kai for personal papers, Source Han Serif SC for company publications. Traditional Chinese: Ming. EN: `Charter` (system). JA: `YuMincho` (system). KO: `Source Han Serif K` → `AppleMyungjo` (system). Weight 400 body / 500 headings. Never bold. |
+| Letter-spacing | Body tracking: Kai 0.3pt, Source Han Serif SC 0.1pt, EN 0. Tracking only on small labels and overlines. |
 | Line-height | Titles 1.1–1.3. Dense body 1.4–1.45. Reading body 1.5–1.55. Never 1.6+. |
 | Surfaces | Flat. Ivory fill is the only lift. No shadows on content (a whisper shadow only under a real floating screenshot), no gradients. |
 | Lines | A line must separate regions, encode state, or carry data. No eyebrow ticks, short cover rules, or side bars on headings, callouts, and quotes. Table rules are neutral `--border` hairlines. |
 | Tags | Two tints, both tokens: `--tag-bg` `#E4ECF5` default, `--brand-tint` `#EEF2F7` to recede. Solid only — `rgba()` can break in print, and a third tint is drift. |
 
 `--sans` aliases `--serif` in `_shared/styles.css`; use one serif per page
-unless the design calls for an explicit mono code block. Match the user's
-language: CN content stays on the TsangerJinKai02 stack, EN on Charter,
-JA on YuMincho, KO on Source Han Serif K → AppleMyungjo. JA and KO are
-best-effort (the fonts are system-bundled, not shipped) — visually
-verify before shipping. In any stack, the CJK families lead and the Latin
-faces trail: a substituted CJK serif produces no missing-glyph boxes, so the
-page still reads and nobody notices it went heavy and flat.
+unless the design calls for an explicit mono code block. Set the root
+`lang` to the document language. For Simplified Chinese, choose the face
+by who is speaking. A personal resume, application letter or portfolio uses
+the bundled Kai even when it names a company. A company report, proposal,
+deck or other commercial publication uses Source Han Serif SC. For
+Traditional Chinese, use a TC Ming face so the punctuation is centered.
+Apply the stacks in `references/design.md` §2 to the content set and its SVG
+labels. The SC and TC faces, like the JA and KO faces, depend on the render
+machine. Check the rendered fonts and page fit before handoff.
 
 ## Working rules
 
@@ -233,7 +235,7 @@ neither survives the move to a single physical sheet.
 ```
 _shared/
   styles.css          # Tokens + paper dimensions. Don't edit casually.
-  assets/fonts/       # Bundled fonts: TsangerJinKai02-W04.ttf, JetBrainsMono.woff2
+  assets/fonts/       # Bundled fonts: TsangerJinKai02 W04/W05, JetBrains Mono
   assets/diagrams/    # 18 self-contained SVG templates — copy the <svg>
                       # block out, drop it inside a <figure> on a page.
 pneuma-one-pager/      # EN one-pager demo (Pneuma product brief)
@@ -414,6 +416,8 @@ rows through alignment and breathing room first; rules are quiet guides.
   one-pager may step down once to `5pt` / `4pt` after the fit loop proves it
   must; `.compact` never goes below `3pt` / `2.5pt`, and is earned (5+
   columns, 8+ body rows, or a verified fit constraint), not reflexive.
+- Align the outside columns of an unstriped table with the surrounding text.
+  Keep side insets where striped rows need space around their fill.
 - Striping is exceptional: start without `.striped`; add its neutral fill only
   when 8+ body rows still track poorly at normal viewing size.
 

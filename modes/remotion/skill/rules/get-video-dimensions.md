@@ -9,60 +9,28 @@ metadata:
 
 Mediabunny can extract the width and height of a video file. It works in browser, Node.js, and Bun environments.
 
-## Getting video dimensions
+Pneuma compositions take the measured values as input. Run the helper in
+a preparation script or in standalone Studio with Mediabunny installed
+(`bunx remotion add mediabunny` in the seed project).
 
-```tsx
-import { Input, ALL_FORMATS, UrlSource } from "mediabunny";
+```ts
+import { ALL_FORMATS, Input, type Source, UrlSource } from "mediabunny";
 
-export const getVideoDimensions = async (src: string) => {
+export async function getVideoDimensions(source: Source | string) {
   const input = new Input({
     formats: ALL_FORMATS,
-    source: new UrlSource(src, {
-      getRetryDelay: () => null,
-    }),
+    source: typeof source === "string" ? new UrlSource(source) : source,
   });
-
-  const videoTrack = await input.getPrimaryVideoTrack();
-  if (!videoTrack) {
-    throw new Error("No video track found");
+  try {
+    const track = await input.getPrimaryVideoTrack();
+    if (!track) throw new Error("The file has no video track");
+    return { width: track.displayWidth, height: track.displayHeight };
+  } finally {
+    input.dispose();
   }
-
-  return {
-    width: videoTrack.displayWidth,
-    height: videoTrack.displayHeight,
-  };
-};
+}
 ```
 
-## Usage
-
-```tsx
-const dimensions = await getVideoDimensions("https://remotion.media/video.mp4");
-console.log(dimensions.width); // e.g. 1920
-console.log(dimensions.height); // e.g. 1080
-```
-
-## Using with local files
-
-For local files, use `FileSource` instead of `UrlSource`:
-
-```tsx
-import { Input, ALL_FORMATS, FileSource } from "mediabunny";
-
-const input = new Input({
-  formats: ALL_FORMATS,
-  source: new FileSource(file), // File object from input or drag-drop
-});
-
-const videoTrack = await input.getPrimaryVideoTrack();
-const width = videoTrack.displayWidth;
-const height = videoTrack.displayHeight;
-```
-
-## Using with staticFile in Remotion
-
-```tsx
-import { staticFile } from "remotion";
-
-const dimensions = await getVideoDimensions(staticFile("video.mp4"));
-```
+For a local path in Bun or Node, import `FilePathSource` from `mediabunny`
+and pass `new FilePathSource("public/video.mp4")`. In a browser, pass a URL
+or wrap an uploaded `File` in `new BlobSource(file)` from the same package.

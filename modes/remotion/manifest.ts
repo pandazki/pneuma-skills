@@ -7,8 +7,13 @@ import type { ModeManifest } from "../../core/types/mode-manifest.js";
 
 const remotionManifest: ModeManifest = {
   name: "remotion",
-  version: "0.3.0",
+  version: "0.3.1",
   changelog: {
+    "0.3.1": [
+      "Composition guidance distinguishes the built-in player and browser export from standalone Remotion Studio and CLI workflows",
+      "Animation examples use local frame subscriptions and frame-rate-aware timing",
+      "Media preparation covers exact trims, silence detection and reading metadata from local files",
+    ],
     "0.3.0": [
       "Seed gallery offers the Pneuma intro in English and in Chinese, each one flat Remotion project built from shared scenes plus a locale file",
       "Chinese version set in LXGW WenKai; every face is loaded before a frame renders, in the preview and in remotion render",

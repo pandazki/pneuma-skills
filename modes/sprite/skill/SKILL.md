@@ -1241,8 +1241,9 @@ machine that switches only where they meet.
 4. **Export and look through the preview** — `rive <character>
    --include-loops`, registered; open the Export tab (`navigate-to` with
    `"tab": "export"`), capture it, press a loop's button in its Rive preview
-   and watch the state line. Report the routes, each loop's
-   wait and every direct cut with its `poseGap` from `stateMachine`.
+   and follow the body or moving prop across both joins at playback speed.
+   Report any unexpected reversal or pause, each loop's wait and every
+   direct cut with its `poseGap` from `stateMachine`, alongside the routes.
 
 **Say the limits plainly.** Leaving a loop waits for the end of its cycle
 (`stateMachine.waits`; 3.8–5.1 s on tanka). Routes go through the hub. A pair

@@ -28,13 +28,10 @@ changes nothing in this file.
 - **Homepage**: <https://understand-anything.com>
 - **Repository**: <https://github.com/Lum1104/Understand-Anything>
 - **License**: MIT (SPDX: `MIT`)
-- **Version pinned**: commit `f08763d11d0202a8a8f52b5dedda6d1b2e2ebac8`
-  (tag `v2.9.0`, 2026-07-10) — the release we last took something from.
-  The previous pin was `470cc01dc5f9236a93eb704afdd479cd5db79710`
-  (2026-05-25); 142 upstream commits separate the two, of which we
-  adopted the two listed below. Upstream `HEAD` is another 90 commits
-  past this pin — deliberately not tracked, per the paragraph above.
-- **Synced at**: 2026-08-28
+- **Version pinned**: `v2.9.8` at `b861852dda79273bd9d2e01c3160d42e2df510d2`
+  for tour design. The design vocabulary and merge reporting below came
+  from `v2.9.0` at `f08763d11d0202a8a8f52b5dedda6d1b2e2ebac8`.
+- **Synced at**: 2026-11-30
 
 > The repository has since moved to `Egonex-AI/Understand-Anything`;
 > the `Lum1104` URL above redirects there, and the upstream `LICENSE`
@@ -52,6 +49,11 @@ changes nothing in this file.
 
 ## What we adapted
 
+- **Overall tour ordering (`v2.9.8`).** The upstream `agents/tour-builder.md`
+  revision `73d3f40` puts prerequisites before their first use and grounds
+  each stop in project evidence. Cosmos applies this to its five-to-eight
+  single-node stops across domains. The graph traversal script, codebase
+  rankings and grouped stops belong to the upstream tour format.
 - **`node.type` from closed enum → open string.** Upstream's schema
   fixes ~20 node types (`file`, `function`, `class`, `claim`,
   `topic`, …) optimized for code + knowledge-base domains. Pneuma's
@@ -158,8 +160,7 @@ in `manifest.ts` so the launcher gallery card carries a clickable
 
 The MIT license text below is the exact wording from the upstream
 `LICENSE` file at the pinned commit (verified against `git show
-v2.9.0:LICENSE` in a fresh clone; the second copyright line was added
-upstream between the old pin and this one):
+v2.9.8:LICENSE`; the text is identical to the previous pin):
 
 ```
 MIT License

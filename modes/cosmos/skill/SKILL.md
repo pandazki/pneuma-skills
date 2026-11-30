@@ -134,8 +134,12 @@ Nodes, perspective tours, and drill subgraphs are the atomic addressable units. 
 - **Summaries are one sentence, two at most.** The viewer renders
   them in cards; long summaries break the layout and the gestalt.
 
-- **Tours are 5–8 steps.** If you can't tell the story in eight, the
-  cosmos is doing too much or the layers are wrong.
+- **Tours are 5–8 steps.** Open with the node that explains what the reader
+  is looking at. Introduce a prerequisite before the first step that needs
+  it. For example, in a codebase, place a schema beside the first operation
+  that uses its fields. Ground each stop's narrative in the node's summary
+  and sources. A highly connected node earns a stop when it helps explain
+  the next part of the story.
 
 - **Every node should cite its source(s).** Cosmos is domain-agnostic
   — the same protocol covers code, prose, research, conversations,

@@ -178,7 +178,7 @@ Projects help you organize your work and collaborate with your team.
 
 ## Empty State Design
 
-Every empty state needs:
+A first-use empty state introduces the feature and gives the visitor a way to start. Use the five parts below for that case. A cleared list needs a way to add an item again, and a search with no results needs a way to change or clear the query.
 
 ### What Will Be Here
 "Your recent projects will appear here"
@@ -206,17 +206,17 @@ Illustration or icon (not just text on blank page)
 
 ### Technical approaches:
 
-**Tooltip libraries**: Tippy.js, Popper.js
-**Tour libraries**: Intro.js, Shepherd.js, React Joyride
+**Tooltip libraries**: Floating UI, Tippy.js
+**Tour libraries**: Driver.js, React Joyride
 **Modal patterns**: Focus trap, backdrop, ESC to close
 **Progress tracking**: LocalStorage for "seen" states
 **Analytics**: Track completion, drop-off points
 
 **Storage patterns**:
 ```javascript
-// Track which onboarding steps user has seen
-localStorage.setItem('onboarding-completed', 'true');
-localStorage.setItem('feature-tooltip-seen-reports', 'true');
+// Scope progress to this account and onboarding version on shared devices.
+localStorage.setItem(`onboarding-completed:v1:${userId}`, 'true');
+localStorage.setItem(`feature-tooltip-seen-reports:v1:${userId}`, 'true');
 ```
 
 Show onboarding once: track completion and respect dismissals.

@@ -203,6 +203,8 @@ cd {SKILL_PATH} && node scripts/generate_image.mjs \
 
 `--aspect-ratio`: `16:9` above the fold, `4:3`/`3:2` for content and card thumbs, `1:1` for avatars and icon art, `9:16` for mobile-first heroes. `--quality high` for anything the user will look at. `--output-format`: `png` for clean edges and legible text, `jpeg` for photographs, `webp` when size beats fidelity. `--output-dir` is always the active content set's `assets/`. `--filename-prefix` names the image's role. For edits on an already-deployed image prefer `--image-urls <url> --model sunburst` with clear edit instructions; the annotation-driven `edit_image.mjs` is for the local file + highlighter flow.
 
+For an isolated subject, pass `--background transparent --output-format png` (or `webp`). Ask for a clean silhouette and inspect the result over the actual page color. An alpha channel can still contain a painted backdrop or a fringe. If the script warns that alpha is missing, choose another asset or remove the background before placing it.
+
 **After generating.** Reference the image semantically (`<img>` with meaningful `alt`, `<picture>` when you need art direction), `loading="lazy"` below the fold and `decoding="async"` on heroes, and a `max-width` + `aspect-ratio` in CSS so layout doesn't jump. If you produced candidates with `--num-images`, wire both up behind a comment rather than silently discarding one. Every shipping raster is worth a one-line provenance note beside it — the exact prompt for a generated image, the origin for a sourced one — so a later session can say what it is and why it exists.
 {{/imageGenEnabled}}
 
@@ -217,7 +219,7 @@ This skill carries the Impeccable.style design system. It gives you the standing
 Do these before your first design edit in a conversation:
 
 1. **Gather design context** (the Context Gathering Protocol below). Design work without project context is generic work; if the project has none, run the `init` command first.
-2. **Load the one playbook that owns the request.** A toolbar command (or a clearly implied one) → its `references/cmd-<command>.md`. A new surface or a replacement visual world → the new-work flow in [references/cmd-craft.md](references/cmd-craft.md). Non-optional: the reference defines the flow, and skipping it skips steps the user expects.
+2. **Load the one playbook that owns the request.** A toolbar command (or a clearly implied one) → its `references/cmd-<command>.md`. A new surface, a replacement visual world, or a build from an approved mock → the new-work flow in [references/cmd-craft.md](references/cmd-craft.md). Non-optional: the reference defines the flow, and skipping it skips steps the user expects.
 3. **Inspect what is already true.** Read the target and at least one representative source of incumbent visual truth in the active content set — tokens, theme, CSS, a component, an asset. Required even after step 2. Don't reinvent what is there; branch out when the UX wins.
 4. **Load [references/craft-floor.md](references/craft-floor.md) immediately before any UI edit**, small refinements included, once analysis and direction are settled. It carries the quality floor, the absolute bans, and the reflexes no review catches for you. Don't load it for planning-only work.
 5. **New content set with no committed brand colors?** Run `node {SKILL_PATH}/scripts/palette.mjs` for a brand seed color with mood and composition guidance, then build the palette (bg, surface, ink, accent, muted) around it in OKLCH. Committed brand colors always win — identity preservation beats a fresh seed.

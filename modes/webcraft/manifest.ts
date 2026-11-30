@@ -8,7 +8,7 @@ import { loadSite, saveSite } from "./domain.js";
 
 const webcraftManifest: ModeManifest = {
   name: "webcraft",
-  version: "1.10.1",
+  version: "1.11.0",
   displayName: {
     en: "WebCraft",
     "zh-CN": "WebCraft",
@@ -28,6 +28,11 @@ const webcraftManifest: ModeManifest = {
     de: "Webdesign mit Impeccable.style —— 22 KI-Designbefehle, responsive Vorschau und Export",
   },
   changelog: {
+    "1.11.0": [
+      "Synced the design commands with Impeccable.style skill v4.12.0",
+      "Audit checks rendered right-to-left layouts, Animate checks normal and reduced motion, and Typeset checks optical alignment of control labels",
+      "Craft can build from an approved mock and the image guide explains how to generate and verify transparent cutouts",
+    ],
     "1.10.1": ["Images now use GPT Image 2.6 through OpenRouter at the same price: Flare for new images, Sunburst for edits, and transparent backgrounds now work"],
     "1.10.0": [
       "Synced upstream Impeccable.style skill v4.3.1 to v4.8.0",

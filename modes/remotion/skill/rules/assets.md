@@ -35,7 +35,7 @@ import { Img, staticFile } from "remotion";
 <Img src={staticFile("photo.png")} />;
 ```
 
-**Videos:**
+**Videos (standalone Studio/CLI using the media package):**
 
 ```tsx
 import { Video } from "@remotion/media";
@@ -44,7 +44,7 @@ import { staticFile } from "remotion";
 <Video src={staticFile("clip.mp4")} />;
 ```
 
-**Audio:**
+**Audio (standalone Studio/CLI using the media package):**
 
 ```tsx
 import { Audio } from "@remotion/media";
@@ -75,4 +75,4 @@ Remote URLs can be used directly without `staticFile()`:
 ## Important notes
 
 - Remotion components (`<Img>`, `<Video>`, `<Audio>`) ensure assets are fully loaded before rendering
-- Special characters in filenames (`#`, `?`, `&`) are automatically encoded
+- Use simple filenames in Pneuma. Its workspace asset resolver passes the path through to the browser, where `#` and `?` have URL meanings.
