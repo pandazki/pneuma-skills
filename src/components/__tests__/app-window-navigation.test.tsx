@@ -178,7 +178,7 @@ if (process.env.PNEUMA_APP_WINDOW_UI_TEST !== "1") {
         if (mode === "slide") {
           const frame = host.querySelector<HTMLIFrameElement>('iframe[title="Saved slide"]')!;
           const doc = new DOMParser().parseFromString(frame.srcdoc, "text/html");
-          expect(doc.querySelector("base")?.getAttribute("href")).toEndWith("/content/site%20one/");
+          expect(doc.querySelector("base")?.getAttribute("href")).toBe("http://localhost:17007/content/site%20one/");
           expect(doc.querySelector("img")?.getAttribute("src")).toBe("assets/saved.jpg");
         }
         if (mode === "remotion") await act(async () => { await new Promise((resolve) => setTimeout(resolve, 400)); });

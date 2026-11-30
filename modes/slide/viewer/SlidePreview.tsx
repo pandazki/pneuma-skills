@@ -36,7 +36,7 @@ import { useSource } from "../../../src/hooks/useSource.js";
 import type { Source } from "../../../core/types/source.js";
 import type { Deck, DeckManifest } from "../domain.js";
 import { useSlideThumbnails, sanitizeHtmlQuotes } from "../hooks/useSlideThumbnails.js";
-import { findSlideContent, findSlideTheme, resolveDeckPrefix, slideAssetBase } from "./deck-files.js";
+import { findSlideContent, findSlideTheme, resolveDeckPrefix, slideAssetBase, slideAssetHref } from "./deck-files.js";
 import SlideIframePool from "./SlideIframePool.js";
 import HighlighterCanvas from "./HighlighterCanvas.js";
 import InspirationPool from "./InspirationPool.js";
@@ -304,8 +304,7 @@ const SELECTION_SCRIPT = buildSelectionScript({
  */
 function buildSrcdoc(slideHtml: string, themeCSS: string, contentBase = ""): string {
   slideHtml = sanitizeHtmlQuotes(slideHtml);
-  const baseUrl = import.meta.env.DEV ? `http://${location.hostname}:${import.meta.env.VITE_API_PORT || "17007"}` : "";
-  const baseHref = `${baseUrl}/content/${contentBase}`;
+  const baseHref = slideAssetHref(contentBase);
   const isFullDoc =
     slideHtml.includes("<!DOCTYPE") || slideHtml.includes("<html");
 

@@ -10,7 +10,7 @@
  * while producing lightweight <img> thumbnails instead of N live iframes.
  */
 
-import { findSlideContent, slideAssetBase } from "../viewer/deck-files.js";
+import { findSlideContent, slideAssetBase, slideAssetHref } from "../viewer/deck-files.js";
 import { useState, useEffect, useRef } from "react";
 import { snapdomFor } from "../../../src/utils/iframe-snapdom.js";
 import type { ViewerFileContent } from "../../../core/types/viewer-contract.js";
@@ -47,10 +47,6 @@ export function stripHtmlWrapper(html: string): string {
     .replace(/<head[\s\S]*?<\/head>/gi, "")
     .replace(/<\/?body[^>]*>/gi, "")
     .trim();
-}
-
-export function getBaseUrl(): string {
-  return import.meta.env.DEV ? `http://${location.hostname}:${import.meta.env.VITE_API_PORT || "17007"}` : "";
 }
 
 /**
@@ -212,8 +208,7 @@ export async function captureSlideToSvg(
   contentBase = "",
 ): Promise<string> {
   slideHtml = sanitizeHtmlQuotes(slideHtml);
-  const baseUrl = getBaseUrl();
-  const baseHref = `${baseUrl}/content/${contentBase}`;
+  const baseHref = slideAssetHref(contentBase);
 
   // Pre-fetch and inline external images as data URLs.
   // srcdoc iframes have origin "null" — all localhost images are cross-origin

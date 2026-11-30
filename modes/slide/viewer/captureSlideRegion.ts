@@ -5,13 +5,13 @@
  * via canvas drawImage with source coordinates.
  */
 
+import { slideAssetHref } from "./deck-files.js";
 import { snapdomFor } from "../../../src/utils/iframe-snapdom.js";
 import {
   getOrCreateCaptureIframe,
   loadIframe,
   stripHtmlWrapper,
   sanitizeHtmlQuotes,
-  getBaseUrl,
   inlineImagesInHtml,
   CAPTURE_OVERRIDE_CSS,
 } from "../hooks/useSlideThumbnails.js";
@@ -42,8 +42,7 @@ export async function captureSlideRegion(
   contentBase = "",
 ): Promise<string> {
   slideHtml = sanitizeHtmlQuotes(slideHtml);
-  const baseUrl = getBaseUrl();
-  const baseHref = `${baseUrl}/content/${contentBase}`;
+  const baseHref = slideAssetHref(contentBase);
 
   // Inline external images as data URLs (same as captureSlideToSvg)
   slideHtml = await inlineImagesInHtml(slideHtml, baseHref);

@@ -30,3 +30,11 @@ export function findSlideTheme(files: readonly ViewerFileContent[], prefix: stri
 export function slideAssetBase(prefix: string): string {
   return prefix ? prefix.split("/").map(encodeURIComponent).join("/") + "/" : "";
 }
+
+/** Captures resolve relative images with URL(), which requires an absolute base. */
+export function slideAssetHref(contentBase: string): string {
+  const origin = import.meta.env.DEV
+    ? `http://${location.hostname}:${import.meta.env.VITE_API_PORT || "17007"}`
+    : location.origin;
+  return `${origin}/content/${contentBase}`;
+}
