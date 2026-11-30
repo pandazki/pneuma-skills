@@ -170,7 +170,7 @@ function handlePneumaUrl(url: string) {
 /** Session links carry only a local registry key. The launcher owns lookup and resumption. */
 async function openRegisteredSession(link: string): Promise<void> {
   try {
-    const match = /^pneuma:\/\/session\/([a-f0-9]{64})$/.exec(link);
+    const match = /^pneuma:\/\/session\/([a-z0-9][a-z0-9.]{0,80})$/.exec(link);
     if (!match) throw new Error("Invalid Pneuma session link.");
     const launcher = getLauncherUrl();
     if (!launcher) throw new Error("The Pneuma launcher is unavailable.");

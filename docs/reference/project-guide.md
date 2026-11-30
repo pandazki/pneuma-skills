@@ -417,7 +417,12 @@ The key is the lowercase hexadecimal SHA-256 of the exact UTF-8 `id` in
 `~/.pneuma/sessions.json`, including the original case and path spelling.
 Quick-session IDs are `workspace::mode`. Project-session IDs are
 `projectRoot::sessionId`. Use the stored ID when generating the link.
-The URL accepts only that key. When a project session falls out of the capped
+For a link to the specific work that produced an artifact, append a period
+and the positive integer `createdAt` (Unix milliseconds) from its `session.json`:
+`pneuma://session/<key>.<createdAt>`. Resume preserves that timestamp. A link to
+a superseded generation reports the replacement, including when it is running.
+Plain keys still open the current session at the registered location.
+When a project session falls out of the capped
 recent-session list, the launcher can still match its directory name under a
 registered project. A missing registration or superseded workspace
 produces a native error without creating a replacement. A live session reuses

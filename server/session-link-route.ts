@@ -10,7 +10,7 @@ import { resolveSessionPaths, type SessionPathInput } from "../core/path-resolve
 import { isSafeModeName } from "../core/mode-catalog.js";
 import { detectWorkspaceKind } from "../core/project-loader.js";
 import type { AgentBackendType } from "../core/types/agent-backend.js";
-import { sessionLinkKey } from "../core/types/session-link.js";
+import { parseSessionLinkTarget, sessionLinkKey } from "../core/types/session-link.js";
 
 interface SessionLinkHost {
   registryPath: string;
@@ -52,10 +52,10 @@ async function findTarget(key: string, registry: SessionsFile): Promise<Register
 
 export function registerSessionLinkRoute(app: Hono, host: SessionLinkHost): void {
   const opening = new Map<string, Promise<{ url: string }>>();
-  app.post("/api/sessions/:key/open", async (c) => {
-    const key = c.req.param("key");
-    if (!/^[a-f0-9]{64}$/.test(key)) return c.json({ error: "Invalid session link key." }, 400);
-    const entry = await findTarget(key, await readSessionsFile(host.registryPath));
+  app.post("/api/sessions/:target/open", async (c) => {
+    const target = parseSessionLinkTarget(c.req.param("target"));
+    if (!target) return c.json({ error: "Invalid session link key." }, 400);
+    const entry = await findTarget(target.key, await readSessionsFile(host.registryPath));
     if (!entry) return c.json({ error: "This session is no longer registered on this computer." }, 404);
 
     const workspace = entry.kind === "project" ? entry.projectRoot : entry.workspace;
@@ -82,10 +82,14 @@ export function registerSessionLinkRoute(app: Hono, host: SessionLinkHost): void
     } catch {
       return c.json({ error: "The original session state is unavailable." }, 410);
     }
+    if (target.createdAt !== null && target.createdAt !== state.createdAt) {
+      return c.json({ error: "The original session was replaced in this workspace." }, 410);
+    }
     try {
       const live = host.readRunning().find((session) => session.id === entry.id);
       if (live) return c.json({ url: live.url });
-      let pending = opening.get(key);
+      const generation = target.key + "." + state.createdAt;
+      let pending = opening.get(generation);
       if (!pending) {
         const viewing = (state.editing ?? entry.editing) === false;
         pending = (async () => {
@@ -97,8 +101,8 @@ export function registerSessionLinkRoute(app: Hono, host: SessionLinkHost): void
             specifier: state.mode, workspace, backendType: state.backendType, viewing, skipSkill: true,
             ...(entry.kind === "project" ? { project: workspace, sessionId: entry.sessionId } : {}),
           });
-        })().finally(() => opening.delete(key));
-        opening.set(key, pending);
+        })().finally(() => opening.delete(generation));
+        opening.set(generation, pending);
       }
       const { url } = await pending;
       return c.json({ url });

@@ -89,7 +89,7 @@ const handoff = (intent: string) => `pneuma://handoff?mode=doc&intent=${intent}`
 const openUrl = (url: string) => app.emit("open-url", { preventDefault() {} }, url);
 const secondInstance = (url: string) => app.emit("second-instance", {}, ["pneuma", url]);
 if (scenario === "registered-session") {
-  const link = "pneuma://session/" + "a".repeat(64);
+  const link = "pneuma://session/" + "a".repeat(64) + ".1743633467123";
   process.argv.push(link);
   await import(resolve(root, "index.ts"));
   finishElectron();
@@ -98,6 +98,7 @@ if (scenario === "registered-session") {
   finishLauncher();
   await Bun.sleep(0);
   assert.deepEqual(foregroundSessions, ["http://localhost:5678/?session=original"]);
+  assert.deepEqual(sessionRequests, ["http://localhost:1234/api/sessions/" + "a".repeat(64) + ".1743633467123/open"]);
   secondInstance(link + "?workspace=/elsewhere");
   openUrl("pneuma://session/" + "b".repeat(64));
   await Bun.sleep(0);

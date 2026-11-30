@@ -89,3 +89,22 @@ test("a saved-state link outside the registered workspace cannot be resumed", as
   expect((await f.open()).status).toBe(410);
   expect(f.launches).toEqual([]);
 });
+
+for (const project of [false, true]) {
+  test(`a generation-pinned ${project ? "project" : "quick"} link refuses a replacement at the same path, even while live`, async () => {
+    const f = await fixture(project);
+    const key = sessionLinkKey(f.id);
+    const state = { mode: "doc", sessionId: "original", backendType: "codex", editing: false };
+    await writeFile(f.stateFile, JSON.stringify({ ...state, createdAt: 100 }));
+    expect((await f.open(key + ".100")).status).toBe(200);
+    await writeFile(f.stateFile, JSON.stringify({ ...state, createdAt: 200 }));
+    f.running.push({
+      kind: project ? "project" : "quick", id: f.id, displayName: "Replacement", workspace: f.workspace,
+      sessionDir: f.workspace, mode: "doc", pid: 43, startedAt: 200, backendType: "codex", url: f.url,
+    });
+    expect((await f.open(key + ".100")).status).toBe(410);
+    expect((await f.open(key + ".200")).status).toBe(200);
+    expect((await f.open(key)).status).toBe(200);
+    expect(f.launches).toHaveLength(1);
+  });
+}

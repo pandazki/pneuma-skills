@@ -116,7 +116,7 @@ Session windows and browser tabs display the current session title and project n
 
 Viewer links that open a new window use your system browser, including local preview URLs. Session, project, and export controls keep their desktop windows; closing a preview link does not stop the conversation.
 
-A `pneuma://session/<key>` link opens its registered Skills session on this computer. If the session is running, its window comes to the front. [Session link format](docs/reference/project-guide.md#desktop-window-navigation)
+A `pneuma://session/<key>.<createdAt>` link opens its registered Skills session on this computer. If the session is running, its window comes to the front. [Session link format](docs/reference/project-guide.md#desktop-window-navigation)
 
 Download the latest release for your platform:
 
