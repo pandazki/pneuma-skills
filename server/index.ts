@@ -1,3 +1,4 @@
+import { registerSessionLinkRoute } from "./session-link-route.js";
 import { registerBackendAvailabilityRoute } from "./backend-availability-route.js";
 import { createRegistryCache } from "./registry-cache.js";
 import { isSessionStatePath } from "../core/session-state.js";
@@ -1380,6 +1381,12 @@ export async function startServer(options: ServerOptions) {
       } catch {
         return c.notFound();
       }
+    });
+
+    registerSessionLinkRoute(app, {
+      registryPath: join(homedir(), ".pneuma", "sessions.json"),
+      readRunning,
+      launch: launchPneumaChild,
     });
 
     // List recent sessions

@@ -970,7 +970,7 @@ function hasManifest(dir: string): boolean {
 }
 
 /** Mode names address directories — reject anything that could escape one. */
-function isSafeModeName(name: string): boolean {
+export function isSafeModeName(name: string): boolean {
   return /^[A-Za-z0-9][A-Za-z0-9._-]*$/.test(name) && name !== "." && name !== "..";
 }
 

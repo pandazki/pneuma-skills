@@ -161,6 +161,20 @@ export function getLauncherWindow(): BrowserWindow | null {
 
 // ── Mode Session Windows ─────────────────────────────────────────────────────
 
+/** A session runs on its own origin, including after in-window navigation or a handoff. */
+export function findSessionWindow(url: string): BrowserWindow | undefined {
+  const origin = URL.parse(url)?.origin;
+  if (!origin || origin === "null") return undefined;
+  const exact = urlToWindow.get(url);
+  if (exact && !exact.isDestroyed()) return exact;
+  const windows = launcherWindow ? [launcherWindow, ...modeWindows] : [...modeWindows];
+  return windows.find((win) => {
+    if (win.isDestroyed()) return false;
+    const current = win.webContents.getURL();
+    return URL.parse(current)?.origin === origin;
+  });
+}
+
 // Debounce to prevent rapid double-opens
 let lastOpenUrl = "";
 let lastOpenTime = 0;

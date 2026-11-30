@@ -1,7 +1,7 @@
 import { expect, test } from "bun:test";
 import { join } from "node:path";
 
-for (const scenario of ["background", "mixed-open", "mixed-handoff", "foreground-cold"] as const) {
+for (const scenario of ["background", "mixed-open", "mixed-handoff", "foreground-cold", "registered-session"] as const) {
   test(scenario === "foreground-cold" ? "an ordinary launch shows the launcher skeleton in the window it then navigates" : `startup protocol requests preserve arrival order (${scenario})`, async () => {
     // Keep Electron boundary doubles isolated from other desktop suites.
     const child = Bun.spawn([process.execPath, join(import.meta.dir, "fixtures/startup-links-probe.ts")], {
