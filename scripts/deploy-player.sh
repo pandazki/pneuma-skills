@@ -31,12 +31,9 @@ cp dist-player/favicon.png dist-player/favicon.ico dist-player/apple-touch-icon.
 # catch-all and every shared link renders in system faces.
 cp -r dist-player/fonts "$STAGE/fonts"
 
-# Routing. The landing project serves /index.html as a catch-all SPA fallback,
-# so the player's /s/* rule MUST come first (first match wins in _redirects).
-{
-  printf '/s/* /s/index.html 200\n'
-  printf '/* /index.html 200\n'
-} > "$STAGE/_redirects"
+# Pages rejects a rewrite to /s/index.html because it canonicalizes to /s/.
+# Use the canonical directory. Pages already serves the landing SPA elsewhere.
+printf '/s/* /s/ 200\n' > "$STAGE/_redirects"
 
 # Cache control. The SPA HTML + service worker must always revalidate so users
 # pick up new builds immediately (the HTML points at content-hashed assets);

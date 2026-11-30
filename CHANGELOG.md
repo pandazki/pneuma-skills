@@ -2,6 +2,17 @@
 
 All notable changes to this project will be documented in this file.
 
+## [3.64.0] - 2026-12-01
+
+### Added
+
+- **Desktop session links** let you return from a collected work in Pneuma Base to its original Skills session. An already running session comes to the front. The link checks the session's creation time so a replacement at the same path opens only from its own link.
+
+### Fixed
+
+- **Restored slide decks** load slides, themes, relative images and thumbnails from the selected deck when a workspace contains multiple decks. Preview and capture also resolve folder names containing spaces or `#`.
+- **Shared session links** open the hosted player at `/s/<id>`.
+
 ## [3.63.5] - 2026-11-30
 
 ### Improved

@@ -39,7 +39,7 @@
 </p>
 
 <p align="center">
-  <a href="README.md">English</a> · <a href="#内置-modes">Modes</a> · <a href="#上手">上手</a> · <a href="#projects-30">Projects</a>
+  <a href="README.md">English</a> · <a href="#内置-modes">Modes</a> · <a href="#上手">上手</a> · <a href="#projects-30">Projects</a> · <a href="#pneuma-base">Pneuma Base</a>
 </p>
 
 <p align="center">
@@ -60,6 +60,21 @@
 | **技能** | 每个 mode 注入对应领域的知识 + 种子模板。会话跨次持久化 —— agent 接着上次的进度继续 |
 | **持续学习** | 持久化偏好让审美、合作方式和各 mode 的习惯跨会话留存；Evolution Agent 提出有证据支持的技能指引增补与删减，由用户评审后应用 |
 | **分发** | Mode Maker 让你和 AI 一起做新 mode，发布到市场，用 `pneuma mode add` 一键安装别人的 |
+
+## Pneuma Base
+
+**我们心目中，Pneuma Base 是最好的 Agent 制品管理工具。** 拿「月面来信」摄影展来说，Codex 分四个 Skills 会话做了六页策展提案、两个网站和三段循环动画。打开 Base，这些作品就在同一个项目目录里。隔一周想改「地出」那页，找到幻灯片，就能顺着它回到当时的对话。
+
+1. **选要收的作品。** 在 Base 的「设置 → Pneuma Skills」里，关注整个项目就会收录已有作品，并跟进这个项目的新会话。也可以只挑一个会话。每个资料库默认关闭收录。
+2. **在库里直接看。** 单击策展提案就能翻完六页。点网站，可以切换展厅、观测手册和各自的页面。点动效，可以逐个播放三段循环。
+
+![Pneuma Base 在同一目录展示影展作品，右侧可翻看幻灯片并打开原 Skills 会话](docs/images/base-project-preview.webp)
+
+3. **从作品回到创作现场。** 鼠标移到工具栏的小图标上，点「在 Pneuma Skills 中继续」就能回到这份提案的原会话。有 Codex 对话记录的作品，还能点「在 Codex 中打开原对话」。在 Skills 里改好保存，打开着的 Base 资料库就会收进新版。
+
+![同一份影展提案回到 Pneuma Skills 的原会话，可以继续与 Codex 协作](docs/images/skills-original-session.webp)
+
+[去 GitHub 看 Pneuma Base](https://github.com/pandazki/pneuma-base)
 
 ## 内置 Modes
 
