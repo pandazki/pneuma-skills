@@ -1,5 +1,6 @@
 import { opendir, readFile } from "node:fs/promises";
 import { basename, isAbsolute, join } from "node:path";
+import { isContained } from "./utils.js";
 import type { Hono } from "hono";
 import { checkBackendAvailability } from "../backends/index.js";
 import { normalizePersistedSession, type PersistedSession } from "../bin/pneuma-cli-helpers.js";
@@ -34,7 +35,9 @@ async function findTarget(key: string, registry: SessionsFile): Promise<Register
   for (const project of registry.projects) {
     if (typeof project?.root !== "string" || !isAbsolute(project.root)) continue;
     try {
-      const sessions = await opendir(join(project.root, ".pneuma", "sessions"));
+      const directory = join(project.root, ".pneuma", "sessions");
+      if (!isContained(directory, project.root)) continue;
+      const sessions = await opendir(directory);
       for await (const dir of sessions) {
         if (!dir.isDirectory()) continue;
         const id = `${project.root}::${dir.name}`;
@@ -67,6 +70,7 @@ export function registerSessionLinkRoute(app: Hono, host: SessionLinkHost): void
     }
     const paths = resolveSessionPaths(entry);
     const file = join(paths.stateDir, "session.json");
+    if (!isContained(file, workspace)) return c.json({ error: "The saved session is outside its registered workspace." }, 410);
     let state: PersistedSession;
     try {
       const raw = JSON.parse(await readFile(file, "utf8"));

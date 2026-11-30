@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, expect, test } from "bun:test";
-import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
+import { mkdir, mkdtemp, rename, rm, symlink, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
 import { Hono } from "hono";
@@ -79,4 +79,13 @@ test("a registered project's original directory remains resumable after it leave
   await writeFile(f.registryPath, JSON.stringify({ sessions: [], projects: [] }));
   expect((await f.open()).status).toBe(404);
   expect(f.launches).toHaveLength(1);
+});
+
+test("a saved-state link outside the registered workspace cannot be resumed", async () => {
+  const f = await fixture(false);
+  const external = join(root, "external.json");
+  await rename(f.stateFile, external);
+  await symlink(external, f.stateFile);
+  expect((await f.open()).status).toBe(410);
+  expect(f.launches).toEqual([]);
 });
