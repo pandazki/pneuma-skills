@@ -23,8 +23,12 @@ import { loadRoster, saveRoster } from "./domain.js";
 
 const spriteManifest: ModeManifest = {
   name: "sprite",
-  version: "0.8.2",
+  version: "0.8.3",
   changelog: {
+    "0.8.3": [
+      "Seven finished characters from the showcase to open and explore: Pip in eight directions with a 3D model, Pip in three outfits, a props set, Kael's move set and cutscene, and Mira's storyboard; each downloads only when you pick it",
+      "Removing a motion also removes the clip it borrowed its movement from and its storyboard pictures",
+    ],
     "0.8.2": ["Transition review checks how the character moves across each join in the exported Rive animation, including reversals and unexpected pauses between matching poses"],
     "0.8.1": [
       "Animated GIF downloads keep retrying for about 90 seconds when the fal.ai file host is slow, instead of failing a paid take",
@@ -333,14 +337,133 @@ The user just opened the sprite workspace. Greet them briefly (1-2 sentences) an
 
   init: {
     contentCheckPattern: "**/project.json",
-    // One content set per seed card. The key is the source path (relative to
-    // the repo root for a builtin mode), the value the destination inside the
+    // One content set per key. The key is the source path (relative to the
+    // repo root for a builtin mode), the value the destination inside the
     // workspace — so this copies `modes/sprite/seed/lumi/` to `<workspace>/lumi/`,
-    // which is exactly one character directory, ready to play.
+    // which is exactly one character directory, ready to play. A card may
+    // apply several keys (Pip and her outfits).
     seedFiles: {
       "modes/sprite/seed/lumi/": "lumi/",
+      "modes/sprite/seed/pip/": "pip/",
+      "modes/sprite/seed/pip-witch/": "pip-witch/",
+      "modes/sprite/seed/pip-frost/": "pip-frost/",
+      "modes/sprite/seed/pip-pirate/": "pip-pirate/",
+      "modes/sprite/seed/relics/": "relics/",
+      "modes/sprite/seed/kael/": "kael/",
+      "modes/sprite/seed/mira/": "mira/",
+    },
+    // The showcase characters are too large for the mode package; each
+    // is a pinned archive on the CDN, downloaded when its card is picked
+    // (built by showcase/build-seeds.mjs, published by scripts/publish-seed.ts).
+    remoteSeeds: {
+      "modes/sprite/seed/pip/": {
+        url: "https://pneuma-storage.vibecoding.icu/official/seeds/sprite/pip-fce377bcb1815bff297306d263be85bdd8302ae241a59438278f600a047ba1fc.tar.gz",
+        size: 35683931,
+        sha256: "fce377bcb1815bff297306d263be85bdd8302ae241a59438278f600a047ba1fc",
+      },
+      "modes/sprite/seed/pip-witch/": {
+        url: "https://pneuma-storage.vibecoding.icu/official/seeds/sprite/pip-witch-f949232686d6aefd57baf7700c95566ef8c7e427138eabfd463303bf0a8a7f3f.tar.gz",
+        size: 8795733,
+        sha256: "f949232686d6aefd57baf7700c95566ef8c7e427138eabfd463303bf0a8a7f3f",
+      },
+      "modes/sprite/seed/pip-frost/": {
+        url: "https://pneuma-storage.vibecoding.icu/official/seeds/sprite/pip-frost-e318bf34ec5f27a254f0eecdb35ff843f1c615f478470544afe11d104f84e5cf.tar.gz",
+        size: 11301958,
+        sha256: "e318bf34ec5f27a254f0eecdb35ff843f1c615f478470544afe11d104f84e5cf",
+      },
+      "modes/sprite/seed/pip-pirate/": {
+        url: "https://pneuma-storage.vibecoding.icu/official/seeds/sprite/pip-pirate-3e846367a426036381e72744b02af3ed3ff67875a2f81d3fa2b10ca6d91cb812.tar.gz",
+        size: 5641794,
+        sha256: "3e846367a426036381e72744b02af3ed3ff67875a2f81d3fa2b10ca6d91cb812",
+      },
+      "modes/sprite/seed/relics/": {
+        url: "https://pneuma-storage.vibecoding.icu/official/seeds/sprite/relics-59794b4580098a50f1b2412fb373d873b2f5774d55afffc4a69765108b95a96a.tar.gz",
+        size: 12033440,
+        sha256: "59794b4580098a50f1b2412fb373d873b2f5774d55afffc4a69765108b95a96a",
+      },
+      "modes/sprite/seed/kael/": {
+        url: "https://pneuma-storage.vibecoding.icu/official/seeds/sprite/kael-d59191c839d06e595b40b194aae0fabea327ead278bdfb26d0be9a3c37ed0c0a.tar.gz",
+        size: 22910975,
+        sha256: "d59191c839d06e595b40b194aae0fabea327ead278bdfb26d0be9a3c37ed0c0a",
+      },
+      "modes/sprite/seed/mira/": {
+        url: "https://pneuma-storage.vibecoding.icu/official/seeds/sprite/mira-82fa39e131e7beb223272a52bb9ba4b5e32d88248013d45e5ce14f8e9f95556d.tar.gz",
+        size: 39717687,
+        sha256: "82fa39e131e7beb223272a52bb9ba4b5e32d88248013d45e5ce14f8e9f95556d",
+      },
     },
     seeds: [
+      {
+        id: "pip",
+        // Outfit variants point at their base by content set, so Pip and her
+        // three looks arrive together.
+        sourceKey: [
+          "modes/sprite/seed/pip/",
+          "modes/sprite/seed/pip-witch/",
+          "modes/sprite/seed/pip-frost/",
+          "modes/sprite/seed/pip-pirate/",
+        ],
+        thumbnail: "pip.png",
+        displayName: {
+          en: "Pip — eight directions, 3D and three outfits",
+          "zh-CN": "Pip · 八方向、3D 模型与三套换装",
+          ja: "Pip — 8 方向・3D モデル・衣装 3 種",
+        },
+        description: {
+          en: "A young alchemist drawn once per facing: idle and walk in all eight directions, a rigged 3D model with its animations, a borrowed victory dance, and witch, frost and pirate outfits, each with the walk redrawn in the new look.",
+          "zh-CN": "每个朝向各画一次的小炼金师：八个方向的待机与行走、带动画的绑骨 3D 模型、一段借来的胜利舞，以及女巫、冰霜、海盗三套换装，各自把行走按新造型重绘了一遍。",
+          ja: "向きごとに一度ずつ描いた見習い錬金術師。8 方向の待機と歩き、アニメーション付きのリグ済み 3D モデル、借りてきた勝利のダンス、そして魔女・氷・海賊の衣装と、それぞれの姿で描き直した歩き。",
+        },
+        tags: ["8-direction", "3D", "outfits"],
+      },
+      {
+        id: "relics",
+        sourceKey: "modes/sprite/seed/relics/",
+        thumbnail: "relics.png",
+        displayName: {
+          en: "Relics of the Ember Vale — props",
+          "zh-CN": "余烬谷遗物 · 道具集",
+          ja: "残り火の谷の遺物 — 小道具",
+        },
+        description: {
+          en: "Ten items drawn on one sheet in one visual language, each cut into a clean icon and given its own looping glint, flame or glow.",
+          "zh-CN": "在同一张图上用统一画风画出的十件道具，各自切成干净的图标，并配上循环的闪光、火焰或辉光。",
+          ja: "1 枚のシートに同じ画風で描いた 10 点の道具。それぞれ切り出したアイコンに、きらめき・炎・光のループ付き。",
+        },
+        tags: ["props", "icons"],
+      },
+      {
+        id: "kael",
+        sourceKey: "modes/sprite/seed/kael/",
+        thumbnail: "kael.png",
+        displayName: {
+          en: "Kael — move set and cutscene",
+          "zh-CN": "Kael · 招式套装与过场",
+          ja: "Kael — ムーブセットとカットシーン",
+        },
+        description: {
+          en: "A side-view swordsman with idle, walk and run booked together, a victory dance borrowed from a filmed performance, and an opening cutscene with the cast in it.",
+          "zh-CN": "横版剑士：一次排好的待机、行走、奔跑，一段从真人表演借来的胜利舞，以及一段有角色出演的开场过场。",
+          ja: "横視点の剣士。まとめて作った待機・歩き・走り、実写の演技から借りた勝利のダンス、そしてキャストが登場するオープニングのカットシーン。",
+        },
+        tags: ["side-view", "cutscene"],
+      },
+      {
+        id: "mira",
+        sourceKey: "modes/sprite/seed/mira/",
+        thumbnail: "mira.png",
+        displayName: {
+          en: "Mira — storyboarded ritual",
+          "zh-CN": "Mira · 分镜仪式动作",
+          ja: "Mira — 絵コンテの儀式",
+        },
+        description: {
+          en: "A forest druid's staff ritual made from timed keyframes, plus the same victory dance on a very different body.",
+          "zh-CN": "森林德鲁伊的法杖仪式，由按时间排好的关键帧做成；另有同一段胜利舞，跳在一个截然不同的角色身上。",
+          ja: "タイミングを決めたキーフレームから作った森のドルイドの杖の儀式。同じ勝利のダンスを、まったく違う体型で。",
+        },
+        tags: ["storyboard", "motion transfer"],
+      },
       {
         id: "lumi",
         sourceKey: "modes/sprite/seed/lumi/",

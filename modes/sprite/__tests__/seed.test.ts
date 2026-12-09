@@ -1,5 +1,8 @@
 /**
- * The Lumi seed — the card the launcher offers, and the character behind it.
+ * The seed cards the gallery offers, and Lumi, the character shipped in the
+ * package. The showcase characters are remote seeds (`init.remoteSeeds`): their
+ * files are pinned archives on the CDN, checked by `core/__tests__/remote-seeds`
+ * and by the release gate, not here.
  *
  * Three failure modes this pins, all of which look fine in a diff:
  *
@@ -40,47 +43,72 @@ function treeBytes(dir: string): number {
   return total;
 }
 
-describe("the gallery card", () => {
-  test("resolveSeedCatalog lists the seed — the sourceKey matches a seedFiles key", () => {
-    const catalog = resolveSeedCatalog(init.seedFiles, init.seeds);
-    expect(catalog.map((s) => s.id)).toEqual(["lumi"]);
-    expect(catalog[0].thumbnail).toBe("lumi.png");
+describe("the gallery cards", () => {
+  const catalog = resolveSeedCatalog(init.seedFiles, init.seeds);
+  const remote = init.remoteSeeds ?? {};
+
+  test("every declared card resolves — each sourceKey matches a seedFiles key", () => {
+    // The showcase characters first, Lumi (the in-package seed) last.
+    expect(catalog.map((s) => s.id)).toEqual(["pip", "relics", "kael", "mira", "lumi"]);
+    expect(catalog.length).toBe(init.seeds!.length);
   });
 
-  test("the declared source path is directory-shaped and on disk", () => {
+  test("a key is either shipped in the package or pinned as a remote seed, never neither", () => {
     // Directory-shaped (trailing slash on both sides) is what makes the entry
     // a user-pickable content set rather than framework setup.
     for (const [src, dst] of Object.entries(init.seedFiles!)) {
       expect(src.endsWith("/")).toBe(true);
       expect(dst.endsWith("/")).toBe(true);
-      expect({ src, exists: existsSync(join(REPO_ROOT, src)) }).toEqual({
-        src,
-        exists: true,
+      const where = src in remote ? "remote" : existsSync(join(REPO_ROOT, src)) ? "package" : "missing";
+      expect({ src, where }).not.toEqual({ src, where: "missing" });
+      // A remote key must not also have files in the package: they would
+      // ship in the mode archive and never be read.
+      if (src in remote) expect({ src, inPackage: existsSync(join(REPO_ROOT, src)) }).toEqual({ src, inPackage: false });
+    }
+    expect(Object.keys(remote).length).toBeGreaterThan(0);
+  });
+
+  test("each key copies to one top-level character directory of the same name", () => {
+    // The mode's content sets ARE character directories; a seed that landed
+    // at the workspace root would put project.json where no content set owns
+    // it and `createDirectoryContentSetResolver` would find nothing.
+    for (const [src, dst] of Object.entries(init.seedFiles!)) {
+      const name = src.match(/^modes\/sprite\/seed\/([a-z0-9-]+)\/$/)?.[1];
+      expect({ src, dst }).toEqual({ src, dst: `${name}/` });
+    }
+  });
+
+  test("Pip's card brings her outfits, whose variants name her content set", () => {
+    // A variant points at its base by contentSet; picking it without the base
+    // would leave the looks strip pointing at nothing.
+    const pip = init.seeds!.find((s) => s.id === "pip")!;
+    expect(pip.sourceKey).toEqual([
+      "modes/sprite/seed/pip/",
+      "modes/sprite/seed/pip-witch/",
+      "modes/sprite/seed/pip-frost/",
+      "modes/sprite/seed/pip-pirate/",
+    ]);
+  });
+
+  test("every card's thumbnail exists", () => {
+    for (const card of catalog) {
+      expect({ id: card.id, thumb: card.thumbnail ? existsSync(join(REPO_ROOT, "modes/sprite/seed-gallery", card.thumbnail)) : false }).toEqual({
+        id: card.id,
+        thumb: true,
       });
     }
   });
 
-  test("it copies to one top-level character directory in the workspace", () => {
-    // The mode's content sets ARE character directories; a seed that landed
-    // at the workspace root would put project.json where no content set owns
-    // it and `createDirectoryContentSetResolver` would find nothing.
-    expect(init.seedFiles).toEqual({ "modes/sprite/seed/lumi/": "lumi/" });
-  });
-
-  test("the thumbnail the card points at exists", () => {
-    const thumb = resolveSeedCatalog(init.seedFiles, init.seeds)[0].thumbnail!;
-    expect(existsSync(join(REPO_ROOT, "modes/sprite/seed-gallery", thumb))).toBe(true);
-  });
-
-  test("the card is localized in all three launcher languages", () => {
+  test("every card is localized in all three launcher languages", () => {
     // `LocalizedString` also admits a bare string — a card that took that
     // shape would show English to every launcher locale.
-    const seed = init.seeds![0];
-    const displayName = seed.displayName as Record<string, string>;
-    const description = seed.description as Record<string, string>;
-    expect(Object.keys(displayName).sort()).toEqual(["en", "ja", "zh-CN"]);
-    expect(Object.keys(description).sort()).toEqual(["en", "ja", "zh-CN"]);
-    expect(description.en.length).toBeGreaterThan(60);
+    for (const seed of init.seeds!) {
+      const displayName = seed.displayName as Record<string, string>;
+      const description = seed.description as Record<string, string>;
+      expect({ id: seed.id, keys: Object.keys(displayName).sort() }).toEqual({ id: seed.id, keys: ["en", "ja", "zh-CN"] });
+      expect({ id: seed.id, keys: Object.keys(description).sort() }).toEqual({ id: seed.id, keys: ["en", "ja", "zh-CN"] });
+      expect(description.en.length).toBeGreaterThan(60);
+    }
   });
 });
 

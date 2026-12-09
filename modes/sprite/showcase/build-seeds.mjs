@@ -1,9 +1,14 @@
 #!/usr/bin/env bun
 /**
- * Build the 0.6 seed content sets from the showcase workspace — the same
- * characters the launcher videos show, small enough to ship in the mode.
+ * Build the seed content sets from the showcase workspace — the same
+ * characters the launcher videos show — for publishing as remote seeds.
  *
- *   bun modes/sprite/showcase/build-seeds.mjs <artwork dir> [--out modes/sprite/seed] [--dry-run]
+ *   bun modes/sprite/showcase/build-seeds.mjs <artwork dir> --out <dir> [--dry-run]
+ *   bun scripts/publish-seed.ts <dir>/<set> --mode sprite      # per set, prints its pin
+ *
+ * The sets are too large for the mode package (about 100 MB together), so
+ * they live on the CDN and the manifest pins each one under
+ * `init.remoteSeeds`; a user downloads a set only when picking its card.
  *
  * Per content set: `project.json` and exactly the files its assets name
  * (scratch, failed takes and run reports stay behind), then the motions in
@@ -30,20 +35,25 @@ const flag = (name, fallback) => {
   const i = args.indexOf(name);
   return i >= 0 ? args.splice(i, 2)[1] : fallback;
 };
-const out = resolve(flag("--out", resolve(here, "../seed")));
+const outFlag = flag("--out", undefined);
+if (!outFlag) {
+  console.error("--out <dir> is required: seeds are published to the CDN, not written into the mode");
+  process.exit(2);
+}
+const out = resolve(outFlag);
 const dryAt = args.indexOf("--dry-run");
 const dryRun = dryAt >= 0 && Boolean(args.splice(dryAt, 1));
 const artwork = resolve(args.shift() ?? ".tmp-sprite-showcase");
 
-/** What ships, per content set. `drop`: motions too heavy for a seed. */
+/** What ships, per content set. `drop`: motions to leave out of a seed. */
 const SEEDS = [
-  { set: "pip", drop: ["victory-dance"] },
+  { set: "pip" },
   { set: "pip-witch" },
   { set: "pip-frost" },
   { set: "pip-pirate" },
   { set: "relics" },
   { set: "kael" },
-  { set: "mira", drop: ["victory-dance"] },
+  { set: "mira" },
 ];
 
 const run = (cmd, argv, opts = {}) => {
