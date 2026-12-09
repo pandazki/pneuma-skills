@@ -2,6 +2,18 @@
 
 All notable changes to this project will be documented in this file.
 
+## [3.65.0] - 2026-12-09
+
+### Added
+
+- **Sprite example characters** — The empty Sprite workspace now offers the showcase characters as ready-made examples: Pip in eight directions with a 3D model and three outfits, a props set, Kael's move set and cutscene, and Mira's storyboarded ritual. Each card shows its download size, and a character is downloaded only when you pick it.
+- **Downloaded seed content** — A mode can keep large example content on the CDN instead of in its package. A picked example is verified against a pinned size and checksum before anything is copied, then reused by later sessions without downloading again.
+
+### Fixed
+
+- **Sprite motion removal** — Removing a motion also removes the clip it borrowed its movement from and its storyboard keyframes, instead of leaving them behind with nothing using them.
+- **Sprite 3D view** — Compressed 3D models load in the viewer.
+
 ## [3.64.0] - 2026-12-01
 
 ### Added
