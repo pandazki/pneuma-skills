@@ -56,17 +56,24 @@
 import {
   cpSync,
   existsSync,
-  lstatSync,
   mkdirSync,
   readFileSync,
   readdirSync,
   renameSync,
   rmSync,
-  type Stats,
   writeFileSync,
 } from "node:fs";
 import { homedir } from "node:os";
 import { basename, join, resolve } from "node:path";
+
+import {
+  downloadPinnedArchive,
+  extractPinnedArchive,
+  PinnedArchiveError,
+  type PinnedArchiveSubject,
+  screenArchiveMembers,
+  screenExtractedTree,
+} from "./pinned-archive.js";
 
 import {
   MODE_CATALOG_FILE,
@@ -467,13 +474,14 @@ export async function installCatalogMode(
   mkdirSync(root, { recursive: true });
 
   try {
-    await downloadArchive(name, entry, archivePath, opts);
-
-    await verifyArchiveMembers(name, archivePath, entry.archive.url);
-
-    mkdirSync(staging, { recursive: true });
-    await extractArchive(name, archivePath, staging, entry.archive.url);
-    verifyExtractedTree(name, staging, entry.archive.url);
+    await asModeInstallError(name, async () => {
+      const subject = modeArchiveSubject(name, entry);
+      await downloadPinnedArchive(subject, entry.archive, archivePath, opts);
+      await screenArchiveMembers(subject, archivePath, entry.archive.url);
+      mkdirSync(staging, { recursive: true });
+      await extractPinnedArchive(subject, archivePath, staging, entry.archive.url);
+      screenExtractedTree(subject, staging, entry.archive.url);
+    });
 
     const modeDir = normalizeInstallLayout(name, staging);
     verifyStamp(name, entry, catalog, modeDir, staging);
@@ -540,275 +548,26 @@ function discard(path: string): void {
   }
 }
 
-async function downloadArchive(
-  name: string,
-  entry: ModeCatalogEntry,
-  archivePath: string,
-  opts: InstallOptions,
-): Promise<void> {
-  const { url, size, sha256 } = entry.archive;
-
-  let response: Response;
-  try {
-    response = await fetch(url, opts.signal ? { signal: opts.signal } : {});
-  } catch (err) {
-    if (isAbort(err, opts.signal)) {
-      throw new ModeInstallError("aborted", name, `Download of "${name}" was cancelled (${url}).`, url);
-    }
-    throw new ModeInstallError(
-      "network",
-      name,
-      `Could not reach ${url} to download "${name}": ${errText(err)}`,
-      url,
-    );
-  }
-
-  if (!response.ok) {
-    throw new ModeInstallError(
-      "http",
-      name,
-      `${url} returned HTTP ${response.status} ${response.statusText}. ` +
-        `This release's catalog pins ${name}@${entry.version}; the archive is missing or unreadable at that URL.`,
-      url,
-    );
-  }
-
-  // Cheapest possible mismatch check: refuse before streaming a body whose
-  // declared length already disagrees with the catalog.
-  const declared = Number(response.headers.get("content-length"));
-  if (Number.isFinite(declared) && declared > 0 && declared !== size) {
-    throw new ModeInstallError(
-      "size-mismatch",
-      name,
-      `${url} is ${declared} bytes but the catalog pins ${size} for ${name}@${entry.version}. ` +
-        `The archive was replaced or truncated; nothing was installed.`,
-      url,
-    );
-  }
-
-  const hasher = new Bun.CryptoHasher("sha256");
-  const writer = Bun.file(archivePath).writer();
-  let received = 0;
-  try {
-    const body = response.body;
-    if (!body) {
-      throw new ModeInstallError("network", name, `${url} returned an empty body.`, url);
-    }
-    for await (const chunk of body as unknown as AsyncIterable<Uint8Array>) {
-      hasher.update(chunk);
-      received += chunk.byteLength;
-      writer.write(chunk);
-      opts.onProgress?.({ received, total: size });
-    }
-    await writer.end();
-  } catch (err) {
-    try {
-      writer.end();
-    } catch {
-      /* writer already failed */
-    }
-    if (err instanceof ModeInstallError) throw err;
-    if (isAbort(err, opts.signal)) {
-      throw new ModeInstallError(
-        "aborted",
-        name,
-        `Download of "${name}" was cancelled after ${received} of ${size} bytes (${url}). Nothing was installed.`,
-        url,
-      );
-    }
-    throw new ModeInstallError(
-      "network",
-      name,
-      `Download of "${name}" failed after ${received} of ${size} bytes (${url}): ${errText(err)}`,
-      url,
-    );
-  }
-
-  if (received !== size) {
-    throw new ModeInstallError(
-      "size-mismatch",
-      name,
-      `Downloaded ${received} bytes but the catalog pins ${size} for ${name}@${entry.version} (${url}). ` +
-        `The download was truncated; nothing was installed.`,
-      url,
-    );
-  }
-
-  const digest = hasher.digest("hex");
-  if (digest !== sha256) {
-    throw new ModeInstallError(
-      "checksum-mismatch",
-      name,
-      `SHA-256 of ${url} is ${digest}, expected ${sha256} for ${name}@${entry.version}. ` +
-        `The archive does not match this core release; nothing was installed.`,
-      url,
-    );
-  }
-}
-
-/**
- * Refuse an archive whose member names would put a file anywhere but under
- * the staging directory, before `tar` is asked to act on them.
- *
- * Listing costs one decompression pass over an archive we just spent a
- * download on, which is the price of not depending on `tar`'s own opinion
- * of a hostile name. A member name that is not valid UTF-8 or that contains
- * a newline splits into extra lines here; every line is checked, so the
- * split can only add rejections, never hide one.
- *
- * Names only, deliberately: this does not cap how much the archive expands.
- * The bytes are already pinned by size and SHA-256 against the catalog that
- * ships inside the package, so an oversized archive means a publisher who
- * can put bytes on the CDN and regenerate the catalog from them — and that
- * publisher can ship a malicious `manifest.ts`, which the host runs. A disk
- * quota would not narrow that boundary, only the pinned SHA does.
- */
-async function verifyArchiveMembers(
-  name: string,
-  archivePath: string,
-  url: string,
-): Promise<void> {
-  const proc = Bun.spawn(["tar", "tzf", archivePath], {
-    stdout: "pipe",
-    stderr: "pipe",
-  });
-  const [listing, stderr, exitCode] = await Promise.all([
-    new Response(proc.stdout).text(),
-    new Response(proc.stderr).text(),
-    proc.exited,
-  ]);
-  if (exitCode !== 0) {
-    throw new ModeInstallError(
-      "extract-failed",
-      name,
-      `tar could not read the "${name}" archive (exit ${exitCode}): ${stderr.trim() || "no output"}. Source: ${url}`,
-      url,
-    );
-  }
-
-  for (const line of listing.split("\n")) {
-    const member = line.trim();
-    if (!member) continue;
-    const reason = unsafeMemberReason(member);
-    if (reason) {
-      throw new ModeInstallError(
-        "unsafe-archive",
-        name,
-        `The "${name}" archive contains ${JSON.stringify(member)}, which ${reason}. ` +
-          `A mode package is a plain file tree under its own root; nothing was extracted. Source: ${url}`,
-        url,
-      );
-    }
-  }
-}
-
-/** Why this member name must never be unpacked, or null when it is ordinary. */
-function unsafeMemberReason(member: string): string | null {
-  if (member.startsWith("/") || /^[A-Za-z]:[\\/]/.test(member)) {
-    return "is an absolute path";
-  }
-  // Both separators, because a Windows `tar` and a hand-built archive can
-  // disagree about which one a member name uses.
-  const parts = member.split(/[\\/]/);
-  if (parts.includes("..")) return 'walks out of the archive root with ".."';
-  if (parts.includes(MODE_INSTALL_RECORD)) {
-    return `is named ${MODE_INSTALL_RECORD}, the record this installer writes to mark an install complete`;
-  }
-  return null;
-}
-
-/**
- * Refuse an extracted tree that is anything other than plain files and
- * directories.
- *
- * The publisher stages regular files only (`scripts/publish-modes.ts`
- * skips symlinks and sockets by design), so this rejects nothing a real
- * archive contains — and it is what keeps every later step honest. A
- * symlink survives into the install root, where the seed copier reads
- * through it; a hard link ties a file in the install root to a file the
- * archive does not own. Neither has a legitimate use here, so both are
- * refused by type rather than by target: a target check would have to
- * re-derive what "outside" means at every step that resolves a path.
- */
-function verifyExtractedTree(name: string, staging: string, url: string): void {
-  const unsafe = (member: string, reason: string): ModeInstallError =>
-    new ModeInstallError(
-      "unsafe-archive",
-      name,
-      `The "${name}" archive unpacked ${JSON.stringify(member)}, which ${reason}. ` +
-        `A mode package is plain files and directories; nothing was installed. Source: ${url}`,
-      url,
-    );
-
-  const walk = (dir: string, prefix: string): void => {
-    let entries: string[];
-    try {
-      entries = readdirSync(dir);
-    } catch (err) {
-      // A directory the archive made unreadable (mode 000, say). Nothing a
-      // published mode contains, and refusing beats letting a raw errno out
-      // of the installer where callers only know how to read a code.
-      // Untested on purpose: the condition does not exist for a root user,
-      // which is how CI containers run.
-      throw unsafe(prefix || ".", `cannot be inspected (${errText(err)})`);
-    }
-    for (const entry of entries) {
-      const absolute = join(dir, entry);
-      const member = prefix ? `${prefix}/${entry}` : entry;
-      // lstat, not stat: the question is what the entry *is*, not what it
-      // points at.
-      const stats = lstatSync(absolute);
-      if (stats.isDirectory()) {
-        walk(absolute, member);
-        continue;
-      }
-      if (stats.isSymbolicLink()) throw unsafe(member, "is a symbolic link");
-      if (!stats.isFile()) throw unsafe(member, describeEntryKind(stats));
-      if (stats.nlink > 1) throw unsafe(member, "is a hard link to another file");
-      if (entry === MODE_INSTALL_RECORD) {
-        throw unsafe(member, `is named ${MODE_INSTALL_RECORD}, which only this installer writes`);
-      }
-    }
+/** How the shared archive pipeline names a catalog mode's package. */
+function modeArchiveSubject(name: string, entry: ModeCatalogEntry): PinnedArchiveSubject {
+  return {
+    name,
+    pin: `${name}@${entry.version}`,
+    pinnedBy: "this release's catalog",
+    kind: "A mode package",
+    reservedNames: [MODE_INSTALL_RECORD],
   };
-
-  walk(staging, "");
 }
 
-/** Reads as the tail of "…, which <reason>". */
-function describeEntryKind(stats: Stats): string {
-  if (stats.isBlockDevice()) return "is a block device";
-  if (stats.isCharacterDevice()) return "is a character device";
-  if (stats.isFIFO()) return "is a named pipe";
-  if (stats.isSocket()) return "is a socket";
-  return "is not a regular file";
-}
-
-async function extractArchive(
-  name: string,
-  archivePath: string,
-  destDir: string,
-  url: string,
-): Promise<void> {
-  const proc = Bun.spawn(["tar", "xzf", archivePath, "-C", destDir], {
-    stdout: "pipe",
-    stderr: "pipe",
-  });
-  // Drained concurrently with the exit, never after it: a tar that says
-  // enough on stderr to fill the pipe blocks until someone reads it, and
-  // waiting for exit first is that someone never arriving. The listing pass
-  // above does the same.
-  const [stderrText, exitCode] = await Promise.all([
-    new Response(proc.stderr).text(),
-    proc.exited,
-  ]);
-  if (exitCode !== 0) {
-    const stderr = stderrText.trim();
-    throw new ModeInstallError(
-      "extract-failed",
-      name,
-      `tar could not extract the "${name}" archive (exit ${exitCode}): ${stderr || "no output"}. Source: ${url}`,
-      url,
-    );
+/** Run archive steps, reporting their failures as this installer's own. */
+async function asModeInstallError(name: string, steps: () => Promise<void>): Promise<void> {
+  try {
+    await steps();
+  } catch (err) {
+    if (err instanceof PinnedArchiveError) {
+      throw new ModeInstallError(err.code, name, err.message, err.url);
+    }
+    throw err;
   }
 }
 
@@ -987,11 +746,6 @@ function inTreeModeNames(env?: CatalogEnv): string[] {
 
 function randomToken(): string {
   return `${process.pid.toString(36)}${Math.random().toString(36).slice(2, 10)}`;
-}
-
-function isAbort(err: unknown, signal?: AbortSignal): boolean {
-  if (signal?.aborted) return true;
-  return err instanceof Error && (err.name === "AbortError" || err.name === "TimeoutError");
 }
 
 function errText(err: unknown): string {

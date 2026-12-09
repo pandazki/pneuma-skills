@@ -22,6 +22,7 @@ import { useTranslation } from "react-i18next";
 import { getApiBase } from "../utils/api.js";
 import { ModeIcon } from "./ModeIcon.js";
 import { useStore } from "../store/index.js";
+import { formatBytes } from "../store/catalog-install.js";
 
 interface SeedCard {
   id: string;
@@ -30,6 +31,8 @@ interface SeedCard {
   description?: string;
   thumbnailUrl?: string;
   tags?: string[];
+  /** Bytes the first pick downloads (a remote seed not cached yet). */
+  downloadBytes?: number;
 }
 
 interface GalleryPayload {
@@ -348,12 +351,20 @@ function SeedCardView({
             ))}
           </ul>
         )}
+        {/* While applying, the overlay below says the same thing. */}
+        {seed.downloadBytes !== undefined && !applying && (
+          <p className="text-[11px] text-cc-muted/80">
+            {t("card.downloadHint", { size: formatBytes(seed.downloadBytes) })}
+          </p>
+        )}
       </div>
 
       {applying && (
         <div className="absolute inset-0 flex items-end justify-center bg-cc-bg/40 backdrop-blur-[2px] pb-5">
           <span className="text-[11px] tracking-[0.18em] uppercase text-cc-primary">
-            {t("cards.preparing")}
+            {seed.downloadBytes !== undefined
+              ? t("cards.downloading", { size: formatBytes(seed.downloadBytes) })
+              : t("cards.preparing")}
           </span>
         </div>
       )}

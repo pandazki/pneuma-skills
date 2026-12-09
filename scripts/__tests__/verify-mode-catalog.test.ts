@@ -14,7 +14,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 import type { ModeCatalog } from "../../core/types/mode-catalog.js";
-import { catalogCoverage, catalogUrl, main, verifyCatalog } from "../verify-mode-catalog.js";
+import { catalogCoverage, catalogUrl, main, remoteSeedPins, verifyCatalog, verifyRemoteSeeds } from "../verify-mode-catalog.js";
 
 const ARCHIVE_BYTES = 4096;
 const VERSION = "9.9.9";
@@ -249,5 +249,64 @@ describe("main", () => {
 
   it("exits 2 on an unknown flag instead of silently verifying nothing", async () => {
     expect(await main(["--catalouge", "x"])).toBe(2);
+  });
+});
+
+describe("remote seed pins", () => {
+  let seedServer: ReturnType<typeof Bun.serve>;
+  let seedRoot: string;
+
+  beforeEach(() => {
+    seedServer = Bun.serve({
+      port: 0,
+      hostname: "127.0.0.1",
+      fetch: (req) =>
+        new URL(req.url).pathname === "/seeds/pip.tar.gz"
+          ? new Response(new Uint8Array(ARCHIVE_BYTES))
+          : new Response("no such key", { status: 404 }),
+    });
+    seedRoot = mkdtempSync(join(tmpdir(), "pneuma-verify-seeds-"));
+  });
+
+  afterEach(() => {
+    seedServer.stop(true);
+    rmSync(seedRoot, { recursive: true, force: true });
+  });
+
+  function writeSeedMode(pins: Record<string, { url: string; size: number; sha256: string }>, seedFiles: Record<string, string>) {
+    mkdirSync(join(seedRoot, "modes", "seedy"), { recursive: true });
+    writeFileSync(
+      join(seedRoot, "modes", "seedy", "manifest.ts"),
+      `export default ${JSON.stringify({ name: "seedy", init: { seedFiles, remoteSeeds: pins } })};\n`,
+    );
+  }
+
+  it("HEAD-checks each pinned archive, and refuses a malformed pin without a request", async () => {
+    const origin = `http://127.0.0.1:${seedServer.port}`;
+    const sha = "a".repeat(64);
+    writeSeedMode(
+      {
+        "modes/seedy/seed/pip/": { url: `${origin}/seeds/pip.tar.gz`, size: ARCHIVE_BYTES, sha256: sha },
+        "modes/seedy/seed/kael/": { url: `${origin}/seeds/pip.tar.gz`, size: ARCHIVE_BYTES + 1, sha256: sha },
+        "modes/seedy/seed/gone/": { url: `${origin}/seeds/gone.tar.gz`, size: ARCHIVE_BYTES, sha256: sha },
+        "modes/seedy/seed/not-a-key/": { url: `${origin}/seeds/pip.tar.gz`, size: ARCHIVE_BYTES, sha256: sha },
+      },
+      { "modes/seedy/seed/pip/": "pip/", "modes/seedy/seed/kael/": "kael/", "modes/seedy/seed/gone/": "gone/" },
+    );
+    // A relative modes dir must work: import() would read it as a package name.
+    const cwd = process.cwd();
+    process.chdir(seedRoot);
+    let pins: Awaited<ReturnType<typeof remoteSeedPins>>;
+    try {
+      pins = await remoteSeedPins("modes");
+    } finally {
+      process.chdir(cwd);
+    }
+    const verdicts = await verifyRemoteSeeds(pins);
+    const byKey = Object.fromEntries(verdicts.map((v) => [v.name.split(" ")[1], v]));
+    expect(byKey["modes/seedy/seed/pip/"]!.ok).toBe(true);
+    expect(byKey["modes/seedy/seed/kael/"]!.detail).toContain("manifest pins");
+    expect(byKey["modes/seedy/seed/gone/"]!.detail).toBe("HTTP 404");
+    expect(byKey["modes/seedy/seed/not-a-key/"]!.detail).toContain("not a seedFiles key");
   });
 });

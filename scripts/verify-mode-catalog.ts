@@ -23,11 +23,13 @@
  * published is then exactly what was verified.
  */
 
-import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
+import { remoteSeedProblem } from "../core/remote-seeds.js";
 import { MODE_CATALOG_FILE, type ModeCatalog } from "../core/types/mode-catalog.js";
+import type { ModeManifest, RemoteSeedArchive } from "../core/types/mode-manifest.js";
 import { catalogModeNames, DEFAULT_PUBLIC_BASE_URL, OFFICIAL_PREFIX, readModeMetadata } from "./publish-modes.js";
 
 const PROJECT_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -49,30 +51,79 @@ export async function verifyCatalog(
   catalog: ModeCatalog,
   options: { timeoutMs?: number } = {},
 ): Promise<EntryVerdict[]> {
-  const timeoutMs = options.timeoutMs ?? 20_000;
   const verdicts: EntryVerdict[] = [];
   for (const entry of catalog.modes) {
-    const { url, size } = entry.archive;
-    try {
-      const res = await fetch(url, { method: "HEAD", signal: AbortSignal.timeout(timeoutMs) });
-      if (res.status !== 200) {
-        verdicts.push({ name: entry.name, url, ok: false, detail: `HTTP ${res.status}` });
-        continue;
-      }
-      const header = res.headers.get("content-length");
-      if (header === null) {
-        verdicts.push({ name: entry.name, url, ok: false, detail: "no content-length — size cannot be confirmed" });
-        continue;
-      }
-      const actual = Number(header);
-      if (actual !== size) {
-        verdicts.push({ name: entry.name, url, ok: false, detail: `size ${actual} B, catalog pins ${size} B` });
-        continue;
-      }
-      verdicts.push({ name: entry.name, url, ok: true, detail: "ok" });
-    } catch (error) {
-      verdicts.push({ name: entry.name, url, ok: false, detail: `unreachable: ${(error as Error).message}` });
+    verdicts.push(await headCheck(entry.name, entry.archive, "catalog", options.timeoutMs));
+  }
+  return verdicts;
+}
+
+/** HEAD one pinned archive and compare status and length with its pin. */
+async function headCheck(
+  name: string,
+  archive: { url: string; size: number },
+  pinner: string,
+  timeoutMs = 20_000,
+): Promise<EntryVerdict> {
+  const { url, size } = archive;
+  try {
+    const res = await fetch(url, { method: "HEAD", signal: AbortSignal.timeout(timeoutMs) });
+    if (res.status !== 200) return { name, url, ok: false, detail: `HTTP ${res.status}` };
+    const header = res.headers.get("content-length");
+    if (header === null) return { name, url, ok: false, detail: "no content-length — size cannot be confirmed" };
+    const actual = Number(header);
+    if (actual !== size) return { name, url, ok: false, detail: `size ${actual} B, ${pinner} pins ${size} B` };
+    return { name, url, ok: true, detail: "ok" };
+  } catch (error) {
+    return { name, url, ok: false, detail: `unreachable: ${(error as Error).message}` };
+  }
+}
+
+/** One `init.remoteSeeds` pin of a mode in this checkout. */
+export interface RemoteSeedPin {
+  /** `<mode> <seed key>`, for the report. */
+  name: string;
+  archive: RemoteSeedArchive;
+  /** Set when the pin itself is malformed (see `core/remote-seeds.ts`). */
+  problem?: string;
+}
+
+/**
+ * Every remote seed pinned by a manifest in `modesDir`. Seed archives are
+ * fetched by users at their first pick, from URLs that ship in this package,
+ * so a pin whose archive never reached the bucket is a seed card that can
+ * only fail. Only manifests that mention `remoteSeeds` are imported.
+ */
+export async function remoteSeedPins(modesDir: string): Promise<RemoteSeedPin[]> {
+  const pins: RemoteSeedPin[] = [];
+  // Absolute, because a relative path handed to import() is a bare specifier.
+  modesDir = resolve(modesDir);
+  for (const entry of readdirSync(modesDir, { withFileTypes: true })) {
+    if (!entry.isDirectory()) continue;
+    const manifestPath = join(modesDir, entry.name, "manifest.ts");
+    if (!existsSync(manifestPath) || !readFileSync(manifestPath, "utf-8").includes("remoteSeeds")) continue;
+    const mod = (await import(manifestPath)) as { default?: ModeManifest };
+    const init = mod.default?.init;
+    for (const [key, archive] of Object.entries(init?.remoteSeeds ?? {})) {
+      const problem = remoteSeedProblem(key, archive, init?.seedFiles) ?? undefined;
+      pins.push({ name: `${entry.name} ${key}`, archive, ...(problem ? { problem } : {}) });
     }
+  }
+  return pins;
+}
+
+/** HEAD every remote seed archive; a malformed pin fails without a request. */
+export async function verifyRemoteSeeds(
+  pins: RemoteSeedPin[],
+  options: { timeoutMs?: number } = {},
+): Promise<EntryVerdict[]> {
+  const verdicts: EntryVerdict[] = [];
+  for (const pin of pins) {
+    verdicts.push(
+      pin.problem
+        ? { name: pin.name, url: pin.archive.url, ok: false, detail: pin.problem }
+        : await headCheck(pin.name, pin.archive, "manifest", options.timeoutMs),
+    );
   }
   return verdicts;
 }
@@ -270,6 +321,20 @@ export async function main(argv: string[]): Promise<number> {
     return 1;
   }
   console.log(`[verify-mode-catalog] ${verdicts.length} archives of v${expectedVersion} verified`);
+
+  const seedVerdicts = await verifyRemoteSeeds(await remoteSeedPins(modesDir));
+  for (const verdict of seedVerdicts) {
+    console.log(`${verdict.ok ? "  ok " : "FAIL "} ${verdict.name.padEnd(12)} ${verdict.detail}  ${verdict.url}`);
+  }
+  const seedsFailed = seedVerdicts.filter((v) => !v.ok);
+  if (seedsFailed.length > 0) {
+    console.error(
+      `[verify-mode-catalog] ${seedsFailed.length}/${seedVerdicts.length} remote seed archives are missing, the wrong ` +
+        `size, or pinned wrongly. Publish them with \`bun scripts/publish-seed.ts\` before releasing.`,
+    );
+    return 1;
+  }
+  if (seedVerdicts.length > 0) console.log(`[verify-mode-catalog] ${seedVerdicts.length} remote seed archives verified`);
   return 0;
 }
 

@@ -14,11 +14,13 @@
     "empty": "这个模式还没有附带模板。直接描述你想要的,Pneuma 会从零开始构建。",
     "skipHint": "或直接开始对话 →",
     "preparing": "正在准备工作区…",
+    "downloading": "正在下载 {{size}}…",
     "loadError": "无法加载模板列表。"
   },
   "card": {
     "openLabel": "使用这个模板",
-    "applyError": "加载失败,再试一次?"
+    "applyError": "加载失败,再试一次?",
+    "downloadHint": "首次使用会下载 {{size}}"
   },
   "noSeed": {
     "body": "这个模式没有附带模板。在右侧聊天框里说出你想要的,Pneuma 会从零开始搭建 —— 背后的工作区已经准备好。",

@@ -20,6 +20,8 @@ remain in [AGENTS.md](../../AGENTS.md#engineering-judgment).
 
 - **Seed gallery auto-derive is directory-only**:mode 没声明 `init.seeds[]` 时,`resolveSeedCatalog` 只把 directory-shaped 的 `seedFiles`(src/dst 以 `/` 结尾,或 dst 是 `./`/`""`)做成 gallery card;单文件条目被视为 framework setup 直接丢弃。真想要单文件模板的 mode **必须**显式声明 `init.seeds[]`。前端 `App.tsx` 的 `hasSeedsDeclared` 镜像了这条规则,两处要同步改。
 
+- **Seed content larger than a few MB goes on the CDN, not in git** (sprite 0.8.3, 2026-12-09): `init.remoteSeeds` pins a directory `seedFiles` key to a content-addressed archive; nothing for that key lives under `modes/<name>/seed/`. Build the directory, then `bun scripts/publish-seed.ts <dir> --mode <m>` uploads it and prints the `{ url, size, sha256 }` pin to paste into the manifest. Changing a seed is a new archive and a new pin, never an overwrite. The release gate (`verify-mode-catalog`) HEAD-checks every pin, so publish before pushing. A card whose content sets reference each other (sprite outfit variants name their base by `contentSet`) must list every key in `sourceKey`, or picking it alone leaves a dangling reference. Sprite's sets come from `modes/sprite/showcase/build-seeds.mjs`, which recompresses without moving any recorded dimension, frame count or duration.
+
 - **Mode skill version bump 必须带 `changelog`**:`manifest.ts` 的 `version` 动了,就要在 `changelog` map 加同 key 的条目(launcher 的 skill-update 提示从这里取 bullets)。同时 grep 旧版本字符串——`server/__tests__/` 与 backend lifecycle harness 里有测试硬编码 manifest version。
 
 - **Viewer 改动遵守 frontend rules**(`.claude/rules/frontend.md`):视觉验证、design tokens、snapdom/缩略图约束都适用于 `modes/*/viewer/`。

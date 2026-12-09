@@ -275,7 +275,7 @@ export function readModeMetadata(modeDir: string, name: string): ModeMetadata {
  * the stamp and the `.build/` bundle sit beside the source without touching
  * the repository, and it is where `unpackedSize` is measured.
  */
-function stageTree(
+export function stageTree(
   src: string,
   dst: string,
   topLevelExcludes: ReadonlySet<string> = TOP_LEVEL_EXCLUDES,
@@ -302,7 +302,7 @@ function stageTree(
 }
 
 /** Second pass: directory mtimes settle only after their children are written. */
-function normalizeDirTimes(dir: string): void {
+export function normalizeDirTimes(dir: string): void {
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
     if (entry.isDirectory()) normalizeDirTimes(join(dir, entry.name));
   }
@@ -315,7 +315,7 @@ function normalizeDirTimes(dir: string): void {
  * identical content differ — and the catalog's `sha256` is supposed to be an
  * identity for the bytes, not for the moment they were packed.
  */
-function clearGzipTimestamp(path: string): void {
+export function clearGzipTimestamp(path: string): void {
   const bytes = new Uint8Array(readFileSync(path));
   if (bytes.length < 8 || bytes[0] !== 0x1f || bytes[1] !== 0x8b) {
     throw new Error(`${path}: not a gzip stream`);
@@ -324,7 +324,7 @@ function clearGzipTimestamp(path: string): void {
   writeFileSync(path, bytes);
 }
 
-async function sha256OfFile(path: string): Promise<string> {
+export async function sha256OfFile(path: string): Promise<string> {
   const hasher = new Bun.CryptoHasher("sha256");
   hasher.update(await Bun.file(path).arrayBuffer());
   return hasher.digest("hex");

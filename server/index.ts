@@ -47,6 +47,9 @@ import { bundledModeNames, listCatalogModes, resolveCatalogMode } from "../core/
 import { startProxyWatcher, registerSelfWrite, registerSelfDelete } from "./file-watcher.js";
 import type { WorkspaceWatcher } from "./watch/index.js";
 import { applySeedPlan, planSeedEntry, resolveSeedCatalog, runPostSeedInstall, SeedContainmentError, type SeedCopyPlan } from "./seed-installer.js";
+import { cachedRemoteSeed, ensureRemoteSeed } from "./remote-seed.js";
+import { remoteSeedProblem } from "../core/remote-seeds.js";
+import { PinnedArchiveError } from "../core/pinned-archive.js";
 import { mountHandoffRoutes } from "./handoff-routes.js";
 import { mountBorrowRoutes } from "./borrow-routes.js";
 import { enumerateLocalModes } from "../core/local-modes.js";
@@ -3449,6 +3452,15 @@ export async function startServer(options: ServerOptions) {
     const sessionModeSourceDir = options.modeSourceDir;
     const sessionSeedBase = options.seedBase;
 
+    const remoteDownloadBytes = (sourceKey: string | string[]): number | undefined => {
+      let bytes = 0;
+      for (const key of Array.isArray(sourceKey) ? sourceKey : [sourceKey]) {
+        const archive = sessionManifest.init?.remoteSeeds?.[key];
+        if (archive && !cachedRemoteSeed(archive)) bytes += archive.size;
+      }
+      return bytes > 0 ? bytes : undefined;
+    };
+
     app.get("/api/seeds/list", async (c) => {
       const { getUserLocale } = await import("../core/locale.js");
       const locale = c.req.query("locale") ?? getUserLocale() ?? "en";
@@ -3460,6 +3472,8 @@ export async function startServer(options: ServerOptions) {
         description: seed.description ? resolveLocalized(seed.description, locale) : undefined,
         thumbnailUrl: seed.thumbnail ? `/api/mode/seed-gallery/${encodeURI(seed.thumbnail)}` : undefined,
         tags: seed.tags,
+        // Bytes the first apply downloads (remote seeds not yet cached).
+        downloadBytes: remoteDownloadBytes(seed.sourceKey),
       }));
       return c.json({
         modeName: sessionManifest.name,
@@ -3507,14 +3521,33 @@ export async function startServer(options: ServerOptions) {
         // Plan every entry before writing any: a missing source or a copy
         // that would leave the workspace (a symlinked destination) refuses
         // the whole request with nothing written.
+        // Remote seeds are fetched (or found in the cache) first, so a bad
+        // download refuses the whole request before any file is written.
+        const remoteBase = new Map<string, string>();
+        for (const src of sourceKeys) {
+          const archive = sessionManifest.init?.remoteSeeds?.[src];
+          if (!archive) continue;
+          const problem = remoteSeedProblem(src, archive, seedFiles);
+          if (problem) return c.json({ ok: false, error: problem }, 500);
+          try {
+            remoteBase.set(src, await ensureRemoteSeed({ mode: sessionManifest.name, key: src }, archive));
+          } catch (err) {
+            if (err instanceof PinnedArchiveError) {
+              return c.json({ ok: false, error: err.message, code: err.code }, 502);
+            }
+            throw err;
+          }
+        }
         const plans: SeedCopyPlan[] = [];
         for (const src of sourceKeys) {
           let plan: SeedCopyPlan | null;
+          const remote = remoteBase.get(src);
           try {
             plan = planSeedEntry({
               workspace,
-              seedBase: sessionSeedBase,
-              src,
+              // A remote seed's cache entry is the seed directory itself.
+              seedBase: remote ?? sessionSeedBase,
+              src: remote ? "./" : src,
               dst: seedFiles[src],
               params: options.initParams ?? {},
               locale,

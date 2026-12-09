@@ -324,6 +324,20 @@ export interface SeedDescriptor {
   tags?: string[];
 }
 
+/**
+ * A seed directory published as a `.tar.gz` on the CDN — see
+ * `InitConfig.remoteSeeds`. The pin is the identity: the bytes behind `url`
+ * must be exactly `size` bytes with this SHA-256, or nothing is copied.
+ */
+export interface RemoteSeedArchive {
+  /** `https:` URL of the archive. */
+  url: string;
+  /** Archive size in bytes; also what the seed card reports as its download. */
+  size: number;
+  /** Lower-case hex SHA-256 of the archive. */
+  sha256: string;
+}
+
 /** Workspace initialization config — describes initialization behavior for empty workspaces */
 export interface InitConfig {
   /**
@@ -344,6 +358,20 @@ export interface InitConfig {
    * supplies the user-facing card metadata.
    */
   seedFiles?: Record<string, string>;
+  /**
+   * Seed content that lives on the CDN instead of in the mode package.
+   *
+   * Key: a directory-shaped `seedFiles` key (ending in `/`, no `{{…}}`
+   * tokens). Value: the archive holding that directory's files, its members
+   * relative to the directory itself. Applying the seed downloads the
+   * archive, verifies its size and SHA-256, unpacks it into a shared cache
+   * (`~/.pneuma/seed-cache/<sha256>/`) and copies from there exactly as a
+   * local seed directory is copied — so a remote seed needs no files under
+   * the key's path in the package. Archives are content-addressed: changing
+   * a seed means publishing a new archive and pinning it here
+   * (`scripts/publish-seed.ts`).
+   */
+  remoteSeeds?: Record<string, RemoteSeedArchive>;
   /**
    * Seed gallery cards — one per user-selectable seed. Each card's
    * `sourceKey` points at an entry in `seedFiles`.
