@@ -127,10 +127,10 @@ describe("remote seeds", () => {
     expect([...readFileSync(join(ws, "pip", "motions", "walk", "f0.png"))]).toEqual([
       0x89, 0x50, 0x4e, 0x47, 0, 1, 2, 0xff, 0xfe,
     ]);
-    // The cache's completion record sits beside the entry and is not copied.
+    // The cache entry is the seed directory itself; nothing of the cache's own
+    // is copied along with it.
     const cache = seedCacheRoot(home);
-    expect(existsSync(join(cache, goodPin.sha256))).toBe(true);
-    expect(existsSync(join(cache, `${goodPin.sha256}.json`))).toBe(true);
+    expect(readdirSync(cache)).toEqual([goodPin.sha256]);
     expect(readdirSync(join(ws, "pip")).sort()).toEqual(["motions", "project.json"]);
     expect(hits.get("/pip.tar.gz")).toBe(1);
   });
@@ -154,6 +154,6 @@ describe("remote seeds", () => {
     expect(body.error).toContain("SHA-256");
     expect(existsSync(join(ws, "bad"))).toBe(false);
     const cache = seedCacheRoot(home);
-    expect(readdirSync(cache).sort()).toEqual([goodPin.sha256, `${goodPin.sha256}.json`].sort());
+    expect(readdirSync(cache)).toEqual([goodPin.sha256]);
   });
 });

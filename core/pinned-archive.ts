@@ -97,12 +97,17 @@ export interface DownloadOptions {
 }
 
 function errText(err: unknown): string {
-  return err instanceof Error ? err.message : String(err);
+  if (err instanceof Error) {
+    const cause = (err as { cause?: unknown }).cause;
+    const causeText = cause instanceof Error ? ` (${cause.message})` : "";
+    return `${err.message}${causeText}`;
+  }
+  return String(err);
 }
 
 function isAbort(err: unknown, signal?: AbortSignal): boolean {
   if (signal?.aborted) return true;
-  return err instanceof Error && err.name === "AbortError";
+  return err instanceof Error && (err.name === "AbortError" || err.name === "TimeoutError");
 }
 
 /**
@@ -163,8 +168,19 @@ export async function downloadPinnedArchive(
       throw new PinnedArchiveError("network", `${url} returned an empty body.`, url);
     }
     for await (const chunk of body as unknown as AsyncIterable<Uint8Array>) {
-      hasher.update(chunk);
       received += chunk.byteLength;
+      // Without a Content-Length (a chunked response) the early check above
+      // never ran; stop at the first byte past the pin instead of writing
+      // whatever the server keeps sending to disk.
+      if (received > size) {
+        throw new PinnedArchiveError(
+          "size-mismatch",
+          `${url} sent more than the ${size} bytes ${pinnedBy} pins for ${pin}. ` +
+            `The archive was replaced; nothing was installed.`,
+          url,
+        );
+      }
+      hasher.update(chunk);
       writer.write(chunk);
       opts.onProgress?.({ received, total: size });
     }

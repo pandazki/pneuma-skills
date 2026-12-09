@@ -31,7 +31,7 @@
 | `replay-workspaces/<id>/` | Replay 包解压临时根 | History replay 模块 | `pneuma history open` 时创建；用完保留以便复用 |
 | `bin/pneuma-<hash>` | `$PNEUMA_CLI` 的 sh wrapper——单一无空格可执行路径，内部引号写死真实 runtime + entry；按 (runtime, entry) 哈希命名，一个安装形态一份 | `bin/cli-wrapper.ts`（session boot 时幂等重写） | 每次 session 启动 ensure；可随时删除，下次启动重建 |
 | `catalog/<name>/` | Downloaded catalog modes; `.pneuma-install.json` marks an install complete | `core/mode-catalog.ts` | Reinstalled when the packaged catalog pins other bytes |
-| `seed-cache/<sha256>/` + `seed-cache/<sha256>.json` | Unpacked remote seed archives (`init.remoteSeeds`); the sibling JSON is the completion record, written last | `server/remote-seed.ts` | Created on a seed's first pick, then reused by every session; content-addressed, never rewritten; safe to delete (the next pick downloads again) |
+| `seed-cache/<sha256>/` | Unpacked remote seed archives (`init.remoteSeeds`); appears by an atomic rename of a fully verified staging directory, so its existence means complete | `server/remote-seed.ts` | Created on a seed's first pick, then reused by every session; content-addressed, never rewritten; safe to delete while no session is copying from it (the next pick downloads again) |
 | `cache/` | 杂项缓存（图片、构建产物等） | 多模块共享 | 可随时清空，不影响功能正确性 |
 | `scheduled_tasks.json`*, `scheduled_tasks.lock`* | 计划任务（如有） | （非核心子系统） | 调度模块自管 |
 
