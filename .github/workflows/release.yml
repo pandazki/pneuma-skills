@@ -301,6 +301,7 @@ jobs:
           VERSION: ${{ needs.check-version.outputs.version }}
           EVENT_NAME: ${{ github.event_name }}
           PLATFORM: ${{ matrix.platform }}
+          ARCH: ${{ matrix.arch }}
           FORCE_PLATFORMS: ${{ inputs.force_platforms }}
         run: |
           TAG="v${VERSION}"
@@ -315,7 +316,16 @@ jobs:
           # Only updater manifests are release assets. Every platform emits
           # builder-debug.yml; concurrent --clobber uploads of that shared
           # name can race and abort before the updater manifest is uploaded.
+          # Windows x64 and ARM64 each emit a latest.yml under the same name,
+          # and the updater reads one per platform: whichever uploaded last
+          # won, and the v3.66.0 backfill left x64 users pointed at the ARM64
+          # installer, which cannot run there. ARM64 uploads only its
+          # installer, so latest.yml always names the x64 one (which ARM64
+          # Windows runs under emulation).
           for file in desktop/release/*.{dmg,zip,exe,AppImage,deb} desktop/release/latest*.yml; do
+            if [ "$PLATFORM" = "win32" ] && [ "$ARCH" = "arm64" ] && [[ "$(basename "$file")" == latest*.yml ]]; then
+              continue
+            fi
             [ -f "$file" ] && FILES+=("$file")
           done
           if [ "${#FILES[@]}" -eq 0 ]; then
