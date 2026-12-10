@@ -38,60 +38,90 @@ export function isR2Configured(): boolean {
 
 const API_KEYS_PATH = join(homedir(), ".pneuma", "api-keys.json");
 
-// Simple obfuscation — not cryptographic security, but prevents casual exposure
-// Uses a machine-stable key derived from homedir path
-function getObfuscationKey(): number {
-  const seed = homedir();
+// Simple obfuscation — not cryptographic security, but prevents casual exposure.
+// The key is derived from the home directory path, so a store written under
+// another home (copied from another account or machine) does not decode here.
+function obfuscationKey(home: string): number {
   let hash = 0;
-  for (let i = 0; i < seed.length; i++) {
-    hash = ((hash << 5) - hash + seed.charCodeAt(i)) | 0;
+  for (let i = 0; i < home.length; i++) {
+    hash = ((hash << 5) - hash + home.charCodeAt(i)) | 0;
   }
   return Math.abs(hash);
 }
 
-function obfuscate(value: string): string {
-  const key = getObfuscationKey();
-  const encoded = Buffer.from(value, "utf-8");
-  for (let i = 0; i < encoded.length; i++) {
-    encoded[i] = encoded[i] ^ ((key >> (i % 4) * 8) & 0xff);
+function xorWithKey(bytes: Buffer, key: number): Buffer {
+  for (let i = 0; i < bytes.length; i++) {
+    bytes[i] = bytes[i] ^ ((key >> (i % 4) * 8) & 0xff);
   }
-  return encoded.toString("base64");
+  return bytes;
 }
 
-function deobfuscate(value: string): string {
-  const key = getObfuscationKey();
-  const decoded = Buffer.from(value, "base64");
-  for (let i = 0; i < decoded.length; i++) {
-    decoded[i] = decoded[i] ^ ((key >> (i % 4) * 8) & 0xff);
+/** Decoding cannot fail by itself: base64 plus XOR always yields bytes. A value
+ *  counts as a key only if those bytes are well-formed UTF-8 text without
+ *  control characters; anything else was written under another key. */
+function deobfuscate(value: string, key: number): string | null {
+  const bytes = xorWithKey(Buffer.from(value, "base64"), key);
+  let text: string;
+  try {
+    text = new TextDecoder("utf-8", { fatal: true }).decode(bytes);
+  } catch {
+    return null;
   }
-  return decoded.toString("utf-8");
+  return text.length > 0 && !/[\u0000-\u001f\u007f]/.test(text) ? text : null;
 }
+
+export function encodeApiKeys(keys: Record<string, string>, home: string = homedir()): Record<string, string> {
+  const key = obfuscationKey(home);
+  const encoded: Record<string, string> = {};
+  for (const [name, value] of Object.entries(keys)) {
+    encoded[name] = xorWithKey(Buffer.from(value, "utf-8"), key).toString("base64");
+  }
+  return encoded;
+}
+
+/** The stored keys this home can read, and the names of those it cannot. An
+ *  unreadable entry is absent from `keys`, never handed on as garbage: it would
+ *  otherwise show as set in the launcher and be backfilled into workspaces. */
+export function decodeApiKeys(
+  stored: Record<string, unknown>,
+  home: string = homedir(),
+): { keys: Record<string, string>; unreadable: string[] } {
+  const key = obfuscationKey(home);
+  const keys: Record<string, string> = {};
+  const unreadable: string[] = [];
+  for (const [name, value] of Object.entries(stored)) {
+    const decoded = typeof value === "string" ? deobfuscate(value, key) : null;
+    if (decoded === null) unreadable.push(name);
+    else keys[name] = decoded;
+  }
+  return { keys, unreadable };
+}
+
+const reportedUnreadable = new Set<string>();
 
 export function getApiKeys(): Record<string, string> {
+  let stored: unknown;
   try {
-    const data = JSON.parse(readFileSync(API_KEYS_PATH, "utf-8"));
-    const result: Record<string, string> = {};
-    for (const [name, value] of Object.entries(data)) {
-      try {
-        result[name] = deobfuscate(value as string);
-      } catch {
-        result[name] = value as string; // fallback for unobfuscated legacy values
-      }
-    }
-    return result;
+    stored = JSON.parse(readFileSync(API_KEYS_PATH, "utf-8"));
   } catch {
     return {};
   }
+  if (!stored || typeof stored !== "object" || Array.isArray(stored)) return {};
+  const { keys, unreadable } = decodeApiKeys(stored as Record<string, unknown>);
+  for (const name of unreadable) {
+    if (reportedUnreadable.has(name)) continue;
+    reportedUnreadable.add(name);
+    console.warn(
+      `[pneuma] ${API_KEYS_PATH}: ${name} cannot be read in this home directory (it was written under another one); it counts as unset until it is entered again in the launcher`,
+    );
+  }
+  return keys;
 }
 
 export function saveApiKeys(keys: Record<string, string>): void {
   const dir = join(homedir(), ".pneuma");
   mkdirSync(dir, { recursive: true });
-  const obfuscated: Record<string, string> = {};
-  for (const [name, value] of Object.entries(keys)) {
-    obfuscated[name] = obfuscate(value);
-  }
-  writeFileSync(API_KEYS_PATH, JSON.stringify(obfuscated, null, 2));
+  writeFileSync(API_KEYS_PATH, JSON.stringify(encodeApiKeys(keys), null, 2));
 }
 
 async function uploadToR2(filePath: string, key: string, config: R2Config): Promise<string> {
