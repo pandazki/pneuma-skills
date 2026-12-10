@@ -140,6 +140,8 @@ remain in [AGENTS.md](../../AGENTS.md#engineering-judgment).
 - **viewer 通知里"用户最新的选择"这一类,必须带 `replaces: [<同类型>]`**(2026-09-02 plotwise 实测,用户来回点两个续段,输入框里堆出一排 `已选择:…` 待发送 chip):agent 忙的时候 `onNotifyAgent` 会排队(`chat-slice.ts::addPendingNotification`),每一次点击都是一条;而"用户现在在哪一段"这种状态只有最后一条有意义。`replaces` 让新通知先清掉队列里同类型的旧条目再入队——队列里永远只有一条。不是所有通知都该这样(每条都是一个真实请求的,比如"拍这一段",不能互相替换);判据是**旧的那条在新的发出之后是否还成立**。
 
 
+- **The hosted player's source layer must list what `/api/files` lists** (2026-12-10, papercraft 0.1.0). `src/replay/provider.ts` fed the store text files only, while a live session also sends every binary the mode's `viewer.watchPatterns` match as `{ path, content: "" }` (`server/workspace-text.ts`). Papercraft finds its saved review frames by path, so a shared package that carried `frames/*.png` showed "No saved frames" with every byte reachable through the content worker. `StaticPackageProvider` now takes the mode's watch/ignore patterns (`PlayerApp` passes the manifest's) and lists matching binaries the same way, without fetching them; text files are still all handed over. A viewer change that discovers files by listing must be checked in the player too (`scripts/smoke-<mode>.ts`), not only in a session.
+
 ## GridBoard and Diagram
 
 - **GridBoard JSX tag limitation**:tile compiler(Babel + eval)不能把本地定义的 component 当 JSX tag 解析。用 `{renderMyComponent(...)}` 函数调用。

@@ -22,6 +22,7 @@ import { registerContentServiceWorker, notifyActiveContentSet } from "./content-
 import { ReplayPlayer } from "../components/ReplayPlayer.js";
 import ChatPanel from "../components/ChatPanel.js";
 import { ViewerErrorBoundary } from "../components/ViewerErrorBoundary.js";
+import ContentSetSelector from "../components/ContentSetSelector.js";
 import { LocalClientFallback } from "./LocalClientFallback.js";
 import type { PlayPackageIndex } from "../../core/types/play-package.js";
 
@@ -89,7 +90,7 @@ export default function PlayerApp() {
         // Service worker must control the page before the first checkout so
         // /content/* asset fetches resolve from the package.
         await registerContentServiceWorker();
-        await loadStaticReplay(base);
+        await loadStaticReplay(base, { patterns: def.manifest.viewer.watchPatterns, ignore: def.manifest.viewer.ignorePatterns });
         // The workspace snapshot is now fully known — same signal App.tsx
         // raises after /api/files. Viewers gate their empty-vs-loading
         // states on it (bansho's EmptyBoard vs BoardLoading); without it a
@@ -170,6 +171,15 @@ export default function PlayerApp() {
             <span className="text-[10px] uppercase tracking-wide px-1.5 py-0.5 rounded bg-cc-primary/15 text-cc-primary shrink-0">
               {modeDisplayName}
             </span>
+          )}
+          {/* The session shell's selector, read-only: a package with several content sets (decks, projects,
+              language variants) would otherwise show only the one auto-selected above. No delete here. */}
+          {contentSets.length > 1 && (
+            <ContentSetSelector
+              items={contentSets.map((cs) => ({ id: cs.prefix, label: cs.label }))}
+              activeId={activeContentSet}
+              onSelect={(id) => useStore.getState().setActiveContentSet(id)}
+            />
           )}
         </div>
         <div className="flex-1" />

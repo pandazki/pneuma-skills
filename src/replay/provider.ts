@@ -7,6 +7,7 @@
 
 import { getApiBase } from "../utils/api";
 import { notifyContentLayer } from "../player/content-sw-client";
+import { compileGlobList } from "../../core/sources/glob";
 import type { SharedHistoryPackage } from "../../core/types/shared-history";
 import type { CheckpointManifest, PlayPackageIndex } from "../../core/types/play-package";
 
@@ -75,13 +76,31 @@ export class ServerReplayProvider implements ReplayDataProvider {
 }
 
 /** Static provider — reads a materialized play package straight from its base URL. */
+/**
+ * The mode's `viewer.watchPatterns` / `ignorePatterns`. With them, binary files that a live session would list
+ * reach the source layer the same way `/api/files` sends them: `{ path, content: "" }`, bytes from `/content/*`
+ * (server/workspace-text.ts). A viewer that finds images by path (saved frames, figures) sees them in the player too.
+ */
+export interface PackageWatch {
+  patterns: string[];
+  ignore?: string[];
+}
+
 export class StaticPackageProvider implements ReplayDataProvider {
   /** Absolute base URL of the package directory, e.g. https://r2/plays/<id>. */
   private readonly base: string;
+  private readonly listsBinary: ((path: string) => boolean) | null;
   index: PlayPackageIndex | null = null;
 
-  constructor(baseUrl: string) {
+  constructor(baseUrl: string, watch?: PackageWatch) {
     this.base = baseUrl.replace(/\/$/, "");
+    if (watch && watch.patterns.length) {
+      const watched = compileGlobList(watch.patterns);
+      const ignored = compileGlobList(watch.ignore ?? []);
+      this.listsBinary = (path) => watched(path) && !ignored(path);
+    } else {
+      this.listsBinary = null;
+    }
   }
 
   async load(): Promise<ReplayLoadResult> {
@@ -110,6 +129,11 @@ export class StaticPackageProvider implements ReplayDataProvider {
         content: await (await fetch(`${this.base}/blobs/${f.blob}`)).text(),
       })),
     );
+    // Binary files the mode watches are listed, not loaded: their bytes stay behind the content service worker.
+    const listsBinary = this.listsBinary;
+    if (listsBinary) {
+      for (const f of cp.files) if (!isTextPath(f.path) && listsBinary(f.path)) files.push({ path: f.path, content: "" });
+    }
     return { files };
   }
 }

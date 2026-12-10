@@ -4,6 +4,7 @@ import type { ChatMessage } from "./types";
 import {
   ServerReplayProvider,
   StaticPackageProvider,
+  type PackageWatch,
   type ReplayDataProvider,
 } from "./replay/provider";
 
@@ -319,8 +320,8 @@ export async function loadReplay(packagePath: string) {
 
 /** Load a materialized play package from its base URL into the hosted player.
  *  Opens on the finished result with full history available to scrub. */
-export async function loadStaticReplay(baseUrl: string) {
+export async function loadStaticReplay(baseUrl: string, watch?: PackageWatch) {
   useStore.getState().setStaticPlayer(true);
-  activeProvider = new StaticPackageProvider(baseUrl);
+  activeProvider = new StaticPackageProvider(baseUrl, watch);
   await beginReplay({ autoplay: false, startAtEnd: true });
 }
