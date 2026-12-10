@@ -2,6 +2,19 @@
 
 All notable changes to this project will be documented in this file.
 
+## [3.66.0] - 2026-12-10
+
+### Added
+
+- **Papercraft mode** — Build pop-up paper worlds for any subject: printed cardstock pieces that fold up from a page, with soft shadows, a tilt-shift lens and paper sounds. The viewer plays the world live; you can scrub a film frame by frame, fold and replay it, switch between 16:9, 9:16, 1:1 and 4:5 frames and golden, dusk or night light, and point at a spot to give the agent its world coordinates. Export renders the film as an MP4 in the browser, frame-exact, with its sound mixed in. It starts from an original Lantern Harbour film or a countryside example, and shared sessions play in the online player.
+- **Mode export pages** — A mode can ship its own export tool as one page in its package; it opens from the Export button and the desktop export window like the built-in exports.
+
+### Fixed
+
+- **Shared sessions with several projects** — The online player has a project picker in its header, so every project in a shared session can be opened, not only the first.
+- **Images in shared sessions** — Viewers that list images from the workspace, such as saved review frames, show them in the online player as they do in a live session.
+- **Saved API keys** — Keys saved in the launcher under a different home folder, for example after copying `~/.pneuma` from another account or machine, are now shown as not set instead of being passed on as unreadable text that failed with an authentication error. Enter them again once to fix them.
+
 ## [3.65.0] - 2026-12-09
 
 ### Added
