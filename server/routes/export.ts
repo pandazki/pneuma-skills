@@ -26,6 +26,7 @@ import type { HookBus } from "../../core/hook-bus.js";
 import type { SessionInfo } from "../../core/types/plugin.js";
 import type { ModeManifest } from "../../core/types/mode-manifest.js";
 import { buildHtmlPagesExport } from "./html-pages-export.js";
+import { registerModeExportPage } from "./mode-export-page.js";
 import { registerHtmlArtifactExport } from "./html-artifact-export.js";
 
 // ── ELI5 mode source, loaded per request ─────────────────────────────────────
@@ -152,6 +153,8 @@ export async function loadEli5Modules(
 
 export interface ExportOptions {
   modeManifest?: ModeManifest;
+  /** The mode package directory: where a declared `exportPage` is read from. */
+  modeSourceDir?: string;
   workspace: string;
   initParams?: Record<string, number | string>;
   watchPatterns?: string[];
@@ -184,6 +187,11 @@ function safeDownloadName(rawTitle: string | undefined, contentSet: string | und
 export function registerExportRoutes(app: Hono, options: ExportOptions) {
   const workspace = options.workspace;
   if (options.modeManifest?.artifactExport) registerHtmlArtifactExport(app, workspace, options.modeManifest, `/export/${options.modeManifest.name}/zip`);
+  if (options.modeManifest?.exportPage) {
+    const { name } = options.modeManifest;
+    if (options.modeSourceDir) registerModeExportPage(app, options.modeManifest, options.modeSourceDir);
+    else app.get(`/export/${name}`, (c) => c.text(`The ${name} mode declares an export page, but this server was started without its mode package directory.`, 500));
+  }
   const { hookBus, sessionInfo } = options;
 
   // ── Workspace containment ─────────────────────────────────────────────

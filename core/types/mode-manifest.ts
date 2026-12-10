@@ -571,6 +571,12 @@ export interface ModeManifest {
    * /export/<mode> for preview, download and existing deployment providers.
    * Only this declared .html file is exported, never the whole workspace. */
   artifactExport?: { file: string };
+  /** Optional mode-owned export page: one self-contained `.html` file shipped in the mode package, its path relative
+   * to the mode directory. The runtime serves it unchanged at `/export/<mode>` (the URL the viewer's `onExport` and
+   * the desktop export window open; the query string, such as `?contentSet=`, is the page's to read). The page reads
+   * the content set itself from `/content/…`; its own relative URLs resolve against `/export/`, so it inlines or
+   * absolutely addresses everything it loads. Exclusive with `artifactExport`, which owns the same route. */
+  exportPage?: { file: string };
   /** Skill evolution config — defines the Evolution Agent's direction (optional) */
   evolution?: EvolutionConfig;
   /** Showcase — rich marketing content for launcher gallery (optional) */
