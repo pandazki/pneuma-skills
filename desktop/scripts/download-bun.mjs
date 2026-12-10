@@ -98,9 +98,17 @@ try {
     stdio: "inherit",
   });
 
-  // Extract
+  // Extract. A Windows host does not reliably have `unzip` on cmd.exe's PATH
+  // (the windows-2025-vs2026 image 20261207 dropped it; 20261111 had it), but
+  // every Windows 10+ host ships bsdtar, which reads zip. Call it by full path:
+  // under the Git Bash job shell a GNU tar, which cannot, comes first on PATH.
   if (archiveName.endsWith(".zip")) {
-    execSync(`unzip -o "${archivePath}" -d "${tmpDir}"`, { stdio: "inherit" });
+    if (process.platform === "win32") {
+      const bsdtar = join(process.env.SystemRoot ?? "C:\\Windows", "System32", "tar.exe");
+      execSync(`"${bsdtar}" -xf "${archivePath}" -C "${tmpDir}"`, { stdio: "inherit" });
+    } else {
+      execSync(`unzip -o "${archivePath}" -d "${tmpDir}"`, { stdio: "inherit" });
+    }
   }
 
   // Find the bun binary in extracted contents
