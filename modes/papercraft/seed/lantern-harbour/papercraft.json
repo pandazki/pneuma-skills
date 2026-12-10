@@ -1,0 +1,6 @@
+{
+  "title": "Lantern Harbour",
+  "kind": "3d",
+  "formats": ["16:9", "9:16"],
+  "film": { "duration": 12, "fps": 30 }
+}

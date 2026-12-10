@@ -38,6 +38,7 @@ const playerModes: Record<string, () => Promise<ModeDefinition>> = {
   eli5: () => import("../../modes/eli5/pneuma-mode.js").then((m) => m.default),
   illustrate: () => import("../../modes/illustrate/pneuma-mode.js").then((m) => m.default),
   kami: () => import("../../modes/kami/pneuma-mode.js").then((m) => m.default),
+  papercraft: () => import("../../modes/papercraft/pneuma-mode.js").then((m) => m.default),
   remotion: () => import("../../modes/remotion/pneuma-mode.js").then((m) => m.default),
   slide: () => import("../../modes/slide/pneuma-mode.js").then((m) => m.default),
   sprite: () => import("../../modes/sprite/pneuma-mode.js").then((m) => m.default),

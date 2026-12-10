@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}}</title>
+<link rel="icon" href="data:,">
+<!-- The Pneuma viewer bridge: a CLASSIC script, first in <head>, before any module runs (it records errors from the
+     start and lets the viewer read frames, seek the clock and fold the world). It does nothing on a page opened alone. -->
+<script src="./kit/pneuma-bridge.js"></script>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: {{ground}}; }
+  canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+  .hint { position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); font: italic 14px/1.3 Georgia, serif;
+          color: #fff6e4; opacity: .85; letter-spacing: .03em; pointer-events: none; text-shadow: 0 1px 3px #5a3a20; }
+</style>
+<!-- "papercraft/" maps to this project's kit/ (lib/ and, only if the scene imports one, examples/). -->
+<script type="importmap">{ "imports": { "papercraft/": "./kit/" } }</script>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div class="hint" id="hint">{{hint}}</div>
+<!-- harness-2d.js is the fixed 2D harness (projection, sprites, shadows, lens, walking, capture hook): keep it as it is.
+     scene.js is this world. ?capture ?walk ?still ?view=x,z,zoom ?size=WxH ?aspect=W:H -->
+<script type="module" src="./scene.js"></script>
+</body>
+</html>

@@ -30,6 +30,7 @@ describe("WEB_PLAYER_SUPPORTED_MODES", () => {
       "wordtaste",
       "sprite",
       "sticker",
+      "papercraft",
     ]) {
       expect(WEB_PLAYER_SUPPORTED_MODES).toContain(mode);
     }

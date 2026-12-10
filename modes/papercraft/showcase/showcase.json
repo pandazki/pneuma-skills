@@ -1,0 +1,52 @@
+{
+  "tagline": {
+    "en": "Pop-up paper worlds that rise, glide and play as films",
+    "zh-CN": "会从纸面立起来的世界，直接拍成短片",
+    "ja": "紙から立ち上がる世界を、そのまま短編フィルムに"
+  },
+  "hero": "hero.png",
+  "highlights": [
+    {
+      "title": {
+        "en": "Scrub Every Frame",
+        "zh-CN": "逐帧拖动时钟",
+        "ja": "どのフレームにも止まれる"
+      },
+      "description": {
+        "en": "Freeze the world at any second and step it one frame at a time: the quay half-risen at 2.8 s, the lanterns lighting at 7 s. The stage runs the same fixed clock the exporter encodes, so the frame you approve is the frame in the film. Export renders the MP4 in the browser, with the paper flaps and the score mixed to −16 LUFS.",
+        "zh-CN": "把世界停在任意一秒，再一帧一帧往前走：2.8 秒时码头立起一半，7 秒时灯笼一盏盏亮起。舞台走的就是导出用的那只固定时钟，所以你在这里认可的那一帧，就是成片里的那一帧。导出直接在浏览器里渲染 MP4，纸张翻折声和配乐按 −16 LUFS 混好。",
+        "ja": "世界を好きな秒で止めて、1 フレームずつ進められます。2.8 秒には岸壁が半分立ち上がり、7 秒にはランタンが順に灯ります。ステージは書き出しと同じ固定クロックで動くので、ここで決めたフレームがそのまま作品のフレームになります。書き出しはブラウザの中で MP4 をレンダリングし、紙の音と音楽を −16 LUFS にそろえて収録します。"
+      },
+      "media": "highlight-scrub-every-frame.png",
+      "mediaType": "image"
+    },
+    {
+      "title": {
+        "en": "Every Frame Shape, Every Light",
+        "zh-CN": "换画幅，换光线",
+        "ja": "画角もライトも切り替え"
+      },
+      "description": {
+        "en": "One world, re-framed in a click: 16:9 for the film, 9:16 for the reel, 1:1 and 4:5 for the feed, each with its own camera path. Hold the light at golden hour, dusk or night to judge the shadows, which take the colour of the world instead of grey. The test card and key-light views show whether every piece is built and lit the way the spec says.",
+        "zh-CN": "同一个世界，一键换画幅：16:9 拍片，9:16 做竖屏，1:1 和 4:5 发信息流，每种画幅都有自己的镜头路线。光线可以停在黄金时刻、黄昏或夜晚，看清阴影 —— 阴影带着世界自己的颜色，不是一片灰。测试卡和主光视图则用来核对每一块纸是否按规格搭好、打好光。",
+        "ja": "ひとつの世界を、クリックひとつで撮り直せます。フィルムは 16:9、リールは 9:16、フィードは 1:1 と 4:5。画角ごとにカメラの道筋があります。ライトはゴールデンアワー、夕暮れ、夜で止めて影を確かめられます。影は灰色ではなく、その世界の色を帯びます。テストカードとキーライト表示で、すべてのパーツが仕様どおりに組まれ照らされているかを確認できます。"
+      },
+      "media": "highlight-frame-and-light.png",
+      "mediaType": "image"
+    },
+    {
+      "title": {
+        "en": "Point at the World",
+        "zh-CN": "指着世界说话",
+        "ja": "世界を指さして伝える"
+      },
+      "description": {
+        "en": "Click a spot on the stage and the agent gets it in world terms: the lighthouse at x 18.5, z 0, 7.3 units above the page, at 11.5 s in the 16:9 frame. \"Make this taller and put a gull on it\" lands on the right piece, and the agent checks its change against a capture of the same frame.",
+        "zh-CN": "在舞台上点一下，agent 拿到的就是世界里的坐标：灯塔，x 18.5、z 0，高出纸面 7.3，时间 11.5 秒，16:9 画幅。说一句「把它加高，顶上停一只海鸥」，改动就落在对的那块纸上；改完，agent 再截同一帧来核对。",
+        "ja": "ステージの一点をクリックすると、エージェントには世界の座標として届きます。灯台、x 18.5、z 0、紙面から 7.3 の高さ、11.5 秒、16:9 のフレーム。「これを高くして、上にカモメを」と言えば正しいパーツに届き、エージェントは同じフレームを撮り直して変更を確かめます。"
+      },
+      "media": "highlight-point-at-the-world.png",
+      "mediaType": "image"
+    }
+  ]
+}

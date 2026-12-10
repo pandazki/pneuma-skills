@@ -1,0 +1,40 @@
+{
+  "tool": "modes/_shared/scripts/generate_image.mjs (OpenRouter)",
+  "model": "openai/gpt-image-2.6-sunburst",
+  "size": "1376x768",
+  "quality": "high",
+  "generatedAt": "2026-12-10",
+  "style": "Use case: ui-mockup for a product launcher gallery card. One landscape 1376x768 image in the \"Ethereal Tech Dark Mockup\" style: deep zinc canvas from #09090b at the edges to #18181b, a faint warm orange radial glow bleeding in from one corner, glassmorphic panels with thin soft borders, rounded corners and soft shadows, orange #f97316 only for selected and interactive states, clean white sans-serif interface text with a clear hierarchy, generous margins. A refined, idealised interface mockup, not a screenshot, no browser chrome, no operating-system chrome.\n\nThe reference renders are the real content and must be reproduced faithfully: a handcrafted pop-up papercraft harbour town made of printed cardstock — rows of narrow tall houses with scalloped and slate paper roofs in falu red, ochre, mint green, cream and slate blue, warm yellow lit windows, a cobbled stone quay with strings of round orange paper lanterns on thin posts, a teal-blue felt sea with short white stitched wave marks, small paper boats, a wooden pier, and a red-and-white striped paper lighthouse on grey folded rocks; seen through a tilt-shift macro lens with a soft blurred foreground and background and soft, warm-coloured shadows. Keep the paper texture, the colours and the camera angle of the reference renders. Do not turn it into a glossy 3D toy, a photograph of a real town or a flat vector illustration, and do not invent other buildings or a different colour scheme.",
+  "note": "Each prompt is `style` + the image prompt below. References are real captures of the shipped seed in the running viewer (scripts in the session scratchpad; captures are not shipped). Finals were flattened to opaque RGB and compressed with pngquant --quality=85-100 --speed 1.",
+  "images": {
+    "hero.png": {
+      "references": [
+        "viewer screenshot: seed/lantern-harbour at 11.5 s, 16:9, point on the lighthouse (layout only)",
+        "seed/lantern-harbour render at 11.5 s, 1376x774, scene light"
+      ],
+      "prompt": "Layout — the Papercraft workspace of Pneuma in action, a wide dark app window filling the frame (follow the first reference for layout only, the second for the world itself):\n- Toolbar across the top of the left area: the title \"Lantern Harbour\" in white with the small grey monospace tag \"three.js · 12s film\"; a segmented control \"16:9 | 9:16 | 1:1 | 4:5\" with \"16:9\" selected in orange tint; a small dropdown \"Dusk\"; two quiet text buttons \"Test card\" and \"Key light\"; on the right a \"Point\" button, a \"Spec\" button and a solid orange \"Export\" button.\n- The stage: the paper harbour at dusk from the second reference, large, in a softly shadowed 16:9 frame with thin rounded corners; the lanterns glowing, the lighthouse on the right.\n- Under the stage a transport row: a replay icon, a play icon, a long thin timeline with an orange filled track and a round orange knob near the right end, tick marks, the monospace clock \"11.50s / 12s\" and a small \"Fold\" button.\n- A bottom strip: three small rounded thumbnails of saved review frames of the same harbour, two pill buttons \"Critique this frame\" and \"Check every format\", and right-aligned grey monospace vitals \"133 pieces · 190 cards in frame · build 2.8s\".\n- Right column (narrow glass chat panel): one orange user bubble \"A harbour at dusk where the lanterns come on one by one\" and one grey agent bubble \"The quay rises row by row, the light falls from gold to dusk, and the lanterns light left to right.\" and an empty input at the bottom.\nNo other text."
+    },
+    "highlight-scrub-every-frame.png": {
+      "references": [
+        "seed/lantern-harbour render at 2.8 s (front row mid-rise), 1376x774",
+        "seed/lantern-harbour render at 11.5 s, 1376x774"
+      ],
+      "prompt": "Feature callout — scrubbing the film clock frame by frame.\n- Centre-left, a large glass panel holding the paper harbour from the first reference, frozen mid-rise: the back row of houses standing, the front row of house cards caught half-way up on their hinges. Above it a small orange tag \"frozen at 2.80s\".\n- Directly under it a wide transport bar: a play icon, a long timeline with an orange filled track ending in a round orange knob at about a quarter of the way, small tick marks, the monospace clock \"2.80s / 12s\", and two small keycap hints \"← →  one frame\".\n- Top-right, a smaller overlapping glass card showing the finished film frame from the second reference (the lit quay and lighthouse at dusk) with an orange solid button \"Render MP4 · 1920×1080\", a thin orange progress line, and the grey line \"30 fps · AVC + AAC · paper sounds and score\".\n- A thin orange curved arrow from the frozen frame to the export card.\n- Bottom key message in small light-grey italic: \"The frame on the stage is the frame in the film\".\nNo other text."
+    },
+    "highlight-frame-and-light.png": {
+      "references": [
+        "seed/lantern-harbour render at 11 s, golden hour, 16:9",
+        "seed/lantern-harbour render at 11 s, night, 16:9",
+        "seed/lantern-harbour render at 11 s, 9:16 reel (608x1080)"
+      ],
+      "prompt": "Comparison board — one paper world in several frame shapes and lights.\n- Top centre, a glass segmented control \"16:9 | 9:16 | 1:1 | 4:5\" and next to it three light pills \"Golden hour\", \"Dusk\", \"Night\"; \"9:16\" and \"Night\" shown in orange tint as the active choices.\n- Below, three frames side by side on the dark canvas, each in a thin rounded glass mat with a small grey label under it: left a wide 16:9 frame of the harbour in warm golden-hour light from the first reference, labelled \"16:9 · golden hour\"; centre a tall 9:16 frame from the third reference, labelled \"9:16 · dusk\"; right a wide 16:9 frame of the same harbour at night from the second reference, deep blue paper sea and glowing lanterns, labelled \"16:9 · night\". The wide frames are vertically centred against the taller middle frame.\n- Bottom key message in small light-grey italic: \"Same world, same clock: a new frame or a new light in one click\".\nNo other text."
+    },
+    "highlight-point-at-the-world.png": {
+      "references": [
+        "viewer screenshot: seed/lantern-harbour at 11.5 s with a point on the lighthouse (layout only)",
+        "seed/lantern-harbour render at 11.5 s, 1376x774"
+      ],
+      "prompt": "Feature callout — pointing at a spot in the paper world.\n- Left two thirds: a large glass panel holding the paper harbour at dusk from the second reference, with the red-and-white lighthouse on the right. On the lighthouse's lantern room, a small glowing orange ring marker with a soft halo.\n- From the marker, a thin orange leader line to a small dark glass tooltip card that reads in two lines: \"lighthouse\" in white, and \"world x 18.5 · z 0 · 7.31 above the page · at 11.5s\" in grey monospace.\n- Right third: a narrow glass chat panel with a small orange chip at the top of the input reading \"point: lighthouse\", one orange user bubble \"Make this taller and put a gull on top\", and one grey agent bubble \"Raising the lighthouse by two floors and perching a gull on the lantern room, then I'll capture the same frame.\".\n- Bottom key message in small light-grey italic: \"Point at the world, the agent gets its coordinates\".\nNo other text."
+    }
+  }
+}

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lantern Harbour</title>
+<link rel="icon" href="data:,">
+<!-- The Pneuma viewer bridge: a CLASSIC script, first in <head>, before any module runs (it records errors from the
+     start and lets the viewer read frames, seek the clock and fold the world). It does nothing on a page opened alone. -->
+<script src="./kit/pneuma-bridge.js"></script>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #d2cab6; }
+  canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+  .hint { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); font: italic 14px/1.3 Georgia, 'Times New Roman', serif;
+          color: #fff6e4; opacity: .85; letter-spacing: .03em; pointer-events: none; text-shadow: 0 1px 3px #5a3a20; }
+</style>
+<!-- "papercraft/" maps to this project's kit/ (lib/ and, only if the scene imports one, examples/). -->
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js", "papercraft/": "./kit/" } }</script>
+</head>
+<body>
+<div class="hint" id="hint">a twelve-second film: the harbour folds up, the lanterns come on at dusk</div>
+<!-- harness.js is the fixed harness (renderer, light, lens, clock, walking, capture hook): keep it as it is.
+     scene.js is this world. ?capture ?test ?mood=golden|dusk|night ?walk ?still ?roam ?diag=key ?size=WxH ?aspect=W:H -->
+<script type="module" src="./scene.js"></script>
+</body>
+</html>

@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Export · Papercraft</title>
+<link rel="icon" href="data:,">
+<!--
+  The papercraft export page (ModeManifest.exportPage), served at /export/papercraft?contentSet=<project>.
+
+  It renders the project's own page frame-exact, in the browser, the way the upstream skill's capture.py does through
+  Playwright: the page opens at ?size=WxH&capture (the world is built for that frame), the clock is frozen and stepped
+  one frame at a time (restart(); step(0); then step(1/fps, fps) per frame, the same clock the viewer's scrubber seeks),
+  and each frame is read straight off the canvas into a WebCodecs H.264 encoder (mediabunny) -> MP4.
+
+  Sound (3D pages): the clock is first run through the whole film once, which records the paper's flap and step events,
+  then the harness's renderAudio() synthesises the paper stem and the scene's score, mixed by upstream's rules: music
+  leads, the paper peak sits 18 dB under the music peak, one gain brings the mix to -16 LUFS (BS.1770, never past
+  -1.5 dBFS), the music fades out over the last min(1, max(0.2, 15 % of the clip)) seconds; paper alone keeps the
+  kit's own quiet level; a bright paper stem (< 78 % of its energy under 1.5 kHz) gets a gentle one-pole low-pass at
+  1750 Hz. AAC 192 kb/s, 48 kHz stereo (Opus where the browser has no AAC encoder).
+
+  Self-contained on purpose: its own relative URLs resolve against /export/, so everything it loads is absolute.
+-->
+<style>
+  :root { --bg: #09090b; --surface: #131316; --surface2: #1b1b20; --border: rgba(255,255,255,0.08); --fg: #f4f4f5;
+          --muted: #a1a1aa; --primary: #f97316; --danger: #f87171; color-scheme: dark; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--fg);
+               font: 13px/1.45 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+  body { display: flex; flex-direction: column; }
+  header { display: flex; align-items: baseline; gap: 12px; padding: 12px 18px; border-bottom: 1px solid var(--border); }
+  header h1 { margin: 0; font-size: 15px; font-weight: 600; }
+  header .meta { color: var(--muted); font-size: 12px; }
+  main { flex: 1; min-height: 0; display: flex; }
+  #stage { flex: 1; min-width: 0; position: relative; display: flex; align-items: center; justify-content: center; padding: 20px; }
+  #frameBox { position: relative; box-shadow: 0 0 0 1px var(--border), 0 16px 48px rgba(0,0,0,0.55); border-radius: 3px; overflow: hidden; background: #000; }
+  #frameBox iframe { border: 0; width: 100%; height: 100%; display: block; }
+  #stageNote { position: absolute; bottom: 28px; left: 50%; transform: translateX(-50%); background: rgba(0,0,0,0.6);
+               padding: 4px 12px; border-radius: 999px; font-size: 11px; color: rgba(255,255,255,0.8); pointer-events: none; }
+  aside { width: 300px; flex-shrink: 0; border-left: 1px solid var(--border); background: var(--surface); padding: 16px; overflow: auto;
+          display: flex; flex-direction: column; gap: 16px; }
+  .label { font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+  .seg { display: flex; flex-wrap: wrap; gap: 4px; }
+  .seg button, .btn { appearance: none; border: 1px solid var(--border); background: var(--surface2); color: var(--fg); border-radius: 7px;
+                      padding: 6px 9px; font: inherit; font-size: 12px; cursor: pointer; }
+  .seg button:hover, .btn:hover { border-color: rgba(255,255,255,0.18); }
+  .seg button.on { border-color: rgba(249,115,22,0.6); background: rgba(249,115,22,0.14); color: var(--primary); }
+  .seg button small { color: var(--muted); margin-left: 4px; }
+  .seg button.on small { color: rgba(249,115,22,0.75); }
+  .stepper { display: flex; align-items: center; gap: 6px; }
+  .stepper button { width: 28px; height: 28px; padding: 0; }
+  .stepper span { min-width: 64px; text-align: center; font-variant-numeric: tabular-nums; }
+  .switch { display: flex; align-items: center; gap: 10px; cursor: pointer; user-select: none; }
+  .switch .track { width: 32px; height: 18px; border-radius: 999px; background: var(--surface2); border: 1px solid var(--border); position: relative; transition: background 0.15s; }
+  .switch .knob { position: absolute; top: 2px; left: 2px; width: 12px; height: 12px; border-radius: 50%; background: var(--muted); transition: left 0.15s, background 0.15s; }
+  .switch.on .track { background: rgba(249,115,22,0.25); border-color: rgba(249,115,22,0.5); }
+  .switch.on .knob { left: 16px; background: var(--primary); }
+  .switch.disabled { opacity: 0.45; cursor: default; }
+  .hint { color: var(--muted); font-size: 11.5px; }
+  .primary { appearance: none; border: 0; background: var(--primary); color: #fff; border-radius: 8px; padding: 10px 12px; font: inherit;
+             font-weight: 600; cursor: pointer; width: 100%; }
+  .primary:disabled { opacity: 0.5; cursor: default; }
+  .bar { height: 6px; background: var(--surface2); border-radius: 999px; overflow: hidden; }
+  .bar > div { height: 100%; width: 0; background: var(--primary); transition: width 0.1s linear; }
+  #status { font-size: 12px; color: var(--muted); min-height: 1.4em; }
+  #error { display: none; color: var(--danger); font-size: 12px; white-space: pre-wrap; border: 1px solid rgba(248,113,113,0.35); border-radius: 8px; padding: 8px 10px; }
+  #result { display: none; border: 1px solid var(--border); border-radius: 8px; padding: 10px; gap: 8px; flex-direction: column; }
+  #result a { color: var(--primary); text-decoration: none; font-weight: 600; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; }
+</style>
+</head>
+<body>
+<header>
+  <h1 id="title">Papercraft</h1>
+  <span class="meta" id="meta">loading the project…</span>
+</header>
+<main>
+  <div id="stage"><div id="frameBox"><iframe id="scene" title="The paper world being rendered" allow="autoplay"></iframe></div><div id="stageNote">building the world…</div></div>
+  <aside>
+    <div><div class="label">Frame</div><div class="seg" id="sizes"></div></div>
+    <div><div class="label">Frame rate</div><div class="seg" id="rates"></div></div>
+    <div>
+      <div class="label">Length</div>
+      <div class="stepper"><button class="btn" id="durDown" aria-label="Shorter">−</button><span id="dur">8.0 s</span><button class="btn" id="durUp" aria-label="Longer">+</button></div>
+      <div class="hint" id="durHint"></div>
+    </div>
+    <div>
+      <div class="switch on" id="sound" role="switch" aria-checked="true" tabindex="0"><div class="track"><div class="knob"></div></div><span>Paper sounds and score</span></div>
+      <div class="hint" id="soundHint" style="margin-top:6px"></div>
+    </div>
+    <button class="primary" id="render">Render MP4</button>
+    <div class="bar"><div id="progress"></div></div>
+    <div id="status"></div>
+    <div id="error"></div>
+    <div id="result"></div>
+    <div class="hint">Rendered in this window, frame by frame: the frame at <code>t</code> is the one the stage shows when you scrub to <code>t</code>. Keep this window in front while it renders.</div>
+  </aside>
+</main>
+<script type="module">
+const MEDIABUNNY = 'https://cdn.jsdelivr.net/npm/mediabunny@1.66.6/dist/bundles/mediabunny.min.mjs';
+const params = new URLSearchParams(location.search);
+const contentSet = params.get('contentSet') || '';
+const base = '/content/' + (contentSet ? contentSet.split('/').map(encodeURIComponent).join('/') + '/' : '');
+const $ = (id) => document.getElementById(id);
+
+const COMMON = [['16:9', 1920, 1080], ['9:16', 1080, 1920], ['1:1', 1080, 1080], ['4:5', 1080, 1350]];
+const state = { project: null, sizes: [], size: null, filmFps: 30, fps: 30, duration: 8, sound: true, rendering: false, cancel: false };
+
+function sizeFor(format) {
+  const exact = /^(\d{3,4})x(\d{3,4})$/.exec(format);
+  if (exact) return { label: format, w: +exact[1], h: +exact[2] };
+  const common = COMMON.find((c) => c[0] === format);
+  if (common) return { label: format, w: common[1], h: common[2] };
+  const m = /^([\d.]+):([\d.]+)$/.exec(format);
+  if (!m) return null;
+  const a = +m[1] / +m[2], even = (v) => Math.round(v / 2) * 2;
+  return a >= 1 ? { label: format, w: even(1080 * a), h: 1080 } : { label: format, w: 1080, h: even(1080 / a) };
+}
+
+function fail(message) {
+  $('error').style.display = 'block';
+  $('error').textContent = message;
+}
+
+async function loadProject() {
+  const res = await fetch(base + 'papercraft.json', { cache: 'no-store' });
+  if (!res.ok) throw new Error(`No papercraft.json at ${base} (${res.status}). Open the export from the project on the stage.`);
+  const p = await res.json();
+  const formats = Array.isArray(p.formats) && p.formats.length ? p.formats : ['16:9'];
+  const sizes = [];
+  for (const f of [...formats, ...COMMON.map((c) => c[0])]) {
+    const s = sizeFor(f);
+    if (s && !sizes.some((o) => o.w === s.w && o.h === s.h)) sizes.push({ ...s, own: formats.includes(f) });
+  }
+  sizes.push({ label: '4K', w: 3840, h: 2160, own: false });
+  state.project = { title: typeof p.title === 'string' ? p.title : contentSet || 'Papercraft', kind: p.kind === '2d' ? '2d' : '3d', film: p.film && typeof p.film.duration === 'number' ? p.film : null };
+  state.sizes = sizes;
+  state.size = sizes[0];
+  // Same rule as domain.ts clockFps: the film's fps (an integer 12-60), else 30. The stage scrubs at this rate.
+  const ownFps = state.project.film && state.project.film.fps;
+  state.filmFps = Number.isInteger(ownFps) && ownFps >= 12 && ownFps <= 60 ? ownFps : 30;
+  state.fps = state.filmFps;
+  state.duration = state.project.film ? state.project.film.duration : 8;
+  document.title = `Export · ${state.project.title}`;
+  $('title').textContent = state.project.title;
+}
+
+function renderControls() {
+  const sizes = $('sizes');
+  sizes.replaceChildren(...state.sizes.map((s) => {
+    const b = document.createElement('button');
+    b.className = s === state.size ? 'on' : '';
+    b.innerHTML = `${s.label}<small>${s.w}×${s.h}</small>`;
+    b.title = s.own ? 'A deliverable format of this project' : 'Another frame shape';
+    b.disabled = state.rendering;
+    b.onclick = () => { if (state.size !== s) { state.size = s; renderControls(); loadScene(); } };
+    return b;
+  }));
+  const rates = $('rates');
+  rates.replaceChildren(...[...new Set([24, 30, 60, state.filmFps])].sort((a, b) => a - b).map((f) => {
+    const b = document.createElement('button');
+    b.className = f === state.fps ? 'on' : '';
+    b.textContent = `${f} fps`;
+    b.disabled = state.rendering;
+    b.onclick = () => { state.fps = f; renderControls(); };
+    return b;
+  }));
+  $('dur').textContent = `${state.duration.toFixed(1)} s`;
+  const film = state.project && state.project.film;
+  $('durHint').textContent = film ? (state.duration === film.duration ? `the film's length (papercraft.json)` : `the film runs ${film.duration} s`) : 'no film in papercraft.json: the rise and its settle';
+  const has3d = state.project && state.project.kind === '3d';
+  $('sound').classList.toggle('on', state.sound && has3d);
+  $('sound').classList.toggle('disabled', !has3d || state.rendering);
+  $('sound').setAttribute('aria-checked', String(state.sound && has3d));
+  $('soundHint').textContent = has3d ? 'synthesised by the harness from the paper flaps on the clock' : 'a Canvas 2D page has no sound renderer';
+  $('render').disabled = state.rendering || !sceneReady;
+  $('render').textContent = state.rendering ? 'Cancel' : `Render MP4 · ${state.size.w}×${state.size.h}`;
+  if (state.rendering) $('render').disabled = false;
+  $('meta').textContent = `${state.size.w}×${state.size.h} · ${state.fps} fps · ${state.duration.toFixed(1)} s · ${Math.round(state.duration * state.fps)} frames`;
+}
+
+let sceneReady = false;
+function layoutFrame() {
+  if (!state.size) return;
+  const stage = $('stage').getBoundingClientRect();
+  const a = state.size.w / state.size.h;
+  const w = Math.min(stage.width - 40, (stage.height - 40) * a);
+  $('frameBox').style.width = `${Math.floor(w)}px`;
+  $('frameBox').style.height = `${Math.floor(w / a)}px`;
+}
+addEventListener('resize', layoutFrame);
+
+function loadScene() {
+  sceneReady = false;
+  $('stageNote').style.display = '';
+  $('stageNote').textContent = 'building the world…';
+  layoutFrame();
+  $('scene').src = `${base}index.html?size=${state.size.w}x${state.size.h}&capture&r=${Date.now()}`;
+  renderControls();
+  const started = performance.now();
+  const poll = () => {
+    const P = harness();
+    if (P && P.ready) { sceneReady = true; $('stageNote').style.display = 'none'; renderControls(); return; }
+    if (performance.now() - started > 60000) { $('stageNote').textContent = 'the page did not report ready in 60 s'; return; }
+    setTimeout(poll, 150);
+  };
+  setTimeout(poll, 300);
+}
+
+function harness() {
+  try { return $('scene').contentWindow.__papercraft || null; } catch { return null; }
+}
+
+function sceneCanvas() {
+  const doc = $('scene').contentDocument;
+  if (!doc) return null;
+  let best = null;
+  for (const c of doc.querySelectorAll('canvas')) if (!best || c.width * c.height > best.width * best.height) best = c;
+  return best;
+}
+
+// ── audio: upstream's mix rules over the harness's stems ──────────────────────────────────────────────────────────────
+const dbToGain = (db) => Math.pow(10, db / 20);
+const toDb = (v) => 20 * Math.log10(Math.max(v, 1e-6));
+
+async function decodeStem(b64, ctx) {
+  if (!b64) return null;
+  const bin = atob(b64), bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  const buf = await ctx.decodeAudioData(bytes.buffer);
+  const ch = [buf.getChannelData(0), buf.numberOfChannels > 1 ? buf.getChannelData(1) : buf.getChannelData(0)];
+  return ch.map((c) => new Float32Array(c));
+}
+function peakOf(chs) { let p = 0; for (const c of chs) for (let i = 0; i < c.length; i++) { const v = Math.abs(c[i]); if (v > p) p = v; } return p; }
+function biquad(x, b0, b1, b2, a1, a2) {   // direct form I, a0 normalised
+  const y = new Float32Array(x.length); let x1 = 0, x2 = 0, y1 = 0, y2 = 0;
+  for (let i = 0; i < x.length; i++) { const v = b0 * x[i] + b1 * x1 + b2 * x2 - a1 * y1 - a2 * y2; x2 = x1; x1 = x[i]; y2 = y1; y1 = v; y[i] = v; }
+  return y;
+}
+function lowpassRbj(x, fc, sr) {
+  const w = 2 * Math.PI * fc / sr, al = Math.sin(w) / (2 * Math.SQRT1_2), c = Math.cos(w), a0 = 1 + al;
+  return biquad(x, (1 - c) / 2 / a0, (1 - c) / a0, (1 - c) / 2 / a0, -2 * c / a0, (1 - al) / a0);
+}
+/** Share of a stem's energy under 1.5 kHz (an 8th-order low-pass split, standing in for capture.py's FFT bin sum). */
+function warmthPct(chs, sr) {
+  let lo = 0, all = 0;
+  for (const c of chs) {
+    let f = c; for (let k = 0; k < 4; k++) f = lowpassRbj(f, 1500, sr);
+    for (let i = 0; i < c.length; i++) { all += c[i] * c[i]; lo += f[i] * f[i]; }
+  }
+  return all > 1e-12 ? 100 * lo / all : 100;
+}
+function onePoleLowpass(x, fc, sr) {   // ffmpeg lowpass=f=1750:poles=1
+  const a = Math.exp(-2 * Math.PI * fc / sr), y = new Float32Array(x.length); let p = 0;
+  for (let i = 0; i < x.length; i++) { p = (1 - a) * x[i] + a * p; y[i] = p; }
+  return y;
+}
+/** BS.1770-4 integrated loudness of a 48 kHz stereo signal (K-weighting, 400 ms blocks, absolute and relative gates). */
+function integratedLufs(chs, sr) {
+  if (sr !== 48000) return null;
+  const k = chs.map((c) => biquad(biquad(c, 1.53512485958697, -2.69169618940638, 1.19839281085285, -1.69065929318241, 0.73248077421585),
+                                   1.0, -2.0, 1.0, -1.99004745483398, 0.99007225036621));
+  const block = Math.round(0.4 * sr), hop = Math.round(0.1 * sr), z = [];
+  for (let s = 0; s + block <= k[0].length; s += hop) {
+    let sum = 0;
+    for (const c of k) { let e = 0; for (let i = s; i < s + block; i++) e += c[i] * c[i]; sum += e / block; }
+    z.push(sum);
+  }
+  const L = (v) => -0.691 + 10 * Math.log10(v);
+  const abs = z.filter((v) => v > 0 && L(v) > -70);
+  if (!abs.length) return null;
+  const rel = L(abs.reduce((a, b) => a + b, 0) / abs.length) - 10;
+  const gated = abs.filter((v) => L(v) > rel);
+  return gated.length ? L(gated.reduce((a, b) => a + b, 0) / gated.length) : null;
+}
+
+async function mixSound(P, sec) {
+  const stems = await P.renderAudio(sec, { sampleRate: 48000 });
+  const ctx = new OfflineAudioContext(2, 1, 48000), sr = 48000;
+  let paper = await decodeStem(stems.paperWavB64, ctx), music = await decodeStem(stems.musicWavB64, ctx);
+  const pPeak = paper ? toDb(peakOf(paper)) : -120, mPeak = music ? toDb(peakOf(music)) : -120;
+  if (pPeak <= -75) paper = null;
+  if (mPeak <= -75) music = null;
+  if (!paper && !music) return { buffer: null, note: 'no sound on the clock (no flaps recorded and no score)' };
+  const len = Math.round(sec * sr), notes = [];
+  if (paper && warmthPct(paper, sr) < 78) { paper = paper.map((c) => onePoleLowpass(c, 1750, sr)); notes.push('bright paper: gentle low-pass'); }
+  const out = [new Float32Array(len), new Float32Array(len)];
+  let pDb, gain = 0;
+  if (music) {
+    pDb = paper ? Math.max(-42, Math.min(6, (mPeak - 18) - pPeak)) : 0;
+    const fade = Math.min(1, Math.max(0.2, sec * 0.15)), fadeFrom = Math.max(0, sec - fade) * sr;
+    for (let c = 0; c < 2; c++) {
+      const m = music[c];
+      for (let i = 0; i < Math.min(len, m.length); i++) out[c][i] += m[i] * (i < fadeFrom ? 1 : Math.max(0, 1 - (i - fadeFrom) / (fade * sr)));
+    }
+    if (paper) { const g = dbToGain(pDb); for (let c = 0; c < 2; c++) for (let i = 0; i < Math.min(len, paper[c].length); i++) out[c][i] += paper[c][i] * g; }
+    const lufs = integratedLufs(out, sr), peak = toDb(peakOf(out));
+    if (lufs !== null && lufs > -60) gain = Math.min(-16 - lufs, -1.5 - peak);
+    notes.push(`music leads${paper ? `, paper ${pDb >= 0 ? '+' : ''}${pDb.toFixed(1)} dB` : ''}${lufs !== null ? `, ${gain >= 0 ? '+' : ''}${gain.toFixed(1)} dB to ${(lufs + gain).toFixed(1)} LUFS` : ''}`);
+  } else {
+    pDb = Math.min(0, -1.5 - pPeak);
+    const g = dbToGain(pDb);
+    for (let c = 0; c < 2; c++) for (let i = 0; i < Math.min(len, paper[c].length); i++) out[c][i] = paper[c][i] * g;
+    notes.push(`paper alone at the kit's own level (${pDb.toFixed(1)} dB)`);
+  }
+  const g = dbToGain(gain);
+  const buffer = new AudioBuffer({ length: len, numberOfChannels: 2, sampleRate: sr });
+  for (let c = 0; c < 2; c++) { if (g !== 1) for (let i = 0; i < len; i++) out[c][i] *= g; buffer.copyToChannel(out[c], c); }
+  return { buffer, note: notes.join('; ') };
+}
+
+// ── render ────────────────────────────────────────────────────────────────────────────────────────────────────────────
+async function render() {
+  const P = harness(), canvas = sceneCanvas();
+  if (!P || !P.ready) throw new Error('The page has no ready papercraft harness (window.__papercraft).');
+  if (!canvas) throw new Error('The page draws no canvas.');
+  const { w: W, h: H } = state.size, fps = state.fps;
+  if (canvas.width !== W || canvas.height !== H) throw new Error(`The canvas is ${canvas.width}×${canvas.height}, not the ${W}×${H} the page was opened at.`);
+  const n = Math.max(1, Math.round(state.duration * fps)), sec = n / fps;
+  const mb = await import(MEDIABUNNY);
+  const videoCodec = await mb.getFirstEncodableVideoCodec(['avc', 'vp9', 'av1'], { width: W, height: H });
+  if (!videoCodec) throw new Error(`This browser cannot encode ${W}×${H} video with WebCodecs.`);
+
+  let sound = null;
+  if (state.sound && state.project.kind === '3d' && typeof P.renderAudio === 'function') {
+    status('running the clock once for the sound…');
+    P.restart(); P.step(0); P.step(sec, fps);   // the same clock the frames step: the flaps land where the frames show them
+    sound = await mixSound(P, sec);
+  }
+  const audioCodec = sound && sound.buffer ? ((await mb.canEncodeAudio('aac', { numberOfChannels: 2, sampleRate: 48000 })) ? 'aac' : 'opus') : null;
+
+  // The encoder takes a canvas of this document: the scene's canvas lives in the frame's realm, where mediabunny's
+  // instanceof check fails. Each stepped frame is copied across (the bridge keeps the WebGL drawing buffer readable).
+  const frame = document.createElement('canvas');
+  frame.width = W; frame.height = H;
+  const frameCtx = frame.getContext('2d', { alpha: false });
+  const output = new mb.Output({ format: new mb.Mp4OutputFormat({ fastStart: 'in-memory' }), target: new mb.BufferTarget() });
+  const video = new mb.CanvasSource(frame, { codec: videoCodec, quality: mb.QUALITY_HIGH, keyFrameInterval: 0.5 });
+  output.addVideoTrack(video, { frameRate: fps });
+  let audio = null;
+  if (audioCodec) { audio = new mb.AudioBufferSource({ codec: audioCodec, bitrate: 192000 }); output.addAudioTrack(audio); }
+  await output.start();
+
+  const t0 = performance.now();
+  P.restart(); P.step(0);
+  for (let i = 0; i < n; i++) {
+    if (state.cancel) { await output.cancel(); return null; }
+    if (i > 0) P.step(1 / fps, fps);
+    frameCtx.drawImage(canvas, 0, 0);
+    await video.add(i / fps, 1 / fps);
+    if (i % 4 === 0 || i === n - 1) {
+      const done = (i + 1) / n, el = (performance.now() - t0) / 1000;
+      $('progress').style.width = `${(done * 100).toFixed(1)}%`;
+      status(`frame ${i + 1} / ${n} · ${el.toFixed(0)} s, about ${Math.max(0, el / done - el).toFixed(0)} s left`);
+      await new Promise((r) => setTimeout(r, 0));
+    }
+  }
+  if (audio) { status('encoding the sound…'); await audio.add(sound.buffer); }
+  status('writing the MP4…');
+  await output.finalize();
+  const blob = new Blob([output.target.buffer], { type: 'video/mp4' });
+  return { blob, n, sec, W, H, fps, videoCodec, audioCodec, soundNote: sound ? sound.note : null, seconds: (performance.now() - t0) / 1000 };
+}
+
+function status(text) { $('status').textContent = text; }
+
+function slug(s) { return String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'papercraft'; }
+
+let lastUrl = null;
+$('render').onclick = async () => {
+  if (state.rendering) { state.cancel = true; status('cancelling…'); return; }
+  $('error').style.display = 'none';
+  $('result').style.display = 'none';
+  $('progress').style.width = '0';
+  state.rendering = true; state.cancel = false; renderControls();
+  try {
+    const r = await render();
+    if (!r) { status('cancelled'); return; }
+    if (lastUrl) URL.revokeObjectURL(lastUrl);
+    lastUrl = URL.createObjectURL(r.blob);
+    const name = `${slug(state.project.title)}-${r.W}x${r.H}-${r.fps}fps.mp4`;
+    const a = document.createElement('a'); a.href = lastUrl; a.download = name; a.click();
+    $('result').style.display = 'flex';
+    $('result').innerHTML = '';
+    const link = document.createElement('a'); link.href = lastUrl; link.download = name; link.textContent = `Download ${name}`;
+    const info = document.createElement('div'); info.className = 'hint';
+    info.textContent = `${(r.blob.size / 1048576).toFixed(1)} MB · ${r.n} frames · ${r.sec.toFixed(2)} s · ${r.videoCodec.toUpperCase()}${r.audioCodec ? ' + ' + r.audioCodec.toUpperCase() : ', no sound'} · rendered in ${r.seconds.toFixed(0)} s` + (r.soundNote ? `\nsound: ${r.soundNote}` : '');
+    info.style.whiteSpace = 'pre-wrap';
+    $('result').append(link, info);
+    status('done');
+  } catch (e) {
+    fail(e && e.message ? e.message : String(e));
+    status('');
+  } finally {
+    state.rendering = false; renderControls();
+  }
+};
+
+$('durDown').onclick = () => { if (!state.rendering) { state.duration = Math.max(0.5, Math.round((state.duration - 0.5) * 2) / 2); renderControls(); } };
+$('durUp').onclick = () => { if (!state.rendering) { state.duration = Math.min(600, Math.round((state.duration + 0.5) * 2) / 2); renderControls(); } };
+const toggleSound = () => { if (!state.rendering && state.project && state.project.kind === '3d') { state.sound = !state.sound; renderControls(); } };
+$('sound').onclick = toggleSound;
+$('sound').onkeydown = (e) => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); toggleSound(); } };
+
+try {
+  await loadProject();
+  renderControls();
+  loadScene();
+} catch (e) {
+  fail(e && e.message ? e.message : String(e));
+  $('meta').textContent = '';
+  $('stageNote').style.display = 'none';
+}
+</script>
+</body>
+</html>

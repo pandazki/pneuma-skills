@@ -75,6 +75,16 @@ export const WEB_PLAYER_SUPPORTED_MODES: readonly string[] = [
   // the no-ImageDecoder note in place of the frame strip. The zip Download
   // fetches through the worker, because browsers send `<a download>` past it.
   "sticker",
+  // The stage is an iframe on `/content/<project>/index.html`: harness, kit,
+  // scene modules and saved frames all load through the content worker, three.js
+  // from the jsdelivr import map; the bridge answers with no server behind it,
+  // and Export, Point and the agent commands are gated off in the player.
+  // Verified with scripts/smoke-papercraft.ts (Lantern Harbour, then Autumn
+  // Countryside added) in headless Chrome: both worlds build and play, the clock
+  // scrubs and freezes, the header's project picker switches between them, the
+  // review frames list (binary files the mode watches now reach the player's
+  // source layer as in a live session) and open as stills, console clean.
+  "papercraft",
 ];
 
 export function isModeWebPlayable(mode: string | undefined | null): boolean {

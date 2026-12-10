@@ -36,6 +36,12 @@ describe("isCoarseAddress — coarse keys drive a navigation first", () => {
     ["sticker art kind", { art: "portrait" }],
     ["sticker submission tab", { platform: "line" }],
     ["sticker character (anime-series' key)", { character: true }],
+    ["papercraft clock (freezes the live page at T)", { clock: 6.5 }],
+    ["papercraft live clock", { clock: "live" }],
+    ["papercraft frame shape (reloads the page)", { aspect: "9:16" }],
+    ["papercraft light set (reloads the page)", { light: "dusk" }],
+    ["papercraft diagnostic view (reloads the page)", { diag: "key" }],
+    ["papercraft saved frame", { still: "frames/02-quay.png" }],
   ];
 
   for (const [label, address] of coarse) {
@@ -80,6 +86,10 @@ describe("isCoarseAddress — fine keys resolve in place", () => {
     expect(isCoarseAddress({ take: "s01-take-2" })).toBe(false);
     expect(isCoarseAddress({ frame: 3 })).toBe(false);
     expect(isCoarseAddress({ sticker: "s01", frame: 3 })).toBe(true);
+  });
+
+  test("papercraft's point is fine — it describes a spot in the frame already on stage", () => {
+    expect(isCoarseAddress({ point: { screen: [0.4, 0.6], world: [2, -3] } })).toBe(false);
   });
 
   test("an empty or absent address shoots the current viewport", () => {

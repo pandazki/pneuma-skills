@@ -120,11 +120,15 @@ export function waitForNavigation(
  * by sticker, where a sticker opens the inspector, an art kind its own
  * inspector and a platform the submission tab — its `take`/`frame` stay
  * fine, since they move the stage of the sticker already open, and its
- * `character: true` reuses the key above). A mode whose coarse key
+ * `character: true` reuses the key above; `clock`/`aspect`/`light`/`diag`/
+ * `still` by papercraft, where the clock freezes the live page at a moment
+ * (`restart(); step(T)`), aspect / light / diag reload the page under another
+ * frame or light, and a still covers it with a saved frame — every one of
+ * them changes the pixels a capture returns). A mode whose coarse key
  * is missing here does not fail loudly: `capture` would silently screenshot
  * whatever is on screen, which is why new coarse keys belong in this list.
  */
-const COARSE_ADDRESS_KEYS = ["page", "file", "slide", "contentSet", "nodeId", "elementId", "image", "section", "step", "audience", "motion", "ref", "round", "season", "character", "group", "scene", "bible", "episode", "sticker", "art", "platform"];
+const COARSE_ADDRESS_KEYS = ["page", "file", "slide", "contentSet", "nodeId", "elementId", "image", "section", "step", "audience", "motion", "ref", "round", "season", "character", "group", "scene", "bible", "episode", "sticker", "art", "platform", "clock", "aspect", "light", "diag", "still"];
 
 /**
  * Whether an address names something outside the current view, so `capture`
