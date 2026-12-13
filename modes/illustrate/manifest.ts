@@ -142,6 +142,7 @@ The user just opened the illustration workspace. You are ready to assist with AI
       "modes/illustrate/seed/ip-mascots/": "ip-mascots/",
       "modes/illustrate/seed/feature-cards/": "feature-cards/",
       "modes/illustrate/seed/blog-heroes/": "blog-heroes/",
+      "modes/illustrate/seed/midnight/": "midnight/",
     },
     seeds: [
       {
@@ -203,6 +204,14 @@ The user just opened the illustration workspace. You are ready to assist with AI
           "zh-CN": "电影感博客头图组,同一个场景按不同主题展开。",
         },
         tags: ["Editorial"],
+      },
+      {
+        id: "midnight",
+        sourceKey: "modes/illustrate/seed/midnight/",
+        thumbnail: "midnight.png",
+        displayName: { en: "Midnight departures", "zh-CN": "午夜出发" },
+        description: { en: "Compare three travel prints side by side and inspect their shared palette.", "zh-CN": "并排比较三幅夜游海报，细看它们共用的色彩。" },
+        tags: ["Posters"],
       },
     ],
     params: [

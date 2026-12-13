@@ -9,8 +9,9 @@ import type { ModeManifest } from "../../core/types/mode-manifest.js";
 
 const modeMakerManifest: ModeManifest = {
   name: "mode-maker",
-  version: "1.1.4",
+  version: "1.1.5",
   changelog: {
+    "1.1.5": ["Show portable viewer imports and the current useSource result in the authoring guide"],
     "1.1.4": ["The manifest reference names GPT Image 2.6 through OpenRouter: Flare for new images, Sunburst for edits"],
     "1.1.3": ["Prefer OpenRouter with GPT Image 2.5 Flare for new images, Sunburst for edits, and an explicit Sunburst generation upgrade"],
     "1.1.2": ["Manifest reference teaches mdScene instead of the deprecated claudeMdSection; description trimmed"],
@@ -98,6 +99,7 @@ The user just opened the workspace. You are ready to assist with mode package de
       "modes/mode-maker/seed/viewer/Preview.tsx": "viewer/Preview.tsx",
       "modes/mode-maker/seed/skill/SKILL.md": "skill/SKILL.md",
       "modes/mode-maker/seed/package.json": "package.json",
+      "modes/mode-maker/seed/swatches/": "./",
     },
     seeds: [
       {
@@ -124,6 +126,14 @@ The user just opened the workspace. You are ready to assist with mode package de
           "zh-CN": "一个空白模式包 —— manifest、viewer、skill、package.json 已经接好。改个名、填空、点 Play。",
         },
         tags: ["Scaffold"],
+      },
+      {
+        id: "swatches",
+        sourceKey: "modes/mode-maker/seed/swatches/",
+        thumbnail: "swatches.png",
+        displayName: { en: "Swatches", "zh-CN": "配色样本" },
+        description: { en: "Explore a working palette mode from its JSON seed to the React preview.", "zh-CN": "从 JSON 示例到 React 预览，拆开看看配色模式怎样运作。" },
+        tags: ["Example mode"],
       },
     ],
   },

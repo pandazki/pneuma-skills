@@ -1,0 +1,9 @@
+{
+  "title": "In orbit",
+  "slides": [
+    {"file":"slides/slide-01.html","title":"In orbit"},
+    {"file":"slides/slide-02.html","title":"How far can you throw it?"},
+    {"file":"slides/slide-03.html","title":"7.67 km/s"},
+    {"file":"slides/slide-04.html","title":"A lap in 92 minutes"}
+  ]
+}

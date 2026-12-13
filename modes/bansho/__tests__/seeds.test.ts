@@ -79,7 +79,7 @@ const GALLERY_DIR = join(import.meta.dir, "..", "seed-gallery");
 /** The two commissioned boards, each in both languages (T5 + T8). */
 const TECH_IDS = ["tech-zh", "tech-en"] as const;
 const PITCH_IDS = ["pitch-zh", "pitch-en"] as const;
-const SEED_IDS = [...TECH_IDS, ...PITCH_IDS] as const;
+const SEED_IDS = [...TECH_IDS, ...PITCH_IDS, "folds-en"] as const;
 type SeedId = (typeof SEED_IDS)[number];
 
 const read = (id: SeedId, file: string): string =>
@@ -596,7 +596,7 @@ describe("the catalogue covers the whole stage vocabulary, once", () => {
 // ────────────────────────────────────────────────────────────────────────────
 
 /** The boards written in Latin script — where both rules bite. */
-const LATIN_IDS = ["tech-en", "pitch-en"] as const;
+const LATIN_IDS = ["tech-en", "pitch-en", "folds-en"] as const;
 
 /** Every phrase the pen draws an ARC around: inline `((…))` and `@circle`. */
 function circledPhrases(id: SeedId): string[] {
@@ -800,13 +800,13 @@ for (const [label, source] of HAND_STACK_SITES) describe(`G8-A — ${label}`, ()
 // ────────────────────────────────────────────────────────────────────────────
 
 describe("manifest init.seedFiles", () => {
-  test("all four seeds are declared in directory shape", () => {
+  test("all seeds are declared in directory shape", () => {
     const seedFiles = banshoManifest.init?.seedFiles ?? {};
     for (const id of SEED_IDS) {
       const src = `modes/bansho/seed/${id}/`;
       expect(seedFiles[src]).toBe(`${id}/`);
     }
-    // Nothing else: a stray entry would become a fifth gallery card the
+    // Nothing else: a stray entry would become an extra gallery card the
     // moment the explicit catalogue below is ever dropped.
     expect(Object.keys(seedFiles).sort()).toEqual(
       SEED_IDS.map((id) => `modes/bansho/seed/${id}/`).sort(),
@@ -849,7 +849,7 @@ const SIMPLIFIED_ONLY = [
 ];
 
 /** Gallery card order, top-left first: the accepted zh pair, then the en pair. */
-const CATALOGUE_ORDER = ["tech-zh", "pitch-zh", "tech-en", "pitch-en"] as const;
+const CATALOGUE_ORDER = ["tech-zh", "pitch-zh", "tech-en", "pitch-en", "folds-en"] as const;
 
 const asMap = (value: LocalizedString | undefined): Record<string, string> => {
   expect(typeof value).toBe("object");

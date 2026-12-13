@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="400" viewBox="0 0 480 400"><title>Perching finch</title><g transform="translate(57 57) scale(1)">
+<path fill="#171D19" d="M197 201l-15 55h13l15-55M234 198l-14 58h13l14-58"/>
+<path fill="#171D19" d="M0 268L151 112 198 167 29 286 43 260Z"/>
+<path fill="#F44320" d="M80 185L193 28A68 68 0 0 1 316 68V96C316 210 195 274 80 185Z"/>
+<path fill="#171D19" d="M312 48L366 68 316 87Z"/>
+<circle cx="272" cy="52" r="15" fill="#F7EFD9"/>
+<circle cx="274" cy="52" r="8" fill="#171D19"/>
+<path fill="#171D19" d="M62 203L146 90Q185 41 248 86L184 172Q145 219 62 203Z"/>
+<path fill="#F7EFD9" d="M95 178L173 104 128 166ZM135 179L206 113 165 168Z"/>
+<rect x="122" y="252" width="186" height="9" fill="#171D19"/>
+</g></svg>

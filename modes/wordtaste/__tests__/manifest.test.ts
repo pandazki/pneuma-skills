@@ -147,16 +147,17 @@ describe("wordtaste v0.9 manifest", () => {
     expect(model!.sensitive).toBeUndefined();
   });
 
-  it("ships only the two honest entry seeds", () => {
+  it("ships only intake examples", () => {
     const seeds = wordtasteManifest.init?.seeds ?? [];
     expect(seeds.map((seed) => seed.id)).toEqual([
       "from-idea",
       "from-draft",
+      "night-shift",
     ]);
     expect(seeds.map((seed) => seed.id)).not.toContain("worked-example");
     expect(wordtasteManifest.init?.contentCheckPattern).toBe("**/workflow.json");
     const seedFiles = wordtasteManifest.init?.seedFiles ?? {};
-    expect(Object.keys(seedFiles)).toHaveLength(2);
+    expect(Object.keys(seedFiles)).toHaveLength(3);
   });
 
   it("parses family probe state without pretending a default family exists", () => {

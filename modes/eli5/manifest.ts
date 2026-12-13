@@ -139,6 +139,7 @@ The user just opened the workspace. You are ready to explain anything to anyone.
     seedFiles: {
       "modes/eli5/seed/database-index/": "database-index/",
       "modes/eli5/seed/how-llms-work/": "how-llms-work/",
+      "modes/eli5/seed/echo/": "echo/",
     },
     seeds: [
       {
@@ -190,6 +191,14 @@ The user just opened the workspace. You are ready to explain anything to anyone.
           de: "Dieselbe Leiter auf Chinesisch: achtjähriges Kind, Product Manager, Entwickler — die Frage, die am Esstisch immer kommt.",
         },
         tags: ["中文", "3 audiences"],
+      },
+      {
+        id: "echo",
+        sourceKey: "modes/eli5/seed/echo/",
+        thumbnail: "echo.png",
+        displayName: { en: "How far did the echo travel?", "zh-CN": "回声走了多远？" },
+        description: { en: "Compare explanations of the same round trip and try measuring distance with sound.", "zh-CN": "对照不同年龄的讲解，试试用声音往返的时间测距离。" },
+        tags: ["Physics"],
       },
     ],
     params: [

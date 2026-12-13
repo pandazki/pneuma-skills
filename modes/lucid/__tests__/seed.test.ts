@@ -28,16 +28,37 @@ function walk(dir: string): string[] {
 }
 
 describe("seed registration", () => {
-  test("the manifest maps the seed directory and offers one gallery card for it", () => {
-    expect(lucidManifest.init?.seedFiles).toEqual({ [SEED_KEY]: "ember-abbey/" });
+  test("the manifest maps the projects to gallery cards", () => {
+    const orrery = "modes/lucid/seed/orrery/";
+    const vendor = SEED_KEY + "scene/vendor/";
+    expect(lucidManifest.init?.seedFiles).toEqual({
+      [SEED_KEY]: "ember-abbey/",
+      [orrery]: "orrery/",
+      [vendor]: "orrery/scene/vendor/",
+    });
     const seeds = lucidManifest.init?.seeds ?? [];
-    expect(seeds).toHaveLength(1);
-    expect(seeds[0].sourceKey).toBe(SEED_KEY);
-    expect(existsSync(join(REPO_ROOT, "modes/lucid/seed-gallery", seeds[0].thumbnail!))).toBe(true);
-    for (const key of ["en", "zh-CN", "ja"]) {
-      expect(typeof (seeds[0].displayName as Record<string, string>)[key]).toBe("string");
-      expect(typeof (seeds[0].description as Record<string, string>)[key]).toBe("string");
+    expect(seeds.map((s) => s.sourceKey)).toEqual([SEED_KEY, [orrery, vendor]]);
+    for (const seed of seeds) {
+      expect(existsSync(join(REPO_ROOT, "modes/lucid/seed-gallery", seed.thumbnail!))).toBe(true);
+      for (const key of ["en", "zh-CN", "ja"]) {
+        expect(typeof (seed.displayName as Record<string, string>)[key]).toBe("string");
+        expect(typeof (seed.description as Record<string, string>)[key]).toBe("string");
+      }
     }
+  });
+
+  test("the orrery starts at its first comparison with a target and all declared assets", () => {
+    const dir = join(REPO_ROOT, "modes/lucid/seed/orrery");
+    const loop = parseLoop("orrery", readFileSync(join(dir, "lucid.json"), "utf-8"))!;
+    expect(loop.warnings).toEqual([]);
+    expect(loop.rounds).toHaveLength(0);
+    expect(existsSync(join(dir, loop.target.path!))).toBe(true);
+    for (const asset of loop.assets) {
+      for (const file of asset.files) expect(existsSync(join(dir, file))).toBe(true);
+    }
+    expect(readFileSync(join(dir, "scene/lucid-bridge.js"))).toEqual(
+      readFileSync(join(REPO_ROOT, "modes/lucid/skill/scripts/lucid-bridge.js")),
+    );
   });
 });
 

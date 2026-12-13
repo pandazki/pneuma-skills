@@ -1,0 +1,738 @@
+{
+  "$schema": "pneuma-craft/project/v1",
+  "title": "Pico",
+  "composition": {
+    "settings": {
+      "width": 96,
+      "height": 96,
+      "fps": 8,
+      "aspectRatio": "1:1"
+    },
+    "tracks": [],
+    "transitions": []
+  },
+  "assets": [
+    {
+      "id": "ref-pico",
+      "type": "image",
+      "uri": "refs/pico.png",
+      "name": "Pico",
+      "metadata": {
+        "width": 576,
+        "height": 576
+      },
+      "createdAt": 1797185816719,
+      "status": "ready",
+      "tags": [
+        "ref"
+      ]
+    },
+    {
+      "id": "scuttle-sheet-raw",
+      "type": "image",
+      "uri": "motions/scuttle/sheet-raw.png",
+      "name": "scuttle sheet (raw)",
+      "metadata": {
+        "width": 1152,
+        "height": 1152
+      },
+      "createdAt": 1797185816853,
+      "status": "ready"
+    },
+    {
+      "id": "scuttle-frame-00",
+      "type": "image",
+      "uri": "motions/scuttle/frames/00.png",
+      "name": "scuttle frame 00",
+      "metadata": {
+        "width": 96,
+        "height": 96
+      },
+      "createdAt": 1797185817000,
+      "status": "ready"
+    },
+    {
+      "id": "scuttle-frame-01",
+      "type": "image",
+      "uri": "motions/scuttle/frames/01.png",
+      "name": "scuttle frame 01",
+      "metadata": {
+        "width": 96,
+        "height": 96
+      },
+      "createdAt": 1797185817000,
+      "status": "ready"
+    },
+    {
+      "id": "scuttle-frame-02",
+      "type": "image",
+      "uri": "motions/scuttle/frames/02.png",
+      "name": "scuttle frame 02",
+      "metadata": {
+        "width": 96,
+        "height": 96
+      },
+      "createdAt": 1797185817000,
+      "status": "ready"
+    },
+    {
+      "id": "scuttle-frame-03",
+      "type": "image",
+      "uri": "motions/scuttle/frames/03.png",
+      "name": "scuttle frame 03",
+      "metadata": {
+        "width": 96,
+        "height": 96
+      },
+      "createdAt": 1797185817000,
+      "status": "ready"
+    },
+    {
+      "id": "scuttle-frame-04",
+      "type": "image",
+      "uri": "motions/scuttle/frames/04.png",
+      "name": "scuttle frame 04",
+      "metadata": {
+        "width": 96,
+        "height": 96
+      },
+      "createdAt": 1797185817000,
+      "status": "ready"
+    },
+    {
+      "id": "scuttle-frame-05",
+      "type": "image",
+      "uri": "motions/scuttle/frames/05.png",
+      "name": "scuttle frame 05",
+      "metadata": {
+        "width": 96,
+        "height": 96
+      },
+      "createdAt": 1797185817000,
+      "status": "ready"
+    },
+    {
+      "id": "scuttle-frame-06",
+      "type": "image",
+      "uri": "motions/scuttle/frames/06.png",
+      "name": "scuttle frame 06",
+      "metadata": {
+        "width": 96,
+        "height": 96
+      },
+      "createdAt": 1797185817000,
+      "status": "ready"
+    },
+    {
+      "id": "scuttle-frame-07",
+      "type": "image",
+      "uri": "motions/scuttle/frames/07.png",
+      "name": "scuttle frame 07",
+      "metadata": {
+        "width": 96,
+        "height": 96
+      },
+      "createdAt": 1797185817000,
+      "status": "ready"
+    },
+    {
+      "id": "scuttle-frame-08",
+      "type": "image",
+      "uri": "motions/scuttle/frames/08.png",
+      "name": "scuttle frame 08",
+      "metadata": {
+        "width": 96,
+        "height": 96
+      },
+      "createdAt": 1797185817000,
+      "status": "ready"
+    },
+    {
+      "id": "scuttle-frame-09",
+      "type": "image",
+      "uri": "motions/scuttle/frames/09.png",
+      "name": "scuttle frame 09",
+      "metadata": {
+        "width": 96,
+        "height": 96
+      },
+      "createdAt": 1797185817000,
+      "status": "ready"
+    },
+    {
+      "id": "scuttle-frame-10",
+      "type": "image",
+      "uri": "motions/scuttle/frames/10.png",
+      "name": "scuttle frame 10",
+      "metadata": {
+        "width": 96,
+        "height": 96
+      },
+      "createdAt": 1797185817000,
+      "status": "ready"
+    },
+    {
+      "id": "scuttle-frame-11",
+      "type": "image",
+      "uri": "motions/scuttle/frames/11.png",
+      "name": "scuttle frame 11",
+      "metadata": {
+        "width": 96,
+        "height": 96
+      },
+      "createdAt": 1797185817000,
+      "status": "ready"
+    },
+    {
+      "id": "scuttle-frame-12",
+      "type": "image",
+      "uri": "motions/scuttle/frames/12.png",
+      "name": "scuttle frame 12",
+      "metadata": {
+        "width": 96,
+        "height": 96
+      },
+      "createdAt": 1797185817000,
+      "status": "ready"
+    },
+    {
+      "id": "scuttle-frame-13",
+      "type": "image",
+      "uri": "motions/scuttle/frames/13.png",
+      "name": "scuttle frame 13",
+      "metadata": {
+        "width": 96,
+        "height": 96
+      },
+      "createdAt": 1797185817000,
+      "status": "ready"
+    },
+    {
+      "id": "scuttle-frame-14",
+      "type": "image",
+      "uri": "motions/scuttle/frames/14.png",
+      "name": "scuttle frame 14",
+      "metadata": {
+        "width": 96,
+        "height": 96
+      },
+      "createdAt": 1797185817000,
+      "status": "ready"
+    },
+    {
+      "id": "scuttle-frame-15",
+      "type": "image",
+      "uri": "motions/scuttle/frames/15.png",
+      "name": "scuttle frame 15",
+      "metadata": {
+        "width": 96,
+        "height": 96
+      },
+      "createdAt": 1797185817000,
+      "status": "ready"
+    },
+    {
+      "id": "cactus-crab-palette",
+      "type": "text",
+      "uri": "motions/scuttle/palette.json",
+      "name": "Pico palette",
+      "metadata": {
+        "colors": 27,
+        "size": 509,
+        "sha256": "b290511768464d1e69447738dda35fe86aafc51268857a7e3b9bdd11ccf1c438"
+      },
+      "createdAt": 1797185817000,
+      "status": "ready"
+    },
+    {
+      "id": "scuttle-sheet",
+      "type": "image",
+      "uri": "motions/scuttle/sheet.png",
+      "name": "scuttle atlas image",
+      "metadata": {
+        "width": 384,
+        "height": 384
+      },
+      "createdAt": 1797185817000,
+      "status": "ready"
+    },
+    {
+      "id": "scuttle-atlas",
+      "type": "text",
+      "uri": "motions/scuttle/atlas.json",
+      "name": "scuttle atlas",
+      "metadata": {},
+      "createdAt": 1797185817000,
+      "status": "ready"
+    },
+    {
+      "id": "scuttle-gif",
+      "type": "image",
+      "uri": "motions/scuttle/preview.gif",
+      "name": "scuttle preview",
+      "metadata": {
+        "width": 96,
+        "height": 96,
+        "fps": 16
+      },
+      "createdAt": 1797185817000,
+      "status": "ready"
+    }
+  ],
+  "provenance": [
+    {
+      "toAssetId": "ref-pico",
+      "fromAssetId": null,
+      "operation": {
+        "type": "generate",
+        "actor": "agent",
+        "timestamp": 1797185816719
+      }
+    },
+    {
+      "toAssetId": "scuttle-sheet-raw",
+      "fromAssetId": null,
+      "operation": {
+        "type": "generate",
+        "actor": "agent",
+        "timestamp": 1797185816853,
+        "params": {
+          "background": "transparent"
+        }
+      }
+    },
+    {
+      "toAssetId": "scuttle-frame-00",
+      "fromAssetId": "scuttle-sheet-raw",
+      "operation": {
+        "type": "derive",
+        "actor": "agent",
+        "timestamp": 1797185817000,
+        "params": {
+          "tool": "sprite-sheet.mjs",
+          "step": "run",
+          "cell": 0
+        }
+      }
+    },
+    {
+      "toAssetId": "scuttle-frame-01",
+      "fromAssetId": "scuttle-sheet-raw",
+      "operation": {
+        "type": "derive",
+        "actor": "agent",
+        "timestamp": 1797185817000,
+        "params": {
+          "tool": "sprite-sheet.mjs",
+          "step": "run",
+          "cell": 1
+        }
+      }
+    },
+    {
+      "toAssetId": "scuttle-frame-02",
+      "fromAssetId": "scuttle-sheet-raw",
+      "operation": {
+        "type": "derive",
+        "actor": "agent",
+        "timestamp": 1797185817000,
+        "params": {
+          "tool": "sprite-sheet.mjs",
+          "step": "run",
+          "cell": 2
+        }
+      }
+    },
+    {
+      "toAssetId": "scuttle-frame-03",
+      "fromAssetId": "scuttle-sheet-raw",
+      "operation": {
+        "type": "derive",
+        "actor": "agent",
+        "timestamp": 1797185817000,
+        "params": {
+          "tool": "sprite-sheet.mjs",
+          "step": "run",
+          "cell": 3
+        }
+      }
+    },
+    {
+      "toAssetId": "scuttle-frame-04",
+      "fromAssetId": "scuttle-sheet-raw",
+      "operation": {
+        "type": "derive",
+        "actor": "agent",
+        "timestamp": 1797185817000,
+        "params": {
+          "tool": "sprite-sheet.mjs",
+          "step": "run",
+          "cell": 4
+        }
+      }
+    },
+    {
+      "toAssetId": "scuttle-frame-05",
+      "fromAssetId": "scuttle-sheet-raw",
+      "operation": {
+        "type": "derive",
+        "actor": "agent",
+        "timestamp": 1797185817000,
+        "params": {
+          "tool": "sprite-sheet.mjs",
+          "step": "run",
+          "cell": 5
+        }
+      }
+    },
+    {
+      "toAssetId": "scuttle-frame-06",
+      "fromAssetId": "scuttle-sheet-raw",
+      "operation": {
+        "type": "derive",
+        "actor": "agent",
+        "timestamp": 1797185817000,
+        "params": {
+          "tool": "sprite-sheet.mjs",
+          "step": "run",
+          "cell": 6
+        }
+      }
+    },
+    {
+      "toAssetId": "scuttle-frame-07",
+      "fromAssetId": "scuttle-sheet-raw",
+      "operation": {
+        "type": "derive",
+        "actor": "agent",
+        "timestamp": 1797185817000,
+        "params": {
+          "tool": "sprite-sheet.mjs",
+          "step": "run",
+          "cell": 7
+        }
+      }
+    },
+    {
+      "toAssetId": "scuttle-frame-08",
+      "fromAssetId": "scuttle-sheet-raw",
+      "operation": {
+        "type": "derive",
+        "actor": "agent",
+        "timestamp": 1797185817000,
+        "params": {
+          "tool": "sprite-sheet.mjs",
+          "step": "run",
+          "cell": 8
+        }
+      }
+    },
+    {
+      "toAssetId": "scuttle-frame-09",
+      "fromAssetId": "scuttle-sheet-raw",
+      "operation": {
+        "type": "derive",
+        "actor": "agent",
+        "timestamp": 1797185817000,
+        "params": {
+          "tool": "sprite-sheet.mjs",
+          "step": "run",
+          "cell": 9
+        }
+      }
+    },
+    {
+      "toAssetId": "scuttle-frame-10",
+      "fromAssetId": "scuttle-sheet-raw",
+      "operation": {
+        "type": "derive",
+        "actor": "agent",
+        "timestamp": 1797185817000,
+        "params": {
+          "tool": "sprite-sheet.mjs",
+          "step": "run",
+          "cell": 10
+        }
+      }
+    },
+    {
+      "toAssetId": "scuttle-frame-11",
+      "fromAssetId": "scuttle-sheet-raw",
+      "operation": {
+        "type": "derive",
+        "actor": "agent",
+        "timestamp": 1797185817000,
+        "params": {
+          "tool": "sprite-sheet.mjs",
+          "step": "run",
+          "cell": 11
+        }
+      }
+    },
+    {
+      "toAssetId": "scuttle-frame-12",
+      "fromAssetId": "scuttle-sheet-raw",
+      "operation": {
+        "type": "derive",
+        "actor": "agent",
+        "timestamp": 1797185817000,
+        "params": {
+          "tool": "sprite-sheet.mjs",
+          "step": "run",
+          "cell": 12
+        }
+      }
+    },
+    {
+      "toAssetId": "scuttle-frame-13",
+      "fromAssetId": "scuttle-sheet-raw",
+      "operation": {
+        "type": "derive",
+        "actor": "agent",
+        "timestamp": 1797185817000,
+        "params": {
+          "tool": "sprite-sheet.mjs",
+          "step": "run",
+          "cell": 13
+        }
+      }
+    },
+    {
+      "toAssetId": "scuttle-frame-14",
+      "fromAssetId": "scuttle-sheet-raw",
+      "operation": {
+        "type": "derive",
+        "actor": "agent",
+        "timestamp": 1797185817000,
+        "params": {
+          "tool": "sprite-sheet.mjs",
+          "step": "run",
+          "cell": 14
+        }
+      }
+    },
+    {
+      "toAssetId": "scuttle-frame-15",
+      "fromAssetId": "scuttle-sheet-raw",
+      "operation": {
+        "type": "derive",
+        "actor": "agent",
+        "timestamp": 1797185817000,
+        "params": {
+          "tool": "sprite-sheet.mjs",
+          "step": "run",
+          "cell": 15
+        }
+      }
+    },
+    {
+      "toAssetId": "cactus-crab-palette",
+      "fromAssetId": "scuttle-frame-00",
+      "operation": {
+        "type": "derive",
+        "actor": "agent",
+        "timestamp": 1797185817000,
+        "params": {
+          "tool": "sprite-sheet.mjs",
+          "step": "palette",
+          "motion": "scuttle",
+          "colors": 27,
+          "inputs": [
+            "scuttle-frame-00",
+            "scuttle-frame-01",
+            "scuttle-frame-02",
+            "scuttle-frame-03",
+            "scuttle-frame-04",
+            "scuttle-frame-05",
+            "scuttle-frame-06",
+            "scuttle-frame-07",
+            "scuttle-frame-08",
+            "scuttle-frame-09",
+            "scuttle-frame-10",
+            "scuttle-frame-11",
+            "scuttle-frame-12",
+            "scuttle-frame-13",
+            "scuttle-frame-14",
+            "scuttle-frame-15"
+          ]
+        }
+      }
+    },
+    {
+      "toAssetId": "scuttle-sheet",
+      "fromAssetId": "scuttle-frame-00",
+      "operation": {
+        "type": "derive",
+        "actor": "agent",
+        "timestamp": 1797185817000,
+        "params": {
+          "tool": "sprite-sheet.mjs",
+          "step": "pack",
+          "inputs": [
+            "scuttle-frame-00",
+            "scuttle-frame-01",
+            "scuttle-frame-02",
+            "scuttle-frame-03",
+            "scuttle-frame-04",
+            "scuttle-frame-05",
+            "scuttle-frame-06",
+            "scuttle-frame-07",
+            "scuttle-frame-08",
+            "scuttle-frame-09",
+            "scuttle-frame-10",
+            "scuttle-frame-11",
+            "scuttle-frame-12",
+            "scuttle-frame-13",
+            "scuttle-frame-14",
+            "scuttle-frame-15"
+          ]
+        }
+      }
+    },
+    {
+      "toAssetId": "scuttle-atlas",
+      "fromAssetId": "scuttle-sheet",
+      "operation": {
+        "type": "derive",
+        "actor": "agent",
+        "timestamp": 1797185817000,
+        "params": {
+          "tool": "sprite-sheet.mjs",
+          "step": "pack"
+        }
+      }
+    },
+    {
+      "toAssetId": "scuttle-gif",
+      "fromAssetId": "scuttle-frame-00",
+      "operation": {
+        "type": "derive",
+        "actor": "agent",
+        "timestamp": 1797185817000,
+        "params": {
+          "tool": "sprite-sheet.mjs",
+          "step": "gif",
+          "inputs": [
+            "scuttle-frame-00",
+            "scuttle-frame-01",
+            "scuttle-frame-02",
+            "scuttle-frame-03",
+            "scuttle-frame-04",
+            "scuttle-frame-05",
+            "scuttle-frame-06",
+            "scuttle-frame-07",
+            "scuttle-frame-08",
+            "scuttle-frame-09",
+            "scuttle-frame-10",
+            "scuttle-frame-11",
+            "scuttle-frame-12",
+            "scuttle-frame-13",
+            "scuttle-frame-14",
+            "scuttle-frame-15"
+          ]
+        }
+      }
+    }
+  ],
+  "sprite": {
+    "version": 1,
+    "character": {
+      "name": "Pico",
+      "description": "A coral hermit crab carrying a flowering cactus in a sun-painted pot on a violet spiral shell.",
+      "style": "Hand-pixelled tidepool miniature with midnight outlines, jewel tones and warm ivory highlights.",
+      "cell": {
+        "width": 96,
+        "height": 96
+      },
+      "facing": "left",
+      "purpose": "game",
+      "pixel": {
+        "logicalHeight": 88,
+        "palette": "cactus-crab-palette",
+        "colors": 27
+      },
+      "asymmetric": "The large claw leads on the left of the picture, the spiral sits on the right."
+    },
+    "refs": [
+      {
+        "id": "pico",
+        "asset": "ref-pico",
+        "role": "anchor",
+        "label": "Pico",
+        "direction": "front-left"
+      }
+    ],
+    "motions": [
+      {
+        "id": "scuttle",
+        "label": "Scuttle",
+        "direction": "front-left",
+        "prompt": "Scuttle left in place, lifting the big claw for a quick snap as the cactus bobs.",
+        "grid": {
+          "rows": 4,
+          "cols": 4
+        },
+        "fps": 16,
+        "loop": true,
+        "anchor": "bottom",
+        "status": "ready",
+        "sheetRaw": "scuttle-sheet-raw",
+        "sheet": "scuttle-sheet",
+        "atlas": "scuttle-atlas",
+        "frames": [
+          "scuttle-frame-00",
+          "scuttle-frame-01",
+          "scuttle-frame-02",
+          "scuttle-frame-03",
+          "scuttle-frame-04",
+          "scuttle-frame-05",
+          "scuttle-frame-06",
+          "scuttle-frame-07",
+          "scuttle-frame-08",
+          "scuttle-frame-09",
+          "scuttle-frame-10",
+          "scuttle-frame-11",
+          "scuttle-frame-12",
+          "scuttle-frame-13",
+          "scuttle-frame-14",
+          "scuttle-frame-15"
+        ],
+        "gif": "scuttle-gif",
+        "videos": [],
+        "inspect": {
+          "frameCount": 16,
+          "cell": {
+            "width": 96,
+            "height": 96
+          },
+          "anchorPoint": {
+            "x": 48,
+            "y": 92
+          },
+          "anchorDrift": {
+            "x": 1.398,
+            "y": 0
+          },
+          "bodyDrift": 2.856,
+          "headDrift": 0.909,
+          "sourceHeadDrift": 0.902,
+          "nearDuplicates": [],
+          "rowJumps": [],
+          "maxJump": 1.5,
+          "scaleDrift": 0.0347,
+          "emptyFrames": [],
+          "warnings": [],
+          "pixel": {
+            "pitch": {
+              "x": 3,
+              "y": 3
+            },
+            "scale": 1,
+            "held": true,
+            "paletteChecked": true
+          }
+        }
+      }
+    ]
+  }
+}

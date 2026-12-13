@@ -91,6 +91,7 @@ const cosmosManifest: ModeManifest = {
     //   modes/cosmos/seed/<locale>/{cosmos.json, README.md}
     seedFiles: {
       "modes/cosmos/seed/{{_locale}}/": "",
+      "modes/cosmos/seed/quartet/": "./",
     },
     seeds: [
       {
@@ -107,6 +108,14 @@ const cosmosManifest: ModeManifest = {
           "zh-CN": "Pneuma Skills 项目投影到它自己的一张星图 —— 56 个节点,覆盖契约、运行时、后端、模式、外壳、参考。",
         },
         tags: ["Graph"],
+      },
+      {
+        id: "quartet",
+        sourceKey: "modes/cosmos/seed/quartet/",
+        thumbnail: "quartet.png",
+        displayName: { en: "Inside a string quartet", "zh-CN": "走进弦乐四重奏" },
+        description: { en: "Follow a guided tour of the cues and conversations that keep four players together.", "zh-CN": "沿导览路线探索四位乐手如何用声音和动作互相提示。" },
+        tags: ["Music"],
       },
     ],
     params: [],

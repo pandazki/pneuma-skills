@@ -48,8 +48,8 @@ describe("the gallery cards", () => {
   const remote = init.remoteSeeds ?? {};
 
   test("every declared card resolves — each sourceKey matches a seedFiles key", () => {
-    // The showcase characters first, Lumi (the in-package seed) last.
-    expect(catalog.map((s) => s.id)).toEqual(["pip", "relics", "kael", "mira", "lumi"]);
+    // The showcase characters first, then the two in-package seeds.
+    expect(catalog.map((s) => s.id)).toEqual(["pip", "relics", "kael", "mira", "lumi", "cactus-crab"]);
     expect(catalog.length).toBe(init.seeds!.length);
   });
 

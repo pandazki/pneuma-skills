@@ -71,6 +71,7 @@ The user just opened the workspace. You are ready to assist with document editin
     contentCheckPattern: "**/*.md",
     seedFiles: {
       "modes/doc/seed/README.md": "README.md",
+      "modes/doc/seed/after-hours/": "./",
     },
     seeds: [
       {
@@ -90,6 +91,14 @@ The user just opened the workspace. You are ready to assist with document editin
           en: "A markdown skeleton with a few guide prompts inside. Open it, replace the placeholders, watch the preview update live.",
           "zh-CN": "一份带几条引导提示的 Markdown 骨架。打开它,替换占位文字,预览会随手实时刷新。",
         },
+      },
+      {
+        id: "after-hours",
+        sourceKey: "modes/doc/seed/after-hours/",
+        thumbnail: "after-hours.png",
+        displayName: { en: "After hours", "zh-CN": "闭馆之后" },
+        description: { en: "A mystery told through a museum night log. Follow the timestamps and weigh the evidence.", "zh-CN": "博物馆夜班日志里藏着一桩谜案，按时间戳核对线索。" },
+        tags: ["Markdown"],
       },
     ],
   },

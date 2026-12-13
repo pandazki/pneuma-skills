@@ -94,7 +94,7 @@ When running in the Electron desktop client, `$PNEUMA_API/api/native/*` exposes 
 
 ## Constraints
 
-- Do not modify `.claude/`, `.pneuma/`, or `node_modules/`.
+- Do not modify `.agents/`, `.claude/`, `.pneuma/`, or `node_modules/`.
 - Keep compositions in the `src/` directory.
 - Use descriptive composition IDs — they appear in the viewer dropdown and in locator cards.
 

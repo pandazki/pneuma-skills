@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1300" height="830" viewBox="0 0 1300 830"><title>Field typography and colour</title><rect x="0" y="0" width="1300" height="830" fill="#F7EFD9"/>
+<text x="65" y="80" font-family="Courier New, monospace" text-anchor="start" font-size="24" fill="#171D19" letter-spacing="1.92" font-style="normal">TYPE    /    FIELD NOTES</text>
+<text x="1235" y="80" font-family="Courier New, monospace" text-anchor="end" font-size="24" fill="#171D19" letter-spacing="1.92" font-style="normal">PLATE   02</text>
+<path d="M65 110L1235 110" stroke="#171D19" stroke-width="2" fill="none"/>
+<text x="60" y="278" font-family="Georgia, Times New Roman, serif" text-anchor="start" font-size="146" fill="#171D19" letter-spacing="-5.84" font-style="normal">House Finch</text>
+<text x="66" y="370" font-family="Georgia, Times New Roman, serif" text-anchor="start" font-size="72" fill="#171D19" letter-spacing="-2.88" font-style="italic">Haemorhous mexicanus</text>
+<text x="70" y="465" font-family="Courier New, monospace" text-anchor="start" font-size="25" fill="#171D19" letter-spacing="2.0" font-style="normal">06:15   /   NORTH GATE   /   3 ON A WIRE</text>
+<g transform="translate(935 169) scale(0.8)">
+<path fill="#171D19" d="M197 201l-15 55h13l15-55M234 198l-14 58h13l14-58"/>
+<path fill="#171D19" d="M0 268L151 112 198 167 29 286 43 260Z"/>
+<path fill="#F44320" d="M80 185L193 28A68 68 0 0 1 316 68V96C316 210 195 274 80 185Z"/>
+<path fill="#171D19" d="M312 48L366 68 316 87Z"/>
+<circle cx="272" cy="52" r="15" fill="#F7EFD9"/>
+<circle cx="274" cy="52" r="8" fill="#171D19"/>
+<path fill="#171D19" d="M62 203L146 90Q185 41 248 86L184 172Q145 219 62 203Z"/>
+<path fill="#F7EFD9" d="M95 178L173 104 128 166ZM135 179L206 113 165 168Z"/>
+<rect x="122" y="252" width="186" height="9" fill="#171D19"/>
+</g>
+<rect x="0" y="534" width="325" height="296" fill="#F7EFD9"/>
+<text x="40" y="595" font-family="Courier New, monospace" text-anchor="start" font-size="24" fill="#171D19" letter-spacing="1.92" font-style="normal">01   PAPER</text>
+<text x="40" y="776" font-family="Courier New, monospace" text-anchor="start" font-size="29" fill="#171D19" letter-spacing="2.32" font-style="normal">#F7EFD9</text>
+<rect x="325" y="534" width="325" height="296" fill="#F44320"/>
+<text x="365" y="595" font-family="Courier New, monospace" text-anchor="start" font-size="24" fill="#171D19" letter-spacing="1.92" font-style="normal">02   VERMILION</text>
+<text x="365" y="776" font-family="Courier New, monospace" text-anchor="start" font-size="29" fill="#171D19" letter-spacing="2.32" font-style="normal">#F44320</text>
+<rect x="650" y="534" width="325" height="296" fill="#171D19"/>
+<text x="690" y="595" font-family="Courier New, monospace" text-anchor="start" font-size="24" fill="#F7EFD9" letter-spacing="1.92" font-style="normal">03   INK</text>
+<text x="690" y="776" font-family="Courier New, monospace" text-anchor="start" font-size="29" fill="#F7EFD9" letter-spacing="2.32" font-style="normal">#171D19</text>
+<rect x="975" y="534" width="325" height="296" fill="#B9C4AB"/>
+<text x="1015" y="595" font-family="Courier New, monospace" text-anchor="start" font-size="24" fill="#171D19" letter-spacing="1.92" font-style="normal">04   LEAF</text>
+<text x="1015" y="776" font-family="Courier New, monospace" text-anchor="start" font-size="29" fill="#171D19" letter-spacing="2.32" font-style="normal">#B9C4AB</text>
+<path d="M0 534L1300 534" stroke="#171D19" stroke-width="2" fill="none"/></svg>

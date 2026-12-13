@@ -1,0 +1,33 @@
+:root{
+  --color-surface:#121821; --label-primary:"#ff601c";
+  --color-bg:#090c11; --color-fg:#fff9e9; --color-primary:#ff601c;
+  --color-muted:#bac0c6; --color-border:#49505a;
+  --font-sans:"Helvetica Neue",Helvetica,Arial,"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;
+  --font-mono:"SFMono-Regular",Menlo,Consolas,monospace;
+  --slide-padding:64px;
+}
+.slide,.slide *{box-sizing:border-box;margin:0;padding:0}
+.slide{position:relative;display:flex;flex-direction:column;justify-content:center;width:1280px;height:720px;overflow:hidden;background:var(--color-bg);color:var(--color-fg);font:400 26px/1.29 var(--font-sans);letter-spacing:-.025em;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.slide svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.slide h1,.slide h2{font-weight:700;letter-spacing:-.075em;line-height:.92}
+.slide header,.slide .tag,.slide text{font:600 16px/1.25 var(--font-mono);letter-spacing:.055em;text-transform:uppercase}
+.slide header{position:absolute;top:40px;left:64px;right:64px;display:flex;align-items:center;justify-content:space-between}
+.slide header b{color:var(--color-primary);margin-right:19px}
+.slide header span:last-child{letter-spacing:.02em}
+.slide .copy{position:relative;margin-left:64px}
+.cover h1{font-size:221px;line-height:.79;margin:0 0 47px -11px}
+.cover .copy{top:26px}
+.cover p{font-size:32px;line-height:1.16;letter-spacing:-.04em}
+.throw h2{position:absolute;top:106px;left:59px;font-size:77px}
+.throw p{position:absolute;top:204px;left:64px;font-size:25px}
+.example{background:var(--color-primary);color:var(--color-bg)}
+.example header b{color:inherit}
+.example h2{position:absolute;top:102px;left:54px;font-size:210px;line-height:1}
+.example h2 small{font-size:96px;letter-spacing:-.07em}
+.example .context{position:absolute;left:854px;top:175px;font-size:29px;font-weight:600;line-height:1.14}
+.example .explain{position:absolute;left:815px;top:393px;width:408px;font-size:25px;line-height:1.29}
+.example p+p{margin-top:22px}
+.lap .copy{margin-left:698px;top:8px}
+.lap h2{font-size:95px;margin:0 0 38px -5px}
+.lap strong{color:var(--color-primary);font-weight:inherit}
+.lap p{width:486px;font-size:27px}

@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Night Mail — Alpine Postal Railway</title>
+<style>
+*{box-sizing:border-box}
+:root{--paper:#fff1cf;--ink:#0b1433;--red:#bd3025}
+body{margin:0;background:var(--ink);color:var(--paper);font:16px Arial,Helvetica,sans-serif}
+main{position:relative;isolation:isolate;overflow:hidden;min-height:max(100svh,620px,53vw);display:flex;flex-direction:column;padding:2.5vw 5.5vw 3.4vw}
+#art{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
+#grain{position:absolute;inset:0;pointer-events:none;opacity:.27;mix-blend-mode:overlay;z-index:2}
+header,.brand,button,.controls,.info,.stub,.line{display:flex;align-items:center}
+header,.stub,.line{justify-content:space-between}
+.brand{gap:13px;font-weight:800;letter-spacing:.16em;font-size:clamp(11px,1vw,17px);text-transform:uppercase}
+.brand svg{width:4.7em}
+button{background:none;color:inherit;border:0;font:inherit;cursor:pointer;justify-content:center;padding:0;min-height:44px}
+button:focus-visible{outline:3px solid #f88941;outline-offset:4px}
+.info{font-size:clamp(14px,1.1vw,20px);gap:11px}
+.info svg{width:21px}
+.info:hover{text-decoration:underline;text-underline-offset:5px}
+h1{position:absolute;top:14%;left:5%;width:min(54vw,78vh);margin:0}
+h1 svg{display:block;width:100%;fill:currentColor}
+.subtitle{font:italic clamp(19px,2.1vw,42px) Georgia,serif;margin:1.2vw 0 0 .6vw;display:flex;align-items:center;gap:1vw}
+.subtitle:after{content:"";width:5vw;border-top:1px solid}
+.ticket{margin-top:auto;position:relative;color:var(--ink);background:var(--paper);display:grid;grid-template-columns:34% 1fr 8%;border-radius:5px;mask:radial-gradient(circle at 34% 0,transparent 9px,black 10px) top/100% 51% no-repeat,radial-gradient(circle at 34% 100%,transparent 9px,black 10px) bottom/100% 51% no-repeat}
+.stub{padding:2vw 2.35vw;border-right:1.5px dashed #8d887a;gap:8px}
+small,.serial{font:bold clamp(10px,.83vw,16px) Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+small{color:var(--red)}
+h2{font:normal 2.5vw/1.1 Georgia,serif;letter-spacing:-.045em;margin:7px 0 0}
+.controls{gap:.52vw}
+.controls button,dialog button{width:clamp(38px,3.25vw,70px);aspect-ratio:1;min-height:0;border:1.3px solid;border-radius:50%}
+.controls button:hover,dialog button:hover{background:var(--ink);color:var(--paper)}
+.controls svg{width:49%}
+.line{padding:2vw 3vw;position:relative}
+.stop{position:relative;display:flex;flex-direction:column;align-items:center;gap:.8vw;font-size:clamp(13px,1.12vw,22px);font-weight:600}
+time{font:normal 2vw/1 Georgia,serif;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.stop i{width:10px;height:10px;border:2px solid;background:var(--paper);border-radius:50%}
+.stop:first-child i,.stop:last-child i{background:var(--red);border-color:var(--red);box-shadow:0 0 0 3px var(--paper),0 0 0 4px var(--red)}
+#rail{position:absolute;height:1.5px;background:currentColor}
+.serial{margin:1.65vw 1.6vw 1.65vw 0;display:flex;flex-direction:column;text-align:center;gap:7px;font: .85vw monospace}
+#bars{width:100%;flex:1;min-height:40px}
+dialog{background:var(--paper);color:var(--ink);border:none;padding:36px;width:min(440px,90vw);line-height:1.6}
+dialog::backdrop{background:#030b29bb}
+dialog button{float:right;font-size:25px}
+dialog h2{font-size:36px;margin:24px 0}
+@media(max-aspect-ratio: 6/5),(max-width:900px){
+main{padding:20px 5vw 4vw;min-height:max(100svh,760px,104vw)}
+h1{top:14%;width:59vw}
+.ticket{grid-template-columns:1fr;mask:none}
+.stub{border:0;border-bottom:1px dashed #88847b;padding:16px 5%;background:radial-gradient(circle at left bottom,var(--ink) 8px,transparent 9px),radial-gradient(circle at right bottom,var(--ink) 8px,transparent 9px)}
+.serial{display:none}
+.line{padding:18px 5%;background:radial-gradient(circle at left top,var(--ink) 8px,transparent 9px),radial-gradient(circle at right top,var(--ink) 8px,transparent 9px)}
+.stop{gap:10px}
+time{font-size:22px}
+h2{font-size:28px;margin-top:3px}
+.controls{gap:10px}.controls button{width:44px}
+}
+@media(max-width:600px){
+main{padding:12px 4vw 20px;min-height:max(100svh,735px)}
+.brand{font-size:9px;letter-spacing:.1em;gap:7px}.brand svg{width:42px}
+.info{font-size:12px;gap:6px}.info svg{width:17px}
+h1{top:12%;width:89vw}
+.subtitle{margin-top:10px;font-size:18px}
+.stop{font-size:12px}time{font-size:19px}
+h2{font-size:25px}
+}
+@media(max-width:370px){.stop{font-size:10px}.controls{gap:4px}h2{font-size:22px}.brand{max-width:140px}}
+</style>
+</head>
+<body>
+<main>
+<svg id="art" viewBox="0 0 1600 1000" preserveAspectRatio="none" role="img" aria-label="A vermilion postal train crosses a high stone viaduct beneath the moon in the Alps"></svg>
+<header>
+<div class="brand">
+<svg viewBox="0 0 76 34" fill="currentColor" aria-hidden="true"><path d="M0 5h19l4 5H5zm8 8h15v5H13zm8 8h7v5h-2zM76 5H57l-4 5h18zm-8 8H53v5h10zm-8 8h-7v5h2zM25 6h26L38 17zm0 4 13 11 13-11v16H25z"/></svg>
+Alpine Postal Railway</div>
+<button class="info" aria-haspopup="dialog">Service notes<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 7v10m-5-5h10"/></svg></button>
+</header>
+<h1 aria-label="Night Mail">
+<svg viewBox="0 0 885 178" aria-hidden="true">
+<g transform="translate(19 4) skewX(-6)">
+<path d="M0 170V1h35l31 92-4-92h31v169H59L27 74l4 96zM106 1h36v169h-36zM252 57h-35V38q0-11-12-11t-12 11v94q0 11 12 11t12-11v-26h-14V78h49v54q0 41-48 41t-48-41V39q0-42 49-42 47 0 47 42zM266 1h36v67h23V1h36v169h-36V99h-23v71h-36zM370 1h96v31h-30v138h-36V32h-30z"/>
+<path fill-rule="evenodd" d="M509 170V1h48l14 91 15-91h47v169h-32l3-116-20 116h-27L538 54l3 116zm132 0L667 1h49l25 169h-36l-4-31h-23l-4 31zm40-59h17l-8-77zM750 1h35v169h-35z"/>
+<path d="M798 1h36v137h42v32h-78z"/>
+</g></svg>
+<span class="subtitle">Overnight through the Alps</span>
+</h1>
+<section class="ticket" aria-label="Nightly timetable">
+<div class="stub">
+<div aria-live="polite"><small id="number"></small><h2 id="route"></h2></div>
+<div class="controls">
+<button aria-label="Previous route"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M22 12H2m9-9-9 9 9 9"/></svg></button>
+<button aria-label="Next route"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M2 12h20M13 3l9 9-9 9"/></svg></button>
+</div></div>
+<div class="line" aria-live="polite"></div>
+<div class="serial"><svg id="bars" viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden="true"></svg><span id="code"></span></div>
+</section>
+<div id="grain"></div>
+</main>
+<dialog aria-labelledby="notes"><button aria-label="Close service notes" onclick="this.parentElement.close()"><svg width="18" viewBox="0 0 20 20" stroke="currentColor" stroke-width="2"><path d="M3 3l14 14M3 17 17 3"/></svg></button><small>Alpine Postal Railway</small>
+<h2 id="notes">Service notes</h2>
+<p>Each evening, three mail trains leave the valley sorting halls. Letters are sorted on board and handed down to the first post riders at dawn.</p>
+<p>Use the arrows on the ticket to explore each crossing. Times follow the 24-hour clock. Stops after midnight fall on the following day.</p>
+<p><em>Night Mail is an imaginary railway. These journeys exist only in print.</em></p></dialog>
+<script>
+const $=s=>document.querySelector(s);
+$('.info').onclick=()=>$('dialog').showModal();
+const routes=[
+ ['Albula Pass','Chur|Thusis|Bergün|St. Moritz','22:10 23:35 02:18 05:40','#101942','#495eba','#a2b7e2','#fff0c9',1170,231],
+ ['Bernina Pass','Samedan|Pontresina|Poschiavo|Tirano','20:45 21:20 01:32 04:55','#22204b','#946295','#f7a180','#ffdb9a',1030,319],
+ ['Furka Pass','Brig|Oberwald|Realp|Andermatt','23:50 01:16 04:40 06:25','#082244','#327999','#aad6ce','#ffefcd',1310,182]
+];
+let index=0,seed;
+function random(){seed=seed*16807%2147483647;return seed/2147483647}
+const repeat=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+const path=(d,c,attrs='')=>'<path d="'+d+'" fill="'+c+'" '+attrs+'/>';
+const rect=(x,y,w,h,c)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+c+'"/>';
+const circle=(x,y,r,c)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>';
+const dark='#091331',light='#fff1cc';
+function alignRail(){
+ const nodes=document.querySelectorAll('.stop i'), rail=$('#rail'), box=$('.line').getBoundingClientRect();
+ const a=nodes[0].getBoundingClientRect(),b=nodes[3].getBoundingClientRect();
+ Object.assign(rail.style,{left:a.left-box.left+5+'px',top:a.top-box.top+4+'px',width:b.left-a.left+'px'});
+}
+function change(step){
+ index=(index+step+3)%3;
+ const [name,places,times]=routes[index];
+ $('#route').textContent=name;
+ $('#number').textContent='Route 0'+(index+1)+' / 03';
+ $('.line').innerHTML='<div id="rail"></div>'+places.split('|').map((s,i)=>'<div class="stop">'+s+'<i></i><time>'+times.split(' ')[i]+'</time></div>').join('');
+ $('#code').textContent='NM 0'+(index+1)+' 84';
+ seed=72+index;
+ $('#bars').innerHTML=repeat(31,i=>rect(i*3.25,0,.6+random()*2.4,60,dark));
+ render();
+}
+document.querySelectorAll('.controls button').forEach((b,i)=>b.onclick=()=>change(i?1:-1));
+// Break each ridge into smaller outcrops, keeping its summit and saddles fixed.
+function edge(a,b,rough){
+ const [x,y]=a,[u,v]=b, len=Math.hypot(u-x,v-y);
+ if(len<7)return 'L'+b;
+ const t=.35+random()*.3,d=(random()-.5)*rough;
+ const mid=[x+(u-x)*t+d*(v-y)/len,y+(v-y)*t-d*(u-x)/len];
+ return edge(a,mid,rough*.61)+edge(mid,b,rough*.61);
+}
+function ridge(points,color,rough=32){
+ let d='M'+points[0];
+ for(let i=1;i<points.length;i++)d+=edge(points[i-1],points[i],rough);
+ return path(d+'V1400H-400Z',color)
+}
+function peak(x,y,w,h,face,snow,shade,flip){
+ // A serrated snow cornice, exposed rock ribs and engraved scree.
+ const left=[[-1,1],[-.71,.63],[-.61,.58],[-.51,.4],[-.44,.42],[-.26,.19],[-.18,.18],[-.09,.055],[0,0]];
+ const right=[[.105,.14],[.16,.145],[.31,.38],[.39,.39],[.55,.59],[.59,.575],[1,1]];
+ const project=([a,b])=>[a*w,b*h];
+ const crest=left.concat(right).map(project);
+ let s=ridge(crest,face,w*.052);
+ let seam=[[.03,.12],[-.045,.22],[.015,.21],[-.14,.45],[-.11,.45],[-.29,.64],[-.26,.65],[-.64,1],[-1,1]];
+ const patch=(points,c,rough=10)=>{
+ let p=points.map(project),d='M'+p[0];
+ for(let i=1;i<p.length;i++)d+=edge(p[i-1],p[i],rough);
+ return path(d+'Z',c)};
+ s+=patch(left.concat(seam),shade,12);
+ s+=patch(left.slice(2).concat([[.012,.076],[-.042,.05],[-.139,.24],[-.14,.153],[-.215,.32],[-.208,.236],[-.35,.43],[-.303,.307],[-.44,.47],[-.41,.416]]),snow,6);
+ s+=patch([[0,0],...right.slice(0,5),[.34,.443],[.24,.33],[.285,.43],[.15,.2],[.125,.224]],shade,8);
+ s+=patch([[-.04,.25],[-.35,.69],[-.29,.55],[-.61,.89],[-.5,.66],[-.64,.72],[-.31,.37],[-.37,.51]],face);
+ s+=patch([[-.465,.453],[-.76,.82],[-.62,.58]],snow);
+ s+=patch([[.055,.22],[.3,.73],[.14,.51],[.17,.63],[-.03,.39],[.03,.36]],'url(#cuts)');
+ s+=repeat(95,()=>{
+ const t=.12+random()*.8, a=random()-.58, X=a*w*t*1.48,Y=t*h,l=(.02+.17*random())*h;
+ return path('M'+X+' '+Y+'l'+(a*l*1.6)+' '+l+' '+(2+random()*4)+' '+(-l*.26)+'Z',a<0?(random()<.24?snow:face):shade,'opacity=".52"')
+ });
+ // The local ridge's bottom closure stays within its own mountain.
+ return '<g transform="translate('+x+' '+y+') scale('+flip+' 1)">'+s.replace('V1400H-400Z','V1400H-'+w+'Z')+'</g>';
+}
+function fir(){
+ let d='M-1 0L0-100L1 0Z';
+ for(let j=0;j<19;j++){
+ let y=-96+j*4.6;
+ for(let k of [-1,1]){
+ let w=k*(2+j*.8)*(random()*.5+.7);
+ d+='M0 '+y+'l'+w+' '+(8+j*.28)+' '+(-w*.4)+' -1 '+(w*.5)+' 4 '+(-w*1.1)+' -4Z'
+ }}
+ return path(d,'currentColor')
+}
+function forest(x1,x2,y1,y2,h,color,n){
+ let s='',d='M'+x1+' 1300';
+ for(let j=0;j<=n;j++){
+ const t=j/n,x=x1+t*(x2-x1),y=y1+(y2-y1)*t+Math.sin(12*t)*10+random()*10;
+ d+='L'+x+' '+y;
+ s+='<use href="#fir" transform="translate('+x+' '+(y+6)+') scale('+(h*(.17+random()*.88)/100)+')"/>';
+ }
+ return '<g color="'+color+'">'+path(d+'V1300Z',color)+s+'</g>';
+}
+function bridge(){
+ const side='#263969',rim='#54659a';
+ let s='';
+ for(let i=-1;i<9;i++){
+ let x=30+i*207;
+ s+='<g transform="translate('+x+' 0)">';
+ s+=path('M-2 0H209V570H172L187 138A83 99 0 0 0 21 138L36 570H-2Z',dark);
+ s+=path('M0 5H207V565H192L198 137A94 108 0 0 0 10 137L18 565H0Z',side);
+ s+=path('M0 5H207V565H203L204 137A100 117 0 0 0 4 137L12 565H0Z','url(#cuts)');
+ s+=path('M21 138A83 99 0 0 1 187 138A77 99 0 0 0 34 138L46 570H35Z','#111e42');
+ s+=path('M0 12H207V21H0Z M0 17H6L11 370H0Z',dark);
+ s+=repeat(29,j=>{
+ let a=Math.PI*j/28,dx=Math.cos(a),dy=Math.sin(a);
+ return path('M'+(104+84*dx)+' '+(138-100*dy)+'l'+(10*dx)+' '+(-11*dy),'none','stroke="'+dark+'" stroke-width="2"')
+ });
+ s+=repeat(19,j=>rect(random()*169,5+random()*20,random()*14+3,2,random()>.25?dark:rim));
+ s+=repeat(24,j=>rect(186+random()*14,144+j*9,6,2,side));
+ s+='</g>';
+ }
+ return s+rect(-250,-6,2100,9,dark)+rect(-250,3,2100,2,rim)+rect(-250,-16,2100,1.8,dark)+repeat(120,i=>rect(-250+i*18,-16,2,11,dark));
+}
+function mail(){
+ const red='#ff422a',gold='#ffdb89',wine='#921f29';
+ let s='<g transform="translate(44 -3)">'+path('M33 -39C-28 -88 -142 -54 -215 -109C-166 -85 -121 -101 -72 -82C-134 -120 -288 -83 -352 -142C-261 -96 -125 -166 -7 -92C-36 -119 -83 -126 -122 -133C-32 -132 19 -111 46 -45Z','#c8cee0','opacity=".82"');
+ s+=repeat(36,j=>circle(38-j*5,-52-Math.sqrt(j)*7-random()*21,2+random()*7,'#c8cee0'));
+ s+='</g>'+path('M107 -21L319 -42V-12Z','url(#beam)');
+ s+=repeat(3,i=>{
+ let x=-337+i*113;
+ return '<g transform="translate('+x+' 0)">'+rect(0,-35,110,29,red)+rect(0,-12,110,5,wine)+path('M-2 -35Q0 -41 7 -41H103Q111 -41 112 -35Z',dark)+rect(0,-35,110,2,'#ff9363')+rect(0,-20,110,1,gold)+repeat(9,k=>rect(6+k*11.5,-31,8,8,k===4||k===7?wine:gold))+rect(47,-33,16,25,wine)+rect(50,-30,10,7,gold)+path('M14 -17h13v7H14zm0 0 6 4 7-4','none','stroke="'+light+'"')+repeat(4,k=>circle([9,20,89,100][k],-6,5,dark))+'</g>'
+ });
+ s+=path('M0 -7V-43H46V-33H86Q101 -33 106 -21V-8Z',red)+rect(-2,-46,51,5,dark)+rect(3,-41,41,3,'#ff9452')+rect(7,-36,12,13,gold)+rect(24,-36,13,13,gold)+path('M51 -33V-41H64V-33M79 -33L76 -46H91L88 -33',dark)+rect(74,-48,19,4,red)+rect(47,-31,46,3,'#ff9766')+rect(0,-15,110,7,wine)+rect(2,-17,102,2,gold)+circle(104,-22,4,light);
+ return s+repeat(5,i=>circle(12+i*20,-7,8,dark)+circle(12+i*20,-7,4,wine))+rect(11,-9,82,2,'#de6451')
+}
+function render(){
+ alignRail();
+ seed=405+index;
+ const [,,,sky,mid,haze,moon,mx,my]=routes[index];
+ const art=$('#art'), ratio=art.clientWidth/art.clientHeight;
+ const mobile=innerWidth<=600, compact=ratio<1.21;
+ const W=mobile?920:compact?1360:1600,H=W/ratio;
+ art.setAttribute('viewBox','0 0 '+W+' '+H);
+ const floor=($('.ticket').getBoundingClientRect().top-$('main').getBoundingClientRect().top)*W/art.clientWidth;
+ const track=floor-Math.min(mobile?265:210,floor*.235);
+ const scale=W/1600;
+ const sy=mobile?Math.min(1.65,(track-H*.25-76)/419):Math.min(1.42,track/620);
+ const cx=mobile?W*(.64+.065*index):Math.max(mx,compact?1180:1110)*scale,cy=mobile?Math.max(H*.25+130,track-399*sy+index*20):track-(620-my)*sy;
+ const r=mobile?115:Math.min(128*scale,132*sy);
+ let s='<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="'+sky+'"/><stop offset=".66" stop-color="'+mid+'"/><stop offset="1" stop-color="'+haze+'"/></linearGradient><linearGradient id="beam"><stop stop-color="'+moon+'" stop-opacity=".72"/><stop offset="1" stop-color="'+moon+'" stop-opacity="0"/></linearGradient><pattern id="cuts" patternUnits="userSpaceOnUse" width="5" height="5" patternTransform="rotate(29)"><path d="M0 0V5" stroke="'+sky+'" stroke-width="3"/></pattern><pattern id="dots" patternUnits="userSpaceOnUse" width="5" height="5"><circle cx="2" cy="2" r="1.1" fill="'+sky+'"/></pattern><g id="fir">'+fir()+'</g></defs>';
+ s+=rect(0,0,W,H,haze)+rect(0,0,W,track+80,'url(#sky)');
+ s+=repeat(255,i=>{
+ const x=random()*W,y=random()*track;
+ if(x<W*.6&&y<track*.65&&y>H*.13)return '';
+ return i%19?circle(x,y,.3+random()*1.25,light):path('M'+x+' '+y+'m0 -8 1.2 6.8 5 1.2-5 1.2-1.2 6.8-1.2-6.8-5-1.2 5-1.2Z',light)
+ });
+ s+=path('M'+(cx-1.55*r)+' '+(cy-.36*r)+'l'+(r*.93)+' '+(-r*.49)+' '+(-r*.90)+' '+(r*.50)+'Z',light);
+ s+=circle(cx,cy,r,moon);
+ s+=repeat(58,j=>circle(cx+(random()-.5)*r*1.32,cy+random()*r*.69,random()*2.1,haze).replace('/>',' opacity=".4"/>'));
+ s+='<g transform="translate(0 '+track+') scale('+scale+' '+sy+') translate(0 -620)">';
+ s+=repeat(24,j=>{
+ let x=random()*1700,y=300+random()*250;
+ return path('M'+x+' '+y+'q-60 -3 -110 3l-128 5 191 -2 178 -7Z',haze,'opacity=".35"')
+ });
+ s+=ridge([[-20,537],[250,486],[480,562],[750,408],[822,450],[881,407],[927,419],[1083,291],[1142,368],[1300,410],[1650,270]],haze);
+ s+=ridge([[-30,564],[350,469],[511,580],[814,468],[1010,410],[1100,452],[1320,321],[1600,401]],mid);
+ const rock=['#2b4287','#5d447d','#205070'][index],ice=['#889fd2','#cf89a0','#62a6b6'][index],deep=['#172858','#30204d','#12314e'][index];
+ s+=peak(870+index*65,405-index*41,334,317,rock,haze,ice,1);
+ s+=peak(1232-index*97,338+index*40,472,395,rock,haze,ice,1);
+ s+=peak(1455-index*60,201+index*51,484,505,deep,haze,mid,1);
+ s+=peak(1617,310-index*62,319,339,deep,ice,rock,1);
+ s+=peak(344-index*70,473-index*31,321,241,deep,haze,mid,-1);
+ s+=peak(53,448+index*10,347,299,deep,ice,rock,-1);
+ s+=ridge([[-100,501],[337,638],[552,576],[785,683],[1150,558],[1190,560],[1600,396]],rock);
+ s+=ridge([[-100,501],[337,638],[552,576],[785,683],[1150,558],[1190,560],[1600,396]],'url(#dots)');
+ s+=ridge([[-30,535],[247,582],[492,689],[830,739],[1058,682],[1186,605],[1297,590],[1600,499]],deep);
+ s+=forest(1010,1650,727,494,45,deep,135)+forest(-20,700,527,735,56,deep,156);
+ s+=repeat(72,i=>rect(570+random()*460,689+random()*62,2+random()*4,2,i%3?moon:ice));
+ s+=ridge([[-50,619],[409,667],[785,835],[1115,727],[1660,594]],'#101e41');
+ s+='</g>';
+ const zoom=mobile?.81:scale;
+ s+='<g transform="translate('+W/2+' '+track+') rotate(-3) scale('+zoom+') translate(-800 0)">'+bridge()+'<g transform="translate('+(mobile?902:920)+' -7)">'+mail()+'</g></g>';
+ s+='<g transform="translate(0 '+track+') scale('+scale+' '+Math.max(1,sy)+')">';
+ s+=forest(-20,670,-38,337,134,dark,132)+forest(1010,1640,343,-99,146,dark,128);
+ s+=forest(-20,390,-18,265,224,'#060e27',34)+forest(1280,1630,280,-55,249,'#060e27',41);
+ art.innerHTML=(s+'</g>').replace(/(\.\d{2})\d{3,}(?![\de])/g,'$1');
+}
+function grain(){
+ const tile=document.createElement('canvas');tile.width=tile.height=240;
+ const ctx=tile.getContext('2d'),data=ctx.createImageData(240,240);
+ for(let n=0;n<data.data.length;n+=4){
+ const v=random()*255;
+ data.data.set([v,v,v,255],n)
+ }
+ ctx.putImageData(data,0,0);
+ $('#grain').style.backgroundImage='url('+tile.toDataURL()+')';
+}
+change(0);grain();
+let frame;
+window.addEventListener('resize',()=>{cancelAnimationFrame(frame);frame=requestAnimationFrame(render)});
+</script>
+</body>
+</html>

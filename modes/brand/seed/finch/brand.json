@@ -1,0 +1,240 @@
+{
+  "version": 1,
+  "title": "Finch",
+  "description": "Urban Birding Club  /  A field guide to looking up.",
+  "brief": {
+    "audience": "City walkers who hear birds on the way to work and want company learning their names.",
+    "promise": "Meet your neighbours, feathered and otherwise, on a walk before work.",
+    "personality": [
+      "Observant",
+      "Sociable",
+      "Precise"
+    ],
+    "rules": [
+      "Keep the beak facing right. Leave half a head diameter around the signature. Minimum widths are 48 px for the bird and 180 px for the full signature. Use the supplied outlines without resetting the name.",
+      "Give paper most of the space and ink all small copy. Reserve vermilion for plumage or one whole poster. Leaf backs pocket pieces. Reverse the single ink drawing on dark fields.",
+      "Set invitations in Georgia, with Times New Roman as fallback. Use italic for a bird name or a spoken aside. Set times, routes and serials in Courier New capitals with 0.08 em tracking. Start with a 4 to 1 ratio of headline to label.",
+      "Extend the perch into a wire or a writing rule. Crop wires at the edge and keep the eye clear. Use flat shapes for club graphics. For contributed sightings, keep the habitat in the photograph and put the caption on paper below.",
+      "Invite one small action. Say “Listen for two notes.” Give newcomers a landmark, a time and a way to join without equipment."
+    ]
+  },
+  "contexts": [
+    {
+      "id": "pocket",
+      "title": "In the pocket",
+      "purpose": "Recognise members and record a first sighting.",
+      "guidance": "Keep the perch horizontal and writing areas clear. Change the route, season and member number with each issue."
+    },
+    {
+      "id": "street",
+      "title": "On the street",
+      "purpose": "Invite a passerby to a morning walk.",
+      "guidance": "Lead with one short invitation. Keep time and meeting point together. Vary the wire spacing and flock size to fit the site."
+    }
+  ],
+  "items": [
+    {
+      "id": "signature",
+      "title": "Finch Urban Birding Club",
+      "stage": "identity",
+      "width": 1300,
+      "height": 830,
+      "file": "identity/signature.svg",
+      "status": "ready",
+      "kind": "image",
+      "contexts": [
+        "street",
+        "pocket"
+      ],
+      "description": "The finch perches level with the name. In wide formats, align the ends of the wire with the outer labels and leave the centre open.",
+      "referenceIds": [
+        "lockup"
+      ],
+      "regions": [
+        {
+          "id": "bird",
+          "label": "Perching finch",
+          "x": 0.06461538461538462,
+          "y": 0.3108433734939759,
+          "width": 0.2746153846153846,
+          "height": 0.344578313253012
+        },
+        {
+          "id": "name",
+          "label": "Drawn serif lettering",
+          "x": 0.3630769230769231,
+          "y": 0.3132530120481928,
+          "width": 0.5769230769230769,
+          "height": 0.3228915662650602
+        }
+      ]
+    },
+    {
+      "id": "field-type",
+      "title": "Field typography and colour",
+      "stage": "identity",
+      "width": 1300,
+      "height": 830,
+      "file": "identity/field-type.svg",
+      "status": "ready",
+      "kind": "image",
+      "contexts": [
+        "street",
+        "pocket"
+      ],
+      "description": "Georgia gives the common name priority. Italic carries the scientific name. Courier New keeps the observation easy to scan. The four swatches show digital values. Proof ink on the chosen stock.",
+      "referenceIds": [
+        "perch"
+      ],
+      "regions": []
+    },
+    {
+      "id": "perch",
+      "title": "Perching finch",
+      "stage": "assets",
+      "width": 480,
+      "height": 400,
+      "file": "assets/perch.svg",
+      "status": "ready",
+      "kind": "image",
+      "contexts": [
+        "street",
+        "pocket"
+      ],
+      "description": "Transparent colour master for warm paper. Two angled cuts echo the forked tail. Preserve the paper eye ring and the short wire.",
+      "referenceIds": [],
+      "regions": []
+    },
+    {
+      "id": "lockup",
+      "title": "Club signature",
+      "stage": "assets",
+      "width": 1180,
+      "height": 400,
+      "file": "assets/lockup.svg",
+      "status": "ready",
+      "kind": "image",
+      "contexts": [
+        "street",
+        "pocket"
+      ],
+      "description": "Transparent outlined master. The round dot over the i echoes the eye. Use this file wherever the club needs an introduction.",
+      "referenceIds": [
+        "perch"
+      ],
+      "regions": []
+    },
+    {
+      "id": "ink",
+      "title": "One ink stamp",
+      "stage": "assets",
+      "width": 480,
+      "height": 400,
+      "file": "assets/ink.svg",
+      "status": "ready",
+      "kind": "image",
+      "contexts": [
+        "street",
+        "pocket"
+      ],
+      "description": "Use the open counters for single colour printing. Change the fill to paper on a dark ground. Check that both feather cuts hold at final size.",
+      "referenceIds": [
+        "perch"
+      ],
+      "regions": []
+    },
+    {
+      "id": "pass",
+      "title": "Spring field pass",
+      "stage": "applications",
+      "width": 1300,
+      "height": 830,
+      "file": "applications/pass.svg",
+      "status": "ready",
+      "kind": "image",
+      "contexts": [
+        "pocket"
+      ],
+      "description": "The full name stays on the card. A paper breast keeps the bird visible on the vermilion stub. Replace the sample member data and test the perforation before printing.",
+      "referenceIds": [
+        "lockup",
+        "perch"
+      ],
+      "regions": [
+        {
+          "id": "stub",
+          "label": "Admission stub",
+          "x": 0.7153846153846154,
+          "y": 0.16626506024096385,
+          "width": 0.2153846153846154,
+          "height": 0.6626506024096386
+        }
+      ]
+    },
+    {
+      "id": "early-birds",
+      "title": "Early birds",
+      "stage": "applications",
+      "width": 1000,
+      "height": 1400,
+      "file": "applications/early-birds.svg",
+      "status": "ready",
+      "kind": "image",
+      "contexts": [
+        "street"
+      ],
+      "description": "The perch runs across the sheet. One large bird against the rising sun catches the eye from across the street. Confirm the date, gate and loan equipment before posting.",
+      "referenceIds": [
+        "perch",
+        "field-type"
+      ],
+      "regions": [
+        {
+          "id": "sunrise",
+          "label": "Perch and sunrise",
+          "x": 0.28,
+          "y": 0.4142857142857143,
+          "width": 0.55,
+          "height": 0.30428571428571427
+        }
+      ]
+    },
+    {
+      "id": "log",
+      "title": "Pocket observation card",
+      "stage": "applications",
+      "width": 1300,
+      "height": 830,
+      "file": "applications/log.svg",
+      "status": "ready",
+      "kind": "image",
+      "contexts": [
+        "pocket"
+      ],
+      "description": "A filled example shows how much space to leave for a quick note. Keep the time and place prompts. Clear the sample entries and test the paper with a soft pencil.",
+      "referenceIds": [
+        "field-type",
+        "perch"
+      ],
+      "regions": []
+    }
+  ],
+  "palette": [
+    {
+      "name": "Oat paper",
+      "value": "#F7EFD9"
+    },
+    {
+      "name": "Vermilion",
+      "value": "#F44320"
+    },
+    {
+      "name": "Rook ink",
+      "value": "#171D19"
+    },
+    {
+      "name": "Plane leaf",
+      "value": "#B9C4AB"
+    }
+  ]
+}

@@ -1,0 +1,602 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile>
+  <diagram id="greyhaven" name="Greyhaven Tide Clock">
+    <mxGraphModel grid="0" gridSize="10" page="1" pageWidth="1440" pageHeight="1000" math="0" shadow="0" adaptiveColors="auto" background="#FAF9F3" connect="1" arrows="1" fold="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="paper" value="" vertex="1" parent="1" style="locked=1;strokeColor=none;fillColor=#FAF9F3;whiteSpace=wrap;html=1;">
+          <mxGeometry x="0" y="0" width="1440" height="1000" as="geometry" />
+        </mxCell>
+        <mxCell id="rule-119" value="" vertex="1" parent="1" style="strokeColor=none;fillColor=#A4BCB9;whiteSpace=wrap;html=1;">
+          <mxGeometry x="55" y="119" width="1330" height="1.5" as="geometry" />
+        </mxCell>
+        <mxCell id="rule-901" value="" vertex="1" parent="1" style="strokeColor=none;fillColor=#A4BCB9;whiteSpace=wrap;html=1;">
+          <mxGeometry x="55" y="901" width="1330" height="1.5" as="geometry" />
+        </mxCell>
+        <mxCell id="harbour-mark" value="" vertex="1" parent="1" style="shape=image;imageAspect=1;aspect=fixed;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2NiIgaGVpZ2h0PSI2NiIgdmlld0JveD0iMCAwIDY2IDY2Ij48cGF0aCBkPSJNMTUgMjlhMTggMTggMCAwIDEgMzYgMCIgZmlsbD0iI0VBQTM1MiIvPjxwYXRoIGQ9Ik0zIDM0cTEwIC04IDIwIDB0MjAgMHQyMCAwIiBmaWxsPSJub25lIiBzdHJva2U9IiMxMDc2NzUiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHBhdGggZD0iTTMgNDRxMTAgLTggMjAgMHQyMCAwdDIwIDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzEwNzY3NSIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMyA1NHExMCAtOCAyMCAwdDIwIDB0MjAgMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTAzODQ5IiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPg==;whiteSpace=wrap;html=1;">
+          <mxGeometry x="55" y="29" width="66" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="title" value="Greyhaven Tide Clock" vertex="1" parent="1" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Georgia;fontSize=50;fontStyle=0;fontColor=#103849;whiteSpace=wrap;html=1;">
+          <mxGeometry x="143" y="24" width="670" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="model" value="FOUR-PHASE MODEL" vertex="1" parent="1" style="text;strokeColor=none;fillColor=none;align=right;verticalAlign=middle;spacing=0;fontFamily=Helvetica;fontSize=16;fontStyle=1;fontColor=#476875;whiteSpace=wrap;html=1;">
+          <mxGeometry x="825" y="42" width="325" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="period-rule" value="" vertex="1" parent="1" style="strokeColor=none;fillColor=#A4BCB9;whiteSpace=wrap;html=1;">
+          <mxGeometry x="1177" y="44" width="1.5" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="period" value="12 h 24 min" vertex="1" parent="1" style="text;strokeColor=none;fillColor=none;align=right;verticalAlign=middle;spacing=0;fontFamily=Georgia;fontSize=30;fontStyle=0;fontColor=#103849;whiteSpace=wrap;html=1;">
+          <mxGeometry x="1197" y="35" width="188" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="high" value="" vertex="1" parent="1" style="group;whiteSpace=wrap;html=1;">
+          <mxGeometry x="620" y="130" width="200" height="218" as="geometry" />
+        </mxCell>
+        <mxCell id="high-sea" value="" vertex="1" parent="high" style="shape=image;imageAspect=1;aspect=fixed;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAiIGhlaWdodD0iMTYwIiB2aWV3Qm94PSIwIDAgMTYwIDE2MCI+PGRlZnM+PGNsaXBQYXRoIGlkPSJwb3J0aGlnaCI+PGNpcmNsZSBjeD0iODAiIGN5PSI4MCIgcj0iNzIiLz48L2NsaXBQYXRoPjwvZGVmcz48ZyBjbGlwLXBhdGg9InVybCgjcG9ydGhpZ2gpIj48cmVjdCB3aWR0aD0iMTYwIiBoZWlnaHQ9IjE2MCIgZmlsbD0iI0UwRjBFQyIvPjxjaXJjbGUgY3g9IjgwIiBjeT0iNDIiIHI9IjE4IiBmaWxsPSIjRjJCNDU5Ii8+PHBhdGggZD0iTS00MCA1NXEyMCAxNyA0MCAwdDQwIDB0NDAgMHQ0MCAwdDQwIDB0NDAgMFYyMjBILTQwWiIgdHJhbnNmb3JtPSJyb3RhdGUoMCA4MCA1NSkiIGZpbGw9IiM1NEI5QjAiIHN0cm9rZT0iI0ZBRjlGMyIgc3Ryb2tlLXdpZHRoPSIyLjMiLz48cGF0aCBkPSJNLTQwIDcycTIwIC0xNyA0MCAwdDQwIDB0NDAgMHQ0MCAwdDQwIDB0NDAgMFYyMjBILTQwWiIgdHJhbnNmb3JtPSJyb3RhdGUoMCA4MCA1NSkiIGZpbGw9IiMxNzg3OEMiIHN0cm9rZT0iI0ZBRjlGMyIgc3Ryb2tlLXdpZHRoPSIyLjMiLz48cGF0aCBkPSJNLTQwIDg5cTIwIDE3IDQwIDB0NDAgMHQ0MCAwdDQwIDB0NDAgMHQ0MCAwVjIyMEgtNDBaIiB0cmFuc2Zvcm09InJvdGF0ZSgwIDgwIDU1KSIgZmlsbD0iIzExNjI3OCIgc3Ryb2tlPSIjRkFGOUYzIiBzdHJva2Utd2lkdGg9IjIuMyIvPjxwYXRoIGQ9Ik0tNDAgMTA2cTIwIC0xNyA0MCAwdDQwIDB0NDAgMHQ0MCAwdDQwIDB0NDAgMFYyMjBILTQwWiIgdHJhbnNmb3JtPSJyb3RhdGUoMCA4MCA1NSkiIGZpbGw9IiMxMDNFNTkiIHN0cm9rZT0iI0ZBRjlGMyIgc3Ryb2tlLXdpZHRoPSIyLjMiLz48L2c+PGNpcmNsZSBjeD0iODAiIGN5PSI4MCIgcj0iNzciIHN0cm9rZT0iIzEwMzg0OSIgc3Ryb2tlLXdpZHRoPSIyLjgiIGZpbGw9Im5vbmUiLz48L3N2Zz4=;whiteSpace=wrap;html=1;">
+          <mxGeometry x="38" y="14" width="124" height="124" as="geometry" />
+        </mxCell>
+        <mxCell id="high-name" value="High water" vertex="1" parent="high" style="text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;fontFamily=Georgia;fontSize=30;fontStyle=0;fontColor=#103849;whiteSpace=wrap;html=1;">
+          <mxGeometry x="0" y="141" width="200" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="high-duration" value="12 minutes" vertex="1" parent="high" style="text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;fontFamily=Helvetica;fontSize=16;fontStyle=0;fontColor=#476875;whiteSpace=wrap;html=1;">
+          <mxGeometry x="0" y="180" width="200" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="fall" value="" vertex="1" parent="1" style="group;whiteSpace=wrap;html=1;">
+          <mxGeometry x="1080" y="405" width="200" height="218" as="geometry" />
+        </mxCell>
+        <mxCell id="fall-sea" value="" vertex="1" parent="fall" style="shape=image;imageAspect=1;aspect=fixed;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAiIGhlaWdodD0iMTYwIiB2aWV3Qm94PSIwIDAgMTYwIDE2MCI+PGRlZnM+PGNsaXBQYXRoIGlkPSJwb3J0ZmFsbCI+PGNpcmNsZSBjeD0iODAiIGN5PSI4MCIgcj0iNzIiLz48L2NsaXBQYXRoPjwvZGVmcz48ZyBjbGlwLXBhdGg9InVybCgjcG9ydGZhbGwpIj48cmVjdCB3aWR0aD0iMTYwIiBoZWlnaHQ9IjE2MCIgZmlsbD0iI0UwRjBFQyIvPjxwYXRoIGQ9Ik01MiAyNnYzMm0tMTIgLTEybDEyIDEybDEyIC0xMiIgdHJhbnNmb3JtPSJyb3RhdGUoMCA1MiA0MikiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzEwNzY3NSIgc3Ryb2tlLXdpZHRoPSI1IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cGF0aCBkPSJNLTQwIDgxcTIwIDE3IDQwIDB0NDAgMHQ0MCAwdDQwIDB0NDAgMHQ0MCAwVjIyMEgtNDBaIiB0cmFuc2Zvcm09InJvdGF0ZSgxNyA4MCA4MSkiIGZpbGw9IiM1NEI5QjAiIHN0cm9rZT0iI0ZBRjlGMyIgc3Ryb2tlLXdpZHRoPSIyLjMiLz48cGF0aCBkPSJNLTQwIDk4cTIwIC0xNyA0MCAwdDQwIDB0NDAgMHQ0MCAwdDQwIDB0NDAgMFYyMjBILTQwWiIgdHJhbnNmb3JtPSJyb3RhdGUoMTcgODAgODEpIiBmaWxsPSIjMTc4NzhDIiBzdHJva2U9IiNGQUY5RjMiIHN0cm9rZS13aWR0aD0iMi4zIi8+PHBhdGggZD0iTS00MCAxMTVxMjAgMTcgNDAgMHQ0MCAwdDQwIDB0NDAgMHQ0MCAwdDQwIDBWMjIwSC00MFoiIHRyYW5zZm9ybT0icm90YXRlKDE3IDgwIDgxKSIgZmlsbD0iIzExNjI3OCIgc3Ryb2tlPSIjRkFGOUYzIiBzdHJva2Utd2lkdGg9IjIuMyIvPjxwYXRoIGQ9Ik0tNDAgMTMycTIwIC0xNyA0MCAwdDQwIDB0NDAgMHQ0MCAwdDQwIDB0NDAgMFYyMjBILTQwWiIgdHJhbnNmb3JtPSJyb3RhdGUoMTcgODAgODEpIiBmaWxsPSIjMTAzRTU5IiBzdHJva2U9IiNGQUY5RjMiIHN0cm9rZS13aWR0aD0iMi4zIi8+PC9nPjxjaXJjbGUgY3g9IjgwIiBjeT0iODAiIHI9Ijc3IiBzdHJva2U9IiMxMDM4NDkiIHN0cm9rZS13aWR0aD0iMi44IiBmaWxsPSJub25lIi8+PC9zdmc+;whiteSpace=wrap;html=1;">
+          <mxGeometry x="38" y="14" width="124" height="124" as="geometry" />
+        </mxCell>
+        <mxCell id="fall-name" value="Falling" vertex="1" parent="fall" style="text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;fontFamily=Georgia;fontSize=30;fontStyle=0;fontColor=#103849;whiteSpace=wrap;html=1;">
+          <mxGeometry x="0" y="141" width="200" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="fall-duration" value="6 hours" vertex="1" parent="fall" style="text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;fontFamily=Helvetica;fontSize=16;fontStyle=0;fontColor=#476875;whiteSpace=wrap;html=1;">
+          <mxGeometry x="0" y="180" width="200" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="low" value="" vertex="1" parent="1" style="group;whiteSpace=wrap;html=1;">
+          <mxGeometry x="620" y="690" width="200" height="218" as="geometry" />
+        </mxCell>
+        <mxCell id="low-sea" value="" vertex="1" parent="low" style="shape=image;imageAspect=1;aspect=fixed;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAiIGhlaWdodD0iMTYwIiB2aWV3Qm94PSIwIDAgMTYwIDE2MCI+PGRlZnM+PGNsaXBQYXRoIGlkPSJwb3J0bG93Ij48Y2lyY2xlIGN4PSI4MCIgY3k9IjgwIiByPSI3MiIvPjwvY2xpcFBhdGg+PC9kZWZzPjxnIGNsaXAtcGF0aD0idXJsKCNwb3J0bG93KSI+PHJlY3Qgd2lkdGg9IjE2MCIgaGVpZ2h0PSIxNjAiIGZpbGw9IiNFMEYwRUMiLz48Y2lyY2xlIGN4PSI4MCIgY3k9Ijk5IiByPSIxOCIgZmlsbD0iI0YyQjQ1OSIvPjxwYXRoIGQ9Ik0xNiA5OEw0MCA3Nkw1NyA4Nkw3MyA4MUwxMTMgMTA0TDEzOCA4NUwxNTYgMTAwVjEyMkgxNloiIGZpbGw9IiM5NkM3QzIiLz48cGF0aCBkPSJNMCA4NUw0MSAxMDVMNzAgMTE0TDEyOCA5MUwxNjAgODRWMTMwSDBaIiBmaWxsPSIjNDU4RDk2Ii8+PHBhdGggZD0iTTU3IDQ4cTcgLTIgMTIgNXE0IC03IDEyIC02TTg3IDM2cTUgLTEgOSA0cTQgLTYgMTAgLTUiIHN0cm9rZT0iIzEwMzg0OSIgc3Ryb2tlLXdpZHRoPSIyLjYiIGZpbGw9Im5vbmUiLz48cGF0aCBkPSJNLTQwIDExMnEyMCAxNyA0MCAwdDQwIDB0NDAgMHQ0MCAwdDQwIDB0NDAgMFYyMjBILTQwWiIgdHJhbnNmb3JtPSJyb3RhdGUoMCA4MCAxMTIpIiBmaWxsPSIjNTRCOUIwIiBzdHJva2U9IiNGQUY5RjMiIHN0cm9rZS13aWR0aD0iMi4zIi8+PHBhdGggZD0iTS00MCAxMjlxMjAgLTE3IDQwIDB0NDAgMHQ0MCAwdDQwIDB0NDAgMHQ0MCAwVjIyMEgtNDBaIiB0cmFuc2Zvcm09InJvdGF0ZSgwIDgwIDExMikiIGZpbGw9IiMxNzg3OEMiIHN0cm9rZT0iI0ZBRjlGMyIgc3Ryb2tlLXdpZHRoPSIyLjMiLz48cGF0aCBkPSJNLTQwIDE0NnEyMCAxNyA0MCAwdDQwIDB0NDAgMHQ0MCAwdDQwIDB0NDAgMFYyMjBILTQwWiIgdHJhbnNmb3JtPSJyb3RhdGUoMCA4MCAxMTIpIiBmaWxsPSIjMTE2Mjc4IiBzdHJva2U9IiNGQUY5RjMiIHN0cm9rZS13aWR0aD0iMi4zIi8+PHBhdGggZD0iTS00MCAxNjNxMjAgLTE3IDQwIDB0NDAgMHQ0MCAwdDQwIDB0NDAgMHQ0MCAwVjIyMEgtNDBaIiB0cmFuc2Zvcm09InJvdGF0ZSgwIDgwIDExMikiIGZpbGw9IiMxMDNFNTkiIHN0cm9rZT0iI0ZBRjlGMyIgc3Ryb2tlLXdpZHRoPSIyLjMiLz48L2c+PGNpcmNsZSBjeD0iODAiIGN5PSI4MCIgcj0iNzciIHN0cm9rZT0iIzEwMzg0OSIgc3Ryb2tlLXdpZHRoPSIyLjgiIGZpbGw9Im5vbmUiLz48L3N2Zz4=;whiteSpace=wrap;html=1;">
+          <mxGeometry x="38" y="14" width="124" height="124" as="geometry" />
+        </mxCell>
+        <mxCell id="low-name" value="Low water" vertex="1" parent="low" style="text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;fontFamily=Georgia;fontSize=30;fontStyle=0;fontColor=#103849;whiteSpace=wrap;html=1;">
+          <mxGeometry x="0" y="141" width="200" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="low-duration" value="12 minutes" vertex="1" parent="low" style="text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;fontFamily=Helvetica;fontSize=16;fontStyle=0;fontColor=#476875;whiteSpace=wrap;html=1;">
+          <mxGeometry x="0" y="180" width="200" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="rise" value="" vertex="1" parent="1" style="group;whiteSpace=wrap;html=1;">
+          <mxGeometry x="160" y="405" width="200" height="218" as="geometry" />
+        </mxCell>
+        <mxCell id="rise-sea" value="" vertex="1" parent="rise" style="shape=image;imageAspect=1;aspect=fixed;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAiIGhlaWdodD0iMTYwIiB2aWV3Qm94PSIwIDAgMTYwIDE2MCI+PGRlZnM+PGNsaXBQYXRoIGlkPSJwb3J0cmlzZSI+PGNpcmNsZSBjeD0iODAiIGN5PSI4MCIgcj0iNzIiLz48L2NsaXBQYXRoPjwvZGVmcz48ZyBjbGlwLXBhdGg9InVybCgjcG9ydHJpc2UpIj48cmVjdCB3aWR0aD0iMTYwIiBoZWlnaHQ9IjE2MCIgZmlsbD0iI0UwRjBFQyIvPjxwYXRoIGQ9Ik0xMDggMjZ2MzJtLTEyIC0xMmwxMiAxMmwxMiAtMTIiIHRyYW5zZm9ybT0icm90YXRlKDE4MCAxMDggNDIpIiBmaWxsPSJub25lIiBzdHJva2U9IiMxMDc2NzUiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTS00MCA4MXEyMCAxNyA0MCAwdDQwIDB0NDAgMHQ0MCAwdDQwIDB0NDAgMFYyMjBILTQwWiIgdHJhbnNmb3JtPSJyb3RhdGUoLTE3IDgwIDgxKSIgZmlsbD0iIzU0QjlCMCIgc3Ryb2tlPSIjRkFGOUYzIiBzdHJva2Utd2lkdGg9IjIuMyIvPjxwYXRoIGQ9Ik0tNDAgOThxMjAgLTE3IDQwIDB0NDAgMHQ0MCAwdDQwIDB0NDAgMHQ0MCAwVjIyMEgtNDBaIiB0cmFuc2Zvcm09InJvdGF0ZSgtMTcgODAgODEpIiBmaWxsPSIjMTc4NzhDIiBzdHJva2U9IiNGQUY5RjMiIHN0cm9rZS13aWR0aD0iMi4zIi8+PHBhdGggZD0iTS00MCAxMTVxMjAgMTcgNDAgMHQ0MCAwdDQwIDB0NDAgMHQ0MCAwdDQwIDBWMjIwSC00MFoiIHRyYW5zZm9ybT0icm90YXRlKC0xNyA4MCA4MSkiIGZpbGw9IiMxMTYyNzgiIHN0cm9rZT0iI0ZBRjlGMyIgc3Ryb2tlLXdpZHRoPSIyLjMiLz48cGF0aCBkPSJNLTQwIDEzMnEyMCAtMTcgNDAgMHQ0MCAwdDQwIDB0NDAgMHQ0MCAwdDQwIDBWMjIwSC00MFoiIHRyYW5zZm9ybT0icm90YXRlKC0xNyA4MCA4MSkiIGZpbGw9IiMxMDNFNTkiIHN0cm9rZT0iI0ZBRjlGMyIgc3Ryb2tlLXdpZHRoPSIyLjMiLz48L2c+PGNpcmNsZSBjeD0iODAiIGN5PSI4MCIgcj0iNzciIHN0cm9rZT0iIzEwMzg0OSIgc3Ryb2tlLXdpZHRoPSIyLjgiIGZpbGw9Im5vbmUiLz48L3N2Zz4=;whiteSpace=wrap;html=1;">
+          <mxGeometry x="38" y="14" width="124" height="124" as="geometry" />
+        </mxCell>
+        <mxCell id="rise-name" value="Rising" vertex="1" parent="rise" style="text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;fontFamily=Georgia;fontSize=30;fontStyle=0;fontColor=#103849;whiteSpace=wrap;html=1;">
+          <mxGeometry x="0" y="141" width="200" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="rise-duration" value="6 hours" vertex="1" parent="rise" style="text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;fontFamily=Helvetica;fontSize=16;fontStyle=0;fontColor=#476875;whiteSpace=wrap;html=1;">
+          <mxGeometry x="0" y="180" width="200" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="dial" value="" vertex="1" parent="1" style="group;whiteSpace=wrap;html=1;">
+          <mxGeometry x="548" y="343" width="344" height="344" as="geometry" />
+        </mxCell>
+        <mxCell id="dial-case" value="" vertex="1" parent="dial" style="ellipse;fillColor=#FAF9F3;strokeColor=#103849;strokeWidth=2;whiteSpace=wrap;html=1;">
+          <mxGeometry x="6.88" y="6.88" width="330.24" height="330.24" as="geometry" />
+        </mxCell>
+        <mxCell id="dial-rim" value="" vertex="1" parent="dial" style="ellipse;fillColor=#103849;strokeColor=none;strokeWidth=1;whiteSpace=wrap;html=1;">
+          <mxGeometry x="12.04" y="12.04" width="319.92" height="319.92" as="geometry" />
+        </mxCell>
+        <mxCell id="dial-track" value="" vertex="1" parent="dial" style="ellipse;fillColor=none;strokeColor=#537782;strokeWidth=1;whiteSpace=wrap;html=1;">
+          <mxGeometry x="19.78" y="19.78" width="304.44" height="304.44" as="geometry" />
+        </mxCell>
+        <mxCell id="dial-chapter" value="" vertex="1" parent="dial" style="ellipse;fillColor=none;strokeColor=#537782;strokeWidth=1;whiteSpace=wrap;html=1;">
+          <mxGeometry x="44.72" y="44.72" width="254.56" height="254.56" as="geometry" />
+        </mxCell>
+        <mxCell id="minute-mark-000" value="" vertex="1" parent="dial" style="rotation=0;strokeColor=none;fillColor=#F6B763;whiteSpace=wrap;html=1;">
+          <mxGeometry x="170.28" y="21.5" width="3.44" height="18.92" as="geometry" />
+        </mxCell>
+        <mxCell id="minute-mark-001" value="" vertex="1" parent="dial" style="rotation=3;strokeColor=none;fillColor=#81B5BA;whiteSpace=wrap;html=1;">
+          <mxGeometry x="179.138" y="21.706" width="1.204" height="5.16" as="geometry" />
+        </mxCell>
+        <mxCell id="minute-mark-002" value="" vertex="1" parent="dial" style="rotation=6;strokeColor=none;fillColor=#81B5BA;whiteSpace=wrap;html=1;">
+          <mxGeometry x="186.861" y="22.308" width="1.204" height="5.16" as="geometry" />
+        </mxCell>
+        <mxCell id="minute-mark-003" value="" vertex="1" parent="dial" style="rotation=9;strokeColor=none;fillColor=#81B5BA;whiteSpace=wrap;html=1;">
+          <mxGeometry x="194.541" y="23.323" width="1.204" height="5.16" as="geometry" />
+        </mxCell>
+        <mxCell id="minute-mark-004" value="" vertex="1" parent="dial" style="rotation=12;strokeColor=none;fillColor=#81B5BA;whiteSpace=wrap;html=1;">
+          <mxGeometry x="202.152" y="24.734" width="1.204" height="5.16" as="geometry" />
+        </mxCell>
+        <mxCell id="minute-mark-005" value="" vertex="1" parent="dial" style="rotation=15;strokeColor=none;fillColor=#FAF9F3;whiteSpace=wrap;html=1;">
+          <mxGeometry x="208.421" y="26.411" width="1.72" height="12.9" as="geometry" />
+        </mxCell>
+        <mxCell id="minute-mark-006" value="" vertex="1" parent="dial" style="rotation=18;strokeColor=none;fillColor=#81B5BA;whiteSpace=wrap;html=1;">
+          <mxGeometry x="217.107" y="28.741" width="1.204" height="5.16" as="geometry" />
+        </mxCell>
+        <mxCell id="minute-mark-007" value="" vertex="1" parent="dial" style="rotation=21;strokeColor=none;fillColor=#81B5BA;whiteSpace=wrap;html=1;">
+          <mxGeometry x="224.408" y="31.321" width="1.204" height="5.16" as="geometry" />
+        </mxCell>
+        <mxCell id="minute-mark-008" value="" vertex="1" parent="dial" style="rotation=24;strokeColor=none;fillColor=#81B5BA;whiteSpace=wrap;html=1;">
+          <mxGeometry x="231.564" y="34.288" width="1.204" height="5.16" as="geometry" />
+        </mxCell>
+        <mxCell id="minute-mark-009" value="" vertex="1" parent="dial" style="rotation=27;strokeColor=none;fillColor=#81B5BA;whiteSpace=wrap;html=1;">
+          <mxGeometry x="238.555" y="37.625" width="1.204" height="5.16" as="geometry" />
+        </mxCell>
+        <mxCell id="minute-mark-010" value="" vertex="1" parent="dial" style="rotation=30;strokeColor=none;fillColor=#FAF9F3;whiteSpace=wrap;html=1;">
+          <mxGeometry x="243.165" y="40.798" width="1.72" height="12.9" as="geometry" />
+        </mxCell>
+        <mxCell id="minute-mark-011" value="" vertex="1" parent="dial" style="rotation=33;strokeColor=none;fillColor=#81B5BA;whiteSpace=wrap;html=1;">
+          <mxGeometry x="251.963" y="45.365" width="1.204" height="5.16" as="geometry" />
+        </mxCell>
+        <mxCell id="minute-mark-012" value="" vertex="1" parent="dial" style="rotation=36;strokeColor=none;fillColor=#81B5BA;whiteSpace=wrap;html=1;">
+          <mxGeometry x="258.344" y="49.751" width="1.204" height="5.16" as="geometry" />
+        </mxCell>
+        <mxCell id="minute-mark-013" value="" vertex="1" parent="dial" style="rotation=39;strokeColor=none;fillColor=#81B5BA;whiteSpace=wrap;html=1;">
+          <mxGeometry x="264.484" y="54.464" width="1.204" height="5.16" as="geometry" />
+        </mxCell>
+        <mxCell id="minute-mark-014" value="" vertex="1" parent="dial" style="rotation=42;strokeColor=none;fillColor=#81B5BA;whiteSpace=wrap;html=1;">
+          <mxGeometry x="270.375" y="59.495" width="1.204" height="5.16" as="geometry" />
+        </mxCell>
+        <mxCell id="minute-mark-015" value="" vertex="1" parent="dial" style="rotation=45;strokeColor=none;fillColor=#FAF9F3;whiteSpace=wrap;html=1;">
+          <mxGeometry x="272.998" y="63.692" width="1.72" height="12.9" as="geometry" />
+        </mxCell>
+        <mxCell id="minute-mark-016" value="" vertex="1" parent="dial" style="rotation=48;strokeColor=none;fillColor=#81B5BA;whiteSpace=wrap;html=1;">
+          <mxGeometry x="281.323" y="70.443" width="1.204" height="5.16" as="geometry" />
+        </mxCell>
+        <mxCell id="minute-mark-017" value="" vertex="1" parent="dial" style="rotation=51;strokeColor=none;fillColor=#81B5BA;whiteSpace=wrap;html=1;">
+          <mxGeometry x="286.354" y="76.334" width="1.204" height="5.16" as="geometry" />
+        </mxCell>
+        <mxCell id="minute-mark-018" value="" vertex="1" parent="dial" style="rotation=54;strokeColor=none;fillColor=#81B5BA;whiteSpace=wrap;html=1;">
+          <mxGeometry x="291.067" y="82.474" width="1.204" height="5.16" as="geometry" />
+        </mxCell>
+        <mxCell id="minute-mark-019" value="" vertex="1" parent="dial" style="rotation=57;strokeColor=none;fillColor=#81B5BA;whiteSpace=wrap;html=1;">
+          <mxGeometry x="295.453" y="88.855" width="1.204" height="5.16" as="geometry" />
+        </mxCell>
+        <mxCell id="minute-mark-020" value="" vertex="1" parent="dial" style="rotation=60;strokeColor=none;fillColor=#FAF9F3;whiteSpace=wrap;html=1;">
+          <mxGeometry x="295.892" y="93.525" width="1.72" height="12.9" as="geometry" />
+        </mxCell>
+        <mxCell id="minute-mark-021" value="" vertex="1" parent="dial" style="rotation=63;strokeColor=none;fillColor=#81B5BA;whiteSpace=wrap;html=1;">
+          <mxGeometry x="303.193" y="102.263" width="1.204" height="5.16" as="geometry" />
+        </mxCell>
+        <mxCell id="minute-mark-022" value="" vertex="1" parent="dial" style="rotation=66;strokeColor=none;fillColor=#81B5BA;whiteSpace=wrap;html=1;">
+          <mxGeometry x="306.53" y="109.254" width="1.204" height="5.16" as="geometry" />
+        </mxCell>
+        <mxCell id="minute-mark-023" value="" vertex="1" parent="dial" style="rotation=69;strokeColor=none;fillColor=#81B5BA;whiteSpace=wrap;html=1;">
+          <mxGeometry x="309.497" y="116.41" width="1.204" height="5.16" as="geometry" />
+        </mxCell>
+        <mxCell id="minute-mark-024" value="" vertex="1" parent="dial" style="rotation=72;strokeColor=none;fillColor=#81B5BA;whiteSpace=wrap;html=1;">
+          <mxGeometry x="312.077" y="123.711" width="1.204" height="5.16" as="geometry" />
+        </mxCell>
+        <mxCell id="minute-mark-025" value="" vertex="1" parent="dial" style="rotation=75;strokeColor=none;fillColor=#FAF9F3;whiteSpace=wrap;html=1;">
+          <mxGeometry x="310.279" y="128.269" width="1.72" height="12.9" as="geometry" />
+        </mxCell>
+        <mxCell id="minute-mark-026" value="" vertex="1" parent="dial" style="rotation=78;strokeColor=none;fillColor=#81B5BA;whiteSpace=wrap;html=1;">
+          <mxGeometry x="316.084" y="138.666" width="1.204" height="5.16" as="geometry" />
+        </mxCell>
+        <mxCell id="minute-mark-027" value="" vertex="1" parent="dial" style="rotation=81;strokeColor=none;fillColor=#81B5BA;whiteSpace=wrap;html=1;">
+          <mxGeometry x="317.495" y="146.277" width="1.204" height="5.16" as="geometry" />
+        </mxCell>
+        <mxCell id="minute-mark-028" value="" vertex="1" parent="dial" style="rotation=84;strokeColor=none;fillColor=#81B5BA;whiteSpace=wrap;html=1;">
+          <mxGeometry x="318.51" y="153.957" width="1.204" height="5.16" as="geometry" />
+        </mxCell>
+        <mxCell id="minute-mark-029" value="" vertex="1" parent="dial" style="rotation=87;strokeColor=none;fillColor=#81B5BA;whiteSpace=wrap;html=1;">
+          <mxGeometry x="319.112" y="161.68" width="1.204" height="5.16" as="geometry" />
+        </mxCell>
+        <mxCell id="minute-mark-030" value="" vertex="1" parent="dial" style="rotation=90;strokeColor=none;fillColor=#F6B763;whiteSpace=wrap;html=1;">
+          <mxGeometry x="311.32" y="162.54" width="3.44" height="18.92" as="geometry" />
+        </mxCell>
+        <mxCell id="minute-mark-031" value="" vertex="1" parent="dial" style="rotation=93;strokeColor=none;fillColor=#81B5BA;whiteSpace=wrap;html=1;">
+          <mxGeometry x="319.112" y="177.16" width="1.204" height="5.16" as="geometry" />
+        </mxCell>
+        <mxCell id="minute-mark-032" value="" vertex="1" parent="dial" style="rotation=96;strokeColor=none;fillColor=#81B5BA;whiteSpace=wrap;html=1;">
+          <mxGeometry x="318.51" y="184.883" width="1.204" height="5.16" as="geometry" />
+        </mxCell>
+        <mxCell id="minute-mark-033" value="" vertex="1" parent="dial" style="rotation=99;strokeColor=none;fillColor=#81B5BA;whiteSpace=wrap;html=1;">
+          <mxGeometry x="317.495" y="192.563" width="1.204" height="5.16" as="geometry" />
+        </mxCell>
+        <mxCell id="minute-mark-034" value="" vertex="1" parent="dial" style="rotation=102;strokeColor=none;fillColor=#81B5BA;whiteSpace=wrap;html=1;">
+          <mxGeometry x="316.084" y="200.174" width="1.204" height="5.16" as="geometry" />
+        </mxCell>
+        <mxCell id="minute-mark-035" value="" vertex="1" parent="dial" style="rotation=105;strokeColor=none;fillColor=#FAF9F3;whiteSpace=wrap;html=1;">
+          <mxGeometry x="310.279" y="202.831" width="1.72" height="12.9" as="geometry" />
+        </mxCell>
+        <mxCell id="minute-mark-036" value="" vertex="1" parent="dial" style="rotation=108;strokeColor=none;fillColor=#81B5BA;whiteSpace=wrap;html=1;">
+          <mxGeometry x="312.077" y="215.129" width="1.204" height="5.16" as="geometry" />
+        </mxCell>
+        <mxCell id="minute-mark-037" value="" vertex="1" parent="dial" style="rotation=111;strokeColor=none;fillColor=#81B5BA;whiteSpace=wrap;html=1;">
+          <mxGeometry x="309.497" y="222.43" width="1.204" height="5.16" as="geometry" />
+        </mxCell>
+        <mxCell id="minute-mark-038" value="" vertex="1" parent="dial" style="rotation=114;strokeColor=none;fillColor=#81B5BA;whiteSpace=wrap;html=1;">
+          <mxGeometry x="306.53" y="229.586" width="1.204" height="5.16" as="geometry" />
+        </mxCell>
+        <mxCell id="minute-mark-039" value="" vertex="1" parent="dial" style="rotation=117;strokeColor=none;fillColor=#81B5BA;whiteSpace=wrap;html=1;">
+          <mxGeometry x="303.193" y="236.577" width="1.204" height="5.16" as="geometry" />
+        </mxCell>
+        <mxCell id="minute-mark-040" value="" vertex="1" parent="dial" style="rotation=120;strokeColor=none;fillColor=#FAF9F3;whiteSpace=wrap;html=1;">
+          <mxGeometry x="295.892" y="237.575" width="1.72" height="12.9" as="geometry" />
+        </mxCell>
+        <mxCell id="minute-mark-041" value="" vertex="1" parent="dial" style="rotation=123;strokeColor=none;fillColor=#81B5BA;whiteSpace=wrap;html=1;">
+          <mxGeometry x="295.453" y="249.985" width="1.204" height="5.16" as="geometry" />
+        </mxCell>
+        <mxCell id="minute-mark-042" value="" vertex="1" parent="dial" style="rotation=126;strokeColor=none;fillColor=#81B5BA;whiteSpace=wrap;html=1;">
+          <mxGeometry x="291.067" y="256.366" width="1.204" height="5.16" as="geometry" />
+        </mxCell>
+        <mxCell id="minute-mark-043" value="" vertex="1" parent="dial" style="rotation=129;strokeColor=none;fillColor=#81B5BA;whiteSpace=wrap;html=1;">
+          <mxGeometry x="286.354" y="262.506" width="1.204" height="5.16" as="geometry" />
+        </mxCell>
+        <mxCell id="minute-mark-044" value="" vertex="1" parent="dial" style="rotation=132;strokeColor=none;fillColor=#81B5BA;whiteSpace=wrap;html=1;">
+          <mxGeometry x="281.323" y="268.397" width="1.204" height="5.16" as="geometry" />
+        </mxCell>
+        <mxCell id="minute-mark-045" value="" vertex="1" parent="dial" style="rotation=135;strokeColor=none;fillColor=#FAF9F3;whiteSpace=wrap;html=1;">
+          <mxGeometry x="272.998" y="267.408" width="1.72" height="12.9" as="geometry" />
+        </mxCell>
+        <mxCell id="minute-mark-046" value="" vertex="1" parent="dial" style="rotation=138;strokeColor=none;fillColor=#81B5BA;whiteSpace=wrap;html=1;">
+          <mxGeometry x="270.375" y="279.345" width="1.204" height="5.16" as="geometry" />
+        </mxCell>
+        <mxCell id="minute-mark-047" value="" vertex="1" parent="dial" style="rotation=141;strokeColor=none;fillColor=#81B5BA;whiteSpace=wrap;html=1;">
+          <mxGeometry x="264.484" y="284.376" width="1.204" height="5.16" as="geometry" />
+        </mxCell>
+        <mxCell id="minute-mark-048" value="" vertex="1" parent="dial" style="rotation=144;strokeColor=none;fillColor=#81B5BA;whiteSpace=wrap;html=1;">
+          <mxGeometry x="258.344" y="289.089" width="1.204" height="5.16" as="geometry" />
+        </mxCell>
+        <mxCell id="minute-mark-049" value="" vertex="1" parent="dial" style="rotation=147;strokeColor=none;fillColor=#81B5BA;whiteSpace=wrap;html=1;">
+          <mxGeometry x="251.963" y="293.475" width="1.204" height="5.16" as="geometry" />
+        </mxCell>
+        <mxCell id="minute-mark-050" value="" vertex="1" parent="dial" style="rotation=150;strokeColor=none;fillColor=#FAF9F3;whiteSpace=wrap;html=1;">
+          <mxGeometry x="243.165" y="290.302" width="1.72" height="12.9" as="geometry" />
+        </mxCell>
+        <mxCell id="minute-mark-051" value="" vertex="1" parent="dial" style="rotation=153;strokeColor=none;fillColor=#81B5BA;whiteSpace=wrap;html=1;">
+          <mxGeometry x="238.555" y="301.215" width="1.204" height="5.16" as="geometry" />
+        </mxCell>
+        <mxCell id="minute-mark-052" value="" vertex="1" parent="dial" style="rotation=156;strokeColor=none;fillColor=#81B5BA;whiteSpace=wrap;html=1;">
+          <mxGeometry x="231.564" y="304.552" width="1.204" height="5.16" as="geometry" />
+        </mxCell>
+        <mxCell id="minute-mark-053" value="" vertex="1" parent="dial" style="rotation=159;strokeColor=none;fillColor=#81B5BA;whiteSpace=wrap;html=1;">
+          <mxGeometry x="224.408" y="307.519" width="1.204" height="5.16" as="geometry" />
+        </mxCell>
+        <mxCell id="minute-mark-054" value="" vertex="1" parent="dial" style="rotation=162;strokeColor=none;fillColor=#81B5BA;whiteSpace=wrap;html=1;">
+          <mxGeometry x="217.107" y="310.099" width="1.204" height="5.16" as="geometry" />
+        </mxCell>
+        <mxCell id="minute-mark-055" value="" vertex="1" parent="dial" style="rotation=165;strokeColor=none;fillColor=#FAF9F3;whiteSpace=wrap;html=1;">
+          <mxGeometry x="208.421" y="304.689" width="1.72" height="12.9" as="geometry" />
+        </mxCell>
+        <mxCell id="minute-mark-056" value="" vertex="1" parent="dial" style="rotation=168;strokeColor=none;fillColor=#81B5BA;whiteSpace=wrap;html=1;">
+          <mxGeometry x="202.152" y="314.106" width="1.204" height="5.16" as="geometry" />
+        </mxCell>
+        <mxCell id="minute-mark-057" value="" vertex="1" parent="dial" style="rotation=171;strokeColor=none;fillColor=#81B5BA;whiteSpace=wrap;html=1;">
+          <mxGeometry x="194.541" y="315.517" width="1.204" height="5.16" as="geometry" />
+        </mxCell>
+        <mxCell id="minute-mark-058" value="" vertex="1" parent="dial" style="rotation=174;strokeColor=none;fillColor=#81B5BA;whiteSpace=wrap;html=1;">
+          <mxGeometry x="186.861" y="316.532" width="1.204" height="5.16" as="geometry" />
+        </mxCell>
+        <mxCell id="minute-mark-059" value="" vertex="1" parent="dial" style="rotation=177;strokeColor=none;fillColor=#81B5BA;whiteSpace=wrap;html=1;">
+          <mxGeometry x="179.138" y="317.134" width="1.204" height="5.16" as="geometry" />
+        </mxCell>
+        <mxCell id="minute-mark-060" value="" vertex="1" parent="dial" style="rotation=180;strokeColor=none;fillColor=#F6B763;whiteSpace=wrap;html=1;">
+          <mxGeometry x="170.28" y="303.58" width="3.44" height="18.92" as="geometry" />
+        </mxCell>
+        <mxCell id="minute-mark-061" value="" vertex="1" parent="dial" style="rotation=183;strokeColor=none;fillColor=#81B5BA;whiteSpace=wrap;html=1;">
+          <mxGeometry x="163.658" y="317.134" width="1.204" height="5.16" as="geometry" />
+        </mxCell>
+        <mxCell id="minute-mark-062" value="" vertex="1" parent="dial" style="rotation=186;strokeColor=none;fillColor=#81B5BA;whiteSpace=wrap;html=1;">
+          <mxGeometry x="155.935" y="316.532" width="1.204" height="5.16" as="geometry" />
+        </mxCell>
+        <mxCell id="minute-mark-063" value="" vertex="1" parent="dial" style="rotation=189;strokeColor=none;fillColor=#81B5BA;whiteSpace=wrap;html=1;">
+          <mxGeometry x="148.255" y="315.517" width="1.204" height="5.16" as="geometry" />
+        </mxCell>
+        <mxCell id="minute-mark-064" value="" vertex="1" parent="dial" style="rotation=192;strokeColor=none;fillColor=#81B5BA;whiteSpace=wrap;html=1;">
+          <mxGeometry x="140.644" y="314.106" width="1.204" height="5.16" as="geometry" />
+        </mxCell>
+        <mxCell id="minute-mark-065" value="" vertex="1" parent="dial" style="rotation=195;strokeColor=none;fillColor=#FAF9F3;whiteSpace=wrap;html=1;">
+          <mxGeometry x="133.859" y="304.689" width="1.72" height="12.9" as="geometry" />
+        </mxCell>
+        <mxCell id="minute-mark-066" value="" vertex="1" parent="dial" style="rotation=198;strokeColor=none;fillColor=#81B5BA;whiteSpace=wrap;html=1;">
+          <mxGeometry x="125.689" y="310.099" width="1.204" height="5.16" as="geometry" />
+        </mxCell>
+        <mxCell id="minute-mark-067" value="" vertex="1" parent="dial" style="rotation=201;strokeColor=none;fillColor=#81B5BA;whiteSpace=wrap;html=1;">
+          <mxGeometry x="118.388" y="307.519" width="1.204" height="5.16" as="geometry" />
+        </mxCell>
+        <mxCell id="minute-mark-068" value="" vertex="1" parent="dial" style="rotation=204;strokeColor=none;fillColor=#81B5BA;whiteSpace=wrap;html=1;">
+          <mxGeometry x="111.232" y="304.552" width="1.204" height="5.16" as="geometry" />
+        </mxCell>
+        <mxCell id="minute-mark-069" value="" vertex="1" parent="dial" style="rotation=207;strokeColor=none;fillColor=#81B5BA;whiteSpace=wrap;html=1;">
+          <mxGeometry x="104.241" y="301.215" width="1.204" height="5.16" as="geometry" />
+        </mxCell>
+        <mxCell id="minute-mark-070" value="" vertex="1" parent="dial" style="rotation=210;strokeColor=none;fillColor=#FAF9F3;whiteSpace=wrap;html=1;">
+          <mxGeometry x="99.115" y="290.302" width="1.72" height="12.9" as="geometry" />
+        </mxCell>
+        <mxCell id="minute-mark-071" value="" vertex="1" parent="dial" style="rotation=213;strokeColor=none;fillColor=#81B5BA;whiteSpace=wrap;html=1;">
+          <mxGeometry x="90.833" y="293.475" width="1.204" height="5.16" as="geometry" />
+        </mxCell>
+        <mxCell id="minute-mark-072" value="" vertex="1" parent="dial" style="rotation=216;strokeColor=none;fillColor=#81B5BA;whiteSpace=wrap;html=1;">
+          <mxGeometry x="84.452" y="289.089" width="1.204" height="5.16" as="geometry" />
+        </mxCell>
+        <mxCell id="minute-mark-073" value="" vertex="1" parent="dial" style="rotation=219;strokeColor=none;fillColor=#81B5BA;whiteSpace=wrap;html=1;">
+          <mxGeometry x="78.312" y="284.376" width="1.204" height="5.16" as="geometry" />
+        </mxCell>
+        <mxCell id="minute-mark-074" value="" vertex="1" parent="dial" style="rotation=222;strokeColor=none;fillColor=#81B5BA;whiteSpace=wrap;html=1;">
+          <mxGeometry x="72.421" y="279.345" width="1.204" height="5.16" as="geometry" />
+        </mxCell>
+        <mxCell id="minute-mark-075" value="" vertex="1" parent="dial" style="rotation=225;strokeColor=none;fillColor=#FAF9F3;whiteSpace=wrap;html=1;">
+          <mxGeometry x="69.282" y="267.408" width="1.72" height="12.9" as="geometry" />
+        </mxCell>
+        <mxCell id="minute-mark-076" value="" vertex="1" parent="dial" style="rotation=228;strokeColor=none;fillColor=#81B5BA;whiteSpace=wrap;html=1;">
+          <mxGeometry x="61.473" y="268.397" width="1.204" height="5.16" as="geometry" />
+        </mxCell>
+        <mxCell id="minute-mark-077" value="" vertex="1" parent="dial" style="rotation=231;strokeColor=none;fillColor=#81B5BA;whiteSpace=wrap;html=1;">
+          <mxGeometry x="56.442" y="262.506" width="1.204" height="5.16" as="geometry" />
+        </mxCell>
+        <mxCell id="minute-mark-078" value="" vertex="1" parent="dial" style="rotation=234;strokeColor=none;fillColor=#81B5BA;whiteSpace=wrap;html=1;">
+          <mxGeometry x="51.729" y="256.366" width="1.204" height="5.16" as="geometry" />
+        </mxCell>
+        <mxCell id="minute-mark-079" value="" vertex="1" parent="dial" style="rotation=237;strokeColor=none;fillColor=#81B5BA;whiteSpace=wrap;html=1;">
+          <mxGeometry x="47.343" y="249.985" width="1.204" height="5.16" as="geometry" />
+        </mxCell>
+        <mxCell id="minute-mark-080" value="" vertex="1" parent="dial" style="rotation=240;strokeColor=none;fillColor=#FAF9F3;whiteSpace=wrap;html=1;">
+          <mxGeometry x="46.388" y="237.575" width="1.72" height="12.9" as="geometry" />
+        </mxCell>
+        <mxCell id="minute-mark-081" value="" vertex="1" parent="dial" style="rotation=243;strokeColor=none;fillColor=#81B5BA;whiteSpace=wrap;html=1;">
+          <mxGeometry x="39.603" y="236.577" width="1.204" height="5.16" as="geometry" />
+        </mxCell>
+        <mxCell id="minute-mark-082" value="" vertex="1" parent="dial" style="rotation=246;strokeColor=none;fillColor=#81B5BA;whiteSpace=wrap;html=1;">
+          <mxGeometry x="36.266" y="229.586" width="1.204" height="5.16" as="geometry" />
+        </mxCell>
+        <mxCell id="minute-mark-083" value="" vertex="1" parent="dial" style="rotation=249;strokeColor=none;fillColor=#81B5BA;whiteSpace=wrap;html=1;">
+          <mxGeometry x="33.299" y="222.43" width="1.204" height="5.16" as="geometry" />
+        </mxCell>
+        <mxCell id="minute-mark-084" value="" vertex="1" parent="dial" style="rotation=252;strokeColor=none;fillColor=#81B5BA;whiteSpace=wrap;html=1;">
+          <mxGeometry x="30.719" y="215.129" width="1.204" height="5.16" as="geometry" />
+        </mxCell>
+        <mxCell id="minute-mark-085" value="" vertex="1" parent="dial" style="rotation=255;strokeColor=none;fillColor=#FAF9F3;whiteSpace=wrap;html=1;">
+          <mxGeometry x="32.001" y="202.831" width="1.72" height="12.9" as="geometry" />
+        </mxCell>
+        <mxCell id="minute-mark-086" value="" vertex="1" parent="dial" style="rotation=258;strokeColor=none;fillColor=#81B5BA;whiteSpace=wrap;html=1;">
+          <mxGeometry x="26.712" y="200.174" width="1.204" height="5.16" as="geometry" />
+        </mxCell>
+        <mxCell id="minute-mark-087" value="" vertex="1" parent="dial" style="rotation=261;strokeColor=none;fillColor=#81B5BA;whiteSpace=wrap;html=1;">
+          <mxGeometry x="25.301" y="192.563" width="1.204" height="5.16" as="geometry" />
+        </mxCell>
+        <mxCell id="minute-mark-088" value="" vertex="1" parent="dial" style="rotation=264;strokeColor=none;fillColor=#81B5BA;whiteSpace=wrap;html=1;">
+          <mxGeometry x="24.286" y="184.883" width="1.204" height="5.16" as="geometry" />
+        </mxCell>
+        <mxCell id="minute-mark-089" value="" vertex="1" parent="dial" style="rotation=267;strokeColor=none;fillColor=#81B5BA;whiteSpace=wrap;html=1;">
+          <mxGeometry x="23.684" y="177.16" width="1.204" height="5.16" as="geometry" />
+        </mxCell>
+        <mxCell id="minute-mark-090" value="" vertex="1" parent="dial" style="rotation=270;strokeColor=none;fillColor=#F6B763;whiteSpace=wrap;html=1;">
+          <mxGeometry x="29.24" y="162.54" width="3.44" height="18.92" as="geometry" />
+        </mxCell>
+        <mxCell id="minute-mark-091" value="" vertex="1" parent="dial" style="rotation=273;strokeColor=none;fillColor=#81B5BA;whiteSpace=wrap;html=1;">
+          <mxGeometry x="23.684" y="161.68" width="1.204" height="5.16" as="geometry" />
+        </mxCell>
+        <mxCell id="minute-mark-092" value="" vertex="1" parent="dial" style="rotation=276;strokeColor=none;fillColor=#81B5BA;whiteSpace=wrap;html=1;">
+          <mxGeometry x="24.286" y="153.957" width="1.204" height="5.16" as="geometry" />
+        </mxCell>
+        <mxCell id="minute-mark-093" value="" vertex="1" parent="dial" style="rotation=279;strokeColor=none;fillColor=#81B5BA;whiteSpace=wrap;html=1;">
+          <mxGeometry x="25.301" y="146.277" width="1.204" height="5.16" as="geometry" />
+        </mxCell>
+        <mxCell id="minute-mark-094" value="" vertex="1" parent="dial" style="rotation=282;strokeColor=none;fillColor=#81B5BA;whiteSpace=wrap;html=1;">
+          <mxGeometry x="26.712" y="138.666" width="1.204" height="5.16" as="geometry" />
+        </mxCell>
+        <mxCell id="minute-mark-095" value="" vertex="1" parent="dial" style="rotation=285;strokeColor=none;fillColor=#FAF9F3;whiteSpace=wrap;html=1;">
+          <mxGeometry x="32.001" y="128.269" width="1.72" height="12.9" as="geometry" />
+        </mxCell>
+        <mxCell id="minute-mark-096" value="" vertex="1" parent="dial" style="rotation=288;strokeColor=none;fillColor=#81B5BA;whiteSpace=wrap;html=1;">
+          <mxGeometry x="30.719" y="123.711" width="1.204" height="5.16" as="geometry" />
+        </mxCell>
+        <mxCell id="minute-mark-097" value="" vertex="1" parent="dial" style="rotation=291;strokeColor=none;fillColor=#81B5BA;whiteSpace=wrap;html=1;">
+          <mxGeometry x="33.299" y="116.41" width="1.204" height="5.16" as="geometry" />
+        </mxCell>
+        <mxCell id="minute-mark-098" value="" vertex="1" parent="dial" style="rotation=294;strokeColor=none;fillColor=#81B5BA;whiteSpace=wrap;html=1;">
+          <mxGeometry x="36.266" y="109.254" width="1.204" height="5.16" as="geometry" />
+        </mxCell>
+        <mxCell id="minute-mark-099" value="" vertex="1" parent="dial" style="rotation=297;strokeColor=none;fillColor=#81B5BA;whiteSpace=wrap;html=1;">
+          <mxGeometry x="39.603" y="102.263" width="1.204" height="5.16" as="geometry" />
+        </mxCell>
+        <mxCell id="minute-mark-100" value="" vertex="1" parent="dial" style="rotation=300;strokeColor=none;fillColor=#FAF9F3;whiteSpace=wrap;html=1;">
+          <mxGeometry x="46.388" y="93.525" width="1.72" height="12.9" as="geometry" />
+        </mxCell>
+        <mxCell id="minute-mark-101" value="" vertex="1" parent="dial" style="rotation=303;strokeColor=none;fillColor=#81B5BA;whiteSpace=wrap;html=1;">
+          <mxGeometry x="47.343" y="88.855" width="1.204" height="5.16" as="geometry" />
+        </mxCell>
+        <mxCell id="minute-mark-102" value="" vertex="1" parent="dial" style="rotation=306;strokeColor=none;fillColor=#81B5BA;whiteSpace=wrap;html=1;">
+          <mxGeometry x="51.729" y="82.474" width="1.204" height="5.16" as="geometry" />
+        </mxCell>
+        <mxCell id="minute-mark-103" value="" vertex="1" parent="dial" style="rotation=309;strokeColor=none;fillColor=#81B5BA;whiteSpace=wrap;html=1;">
+          <mxGeometry x="56.442" y="76.334" width="1.204" height="5.16" as="geometry" />
+        </mxCell>
+        <mxCell id="minute-mark-104" value="" vertex="1" parent="dial" style="rotation=312;strokeColor=none;fillColor=#81B5BA;whiteSpace=wrap;html=1;">
+          <mxGeometry x="61.473" y="70.443" width="1.204" height="5.16" as="geometry" />
+        </mxCell>
+        <mxCell id="minute-mark-105" value="" vertex="1" parent="dial" style="rotation=315;strokeColor=none;fillColor=#FAF9F3;whiteSpace=wrap;html=1;">
+          <mxGeometry x="69.282" y="63.692" width="1.72" height="12.9" as="geometry" />
+        </mxCell>
+        <mxCell id="minute-mark-106" value="" vertex="1" parent="dial" style="rotation=318;strokeColor=none;fillColor=#81B5BA;whiteSpace=wrap;html=1;">
+          <mxGeometry x="72.421" y="59.495" width="1.204" height="5.16" as="geometry" />
+        </mxCell>
+        <mxCell id="minute-mark-107" value="" vertex="1" parent="dial" style="rotation=321;strokeColor=none;fillColor=#81B5BA;whiteSpace=wrap;html=1;">
+          <mxGeometry x="78.312" y="54.464" width="1.204" height="5.16" as="geometry" />
+        </mxCell>
+        <mxCell id="minute-mark-108" value="" vertex="1" parent="dial" style="rotation=324;strokeColor=none;fillColor=#81B5BA;whiteSpace=wrap;html=1;">
+          <mxGeometry x="84.452" y="49.751" width="1.204" height="5.16" as="geometry" />
+        </mxCell>
+        <mxCell id="minute-mark-109" value="" vertex="1" parent="dial" style="rotation=327;strokeColor=none;fillColor=#81B5BA;whiteSpace=wrap;html=1;">
+          <mxGeometry x="90.833" y="45.365" width="1.204" height="5.16" as="geometry" />
+        </mxCell>
+        <mxCell id="minute-mark-110" value="" vertex="1" parent="dial" style="rotation=330;strokeColor=none;fillColor=#FAF9F3;whiteSpace=wrap;html=1;">
+          <mxGeometry x="99.115" y="40.798" width="1.72" height="12.9" as="geometry" />
+        </mxCell>
+        <mxCell id="minute-mark-111" value="" vertex="1" parent="dial" style="rotation=333;strokeColor=none;fillColor=#81B5BA;whiteSpace=wrap;html=1;">
+          <mxGeometry x="104.241" y="37.625" width="1.204" height="5.16" as="geometry" />
+        </mxCell>
+        <mxCell id="minute-mark-112" value="" vertex="1" parent="dial" style="rotation=336;strokeColor=none;fillColor=#81B5BA;whiteSpace=wrap;html=1;">
+          <mxGeometry x="111.232" y="34.288" width="1.204" height="5.16" as="geometry" />
+        </mxCell>
+        <mxCell id="minute-mark-113" value="" vertex="1" parent="dial" style="rotation=339;strokeColor=none;fillColor=#81B5BA;whiteSpace=wrap;html=1;">
+          <mxGeometry x="118.388" y="31.321" width="1.204" height="5.16" as="geometry" />
+        </mxCell>
+        <mxCell id="minute-mark-114" value="" vertex="1" parent="dial" style="rotation=342;strokeColor=none;fillColor=#81B5BA;whiteSpace=wrap;html=1;">
+          <mxGeometry x="125.689" y="28.741" width="1.204" height="5.16" as="geometry" />
+        </mxCell>
+        <mxCell id="minute-mark-115" value="" vertex="1" parent="dial" style="rotation=345;strokeColor=none;fillColor=#FAF9F3;whiteSpace=wrap;html=1;">
+          <mxGeometry x="133.859" y="26.411" width="1.72" height="12.9" as="geometry" />
+        </mxCell>
+        <mxCell id="minute-mark-116" value="" vertex="1" parent="dial" style="rotation=348;strokeColor=none;fillColor=#81B5BA;whiteSpace=wrap;html=1;">
+          <mxGeometry x="140.644" y="24.734" width="1.204" height="5.16" as="geometry" />
+        </mxCell>
+        <mxCell id="minute-mark-117" value="" vertex="1" parent="dial" style="rotation=351;strokeColor=none;fillColor=#81B5BA;whiteSpace=wrap;html=1;">
+          <mxGeometry x="148.255" y="23.323" width="1.204" height="5.16" as="geometry" />
+        </mxCell>
+        <mxCell id="minute-mark-118" value="" vertex="1" parent="dial" style="rotation=354;strokeColor=none;fillColor=#81B5BA;whiteSpace=wrap;html=1;">
+          <mxGeometry x="155.935" y="22.308" width="1.204" height="5.16" as="geometry" />
+        </mxCell>
+        <mxCell id="minute-mark-119" value="" vertex="1" parent="dial" style="rotation=357;strokeColor=none;fillColor=#81B5BA;whiteSpace=wrap;html=1;">
+          <mxGeometry x="163.658" y="21.706" width="1.204" height="5.16" as="geometry" />
+        </mxCell>
+        <mxCell id="dial-time-00" value="00:00" vertex="1" parent="dial" style="text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;fontFamily=Helvetica;fontSize=17;fontStyle=1;fontColor=#FAF9F3;whiteSpace=wrap;html=1;">
+          <mxGeometry x="142.76" y="55.04" width="58.48" height="24.08" as="geometry" />
+        </mxCell>
+        <mxCell id="dial-time-03" value="03:06" vertex="1" parent="dial" style="text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;fontFamily=Helvetica;fontSize=17;fontStyle=1;fontColor=#FAF9F3;whiteSpace=wrap;html=1;">
+          <mxGeometry x="239.08" y="159.96" width="58.48" height="24.08" as="geometry" />
+        </mxCell>
+        <mxCell id="dial-time-06" value="06:12" vertex="1" parent="dial" style="text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;fontFamily=Helvetica;fontSize=17;fontStyle=1;fontColor=#FAF9F3;whiteSpace=wrap;html=1;">
+          <mxGeometry x="142.76" y="264.88" width="58.48" height="24.08" as="geometry" />
+        </mxCell>
+        <mxCell id="dial-time-09" value="09:18" vertex="1" parent="dial" style="text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;fontFamily=Helvetica;fontSize=17;fontStyle=1;fontColor=#FAF9F3;whiteSpace=wrap;html=1;">
+          <mxGeometry x="46.44" y="159.96" width="58.48" height="24.08" as="geometry" />
+        </mxCell>
+        <mxCell id="elapsed" value="ELAPSED" vertex="1" parent="dial" style="text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;fontFamily=Helvetica;fontSize=14;fontStyle=1;fontColor=#96DED2;whiteSpace=wrap;html=1;">
+          <mxGeometry x="110.08" y="204.68" width="123.84" height="18.92" as="geometry" />
+        </mxCell>
+        <mxCell id="reading" value="01:33" vertex="1" parent="dial" style="text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;fontFamily=Georgia;fontSize=29;fontStyle=0;fontColor=#FAF9F3;whiteSpace=wrap;html=1;">
+          <mxGeometry x="107.5" y="223.6" width="129.0" height="34.4" as="geometry" />
+        </mxCell>
+        <mxCell id="needle" value="" vertex="1" parent="dial" style="shape=image;imageAspect=1;aspect=fixed;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iNDAwIiB2aWV3Qm94PSIwIDAgNDAwIDQwMCI+PHBhdGggZD0iTTE3MiAyMjhMMTkzIDE5M0wzMTMgODdMMjA3IDIwN1oiIGZpbGw9IiNGNkI3NjMiLz48cGF0aCBkPSJNMTcyIDIyOEwzMTMgODdMMjA3IDIwN1oiIGZpbGw9IiNENThCNDMiLz48L3N2Zz4=;whiteSpace=wrap;html=1;">
+          <mxGeometry x="0.0" y="0.0" width="344.0" height="344.0" as="geometry" />
+        </mxCell>
+        <mxCell id="dial-pivot" value="" vertex="1" parent="dial" style="ellipse;fillColor=#103849;strokeColor=#F6B763;strokeWidth=3;whiteSpace=wrap;html=1;">
+          <mxGeometry x="161.68" y="161.68" width="20.64" height="20.64" as="geometry" />
+        </mxCell>
+        <mxCell id="dial-pin" value="" vertex="1" parent="dial" style="ellipse;fillColor=#F6B763;strokeColor=none;strokeWidth=1;whiteSpace=wrap;html=1;">
+          <mxGeometry x="167.7" y="167.7" width="8.6" height="8.6" as="geometry" />
+        </mxCell>
+        <mxCell id="to-fall" parent="1" source="high" target="fall" edge="1" style="edgeStyle=none;curved=1;endArrow=block;endFill=1;endSize=6;strokeWidth=3;strokeColor=#107675;exitX=1;exitY=0.3486238532110092;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;sourcePerimeterSpacing=9;targetPerimeterSpacing=9;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="863.39" y="207.45" />
+              <mxPoint x="906.15" y="211.78" />
+              <mxPoint x="947.66" y="218.93" />
+              <mxPoint x="987.3" y="228.79" />
+              <mxPoint x="1024.5" y="241.23" />
+              <mxPoint x="1058.72" y="256.05" />
+              <mxPoint x="1089.46" y="273.04" />
+              <mxPoint x="1116.27" y="291.96" />
+              <mxPoint x="1138.76" y="312.52" />
+              <mxPoint x="1156.61" y="334.43" />
+              <mxPoint x="1169.54" y="357.38" />
+              <mxPoint x="1177.38" y="381.01" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fall-event" value="00:12" vertex="1" parent="1" style="text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;fontFamily=Helvetica;fontSize=26;fontStyle=1;fontColor=#107675;whiteSpace=wrap;html=1;">
+          <mxGeometry x="1085" y="172" width="220" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="fall-trigger" value="Fall begins" vertex="1" parent="1" style="text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;fontFamily=Helvetica;fontSize=19;fontStyle=0;fontColor=#103849;whiteSpace=wrap;html=1;">
+          <mxGeometry x="1085" y="210" width="220" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="to-low" parent="1" source="fall" target="low" edge="1" style="edgeStyle=none;curved=1;endArrow=block;endFill=1;endSize=6;strokeWidth=3;strokeColor=#107675;exitX=0.5;exitY=1;entryX=1;entryY=0.3486238532110092;exitPerimeter=0;entryPerimeter=0;sourcePerimeterSpacing=9;targetPerimeterSpacing=9;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1177.38" y="640.24" />
+              <mxPoint x="1169.54" y="657.22" />
+              <mxPoint x="1156.61" y="673.71" />
+              <mxPoint x="1138.76" y="689.46" />
+              <mxPoint x="1116.27" y="704.23" />
+              <mxPoint x="1089.46" y="717.83" />
+              <mxPoint x="1058.72" y="730.04" />
+              <mxPoint x="1024.5" y="740.69" />
+              <mxPoint x="987.3" y="749.62" />
+              <mxPoint x="947.66" y="756.71" />
+              <mxPoint x="906.15" y="761.84" />
+              <mxPoint x="863.39" y="764.96" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="low-event" value="06:12" vertex="1" parent="1" style="text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;fontFamily=Helvetica;fontSize=26;fontStyle=1;fontColor=#107675;whiteSpace=wrap;html=1;">
+          <mxGeometry x="1085" y="772" width="220" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="low-trigger" value="Minimum reached" vertex="1" parent="1" style="text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;fontFamily=Helvetica;fontSize=19;fontStyle=0;fontColor=#103849;whiteSpace=wrap;html=1;">
+          <mxGeometry x="1085" y="810" width="220" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="to-rise" parent="1" source="low" target="rise" edge="1" style="edgeStyle=none;curved=1;endArrow=block;endFill=1;endSize=6;strokeWidth=3;strokeColor=#107675;exitX=0;exitY=0.3486238532110092;entryX=0.5;entryY=1;exitPerimeter=0;entryPerimeter=0;sourcePerimeterSpacing=9;targetPerimeterSpacing=9;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="576.61" y="764.96" />
+              <mxPoint x="533.85" y="761.84" />
+              <mxPoint x="492.34" y="756.71" />
+              <mxPoint x="452.7" y="749.62" />
+              <mxPoint x="415.5" y="740.69" />
+              <mxPoint x="381.28" y="730.04" />
+              <mxPoint x="350.54" y="717.83" />
+              <mxPoint x="323.73" y="704.23" />
+              <mxPoint x="301.24" y="689.46" />
+              <mxPoint x="283.39" y="673.71" />
+              <mxPoint x="270.46" y="657.22" />
+              <mxPoint x="262.62" y="640.24" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rise-event" value="06:24" vertex="1" parent="1" style="text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;fontFamily=Helvetica;fontSize=26;fontStyle=1;fontColor=#107675;whiteSpace=wrap;html=1;">
+          <mxGeometry x="135" y="772" width="220" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="rise-trigger" value="Rise begins" vertex="1" parent="1" style="text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;fontFamily=Helvetica;fontSize=19;fontStyle=0;fontColor=#103849;whiteSpace=wrap;html=1;">
+          <mxGeometry x="135" y="810" width="220" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="to-high" parent="1" source="rise" target="high" edge="1" style="edgeStyle=none;curved=1;endArrow=block;endFill=1;endSize=6;strokeWidth=3;strokeColor=#107675;exitX=0.5;exitY=0;entryX=0;entryY=0.3486238532110092;exitPerimeter=0;entryPerimeter=0;sourcePerimeterSpacing=9;targetPerimeterSpacing=9;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="262.62" y="381.01" />
+              <mxPoint x="270.46" y="357.38" />
+              <mxPoint x="283.39" y="334.43" />
+              <mxPoint x="301.24" y="312.52" />
+              <mxPoint x="323.73" y="291.96" />
+              <mxPoint x="350.54" y="273.04" />
+              <mxPoint x="381.28" y="256.05" />
+              <mxPoint x="415.5" y="241.23" />
+              <mxPoint x="452.7" y="228.79" />
+              <mxPoint x="492.34" y="218.93" />
+              <mxPoint x="533.85" y="211.78" />
+              <mxPoint x="576.61" y="207.45" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="high-event" value="00:00" vertex="1" parent="1" style="text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;fontFamily=Helvetica;fontSize=26;fontStyle=1;fontColor=#107675;whiteSpace=wrap;html=1;">
+          <mxGeometry x="135" y="172" width="220" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="high-trigger" value="Peak reached" vertex="1" parent="1" style="text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;fontFamily=Helvetica;fontSize=19;fontStyle=0;fontColor=#103849;whiteSpace=wrap;html=1;">
+          <mxGeometry x="135" y="210" width="220" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="key" value="KEY" vertex="1" parent="1" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Helvetica;fontSize=16;fontStyle=1;fontColor=#107675;whiteSpace=wrap;html=1;">
+          <mxGeometry x="55" y="930" width="62" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="key-state" value="" vertex="1" parent="1" style="shape=image;imageAspect=1;aspect=fixed;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAiIGhlaWdodD0iMTYwIiB2aWV3Qm94PSIwIDAgMTYwIDE2MCI+PGRlZnM+PGNsaXBQYXRoIGlkPSJwb3J0c2FtcGxlIj48Y2lyY2xlIGN4PSI4MCIgY3k9IjgwIiByPSI3MiIvPjwvY2xpcFBhdGg+PC9kZWZzPjxnIGNsaXAtcGF0aD0idXJsKCNwb3J0c2FtcGxlKSI+PHJlY3Qgd2lkdGg9IjE2MCIgaGVpZ2h0PSIxNjAiIGZpbGw9IiNFMEYwRUMiLz48Y2lyY2xlIGN4PSI4MCIgY3k9IjY1IiByPSIxOCIgZmlsbD0iI0YyQjQ1OSIvPjxwYXRoIGQ9Ik0tNDAgNzhxMjAgMTcgNDAgMHQ0MCAwdDQwIDB0NDAgMHQ0MCAwdDQwIDBWMjIwSC00MFoiIHRyYW5zZm9ybT0icm90YXRlKDAgODAgNzgpIiBmaWxsPSIjNTRCOUIwIiBzdHJva2U9IiNGQUY5RjMiIHN0cm9rZS13aWR0aD0iMi4zIi8+PHBhdGggZD0iTS00MCA5NXEyMCAtMTcgNDAgMHQ0MCAwdDQwIDB0NDAgMHQ0MCAwdDQwIDBWMjIwSC00MFoiIHRyYW5zZm9ybT0icm90YXRlKDAgODAgNzgpIiBmaWxsPSIjMTc4NzhDIiBzdHJva2U9IiNGQUY5RjMiIHN0cm9rZS13aWR0aD0iMi4zIi8+PHBhdGggZD0iTS00MCAxMTJxMjAgMTcgNDAgMHQ0MCAwdDQwIDB0NDAgMHQ0MCAwdDQwIDBWMjIwSC00MFoiIHRyYW5zZm9ybT0icm90YXRlKDAgODAgNzgpIiBmaWxsPSIjMTE2Mjc4IiBzdHJva2U9IiNGQUY5RjMiIHN0cm9rZS13aWR0aD0iMi4zIi8+PHBhdGggZD0iTS00MCAxMjlxMjAgLTE3IDQwIDB0NDAgMHQ0MCAwdDQwIDB0NDAgMHQ0MCAwVjIyMEgtNDBaIiB0cmFuc2Zvcm09InJvdGF0ZSgwIDgwIDc4KSIgZmlsbD0iIzEwM0U1OSIgc3Ryb2tlPSIjRkFGOUYzIiBzdHJva2Utd2lkdGg9IjIuMyIvPjwvZz48Y2lyY2xlIGN4PSI4MCIgY3k9IjgwIiByPSI3NyIgc3Ryb2tlPSIjMTAzODQ5IiBzdHJva2Utd2lkdGg9IjIuOCIgZmlsbD0ibm9uZSIvPjwvc3ZnPg==;whiteSpace=wrap;html=1;">
+          <mxGeometry x="135" y="930" width="34" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="state-definition" value="Phase and duration" vertex="1" parent="1" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Helvetica;fontSize=18;fontStyle=0;fontColor=#103849;whiteSpace=wrap;html=1;">
+          <mxGeometry x="183" y="930" width="230" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="key-transition" value="" vertex="1" parent="1" style="shape=image;imageAspect=1;aspect=fixed;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MCIgaGVpZ2h0PSI1MCIgdmlld0JveD0iMCAwIDUwIDUwIj48cGF0aCBkPSJNMiAyNUgzNiIgc3Ryb2tlPSIjMTA3Njc1IiBzdHJva2Utd2lkdGg9IjMiLz48cGF0aCBkPSJNMzIgMThMNDggMjVMMzIgMzJaIiBmaWxsPSIjMTA3Njc1Ii8+PC9zdmc+;whiteSpace=wrap;html=1;">
+          <mxGeometry x="495" y="922" width="50" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="transition-definition" value="Transition time (hh:mm)" vertex="1" parent="1" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Helvetica;fontSize=18;fontStyle=0;fontColor=#103849;whiteSpace=wrap;html=1;">
+          <mxGeometry x="560" y="930" width="340" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="key-hand" value="" vertex="1" parent="1" style="shape=image;imageAspect=1;aspect=fixed;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzOCIgaGVpZ2h0PSIzOCIgdmlld0JveD0iMCAwIDM4IDM4Ij48cGF0aCBkPSJNMyAzNUwxMSAyMUwzNiAyTDE3IDI3WiIgZmlsbD0iI0RCOTAzRCIvPjwvc3ZnPg==;whiteSpace=wrap;html=1;">
+          <mxGeometry x="942" y="928" width="38" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="hand-definition" value="Time since high water began" vertex="1" parent="1" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Helvetica;fontSize=18;fontStyle=0;fontColor=#103849;whiteSpace=wrap;html=1;">
+          <mxGeometry x="993" y="930" width="392" height="34" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

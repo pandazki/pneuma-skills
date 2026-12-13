@@ -162,6 +162,7 @@ The user just opened the papercraft workspace. Greet them briefly (1-2 sentences
     seedFiles: {
       "modes/papercraft/seed/lantern-harbour/": "lantern-harbour/",
       "modes/papercraft/seed/countryside/": "countryside/",
+      "modes/papercraft/seed/high-summer/": "high-summer/",
     },
     seeds: [
       {
@@ -195,6 +196,14 @@ The user just opened the papercraft workspace. Greet them briefly (1-2 sentences
           ja: "上流スキルの作例世界：川辺の集落、歩けるヒーロー、橋、コテージ、舞う落ち葉、草をはむ羊。矢印キーで歩き回り、scene.js を読めば手法がコードになる様子が見える。",
         },
         tags: ["walkable", "three.js"],
+      },
+      {
+        id: "high-summer",
+        sourceKey: "modes/papercraft/seed/high-summer/",
+        thumbnail: "high-summer.png",
+        displayName: { en: "High Summer", "zh-CN": "盛夏缆车" },
+        description: { en: "Scrub through a paper hillside as a funicular climbs past lemon groves.", "zh-CN": "拖动时间轴，让缆车沿纸山坡穿过柠檬林。" },
+        tags: ["2D"],
       },
     ],
     params: [

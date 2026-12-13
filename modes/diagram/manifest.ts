@@ -68,6 +68,7 @@ const diagramManifest: ModeManifest = {
     contentCheckPattern: "**/*.drawio",
     seedFiles: {
       "modes/diagram/seed/diagram.drawio": "pneuma-overview.drawio",
+      "modes/diagram/seed/tide.drawio": "tide.drawio",
     },
     seeds: [
       {
@@ -84,6 +85,14 @@ const diagramManifest: ModeManifest = {
           "zh-CN": "多页 draw.io 图表 —— 架构、生命周期、通信。一个可以钻进去看的真实示例。",
         },
         tags: ["Architecture"],
+      },
+      {
+        id: "tide",
+        sourceKey: "modes/diagram/seed/tide.drawio",
+        thumbnail: "tide.png",
+        displayName: { en: "The tidal clock", "zh-CN": "潮汐钟" },
+        description: { en: "Trace the four phases of a tide through an editable draw.io state diagram.", "zh-CN": "沿着可编辑的状态图，观察涨潮到退潮的四个阶段。" },
+        tags: ["State machine"],
       },
     ],
   },

@@ -31,7 +31,25 @@ const manifest: ModeManifest = {
   artifactExport: { file: "brand-book.html" },
   init: {
     contentCheckPattern: "**/brand.json",
-    seedFiles: { "modes/brand/seed/morrow/": "morrow/" },
+    seedFiles: {
+      "modes/brand/seed/morrow/": "morrow/",
+      "modes/brand/seed/finch/": "finch/",
+    },
+    seeds: [
+      {
+        id: "morrow",
+        sourceKey: "modes/brand/seed/morrow/",
+        displayName: "Morrow",
+      },
+      {
+        id: "finch",
+        sourceKey: "modes/brand/seed/finch/",
+        thumbnail: "finch.png",
+        displayName: { en: "Finch birding club", "zh-CN": "Finch 观鸟社" },
+        description: { en: "See how one bird mark and a small palette carry across a club’s printed materials.", "zh-CN": "从一枚鸟形标志出发，看有限的配色如何贯穿观鸟社的印刷品。" },
+        tags: ["Identity"],
+      },
+    ],
     params: [
       { name: "openrouterApiKey", label: "OpenRouter API Key", description: "Preferred image generation and editing through OpenRouter (Flare / Sunburst).", type: "string", defaultValue: "", sensitive: true },
       { name: "falApiKey", label: "fal.ai API Key", description: "Optional — enables vector (SVG) asset generation: icon sets, pictograms, simple marks and pattern tiles through GPT Image 2.6 on fal. Raster images do not need it.", type: "string", defaultValue: "", sensitive: true },

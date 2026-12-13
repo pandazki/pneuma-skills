@@ -1,0 +1,48 @@
+:root, :host {
+  --board-bg: #070a0c;
+  --board-grid-line: #13191d;
+  --tile-bg: #101519;
+  --tile-border: #2a343a;
+  --tile-border-hover: #617279;
+  --tile-radius: 12px;
+  --tile-padding: 16px;
+  --text-primary: #f1f6f6;
+  --text-secondary: #b3c0c6;
+  --text-muted: #889ba5;
+  --accent: #c5f46a;
+  --accent-dim: #263420;
+  --success: var(--accent);
+  --warning: #ffb671;
+  --error: #ff816e;
+  --font-family: "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "SFMono-Regular", Menlo, monospace;
+  --selection-color: var(--accent);
+  --selection-bg: #c5f46a20;
+  --overlay-bg: #0b1014ed;
+  --deep: #0a131b;
+  --shelf: #1b3542;
+  --isoline: #547989;
+  --mist: #a6d1dc;
+  --steel: #708792;
+  --edge: #38474e;
+  --step: 4px;
+}
+
+.sb,.sb *{box-sizing:border-box}
+.sb{width:100%;height:100%;position:relative;overflow:hidden;color:var(--text-primary);background:var(--tile-bg);font:13px/1.2 var(--font-family);font-variant-numeric:tabular-nums;display:flex;flex-direction:column;padding:var(--tile-padding);justify-content:space-between}
+.sb .row{display:flex;align-items:center;gap:calc(2 * var(--step))}
+.sb .apart{justify-content:space-between}
+.sb .cap,.sb .mono,.sb svg text{font:11px var(--font-mono);color:var(--text-secondary)}
+.sb .cap{letter-spacing:1.2px;font-weight:600;text-transform:uppercase}
+.sb .muted{color:var(--text-muted)}
+.sb .number{font-weight:500;letter-spacing:-.052em;line-height:1}
+.sb button{font:11px var(--font-mono);background:transparent;color:var(--text-secondary);border:1px solid var(--edge);border-radius:6px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0 8px;height:27px;gap:5px}
+.sb button:hover,.sb button.on{color:var(--accent);background:var(--accent-dim);border-color:var(--accent-dim)}
+.sb button:focus-visible,.sb [tabindex]:focus-visible{outline:1px solid var(--accent)}
+.sb svg{display:block}
+.sb svg text{fill:var(--text-muted);font-size:10px}
+.sb .dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:currentColor}
+.sb .unit{font-size:14px;color:var(--text-muted);letter-spacing:0;font-weight:400;margin-left:6px}
+.sb .hair{border-top:1px solid var(--tile-border);padding-top:10px}
+.sb .target{cursor:pointer;outline:none}
+.sb .target:hover .halo,.sb .target:focus .halo{stroke:var(--accent);opacity:1}

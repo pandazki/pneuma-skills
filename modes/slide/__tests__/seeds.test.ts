@@ -18,7 +18,7 @@ import { resolveSeedCatalog } from "../../../server/seed-installer.js";
 
 const REPO = join(import.meta.dir, "../../..");
 const MODE = join(import.meta.dir, "..");
-const SEEDS: string[] = ["en-dark", "en-light", "zh-dark", "zh-light"];
+const SEEDS: string[] = ["en-dark", "en-light", "zh-dark", "zh-light", "in-orbit"];
 const PAIRS: [string, string][] = [["en-dark", "en-light"], ["zh-dark", "zh-light"]];
 /** Per-image and per-seed ceilings: the seeds ship in the npm package. */
 const MAX_IMAGE_BYTES = 300 * 1024;
@@ -65,7 +65,7 @@ const contrast = (a: string, b: string) => {
 };
 
 describe("slide seed gallery", () => {
-  test("four seeds resolve to real directories with thumbnails", () => {
+  test("all seeds resolve to real directories with thumbnails", () => {
     const seeds = resolveSeedCatalog(manifest.init?.seedFiles, manifest.init?.seeds);
     expect(seeds.map((s) => s.id)).toEqual(SEEDS);
     for (const seed of seeds) {

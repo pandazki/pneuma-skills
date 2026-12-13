@@ -1,0 +1,1120 @@
+{
+  "version": "0.1.0",
+  "kind": "knowledge",
+  "project": {
+    "name": "After You · Inside a String Quartet",
+    "kind": "music",
+    "description": "Four bars, four bows and a tune that changes hands. Follow the cello into the lead, then listen for the one player who holds on.",
+    "source": "study/after-you.svg"
+  },
+  "layers": [
+    {
+      "id": "players",
+      "label": "Four voices",
+      "color": "#ffbe62",
+      "description": "Who has the tune, and who makes it possible?"
+    },
+    {
+      "id": "time",
+      "label": "Shared time",
+      "color": "#50dfd1",
+      "description": "Follow the beat from the first breath to the last lift."
+    },
+    {
+      "id": "texture",
+      "label": "Bow and balance",
+      "color": "#ff8077",
+      "description": "How one line comes forward while three others keep playing."
+    },
+    {
+      "id": "harmony",
+      "label": "Tension and return",
+      "color": "#b39aff",
+      "description": "Hear one pitch change its meaning as the bass moves."
+    }
+  ],
+  "nodes": [
+    {
+      "id": "v-quartet",
+      "name": "Quartet",
+      "type": "ensemble",
+      "layerId": "players",
+      "category": "knowledge",
+      "summary": "Two violins, viola and cello start together without a conductor. By the second bar, the player setting the pace and the one carrying the tune have different jobs.",
+      "tags": [
+        "leadership",
+        "bar-1"
+      ],
+      "sources": [
+        {
+          "kind": "image",
+          "path": "study/after-you.svg",
+          "locator": "Bar 1",
+          "label": "Full score",
+          "excerpt": {
+            "path": "study/bar-1.svg",
+            "caption": "Follow the top row."
+          }
+        },
+        {
+          "kind": "audio",
+          "path": "study/after-you.mp3",
+          "t": 0.45,
+          "label": "Hear bar 1",
+          "locator": "Bar 1 · synthesized quartet"
+        },
+        {
+          "kind": "passage",
+          "file": "study/rehearsal.md",
+          "locator": "01 · Quartet",
+          "label": "Try it",
+          "quote": "Tap the quick notes with one hand and trace the tune with the other."
+        }
+      ]
+    },
+    {
+      "id": "v-first",
+      "name": "First violin",
+      "type": "player",
+      "layerId": "players",
+      "category": "knowledge",
+      "summary": "D, E, F, then a leap to A. That last, wider step gives the listener a way to recognize the tune when it resurfaces down low.",
+      "tags": [
+        "melody",
+        "bar-1"
+      ],
+      "sources": [
+        {
+          "kind": "image",
+          "path": "study/after-you.svg",
+          "locator": "Bar 1",
+          "label": "Full score",
+          "excerpt": {
+            "path": "study/bar-1.svg",
+            "caption": "Follow the top row."
+          }
+        },
+        {
+          "kind": "audio",
+          "path": "study/after-you.mp3",
+          "t": 0.45,
+          "label": "Hear bar 1",
+          "locator": "Bar 1 · synthesized quartet"
+        },
+        {
+          "kind": "passage",
+          "file": "study/rehearsal.md",
+          "locator": "02 · First violin",
+          "label": "Try it",
+          "quote": "Sing the four notes once, then listen for the leap in the bass."
+        }
+      ]
+    },
+    {
+      "id": "v-second",
+      "name": "Second violin",
+      "type": "player",
+      "layerId": "players",
+      "category": "knowledge",
+      "summary": "Eight little strokes on A continue unchanged as the tune moves below them. Their even spacing lets both soloists judge the length of a beat.",
+      "tags": [
+        "pulse",
+        "bar-2"
+      ],
+      "sources": [
+        {
+          "kind": "image",
+          "path": "study/after-you.svg",
+          "locator": "Bar 2",
+          "label": "Full score",
+          "excerpt": {
+            "path": "study/bar-2.svg",
+            "caption": "Find the same shape in the bottom row."
+          }
+        },
+        {
+          "kind": "audio",
+          "path": "study/after-you.mp3",
+          "t": 3.783,
+          "label": "Hear bar 2",
+          "locator": "Bar 2 · synthesized quartet"
+        },
+        {
+          "kind": "passage",
+          "file": "study/rehearsal.md",
+          "locator": "03 · Second violin",
+          "label": "Try it",
+          "quote": "Whisper eight syllables under the four cello notes."
+        }
+      ]
+    },
+    {
+      "id": "v-viola",
+      "name": "Viola",
+      "type": "player",
+      "layerId": "players",
+      "category": "knowledge",
+      "summary": "The outer parts begin on D and the second violin adds A. Only the viola’s F tells us at once that the chord is minor.",
+      "tags": [
+        "harmony",
+        "bar-1"
+      ],
+      "sources": [
+        {
+          "kind": "image",
+          "path": "study/after-you.svg",
+          "locator": "Bar 1",
+          "label": "Full score",
+          "excerpt": {
+            "path": "study/bar-1.svg",
+            "caption": "Follow the top row."
+          }
+        },
+        {
+          "kind": "audio",
+          "path": "study/after-you.mp3",
+          "t": 0.45,
+          "label": "Hear bar 1",
+          "locator": "Bar 1 · synthesized quartet"
+        },
+        {
+          "kind": "passage",
+          "file": "study/rehearsal.md",
+          "locator": "04 · Viola",
+          "label": "Try it",
+          "quote": "Try F sharp in place of F while the others hold their opening notes."
+        }
+      ]
+    },
+    {
+      "id": "v-cello",
+      "name": "Cello",
+      "type": "player",
+      "layerId": "players",
+      "category": "knowledge",
+      "summary": "The cello lifts its low D into the same four steps the first violin just played. The lowest voice now has to sing and support the harmony at once.",
+      "tags": [
+        "melody",
+        "bar-2"
+      ],
+      "sources": [
+        {
+          "kind": "image",
+          "path": "study/after-you.svg",
+          "locator": "Bar 2",
+          "label": "Full score",
+          "excerpt": {
+            "path": "study/bar-2.svg",
+            "caption": "Find the same shape in the bottom row."
+          }
+        },
+        {
+          "kind": "audio",
+          "path": "study/after-you.mp3",
+          "t": 3.783,
+          "label": "Hear bar 2",
+          "locator": "Bar 2 · synthesized quartet"
+        },
+        {
+          "kind": "passage",
+          "file": "study/rehearsal.md",
+          "locator": "05 · Cello",
+          "label": "Try it",
+          "quote": "Give the low D a fresh attack where the second bar begins."
+        }
+      ]
+    },
+    {
+      "id": "t-breath",
+      "name": "Preparatory breath",
+      "type": "timing",
+      "layerId": "time",
+      "category": "knowledge",
+      "summary": "The first violin breathes in for one beat and lets the bow settle. Everyone can feel the tempo before anyone has made a sound.",
+      "tags": [
+        "cue",
+        "bar-1"
+      ],
+      "sources": [
+        {
+          "kind": "image",
+          "path": "study/after-you.svg",
+          "locator": "Bar 1",
+          "label": "Full score",
+          "excerpt": {
+            "path": "study/bar-1.svg",
+            "caption": "Follow the top row."
+          }
+        },
+        {
+          "kind": "audio",
+          "path": "study/after-you.mp3",
+          "t": 0.45,
+          "label": "Hear bar 1",
+          "locator": "Bar 1 · synthesized quartet"
+        },
+        {
+          "kind": "passage",
+          "file": "study/rehearsal.md",
+          "locator": "06 · Preparatory breath",
+          "label": "Try it",
+          "quote": "Give two silent starts at different speeds and watch the bows answer."
+        }
+      ]
+    },
+    {
+      "id": "t-attack",
+      "name": "First contact",
+      "type": "timing",
+      "layerId": "time",
+      "category": "knowledge",
+      "summary": "A low string can take time to speak. The cellist can set the bow on the string early so the low D sounds with the violin’s D.",
+      "tags": [
+        "bow",
+        "bar-1"
+      ],
+      "sources": [
+        {
+          "kind": "image",
+          "path": "study/after-you.svg",
+          "locator": "Bar 1",
+          "label": "Full score",
+          "excerpt": {
+            "path": "study/bar-1.svg",
+            "caption": "Follow the top row."
+          }
+        },
+        {
+          "kind": "audio",
+          "path": "study/after-you.mp3",
+          "t": 0.45,
+          "label": "Hear bar 1",
+          "locator": "Bar 1 · synthesized quartet"
+        },
+        {
+          "kind": "passage",
+          "file": "study/rehearsal.md",
+          "locator": "07 · First contact",
+          "label": "Try it",
+          "quote": "Play only the opening instant and listen for a double edge."
+        }
+      ]
+    },
+    {
+      "id": "t-pulse",
+      "name": "Inner pulse",
+      "type": "timing",
+      "layerId": "time",
+      "category": "knowledge",
+      "summary": "Two short A strokes fit inside each cello note. When those strokes disappear in bar three, the players keep counting them silently.",
+      "tags": [
+        "subdivision",
+        "bar-2"
+      ],
+      "sources": [
+        {
+          "kind": "image",
+          "path": "study/after-you.svg",
+          "locator": "Bar 2",
+          "label": "Full score",
+          "excerpt": {
+            "path": "study/bar-2.svg",
+            "caption": "Find the same shape in the bottom row."
+          }
+        },
+        {
+          "kind": "audio",
+          "path": "study/after-you.mp3",
+          "t": 3.783,
+          "label": "Hear bar 2",
+          "locator": "Bar 2 · synthesized quartet"
+        },
+        {
+          "kind": "passage",
+          "file": "study/rehearsal.md",
+          "locator": "08 · Inner pulse",
+          "label": "Try it",
+          "quote": "Keep tapping the twos after the second violin stops repeating A."
+        }
+      ]
+    },
+    {
+      "id": "t-count",
+      "name": "Silent count",
+      "type": "timing",
+      "layerId": "time",
+      "category": "knowledge",
+      "summary": "The first violin must move on beat three while everyone else sustains. Four imagined eighth notes measure the wait to C sharp.",
+      "tags": [
+        "subdivision",
+        "bar-3"
+      ],
+      "sources": [
+        {
+          "kind": "image",
+          "path": "study/after-you.svg",
+          "locator": "Bar 3",
+          "label": "Full score",
+          "excerpt": {
+            "path": "study/bar-3.svg",
+            "caption": "Only one voice moves inside this bar."
+          }
+        },
+        {
+          "kind": "audio",
+          "path": "study/after-you.mp3",
+          "t": 7.117,
+          "label": "Hear bar 3",
+          "locator": "Bar 3 · synthesized quartet"
+        },
+        {
+          "kind": "passage",
+          "file": "study/rehearsal.md",
+          "locator": "09 · Silent count",
+          "label": "Try it",
+          "quote": "Say “one and two and” and move on the next syllable."
+        }
+      ]
+    },
+    {
+      "id": "t-release",
+      "name": "Cutoff",
+      "type": "timing",
+      "layerId": "time",
+      "category": "knowledge",
+      "summary": "The cello gives a small lift toward the end of beat four. The players stop driving the strings together and let the room finish the chord.",
+      "tags": [
+        "cue",
+        "bar-4"
+      ],
+      "sources": [
+        {
+          "kind": "image",
+          "path": "study/after-you.svg",
+          "locator": "Bar 4",
+          "label": "Full score",
+          "excerpt": {
+            "path": "study/bar-4.svg",
+            "caption": "Four strokes of equal length."
+          }
+        },
+        {
+          "kind": "audio",
+          "path": "study/after-you.mp3",
+          "t": 10.45,
+          "label": "Hear bar 4",
+          "locator": "Bar 4 · synthesized quartet"
+        },
+        {
+          "kind": "passage",
+          "file": "study/rehearsal.md",
+          "locator": "10 · Cutoff",
+          "label": "Try it",
+          "quote": "Watch the bows stop, then listen for the last trace of sound."
+        }
+      ]
+    },
+    {
+      "id": "s-contour",
+      "name": "Four-note call",
+      "type": "technique",
+      "layerId": "texture",
+      "category": "knowledge",
+      "summary": "Two steps and a leap make a compact musical signature. Equal note lengths leave pitch as the clue to follow.",
+      "tags": [
+        "motif",
+        "bar-1"
+      ],
+      "sources": [
+        {
+          "kind": "image",
+          "path": "study/after-you.svg",
+          "locator": "Bar 1",
+          "label": "Full score",
+          "excerpt": {
+            "path": "study/bar-1.svg",
+            "caption": "Follow the top row."
+          }
+        },
+        {
+          "kind": "audio",
+          "path": "study/after-you.mp3",
+          "t": 0.45,
+          "label": "Hear bar 1",
+          "locator": "Bar 1 · synthesized quartet"
+        },
+        {
+          "kind": "passage",
+          "file": "study/rehearsal.md",
+          "locator": "11 · Four-note call",
+          "label": "Try it",
+          "quote": "Draw a staircase with a taller last step, then sing the line back."
+        }
+      ]
+    },
+    {
+      "id": "s-relay",
+      "name": "Handoff",
+      "type": "technique",
+      "layerId": "texture",
+      "category": "knowledge",
+      "summary": "The cello repeats the call two octaves lower while the first violin stretches its new F over two beats. The old soloist slows down just as the new one starts moving.",
+      "tags": [
+        "melody",
+        "bar-2"
+      ],
+      "sources": [
+        {
+          "kind": "image",
+          "path": "study/after-you.svg",
+          "locator": "Bar 2",
+          "label": "Full score",
+          "excerpt": {
+            "path": "study/bar-2.svg",
+            "caption": "Find the same shape in the bottom row."
+          }
+        },
+        {
+          "kind": "audio",
+          "path": "study/after-you.mp3",
+          "t": 3.783,
+          "label": "Hear bar 2",
+          "locator": "Bar 2 · synthesized quartet"
+        },
+        {
+          "kind": "passage",
+          "file": "study/rehearsal.md",
+          "locator": "12 · Handoff",
+          "label": "Try it",
+          "quote": "Listen straight through the bar line without looking up for the tune."
+        }
+      ]
+    },
+    {
+      "id": "s-balance",
+      "name": "Balance",
+      "type": "technique",
+      "layerId": "texture",
+      "category": "knowledge",
+      "summary": "The high F can easily steal the ear from the cello. A gentler start to that F gives the low D room to announce the reply.",
+      "tags": [
+        "dynamics",
+        "bar-2"
+      ],
+      "sources": [
+        {
+          "kind": "image",
+          "path": "study/after-you.svg",
+          "locator": "Bar 2",
+          "label": "Full score",
+          "excerpt": {
+            "path": "study/bar-2.svg",
+            "caption": "Find the same shape in the bottom row."
+          }
+        },
+        {
+          "kind": "audio",
+          "path": "study/after-you.mp3",
+          "t": 3.783,
+          "label": "Hear bar 2",
+          "locator": "Bar 2 · synthesized quartet"
+        },
+        {
+          "kind": "passage",
+          "file": "study/rehearsal.md",
+          "locator": "13 · Balance",
+          "label": "Try it",
+          "quote": "Repeat the reply twice, changing only the volume of the high F."
+        }
+      ]
+    },
+    {
+      "id": "s-stroke",
+      "name": "Bow length",
+      "type": "technique",
+      "layerId": "texture",
+      "category": "knowledge",
+      "summary": "Short strokes keep the repeated A clear of the cello line. Leaving a little air between strokes makes the beat audible even at a whisper.",
+      "tags": [
+        "bow",
+        "bar-2"
+      ],
+      "sources": [
+        {
+          "kind": "image",
+          "path": "study/after-you.svg",
+          "locator": "Bar 2",
+          "label": "Full score",
+          "excerpt": {
+            "path": "study/bar-2.svg",
+            "caption": "Find the same shape in the bottom row."
+          }
+        },
+        {
+          "kind": "audio",
+          "path": "study/after-you.mp3",
+          "t": 3.783,
+          "label": "Hear bar 2",
+          "locator": "Bar 2 · synthesized quartet"
+        },
+        {
+          "kind": "passage",
+          "file": "study/rehearsal.md",
+          "locator": "14 · Bow length",
+          "label": "Try it",
+          "quote": "Shorten each A without moving the next attack any earlier."
+        }
+      ]
+    },
+    {
+      "id": "s-taper",
+      "name": "Shared taper",
+      "type": "technique",
+      "layerId": "texture",
+      "category": "knowledge",
+      "summary": "Four long notes can fade at different rates. Saving enough bow for the last beat lets each player follow the others all the way down.",
+      "tags": [
+        "dynamics",
+        "bar-4"
+      ],
+      "sources": [
+        {
+          "kind": "image",
+          "path": "study/after-you.svg",
+          "locator": "Bar 4",
+          "label": "Full score",
+          "excerpt": {
+            "path": "study/bar-4.svg",
+            "caption": "Four strokes of equal length."
+          }
+        },
+        {
+          "kind": "audio",
+          "path": "study/after-you.mp3",
+          "t": 10.45,
+          "label": "Hear bar 4",
+          "locator": "Bar 4 · synthesized quartet"
+        },
+        {
+          "kind": "passage",
+          "file": "study/rehearsal.md",
+          "locator": "15 · Shared taper",
+          "label": "Try it",
+          "quote": "Start the last chord at half volume and save bow for beat four."
+        }
+      ]
+    },
+    {
+      "id": "h-third",
+      "name": "Minor third",
+      "type": "harmony",
+      "layerId": "harmony",
+      "category": "knowledge",
+      "summary": "The F that colored the opening has passed from viola to second violin. Take it away and the remaining Ds and A leave the mode open.",
+      "tags": [
+        "chord",
+        "bar-4"
+      ],
+      "sources": [
+        {
+          "kind": "image",
+          "path": "study/after-you.svg",
+          "locator": "Bar 4",
+          "label": "Full score",
+          "excerpt": {
+            "path": "study/bar-4.svg",
+            "caption": "Four strokes of equal length."
+          }
+        },
+        {
+          "kind": "audio",
+          "path": "study/after-you.mp3",
+          "t": 10.45,
+          "label": "Hear bar 4",
+          "locator": "Bar 4 · synthesized quartet"
+        },
+        {
+          "kind": "passage",
+          "file": "study/rehearsal.md",
+          "locator": "16 · Minor third",
+          "label": "Try it",
+          "quote": "Build the last chord from D and A, then let the F slip in."
+        }
+      ]
+    },
+    {
+      "id": "h-bass",
+      "name": "Bass change",
+      "type": "harmony",
+      "layerId": "harmony",
+      "category": "knowledge",
+      "summary": "The cello drops from A3 to A2 as the viola moves from D to E. Against this new bass and its fifth, the high D suddenly sounds unsettled.",
+      "tags": [
+        "bass",
+        "bar-3"
+      ],
+      "sources": [
+        {
+          "kind": "image",
+          "path": "study/after-you.svg",
+          "locator": "Bar 3",
+          "label": "Full score",
+          "excerpt": {
+            "path": "study/bar-3.svg",
+            "caption": "Only one voice moves inside this bar."
+          }
+        },
+        {
+          "kind": "audio",
+          "path": "study/after-you.mp3",
+          "t": 7.117,
+          "label": "Hear bar 3",
+          "locator": "Bar 3 · synthesized quartet"
+        },
+        {
+          "kind": "passage",
+          "file": "study/rehearsal.md",
+          "locator": "17 · Bass change",
+          "label": "Try it",
+          "quote": "Hold the high D steady and play just the two lower parts underneath."
+        }
+      ]
+    },
+    {
+      "id": "h-hold",
+      "name": "Suspension",
+      "type": "harmony",
+      "layerId": "harmony",
+      "category": "knowledge",
+      "summary": "The first violin carries D across the bar line without a new stroke. What was at rest above the viola’s D now hangs a fourth above the bass A.",
+      "tags": [
+        "tension",
+        "bar-3"
+      ],
+      "sources": [
+        {
+          "kind": "image",
+          "path": "study/after-you.svg",
+          "locator": "Bar 3",
+          "label": "Full score",
+          "excerpt": {
+            "path": "study/bar-3.svg",
+            "caption": "Only one voice moves inside this bar."
+          }
+        },
+        {
+          "kind": "audio",
+          "path": "study/after-you.mp3",
+          "t": 7.117,
+          "label": "Hear bar 3",
+          "locator": "Bar 3 · synthesized quartet"
+        },
+        {
+          "kind": "passage",
+          "file": "study/rehearsal.md",
+          "locator": "18 · Suspension",
+          "label": "Try it",
+          "quote": "Tie the D through the change, then try an accent there for comparison."
+        }
+      ]
+    },
+    {
+      "id": "h-turn",
+      "name": "C sharp",
+      "type": "harmony",
+      "layerId": "harmony",
+      "category": "knowledge",
+      "summary": "Halfway through the bar, D slips down to C sharp. It settles the suspended fourth into a third above A, then pulls upward toward D.",
+      "tags": [
+        "resolution",
+        "bar-3"
+      ],
+      "sources": [
+        {
+          "kind": "image",
+          "path": "study/after-you.svg",
+          "locator": "Bar 3",
+          "label": "Full score",
+          "excerpt": {
+            "path": "study/bar-3.svg",
+            "caption": "Only one voice moves inside this bar."
+          }
+        },
+        {
+          "kind": "audio",
+          "path": "study/after-you.mp3",
+          "t": 7.117,
+          "label": "Hear bar 3",
+          "locator": "Bar 3 · synthesized quartet"
+        },
+        {
+          "kind": "passage",
+          "file": "study/rehearsal.md",
+          "locator": "19 · C sharp",
+          "label": "Try it",
+          "quote": "Pause on C sharp and sing the note you expect to hear next."
+        }
+      ]
+    },
+    {
+      "id": "h-home",
+      "name": "Return to D",
+      "type": "harmony",
+      "layerId": "harmony",
+      "category": "knowledge",
+      "summary": "C sharp rises to D as the second violin’s G falls to F. Those two small moves in opposite directions bring the quartet home to D minor.",
+      "tags": [
+        "cadence",
+        "bar-4"
+      ],
+      "sources": [
+        {
+          "kind": "image",
+          "path": "study/after-you.svg",
+          "locator": "Bar 4",
+          "label": "Full score",
+          "excerpt": {
+            "path": "study/bar-4.svg",
+            "caption": "Four strokes of equal length."
+          }
+        },
+        {
+          "kind": "audio",
+          "path": "study/after-you.mp3",
+          "t": 10.45,
+          "label": "Hear bar 4",
+          "locator": "Bar 4 · synthesized quartet"
+        },
+        {
+          "kind": "passage",
+          "file": "study/rehearsal.md",
+          "locator": "20 · Return to D",
+          "label": "Try it",
+          "quote": "Play the two violin parts alone from beat three into the last chord."
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "source": "v-quartet",
+      "target": "v-first",
+      "type": "entrusts",
+      "description": "The other three players take their opening speed from the first violin.",
+      "weight": 0.94
+    },
+    {
+      "source": "v-quartet",
+      "target": "v-second",
+      "type": "entrusts",
+      "description": "One player keeps the smallest audible division of time.",
+      "weight": 0.94
+    },
+    {
+      "source": "v-quartet",
+      "target": "v-viola",
+      "type": "entrusts",
+      "description": "The viola supplies the only F in the opening chord.",
+      "weight": 0.94
+    },
+    {
+      "source": "v-quartet",
+      "target": "v-cello",
+      "type": "entrusts",
+      "description": "The low voice takes charge of the reply.",
+      "weight": 0.94
+    },
+    {
+      "source": "v-first",
+      "target": "v-cello",
+      "type": "passes",
+      "description": "Two octaves separate the original call and its answer.",
+      "weight": 0.94
+    },
+    {
+      "source": "v-second",
+      "target": "v-viola",
+      "type": "supports",
+      "description": "The repeated A sounds a third above the viola’s opening F.",
+      "weight": 0.94
+    },
+    {
+      "source": "t-breath",
+      "target": "t-attack",
+      "type": "cues",
+      "description": "A beat of visible motion prepares a single audible start.",
+      "weight": 0.94
+    },
+    {
+      "source": "t-attack",
+      "target": "t-pulse",
+      "type": "starts",
+      "description": "The first attack places the first of sixteen short A strokes.",
+      "weight": 0.94
+    },
+    {
+      "source": "t-pulse",
+      "target": "t-count",
+      "type": "guides",
+      "description": "The audible eighths become a silent measure of the suspension.",
+      "weight": 0.94
+    },
+    {
+      "source": "t-count",
+      "target": "t-release",
+      "type": "guides",
+      "description": "Count through the last held chord as carefully as through the delay.",
+      "weight": 0.94
+    },
+    {
+      "source": "t-breath",
+      "target": "t-release",
+      "type": "mirrors",
+      "description": "A small shared motion frames each end of the piece.",
+      "weight": 0.94
+    },
+    {
+      "source": "s-contour",
+      "target": "s-relay",
+      "type": "guides",
+      "description": "The leap at the end identifies the call in its new register.",
+      "weight": 0.94
+    },
+    {
+      "source": "s-balance",
+      "target": "s-relay",
+      "type": "reveals",
+      "description": "A quiet high F lets the cello take the foreground.",
+      "weight": 0.94
+    },
+    {
+      "source": "s-stroke",
+      "target": "s-balance",
+      "type": "shapes",
+      "description": "Shorter A strokes clear space between the cello attacks.",
+      "weight": 0.94
+    },
+    {
+      "source": "s-balance",
+      "target": "s-taper",
+      "type": "guides",
+      "description": "Keep all four voices audible as the sound diminishes.",
+      "weight": 0.94
+    },
+    {
+      "source": "s-stroke",
+      "target": "s-taper",
+      "type": "shapes",
+      "description": "The second violin trades many small strokes for a single long one.",
+      "weight": 0.94
+    },
+    {
+      "source": "h-bass",
+      "target": "h-hold",
+      "type": "sets",
+      "description": "The new A bass turns the tied D into a fourth.",
+      "weight": 0.94
+    },
+    {
+      "source": "h-hold",
+      "target": "h-turn",
+      "type": "resolves",
+      "description": "The high D yields to C sharp on beat three.",
+      "weight": 0.94
+    },
+    {
+      "source": "h-turn",
+      "target": "h-home",
+      "type": "cues",
+      "description": "The leading note has only a semitone left to climb.",
+      "weight": 0.94
+    },
+    {
+      "source": "h-home",
+      "target": "h-third",
+      "type": "reveals",
+      "description": "The second violin lands on the note that defines the mode.",
+      "weight": 0.94
+    },
+    {
+      "source": "h-bass",
+      "target": "h-home",
+      "type": "guides",
+      "description": "The bass rises from A to D beneath the contrary motion of the violins.",
+      "weight": 0.94
+    },
+    {
+      "source": "v-quartet",
+      "target": "t-breath",
+      "type": "starts",
+      "description": "The players agree on a silent beat before the downbeat.",
+      "weight": 0.58
+    },
+    {
+      "source": "v-first",
+      "target": "s-contour",
+      "type": "shapes",
+      "description": "Equal lengths bring out the difference between steps and leap.",
+      "weight": 0.58
+    },
+    {
+      "source": "v-second",
+      "target": "t-pulse",
+      "type": "guides",
+      "description": "The repeated A divides each beat in two.",
+      "weight": 0.58
+    },
+    {
+      "source": "v-viola",
+      "target": "h-third",
+      "type": "reveals",
+      "description": "The opening F establishes the color that returns in the last bar.",
+      "weight": 0.58
+    },
+    {
+      "source": "v-cello",
+      "target": "t-attack",
+      "type": "shapes",
+      "description": "Preparing the low string helps both Ds speak at once.",
+      "weight": 0.58
+    },
+    {
+      "source": "v-cello",
+      "target": "s-relay",
+      "type": "starts",
+      "description": "The second low D is the beginning of a melody.",
+      "weight": 0.58
+    },
+    {
+      "source": "t-pulse",
+      "target": "s-stroke",
+      "type": "guides",
+      "description": "Each short stroke starts on a subdivision.",
+      "weight": 0.58
+    },
+    {
+      "source": "s-relay",
+      "target": "h-bass",
+      "type": "cues",
+      "description": "The last note of the reply drops an octave into the next chord.",
+      "weight": 0.58
+    },
+    {
+      "source": "t-count",
+      "target": "h-turn",
+      "type": "cues",
+      "description": "The silent count places the only new attack inside bar three.",
+      "weight": 0.58
+    },
+    {
+      "source": "h-home",
+      "target": "t-release",
+      "type": "cues",
+      "description": "Four beats on D give the cello time to prepare the cutoff.",
+      "weight": 0.58
+    },
+    {
+      "source": "h-home",
+      "target": "s-taper",
+      "type": "starts",
+      "description": "All four parts settle onto long notes together.",
+      "weight": 0.58
+    },
+    {
+      "source": "s-taper",
+      "target": "t-release",
+      "type": "cues",
+      "description": "The fading chord makes the final lift worth watching.",
+      "weight": 0.58
+    }
+  ],
+  "tour": [
+    {
+      "step": 1,
+      "nodeId": "v-quartet",
+      "narrative": "Who leads a string quartet? Listen to the first four beats of After You. Follow the high violin up two steps and a leap. Now keep singing that shape, but listen down at the floor."
+    },
+    {
+      "step": 2,
+      "nodeId": "v-cello",
+      "narrative": "At the start of bar two the cello plays another low D. It sounds for a moment as if the bass will stay put. Then comes E, and the secret is out."
+    },
+    {
+      "step": 3,
+      "nodeId": "s-relay",
+      "narrative": "There’s the same leap from F to A, two octaves lower. Look back up at the first violin. Its long F has made space for the reply, and its next two notes walk down to D."
+    },
+    {
+      "step": 4,
+      "nodeId": "h-bass",
+      "narrative": "The cello reaches A and drops an octave. The viola steps up to E. Three players start a new sound here. See if you can catch the fourth player doing absolutely nothing."
+    },
+    {
+      "step": 5,
+      "nodeId": "h-hold",
+      "narrative": "The high D has crossed the bar line unbroken. Against the new bass it hangs in the air. The little ticking A notes have vanished too. Count four of them in your head."
+    },
+    {
+      "step": 6,
+      "nodeId": "h-turn",
+      "narrative": "On beat three, one finger slips back a semitone to C sharp. The wait is over, yet the piece still feels unfinished. Sing the next note before it arrives."
+    },
+    {
+      "step": 7,
+      "nodeId": "h-home",
+      "narrative": "D again. The first violin climbs to it as the second comes down to F. The viola gave us that minor color at the opening. Now another player carries it."
+    },
+    {
+      "step": 8,
+      "nodeId": "t-release",
+      "narrative": "There’s one decision left. Watch the cello lift at the end of the fourth beat. The first violin brought everyone in, the cello lets everyone go, and for an instant the room plays alone."
+    }
+  ],
+  "perspectives": [
+    {
+      "id": "perspective-vanishing-beat",
+      "name": "Where did the beat go?",
+      "lens": "timekeeping",
+      "insight": "The pulse passes from a visible breath to a repeated note to a count that only the players can hear.",
+      "steps": [
+        {
+          "focus": [
+            "t-breath",
+            "v-first",
+            "t-attack"
+          ],
+          "narrative": "Breathe in at the speed of a single beat. The players need that much warning to place the opening D together."
+        },
+        {
+          "focus": [
+            "v-second",
+            "s-stroke",
+            "t-pulse"
+          ],
+          "narrative": "Follow the second row across the first two bars. Those sixteen small strokes make a clock you can hear under either soloist."
+        },
+        {
+          "focus": [
+            "t-count",
+            "h-hold"
+          ],
+          "narrative": "Keep tapping as the little strokes disappear. The high D lasts through the first four taps of bar three."
+        },
+        {
+          "focus": [
+            "h-turn",
+            "t-pulse"
+          ],
+          "narrative": "The fifth tap gets a new pitch. If C sharp feels early, try the passage again with the second violin quietly marking the missing beats."
+        },
+        {
+          "focus": [
+            "s-taper",
+            "t-release"
+          ],
+          "narrative": "Count eight taps through the final chord. The sound gets softer, but the spaces between taps stay just as wide. Lift where the ninth would fall."
+        }
+      ]
+    }
+  ]
+}

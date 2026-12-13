@@ -1,0 +1,10 @@
+{
+  "title": "How does an echo measure distance?",
+  "topic": "echo",
+  "language": "en",
+  "audiences": [
+    {"id":"age-5","label":"Age 5","file":"pages/age-5.html","tone":"Read-aloud mountain adventure"},
+    {"id":"manager","label":"Manager","file":"pages/manager.html","tone":"Operations brief with an interactive refill decision"},
+    {"id":"engineer","label":"Engineer","file":"pages/engineer.html","tone":"Signal lab with calibrated timing and error analysis"}
+  ]
+}

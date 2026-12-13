@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "rights": {
+    "basis": "original",
+    "note": "Original character drawn in code for this brief on the date recorded. No reference assets or human likeness. Provisional draft for review, no user approval or release granted.",
+    "confirmedAt": "2026-12-14"
+  },
+  "platforms": [
+    "telegram"
+  ],
+  "character": {
+    "description": "Nib is a round drop of midnight black ink with two pointed ears lined in coral, a hooked tail, three white wet-ink glints on the left brow, rosy cheek ovals and tiny bean paws.",
+    "style": "Glossy brush shapes with a white cut edge, warm ivory features and chunky hand lettering.",
+    "anchor": "character-1"
+  },
+  "motion": {
+    "frames": 32,
+    "frameMs": 60,
+    "size": 512
+  },
+  "listing": {
+    "telegram": {
+      "title": "Nib the Ink Cat",
+      "shortName": "NibInkCatReacts"
+    }
+  },
+  "stickers": [
+    {
+      "id": "s01",
+      "word": "Yep",
+      "caption": "YEP!",
+      "emoji": "😸",
+      "action": "Eyes curl shut in delight. Nib nods twice, cheeks dipping with each beat as mint stars pop.",
+      "take": "s01-take-1"
+    },
+    {
+      "id": "s02",
+      "word": "What",
+      "caption": "WHAT?",
+      "emoji": "🙀",
+      "action": "Nib springs up with huge round eyes and paws to cheeks, hangs for a beat and bounces down.",
+      "take": "s02-take-1"
+    },
+    {
+      "id": "s03",
+      "word": "Oof",
+      "caption": "OOF",
+      "emoji": "😵",
+      "action": "Nib flops into a puddle with crossed eyes and tongue out. Drops scatter before the puddle pulls itself upright.",
+      "take": "s03-take-1"
+    }
+  ]
+}

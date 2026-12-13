@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Echo ranging lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0d1019;color:#ecf1fa;font:16px/1.62 system-ui,sans-serif;--mint:#73ffd0;--dim:#adbad0;--line:#333e53;--amber:#ffc071}main{max-width:1050px;margin:auto;padding:30px 5% 80px}header,figcaption,label,nav{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header,figcaption,output,button,code,th,small{font:13px/1.55 Menlo,Consolas,monospace}header,small,th{letter-spacing:.09em;text-transform:uppercase;color:var(--dim)}header{border-bottom:1px solid var(--line);padding-bottom:15px}b,output,code{color:var(--mint)}h1{font-size:clamp(36px,6vw,70px);letter-spacing:-.06em;line-height:1.07;margin:28px 0 12px}p{max-width:72ch;color:#c1cde0;margin:8px 0 20px}figure{margin:24px 0 0;border:1px solid #40506a;background:#121928}figcaption,nav{padding:14px 18px}figcaption{color:var(--dim);border-bottom:1px solid var(--line)}svg{display:block;width:100%}nav{border-top:1px solid var(--line)}button{cursor:pointer;color:#dae5ff;background:#202a40;border:1px solid #435373;padding:9px 14px}button[aria-pressed=true]{background:var(--mint);border-color:var(--mint);color:#101723}article{display:grid;grid-template-columns:1fr 1fr;gap:12px 40px;margin:18px 0}input{width:100%;margin:0;accent-color:var(--mint);height:30px}aside{border-left:3px solid var(--mint);padding:0 18px}strong{font:normal clamp(26px,4vw,44px)/1.3 Menlo,monospace;letter-spacing:-.05em}h2{font-size:23px;letter-spacing:-.035em;border-top:1px solid var(--line);padding-top:22px;margin:32px 0 12px}code{font-size:15px;overflow-wrap:anywhere}table{border-collapse:collapse;text-align:left;font-size:15px}td,th{border-bottom:1px solid var(--line);padding:12px 14px 12px 0;vertical-align:top}td:first-child{color:var(--amber)}@media(max-width:600px){article{grid-template-columns:1fr}header,figcaption,small,th{font-size:11px}td{font-size:14px;padding-right:7px}button{font-size:12px;padding:8px}nav,figcaption{padding:10px}}
+</style></head><body><main>
+<header><b>∿ &nbsp; Acoustics lab</b><span>Time of flight &nbsp; / &nbsp; 01</span></header>
+<h1>Which peak is the wall?</h1>
+<p>Range is half the distance sound travels during the corrected echo delay. Pick the wrong return and even a perfect clock gives the wrong answer.</p>
+<figure>
+<figcaption><span>SIM &nbsp; / &nbsp; Correlation magnitude</span><b id="picked"></b></figcaption>
+<svg id="plot" viewBox="0 0 900 290" role="img" aria-label="Simulated correlation peaks at leakage, direct echo and a later reflection. A cursor marks the selected peak.">
+<defs><pattern id="grid" width="41" height="20" x="48" y="40" patternUnits="userSpaceOnUse"><path d="M41 0H0V20" fill="none" stroke="#34445f"/></pattern></defs>
+<path fill="url(#grid)" d="M48 40H868V240H48Z"/>
+<rect x="48" y="40" width="82" height="200" fill="#ffb556" opacity=".09"/>
+<g font-family="Menlo,monospace" font-size="16" fill="#acbbd6" text-anchor="middle">
+<text x="89" y="28" fill="#ffc071">BLANK</text><text x="24" y="47">1</text><text x="24" y="245">0</text>
+<text x="48" y="268">0</text><text x="253" y="268">5</text><text x="458" y="268">10</text><text x="663" y="268">15</text><text x="868" y="268">20</text><text x="775" y="268">ms</text>
+<text id="first" y="103">Direct</text><text id="late" y="44">Late</text>
+</g>
+<path d="M130 40V240M130 180H868" stroke="#ffc071" stroke-dasharray="5 6"/>
+<path id="fill" fill="#73ffd0" opacity=".14"/><path id="trace" fill="none" stroke="#73ffd0" stroke-width="2.2" stroke-linejoin="round"/>
+<path id="cursor" stroke="#fff" stroke-width="1.4" stroke-dasharray="3 4"/><circle id="dot" r="6" fill="#121928" stroke="white" stroke-width="3"/>
+</svg>
+<nav><div><button id="early" aria-pressed="true">First valid</button><button id="strongest" aria-pressed="false">Strongest</button></div><button id="reset">Reset</button></nav></figure>
+<article>
+<div><label for="lag">Direct peak <output id="n"></output></label><input type="range" min="192" max="624" step="1" value="504" id="lag">
+<label for="speed">Assumed sound speed <output id="c"></output></label><input type="range" min="325" max="355" value="343" id="speed"></div>
+<aside><small>Estimated range</small><br><strong id="range"></strong><br><code id="time"></code></aside>
+</article>
+<p id="verdict" aria-live="polite"></p>
+<h2>01 &nbsp; Calibrate the clock</h2>
+<p>Assume a stationary sensor facing a flat wall at normal incidence, with transmitter and receiver at the same point in uniform, still air. A pulse travels distance <i>d</i> twice. At sampling rate <i>f</i>ₛ, the observed peak lag <i>n</i> includes a fixed system delay <i>n</i>₀.</p>
+<code>n / fₛ = n₀ / fₛ + 2d / c<br>d = c(n − n₀) / (2fₛ)</code>
+<p>In this simulation, a known 0.8575 m reference at 343 m/s peaks at sample 264. The acoustic trip takes 5 ms, or 240 samples at 48 kHz. That leaves 24 samples of latency. Ignoring it adds 85.75 mm at this speed.</p>
+<code id="work"></code>
+<h2>02 &nbsp; Challenge the detector</h2>
+<p>The trace models the magnitude of correlation with the transmitted pulse. Each peak marks a delay where the received waveform resembles that pulse. The shaded first 2 ms exclude transmitter leakage. Beyond that gate, accept local maxima above 0.30 on the normalized scale.</p>
+<p>Switch to <b>Strongest</b>. A longer path arrives 240 samples later with greater amplitude. At 343 m/s that adds 0.8575 m to the estimate. Slide the direct peak to change the scene. Changing sound speed instead reinterprets the same recording.</p>
+<table><thead><tr><th>Rule</th><th>Benefit</th><th>Failure mode</th></tr></thead><tbody>
+<tr><td>First valid</td><td>Rejects stronger late paths</td><td>Early clutter wins, or a weak direct echo falls below threshold.</td></tr>
+<tr><td>Strongest</td><td>Ignores small early spikes</td><td>A strong indirect path overstates range.</td></tr>
+<tr><td>Blanking</td><td>Suppresses leakage</td><td>Peaks before sample 96 are invisible to the detector.</td></tr>
+</tbody></table>
+<h2>03 &nbsp; Budget the error</h2>
+<p id="error"></p>
+<p>Sample spacing alone cannot tell you whether two echoes are separable. That depends on correlation width and noise. Verify the chosen peak against known distances across the working range. Flag missing returns instead of reporting zero.</p>
+</main>
+<script>
+const $=id=>document.getElementById(id),x=i=>48+820*i/960
+let early=true
+function update(){
+ const n=+$('lag').value,c=+$('speed').value
+ const bell=(i,w)=>Math.exp(-.5*(i/w)**2)
+ const a=Array.from({length:961},(_,i)=>.035+.013*Math.sin(.84*i)+.012*Math.cos(.31*i)+.93*bell(i-24,6)+.55*bell(i-n,9)+.82*bell(i-n-240,10))
+ // Keep the synthetic peak centres exact while retaining the baseline ripple.
+ for(const k of [24,n,n+240])for(let i=k-22;i<=k+22;i++)a[i]-=(.013*Math.sin(.84*i)+.012*Math.cos(.31*i))*(1-((i-k)/22)**2)
+ const peaks=a.map((v,i)=>i>=96&&v>.3&&v>a[i-1]&&v>=a[i+1]?i:0).filter(Boolean)
+ const k=early?peaks[0]:peaks.reduce((u,v)=>a[u]>a[v]?u:v)
+ const y=i=>240-200*a[i],line='M'+a.map((_,i)=>x(i).toFixed(2)+' '+y(i).toFixed(2)).join('L')
+ $('trace').setAttribute('d',line);$('fill').setAttribute('d',line+'L868 240H48Z')
+ $('first').setAttribute('x',x(n));$('late').setAttribute('x',x(n+240))
+ $('cursor').setAttribute('d','M'+x(k)+' 50V240')
+ $('dot').setAttribute('cx',x(k));$('dot').setAttribute('cy',y(k))
+ $('early').setAttribute('aria-pressed',early);$('strongest').setAttribute('aria-pressed',!early)
+ $('picked').textContent='n = '+k+'  /  48 kHz'
+ $('n').textContent=n+' samples';$('c').textContent=c+' m/s'
+ const t=(k-24)/48000,d=c*t/2
+ $('range').textContent=d.toFixed(4)+' m'
+ $('time').textContent=(t*1000).toFixed(4)+' ms corrected'
+ $('work').textContent=c+' × ('+k+' − 24) / (2 × 48,000) ≈ '+d.toFixed(4)+' m'
+ $('verdict').textContent=early?'Direct echo selected. The taller peak comes from a longer path.':'Late echo selected. The estimate exceeds the direct result by '+(c*.0025).toFixed(4)+' m.'
+ $('error').textContent='One sample spans '+(1000*c/96000).toFixed(3)+' mm of range. Rounding an ideal isolated peak to the nearest sample contributes at most ±'+(1000*c/192000).toFixed(3)+' mm. At this delay, a 1 m/s speed error shifts the estimate by '+(500*t).toFixed(3)+' mm.'
+}
+$('lag').oninput=$('speed').oninput=update
+$('early').onclick=()=>{early=true;update()}
+$('strongest').onclick=()=>{early=false;update()}
+$('reset').onclick=()=>{early=true;$('lag').value=504;$('speed').value=343;update()}
+update()
+</script></body></html>

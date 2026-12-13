@@ -1,0 +1,88 @@
+{
+  "board": {
+    "width": 800,
+    "height": 800,
+    "columns": 8,
+    "rows": 8
+  },
+  "tiles": {
+    "bridge": {
+      "label": "Skerry Bank",
+      "component": "tiles/bridge/Tile.tsx",
+      "status": "active",
+      "position": {
+        "col": 1,
+        "row": 1
+      },
+      "size": {
+        "cols": 8,
+        "rows": 1
+      }
+    },
+    "field": {
+      "label": "Array map",
+      "component": "tiles/field/Tile.tsx",
+      "status": "active",
+      "position": {
+        "col": 1,
+        "row": 2
+      },
+      "size": {
+        "cols": 5,
+        "rows": 4
+      }
+    },
+    "output": {
+      "label": "Farm output",
+      "component": "tiles/output/Tile.tsx",
+      "status": "active",
+      "position": {
+        "col": 6,
+        "row": 2
+      },
+      "size": {
+        "cols": 3,
+        "rows": 2
+      }
+    },
+    "asset": {
+      "label": "Turbine",
+      "component": "tiles/asset/Tile.tsx",
+      "status": "active",
+      "position": {
+        "col": 6,
+        "row": 4
+      },
+      "size": {
+        "cols": 3,
+        "rows": 2
+      }
+    },
+    "production": {
+      "label": "Production",
+      "component": "tiles/production/Tile.tsx",
+      "status": "active",
+      "position": {
+        "col": 1,
+        "row": 6
+      },
+      "size": {
+        "cols": 5,
+        "rows": 3
+      }
+    },
+    "wind": {
+      "label": "Wind rose",
+      "component": "tiles/wind/Tile.tsx",
+      "status": "active",
+      "position": {
+        "col": 6,
+        "row": 6
+      },
+      "size": {
+        "cols": 3,
+        "rows": 3
+      }
+    }
+  }
+}

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>When to refill</title>
+<style>
+*{box-sizing:border-box}body{background:#f5f3eb;color:#103e39;margin:0;font:17px/1.55 "Helvetica Neue",Arial,sans-serif}main{max-width:1060px;margin:auto;padding:28px 5% 64px}header,section,aside,label{display:flex;align-items:center;justify-content:space-between;gap:16px}header,small,label,aside{font:bold 12px/1.4 "Helvetica Neue",Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase}header{border-top:5px solid;padding:14px 0;border-bottom:1px solid}i{display:inline-block;width:24px;height:14px;background:repeating-linear-gradient(115deg,#087962 0 4px,transparent 4px 7px);vertical-align:middle;margin-right:10px}h1{font:normal clamp(46px,7.6vw,84px)/1 Georgia,serif;letter-spacing:-.055em;margin:30px 0 15px}p{max-width:62ch;margin:0 0 20px}section{background:#fffefa;border-block:1px solid #a6b8af;margin:26px 0 12px;padding:20px 4%;gap:5%}svg{width:48%;display:block}article{flex:1;min-width:0;padding:10px 0}strong{display:block;font-size:clamp(46px,6vw,76px);line-height:1.15;letter-spacing:-.055em}aside{background:#d6f2df;color:#005840;padding:12px;margin:14px 0 24px;letter-spacing:.06em}aside.low{background:#ffe5ca;color:#913000}input{width:100%;accent-color:#087962;height:32px;margin:4px 0}button{font:inherit;font-size:14px;border:1px solid #9aafa6;padding:7px 12px;background:none;color:inherit;cursor:pointer}button:hover{background:#edf5ee}output{letter-spacing:0;font-size:16px;text-transform:none}div{font-size:14px}h2{font-size:22px;letter-spacing:-.03em;margin:32px 0 8px}b{font-variant-numeric:tabular-nums}footer{border-top:1px solid;margin-top:28px;padding-top:18px}
+@media(max-width:680px){section{display:block}svg{width:100%;height:260px}header{font-size:10px}aside{margin:8px 0 14px}}
+</style></head><body><main>
+<header><span><i></i>Water operations</span><span>Decision brief &nbsp; / &nbsp; 07</span></header>
+<h1>When to refill</h1>
+<p>A roof sensor times an echo to measure the empty space above the water. The longer it waits, the lower the water sits.</p>
+<section>
+<svg viewBox="0 0 400 360" role="img" aria-label="Cutaway of a four metre tank with a downward pulse and reflected echo above the changing water level">
+<defs>
+<pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 6 6 0" stroke="#78958b" stroke-width="1"/></pattern>
+<pattern id="ticks" width="14" height="17" patternUnits="userSpaceOnUse"><path d="M0 0h14M0 8.5h7" stroke="#113f37" stroke-width="1.5"/></pattern>
+<marker id="arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0 6 3 0 6Z" fill="#13483f"/></marker>
+</defs>
+<path d="M52 318V46H306V318Z" fill="#edf1ea"/>
+<rect id="water" x="52" y="182" width="254" height="136" fill="#66d3b3"/>
+<path d="M39 328V46Q39 24 63 24H295Q319 24 319 46V328Z M52 318H306V46H52Z" fill-rule="evenodd" fill="url(#hatch)" stroke="#19433d" stroke-width="2"/>
+<path d="M16 329H344" stroke="#19433d" stroke-width="4"/>
+<rect x="159" y="6" width="40" height="40" fill="#103e39" rx="3"/><path d="M168 14h22" stroke="#77e6ba" stroke-width="4"/>
+<path id="down" stroke="#13483f" stroke-width="2" marker-end="url(#arrow)"/><path id="up" stroke="#13483f" stroke-width="2" marker-end="url(#arrow)"/>
+<path id="pulse" d="M-12 0Q0 5 12 0M-8-5Q0-2 8-5" fill="none" stroke="#07856a" stroke-width="3"/>
+<rect x="328" y="46" width="14" height="273" fill="url(#ticks)"/>
+<g fill="#103e39" font-family="Arial" font-size="15" font-weight="bold"><text x="350" y="51">4 m</text><text x="350" y="187">2 m</text><text x="350" y="323">0 m</text>
+<text id="gap" x="68" y="100">Air</text><text id="level" x="68" y="215">Water</text></g>
+<path d="M52 216H306" stroke="#9c380a" stroke-dasharray="6 4" stroke-width="2"/>
+<path d="M52 216 33 208V224Z" fill="#9c380a"/>
+<text x="179" y="352" text-anchor="middle" fill="#903408" font-family="Arial" font-weight="bold" font-size="14">Refill line · 1.50 m</text>
+</svg>
+<article><small>Water depth</small><strong id="depth"></strong>
+<aside id="decision" aria-live="polite"></aside>
+<label for="delay">Echo delay <output id="ms"></output></label>
+<input id="delay" type="range" min="3" max="20" step=".1" value="12">
+<button id="full">Morning · 8 ms</button> <button id="empty">Evening · 16 ms</button>
+</article></section>
+<div>Example policy &nbsp; / &nbsp; Order water at or below 1.50 m. The dashed line marks that depth.</div>
+<h2>What changes over a shift?</h2>
+<p>At 8 milliseconds the tank holds 2.63 m of water. At 16 milliseconds it holds 1.26 m. If the reading checks out, order the refill. The delay doubled because the <b>air gap</b> doubled.</p>
+<h2>Check the reading</h2>
+<p>Assume sound travels at 343 metres per second in still air. Multiply by the wait in seconds to get the full trip. Half of that is the drop to the surface. Subtract it from the sensor’s height above the floor.</p>
+<p id="math"></p>
+<footer><small>Before placing an order</small><p>Compare with the sight gauge. Foam or a pipe can change which echo the sensor picks up. If the readings disagree, verify the level on site before relying on the alert.</p></footer>
+</main>
+<script>
+const round=v=>(Math.round(v*100+1e-9)/100).toFixed(2)
+const get=id=>document.getElementById(id),delay=get('delay')
+let frame
+function draw(){
+ const t=+delay.value,g=Math.round(t*10)*343/20000,h=4-g,y=46+68*g,low=h<=1.5
+ get('water').setAttribute('y',y);get('water').setAttribute('height',318-y)
+ get('down').setAttribute('d','M165 50V'+(y-3));get('up').setAttribute('d','M193 '+(y-3)+'V50')
+ get('gap').setAttribute('y',(46+y)/2+5);get('gap').textContent='Air '+round(g)+' m'
+ get('level').setAttribute('y',(y+318)/2+5);get('level').textContent='Water'
+ if(Math.abs((y+318)/2-216)<15)get('level').setAttribute('y',246)
+ if(Math.abs((46+y)/2-216)<15)get('gap').setAttribute('y',180)
+ get('depth').textContent=round(h)+' m'
+ get('decision').className=low?'low':''
+ get('decision').textContent=(low?'Order refill · ':'Hold · ')+round(Math.abs(h-1.5))+(low?' m below line':' m above line')
+ get('ms').textContent=t.toFixed(1)+' ms'
+ get('math').textContent='4.00 m − (343 m/s × '+(t/1000).toFixed(4)+' s ÷ 2) ≈ '+round(h)+' m'
+ cancelAnimationFrame(frame)
+ const start=performance.now()
+ function ping(now){
+ const p=(now-start)/(t*125)%1
+ get('pulse').setAttribute('transform','translate('+(p<.5?165:193)+' '+(54+(y-62)*(1-Math.abs(2*p-1)))+') scale(1 '+(p<.5?1:-1)+')')
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&now-start<4500)frame=requestAnimationFrame(ping)
+ }
+ ping(start)
+}
+delay.oninput=draw
+get('full').onclick=()=>{delay.value=8;draw()}
+get('empty').onclick=()=>{delay.value=16;draw()}
+draw()
+</script></body></html>

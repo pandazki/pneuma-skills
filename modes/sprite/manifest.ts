@@ -351,6 +351,7 @@ The user just opened the sprite workspace. Greet them briefly (1-2 sentences) an
       "modes/sprite/seed/relics/": "relics/",
       "modes/sprite/seed/kael/": "kael/",
       "modes/sprite/seed/mira/": "mira/",
+      "modes/sprite/seed/cactus-crab/": "cactus-crab/",
     },
     // The showcase characters are too large for the mode package; each
     // is a pinned archive on the CDN, downloaded when its card is picked
@@ -479,6 +480,14 @@ The user just opened the sprite workspace. Greet them briefly (1-2 sentences) an
           ja: "浮かぶ提灯を連れたちび配達人。完成済みモーション 2 種（16 コマの待機ループと提灯スイング）に、フレーム・アトラス・GIF/WebP プレビュー、そして Seedance のクリップ 1 本。",
         },
         tags: ["chibi", "sprite-sheet"],
+      },
+      {
+        id: "cactus-crab",
+        sourceKey: "modes/sprite/seed/cactus-crab/",
+        thumbnail: "cactus-crab.png",
+        displayName: { en: "Cactus crab", "zh-CN": "仙人掌寄居蟹", ja: "サボテンヤドカリ" },
+        description: { en: "Preview a pixel-art walk cycle and inspect the tiny cactus riding along.", "zh-CN": "播放像素寄居蟹的行走循环，看看背上的小仙人掌怎么摇摆。", ja: "歩くヤドカリと背中で揺れる小さなサボテンをドット絵で再生できます。" },
+        tags: ["Pixel art"],
       },
     ],
     params: [

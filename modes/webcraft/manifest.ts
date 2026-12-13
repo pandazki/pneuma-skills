@@ -8,7 +8,7 @@ import { loadSite, saveSite } from "./domain.js";
 
 const webcraftManifest: ModeManifest = {
   name: "webcraft",
-  version: "1.11.0",
+  version: "1.11.1",
   displayName: {
     en: "WebCraft",
     "zh-CN": "WebCraft",
@@ -28,6 +28,7 @@ const webcraftManifest: ModeManifest = {
     de: "Webdesign mit Impeccable.style —— 22 KI-Designbefehle, responsive Vorschau und Export",
   },
   changelog: {
+    "1.11.1": ["The skill shows how to register a single-page site so the preview can find it"],
     "1.11.0": [
       "Synced the design commands with Impeccable.style skill v4.12.0",
       "Audit checks rendered right-to-left layouts, Animate checks normal and reduced motion, and Typeset checks optical alignment of control labels",
@@ -257,6 +258,7 @@ The user just opened the workspace. You are ready to assist with web design and 
       "modes/webcraft/seed/pneuma/":         "pneuma/",
       "modes/webcraft/seed/gazette/":        "gazette/",
       "modes/webcraft/seed/pneuma-console/": "pneuma-console/",
+      "modes/webcraft/seed/night-mail/": "night-mail/",
     },
     seeds: [
       {
@@ -306,6 +308,14 @@ The user just opened the workspace. You are ready to assist with web design and 
           "zh-TW": "一個真能操作的營運控制台，跑在範例資料上 —— 可排序篩選的工作階段表、用量與預算圖表，以及含成員與 API 金鑰的設定頁。",
         },
         tags: ["Dashboard"],
+      },
+      {
+        id: "night-mail",
+        sourceKey: "modes/webcraft/seed/night-mail/",
+        thumbnail: "night-mail.png",
+        displayName: { en: "Night Mail", "zh-CN": "夜邮列车" },
+        description: { en: "Switch departures on an illustrated timetable and watch the train cross the Alps.", "zh-CN": "切换发车时刻，跟着红色邮车穿过阿尔卑斯山。" },
+        tags: ["Interactive"],
       },
     ],
     params: [

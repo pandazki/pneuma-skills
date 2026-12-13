@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 540" role="img" aria-labelledby="title desc">
+  <title id="title">夜班车</title>
+  <desc id="desc">墨蓝夜色里，一辆亮着灯的末班车驶过绿闹钟的表盘。两排架空线在车后合成一道铃声。</desc>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#102337"/><stop offset="1" stop-color="#214853"/>
+    </linearGradient>
+    <linearGradient id="tin" x2="0.8" y2="1">
+      <stop stop-color="#aed4af"/><stop offset=".42" stop-color="#519886"/><stop offset="1" stop-color="#246261"/>
+    </linearGradient>
+    <pattern id="dots" width="5" height="5" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r=".65" fill="#f4e5bf" opacity=".22"/>
+    </pattern>
+    <path id="hour" d="M0-143v19" stroke="#173642" stroke-width="6"/>
+    <g id="quarter">
+      <use href="#hour"/><use href="#hour" transform="rotate(30)"/><use href="#hour" transform="rotate(60)"/>
+    </g>
+    <g id="bell">
+      <path d="M-13 10v-35h26v35" fill="#df9151"/>
+      <path d="M-66 0a66 55 0 0 1 132 0Z" fill="url(#tin)" stroke="#102337" stroke-width="5"/>
+      <path d="M-71 0H71" stroke="#a6c9a2" stroke-width="8" stroke-linecap="round"/>
+      <path d="M-46-26q15-18 45-19" fill="none" stroke="#d1dbb5" stroke-width="4"/>
+    </g>
+    <g id="wheel">
+      <circle r="23" fill="#102337"/><circle r="13" fill="#577875"/><circle r="7" fill="#e7c28a"/>
+    </g>
+    <rect id="pane" width="39" height="41" rx="4" fill="#ffd589"/>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h1000v540H0z"/>
+  <circle cx="500" cy="278" r="244" fill="url(#dots)"/>
+  <g fill="none" stroke="#73a69c" stroke-width="2">
+    <path d="M0 214Q130 260 252 207T520 213T790 199Q880 224 1000 178"/>
+    <path d="M0 236Q130 282 252 229T520 235T790 221Q880 246 1000 200"/>
+    <path d="M118 422V230m-23 8h46M878 422V192m-24 9h48" stroke-width="5"/>
+  </g>
+  <g transform="translate(500 278)">
+    <path d="M-105 130l-26 58h19l35-49M105 130l26 58h-19l-35-49" fill="#6ba796"/>
+    <path d="M0-166v-48m-112 95 224-1m-232-12 40 36m200-36-40 36" stroke="#eca962" stroke-width="10"/>
+    <rect x="-25" y="-222" width="50" height="18" rx="6" fill="#eca962"/>
+    <use href="#bell" transform="translate(-128 -128) rotate(-43)"/>
+    <use href="#bell" transform="translate(128 -128) rotate(43)"/>
+    <circle r="180" fill="url(#tin)" stroke="#102337" stroke-width="6"/>
+    <circle r="157" fill="#f2dfb3" stroke="#173642" stroke-width="9"/>
+    <circle r="140" fill="none" stroke="#173642" stroke-width="7" stroke-dasharray="1.7 12.961"/>
+    <use href="#quarter"/><use href="#quarter" transform="rotate(90)"/><use href="#quarter" transform="rotate(180)"/><use href="#quarter" transform="rotate(270)"/>
+    <path fill="#173642" d="M-5 3L-98-58-1-6 5-82 12-81 5 4Z"/>
+    <path stroke="#cf5434" stroke-width="3" d="M-25 12 109-52"/>
+    <circle r="10" fill="#cf5434"/><circle r="4" fill="#f2dfb3"/>
+  </g>
+  <path fill="#102337" d="M0 382h49v-62h50v37h64v-85h57v49h57v64h39v90h373v-97h67v-71h50v39h45v-70h60v52h53v-27h36v239H0Z"/>
+  <path stroke="#ecc37d" stroke-width="9" stroke-dasharray="8 9" d="M174 292h33m-33 19h13m677-13h35m-17 19h17m-124 12h10"/>
+  <path stroke="#83b7a5" stroke-width="2" d="M0 466h1000"/>
+  <g transform="translate(416 336)">
+    <path d="M10 0h290q20 0 23 22l6 43v36H0V10Q0 0 10 0" fill="#e7d4a7" stroke="#102337" stroke-width="5"/>
+    <path fill="#c75337" d="M0 66h329v35H0z"/>
+    <path fill="#173642" d="M6 10h311l7 49H6z"/>
+    <g transform="translate(10 14)">
+      <use href="#pane"/><use href="#pane" x="44"/><use href="#pane" x="88"/><use href="#pane" x="132"/><use href="#pane" x="176"/>
+      <path fill="#314952" d="M48 41q1-15 11-16a9 9 0 1 1 12 0q7 3 9 16m56 0q2-13 11-16a9 9 0 1 1 12 0q8 4 9 16"/>
+      <path fill="#ffdf93" d="M269 0h34l5 41h-39z"/>
+    </g>
+    <path fill="#193844" d="M231 13h42v88h-42z"/>
+    <path stroke="#91ac95" stroke-width="14" d="M242 20v65m20-65v65"/>
+    <use href="#wheel" x="55" y="106"/><use href="#wheel" x="194" y="106"/>
+    <path fill="#ffcf72" opacity=".28" d="M322 76l262-33v83L322 86z"/>
+    <circle cx="322" cy="81" r="7" fill="#ffe6a9"/>
+  </g>
+  <path d="M0 418h82l7-8 5 16 6-8h86l10-18 8 36 9-55 11 70 10-53 10 39 8-28 8 9h156" stroke="#eda964" stroke-width="3" fill="none"/>
+</svg>

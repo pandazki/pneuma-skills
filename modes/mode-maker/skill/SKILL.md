@@ -107,7 +107,7 @@ For the ViewerContract implementation guide (ViewerPreviewProps, viewer patterns
 ## Development Workflow
 
 1. **Start with manifest.ts** — define mode identity, `viewer.watchPatterns`, and (if the mode has structured state beyond a flat file list) declare `sources`
-2. **Create viewer/Preview.tsx** — implement the preview component. Files arrive via `sources`, not as a `files` prop — subscribe with `useSource(sources.files)`. See `viewer-guide.md` for examples
+2. **Create viewer/Preview.tsx** — implement the preview component. Files arrive via `sources`, not as a `files` prop — subscribe with `useSource(sources.files)`. Import the hook from `pneuma-skills/src/hooks/useSource.js` as shown in `{SKILL_PATH}/references/viewer-guide.md`.
 3. **Write pneuma-mode.ts** — bind manifest + viewer, implement `extractContext`, and provide a runtime workspace model (TopBar tabs, `createEmpty`, etc.)
 4. **Write skill/SKILL.md** — guide the Agent on how to work in this mode
 5. **Add seed/ files** — template files for new workspaces

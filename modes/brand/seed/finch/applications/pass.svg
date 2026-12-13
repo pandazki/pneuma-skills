@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1300" height="830" viewBox="0 0 1300 830"><title>Spring field pass</title><rect x="0" y="0" width="1300" height="830" fill="#B9C4AB"/>
+<g transform="translate(99 150) scale(1)">
+<path fill="#949F86" d="M24 0H816a24 24 0 0 0 48 0H1096Q1120 0 1120 24V526Q1120 550 1096 550H864a24 24 0 0 0-48 0H24Q0 550 0 526V24Q0 0 24 0Z"/>
+</g>
+<g transform="translate(90 138) scale(1)">
+<path fill="#F7EFD9" d="M24 0H816a24 24 0 0 0 48 0H1096Q1120 0 1120 24V526Q1120 550 1096 550H864a24 24 0 0 0-48 0H24Q0 550 0 526V24Q0 0 24 0Z"/>
+<path fill="#F44320" d="M840 24Q864 24 864 0H1096Q1120 0 1120 24V526Q1120 550 1096 550H864Q864 526 840 526Z"/>
+<rect x="839" y="32" width="2" height="9" fill="#171D19"/>
+<rect x="839" y="48" width="2" height="9" fill="#171D19"/>
+<rect x="839" y="64" width="2" height="9" fill="#171D19"/>
+<rect x="839" y="80" width="2" height="9" fill="#171D19"/>
+<rect x="839" y="96" width="2" height="9" fill="#171D19"/>
+<rect x="839" y="112" width="2" height="9" fill="#171D19"/>
+<rect x="839" y="128" width="2" height="9" fill="#171D19"/>
+<rect x="839" y="144" width="2" height="9" fill="#171D19"/>
+<rect x="839" y="160" width="2" height="9" fill="#171D19"/>
+<rect x="839" y="176" width="2" height="9" fill="#171D19"/>
+<rect x="839" y="192" width="2" height="9" fill="#171D19"/>
+<rect x="839" y="208" width="2" height="9" fill="#171D19"/>
+<rect x="839" y="224" width="2" height="9" fill="#171D19"/>
+<rect x="839" y="240" width="2" height="9" fill="#171D19"/>
+<rect x="839" y="256" width="2" height="9" fill="#171D19"/>
+<rect x="839" y="272" width="2" height="9" fill="#171D19"/>
+<rect x="839" y="288" width="2" height="9" fill="#171D19"/>
+<rect x="839" y="304" width="2" height="9" fill="#171D19"/>
+<rect x="839" y="320" width="2" height="9" fill="#171D19"/>
+<rect x="839" y="336" width="2" height="9" fill="#171D19"/>
+<rect x="839" y="352" width="2" height="9" fill="#171D19"/>
+<rect x="839" y="368" width="2" height="9" fill="#171D19"/>
+<rect x="839" y="384" width="2" height="9" fill="#171D19"/>
+<rect x="839" y="400" width="2" height="9" fill="#171D19"/>
+<rect x="839" y="416" width="2" height="9" fill="#171D19"/>
+<rect x="839" y="432" width="2" height="9" fill="#171D19"/>
+<rect x="839" y="448" width="2" height="9" fill="#171D19"/>
+<rect x="839" y="464" width="2" height="9" fill="#171D19"/>
+<rect x="839" y="480" width="2" height="9" fill="#171D19"/>
+<rect x="839" y="496" width="2" height="9" fill="#171D19"/>
+<rect x="839" y="512" width="2" height="9" fill="#171D19"/>
+<g transform="translate(42 36) scale(0.224)">
+<g transform="translate(0 0) scale(0.86)">
+<path fill="#171D19" d="M197 201l-15 55h13l15-55M234 198l-14 58h13l14-58"/>
+<path fill="#171D19" d="M0 268L151 112 198 167 29 286 43 260Z"/>
+<path fill="#F44320" d="M80 185L193 28A68 68 0 0 1 316 68V96C316 210 195 274 80 185Z"/>
+<path fill="#171D19" d="M312 48L366 68 316 87Z"/>
+<circle cx="272" cy="52" r="15" fill="#F7EFD9"/>
+<circle cx="274" cy="52" r="8" fill="#171D19"/>
+<path fill="#171D19" d="M62 203L146 90Q185 41 248 86L184 172Q145 219 62 203Z"/>
+<path fill="#F7EFD9" d="M95 178L173 104 128 166ZM135 179L206 113 165 168Z"/>
+<rect x="122" y="252" width="186" height="9" fill="#171D19"/>
+</g>
+<g transform="translate(350 9) scale(1)">
+<path fill="#171D19" d="M0 10H153L157 69H150Q140 20 96 20H66V105H86Q115 105 117 71H124V151H117Q115 115 86 115H66V184Q66 202 100 202V210H0V202Q24 202 24 184V35Q24 18 0 18Z"/>
+<circle cx="185" cy="33" r="22" fill="#171D19"/>
+<path fill="#171D19" d="M147 85L204 71V187Q204 203 216 203V210H148V203Q166 203 166 187V106Q166 91 147 92Z"/>
+<path fill="#171D19" d="M225 85L282 71V99Q300 72 328 72Q369 72 369 119V187Q369 203 386 203V210H314V203Q332 203 332 187V120Q332 92 312 92Q295 92 282 111V187Q282 203 299 203V210H225V203Q244 203 244 187V106Q244 92 225 92Z"/>
+<path fill="#171D19" d="M503 169Q485 214 444 214C360 214 368 72 454 72C504 72 516 126 483 126Q465 126 465 103Q465 81 450 81C410 81 408 189 458 189Q481 189 497 165Z"/>
+<g transform="translate(280 0) scale(1)">
+<path fill="#171D19" d="M225 14L282 0V99Q300 72 328 72Q369 72 369 119V187Q369 203 386 203V210H314V203Q332 203 332 187V120Q332 92 312 92Q295 92 282 111V187Q282 203 299 203V210H225V203Q244 203 244 187V35Q244 21 225 21Z"/>
+</g>
+</g>
+</g>
+<text x="794" y="77" font-family="Courier New, monospace" text-anchor="end" font-size="21" fill="#171D19" letter-spacing="1.68" font-style="normal">URBAN BIRDING CLUB</text>
+<path d="M42 118L794 118" stroke="#171D19" stroke-width="2" fill="none"/>
+<text x="35" y="269" font-family="Georgia, Times New Roman, serif" text-anchor="start" font-size="141" fill="#171D19" letter-spacing="-5.64" font-style="normal">Field pass</text>
+<text x="46" y="332" font-family="Courier New, monospace" text-anchor="start" font-size="22" fill="#171D19" letter-spacing="1.76" font-style="normal">SPRING   /   2026       MANHATTAN</text>
+<path d="M43 387L794 387" stroke="#171D19" stroke-width="2" fill="none"/>
+<text x="43" y="429" font-family="Courier New, monospace" text-anchor="start" font-size="17" fill="#171D19" letter-spacing="1.36" font-style="normal">MEMBER</text>
+<text x="43" y="496" font-family="Georgia, Times New Roman, serif" text-anchor="start" font-size="52" fill="#171D19" letter-spacing="-2.08" font-style="italic">Robin Lee</text>
+<text x="790" y="429" font-family="Courier New, monospace" text-anchor="end" font-size="17" fill="#171D19" letter-spacing="1.36" font-style="normal">WALK SERIES</text>
+<text x="790" y="493" font-family="Courier New, monospace" text-anchor="end" font-size="34" fill="#171D19" letter-spacing="2.72" font-style="normal">01 — 06</text>
+<text x="980" y="77" font-family="Courier New, monospace" text-anchor="middle" font-size="21" fill="#171D19" letter-spacing="1.68" font-style="normal">ADMIT ONE</text>
+<g transform="translate(877 159) scale(0.57)">
+<path fill="#171D19" d="M197 201l-15 55h13l15-55M234 198l-14 58h13l14-58"/>
+<path fill="#171D19" d="M0 268L151 112 198 167 29 286 43 260Z"/>
+<path fill="#F7EFD9" d="M80 185L193 28A68 68 0 0 1 316 68V96C316 210 195 274 80 185Z"/>
+<path fill="#171D19" d="M312 48L366 68 316 87Z"/>
+<circle cx="272" cy="52" r="15" fill="#F44320"/>
+<circle cx="274" cy="52" r="8" fill="#171D19"/>
+<path fill="#171D19" d="M62 203L146 90Q185 41 248 86L184 172Q145 219 62 203Z"/>
+<path fill="#F44320" d="M95 178L173 104 128 166ZM135 179L206 113 165 168Z"/>
+<rect x="122" y="252" width="186" height="9" fill="#171D19"/>
+</g>
+<text x="980" y="426" font-family="Courier New, monospace" text-anchor="middle" font-size="18" fill="#171D19" letter-spacing="1.44" font-style="normal">MEMBER NO.</text>
+<text x="980" y="495" font-family="Courier New, monospace" text-anchor="middle" font-size="50" fill="#171D19" letter-spacing="4.0" font-style="normal">0048</text>
+</g></svg>

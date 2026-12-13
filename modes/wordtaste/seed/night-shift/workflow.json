@@ -1,0 +1,22 @@
+{
+  "version": 2,
+  "stage": "intake",
+  "entry": "draft",
+  "goal": "",
+  "taskId": "night-shift",
+  "layout": {
+    "title": "夜班车",
+    "thesis": [],
+    "units": [],
+    "openQuestion": "收在“她还开夜班吗”，让父亲认出那只钟就够了，还是留下末段，让读者听见母亲当年怎样叫我起床？"
+  },
+  "emphasis": [],
+  "progress": {
+    "currentUnit": "",
+    "completedUnits": [],
+    "totalUnits": 0,
+    "note": "结尾待斟酌。删去末段，父亲的问话就有了回声。留下它，母亲才有机会说一句话。"
+  },
+  "review": { "summary": "", "issues": [] },
+  "candidates": []
+}

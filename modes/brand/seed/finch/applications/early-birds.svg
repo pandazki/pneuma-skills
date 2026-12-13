@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1400" viewBox="0 0 1000 1400"><title>Early birds</title><rect x="0" y="0" width="1000" height="1400" fill="#F44320"/>
+<g transform="translate(60 56) scale(0.24)">
+<g transform="translate(0 0) scale(0.86)">
+<path fill="#171D19" d="M197 201l-15 55h13l15-55M234 198l-14 58h13l14-58"/>
+<path fill="#171D19" d="M0 268L151 112 198 167 29 286 43 260Z"/>
+<path fill="#F7EFD9" d="M80 185L193 28A68 68 0 0 1 316 68V96C316 210 195 274 80 185Z"/>
+<path fill="#171D19" d="M312 48L366 68 316 87Z"/>
+<circle cx="272" cy="52" r="15" fill="#F44320"/>
+<circle cx="274" cy="52" r="8" fill="#171D19"/>
+<path fill="#171D19" d="M62 203L146 90Q185 41 248 86L184 172Q145 219 62 203Z"/>
+<path fill="#F44320" d="M95 178L173 104 128 166ZM135 179L206 113 165 168Z"/>
+<rect x="122" y="252" width="186" height="9" fill="#171D19"/>
+</g>
+<g transform="translate(350 9) scale(1)">
+<path fill="#171D19" d="M0 10H153L157 69H150Q140 20 96 20H66V105H86Q115 105 117 71H124V151H117Q115 115 86 115H66V184Q66 202 100 202V210H0V202Q24 202 24 184V35Q24 18 0 18Z"/>
+<circle cx="185" cy="33" r="22" fill="#171D19"/>
+<path fill="#171D19" d="M147 85L204 71V187Q204 203 216 203V210H148V203Q166 203 166 187V106Q166 91 147 92Z"/>
+<path fill="#171D19" d="M225 85L282 71V99Q300 72 328 72Q369 72 369 119V187Q369 203 386 203V210H314V203Q332 203 332 187V120Q332 92 312 92Q295 92 282 111V187Q282 203 299 203V210H225V203Q244 203 244 187V106Q244 92 225 92Z"/>
+<path fill="#171D19" d="M503 169Q485 214 444 214C360 214 368 72 454 72C504 72 516 126 483 126Q465 126 465 103Q465 81 450 81C410 81 408 189 458 189Q481 189 497 165Z"/>
+<g transform="translate(280 0) scale(1)">
+<path fill="#171D19" d="M225 14L282 0V99Q300 72 328 72Q369 72 369 119V187Q369 203 386 203V210H314V203Q332 203 332 187V120Q332 92 312 92Q295 92 282 111V187Q282 203 299 203V210H225V203Q244 203 244 187V35Q244 21 225 21Z"/>
+</g>
+</g>
+</g>
+<text x="942" y="99" font-family="Courier New, monospace" text-anchor="end" font-size="22" fill="#171D19" letter-spacing="1.76" font-style="normal">URBAN BIRDING CLUB     /     WALK 01</text>
+<path d="M60 149L940 149" stroke="#171D19" stroke-width="3" fill="none"/>
+<text x="43" y="337" font-family="Georgia, Times New Roman, serif" text-anchor="start" font-size="200" fill="#171D19" letter-spacing="-8.0" font-style="normal">Early</text>
+<text x="484" y="532" font-family="Georgia, Times New Roman, serif" text-anchor="start" font-size="185" fill="#F7EFD9" letter-spacing="-7.4" font-style="italic">birds.</text>
+<g transform="translate(844 272) scale(1.6)">
+<path d="M12.0 0.0L36.0 0.0" stroke="#171D19" stroke-width="4" fill="none"/>
+<path d="M11.59110991546882 3.105828541230249L26.079997309804845 6.98811421776806" stroke="#171D19" stroke-width="4" fill="none"/>
+<path d="M10.392304845413264 5.999999999999999L23.382685902179844 13.499999999999998" stroke="#171D19" stroke-width="4" fill="none"/>
+<path d="M8.485281374238571 8.48528137423857L25.455844122715714 25.45584412271571" stroke="#171D19" stroke-width="4" fill="none"/>
+<path d="M6.000000000000002 10.392304845413264L13.500000000000004 23.38268590217984" stroke="#171D19" stroke-width="4" fill="none"/>
+<path d="M3.105828541230249 11.59110991546882L6.98811421776806 26.079997309804845" stroke="#171D19" stroke-width="4" fill="none"/>
+<path d="M7.347880794884119e-16 12.0L2.204364238465236e-15 36.0" stroke="#171D19" stroke-width="4" fill="none"/>
+<path d="M-3.1058285412302475 11.59110991546882L-6.988114217768057 26.079997309804845" stroke="#171D19" stroke-width="4" fill="none"/>
+<path d="M-5.999999999999998 10.392304845413264L-13.499999999999995 23.382685902179844" stroke="#171D19" stroke-width="4" fill="none"/>
+<path d="M-8.48528137423857 8.485281374238571L-25.45584412271571 25.455844122715714" stroke="#171D19" stroke-width="4" fill="none"/>
+<path d="M-10.392304845413264 5.999999999999999L-23.382685902179844 13.499999999999998" stroke="#171D19" stroke-width="4" fill="none"/>
+<path d="M-11.591109915468818 3.1058285412302524L-26.079997309804842 6.988114217768067" stroke="#171D19" stroke-width="4" fill="none"/>
+<path d="M-12.0 1.4695761589768238e-15L-36.0 4.408728476930472e-15" stroke="#171D19" stroke-width="4" fill="none"/>
+<path d="M-11.59110991546882 -3.1058285412302498L-26.079997309804845 -6.988114217768062" stroke="#171D19" stroke-width="4" fill="none"/>
+<path d="M-10.392304845413266 -5.999999999999997L-23.382685902179848 -13.499999999999995" stroke="#171D19" stroke-width="4" fill="none"/>
+<path d="M-8.485281374238575 -8.485281374238566L-25.455844122715725 -25.455844122715696" stroke="#171D19" stroke-width="4" fill="none"/>
+<path d="M-6.000000000000005 -10.39230484541326L-13.500000000000012 -23.382685902179837" stroke="#171D19" stroke-width="4" fill="none"/>
+<path d="M-3.1058285412302475 -11.59110991546882L-6.988114217768057 -26.079997309804845" stroke="#171D19" stroke-width="4" fill="none"/>
+<path d="M-2.204364238465236e-15 -12.0L-6.613092715395707e-15 -36.0" stroke="#171D19" stroke-width="4" fill="none"/>
+<path d="M3.1058285412302435 -11.59110991546882L6.988114217768048 -26.07999730980485" stroke="#171D19" stroke-width="4" fill="none"/>
+<path d="M6.000000000000002 -10.392304845413264L13.500000000000004 -23.38268590217984" stroke="#171D19" stroke-width="4" fill="none"/>
+<path d="M8.485281374238568 -8.485281374238571L25.455844122715703 -25.455844122715718" stroke="#171D19" stroke-width="4" fill="none"/>
+<path d="M10.39230484541326 -6.000000000000005L23.382685902179837 -13.500000000000012" stroke="#171D19" stroke-width="4" fill="none"/>
+<path d="M11.591109915468817 -3.1058285412302586L26.07999730980484 -6.988114217768082" stroke="#171D19" stroke-width="4" fill="none"/>
+<circle cx="0" cy="0" r="6" fill="#171D19"/>
+</g>
+<circle cx="563" cy="807" r="218" fill="#F7EFD9"/>
+<path d="M0 997L1000 997" stroke="#171D19" stroke-width="8" fill="none"/>
+<g transform="translate(293 635) scale(1.41)">
+<path fill="#171D19" d="M197 201l-15 55h13l15-55M234 198l-14 58h13l14-58"/>
+<path fill="#171D19" d="M0 268L151 112 198 167 29 286 43 260Z"/>
+<path fill="#F44320" d="M80 185L193 28A68 68 0 0 1 316 68V96C316 210 195 274 80 185Z"/>
+<path fill="#171D19" d="M312 48L366 68 316 87Z"/>
+<circle cx="272" cy="52" r="15" fill="#F7EFD9"/>
+<circle cx="274" cy="52" r="8" fill="#171D19"/>
+<path fill="#171D19" d="M62 203L146 90Q185 41 248 86L184 172Q145 219 62 203Z"/>
+<path fill="#F7EFD9" d="M95 178L173 104 128 166ZM135 179L206 113 165 168Z"/>
+<rect x="122" y="252" width="186" height="9" fill="#171D19"/>
+</g>
+<path d="M0 1082L1000 1082" stroke="#171D19" stroke-width="4" fill="none"/>
+<g transform="translate(65 1005) scale(0.3)">
+<path fill="#171D19" fill-rule="evenodd" d="M0 268L62 203 146 90 193 28A68 68 0 0 1 313 48L366 68 316 87V96C316 208 203 265 130 215L29 286 43 260Z M257 52a15 15 0 1 0 30 0a15 15 0 1 0 -30 0Z M95 178L173 104 128 166ZM135 179L206 113 165 168Z"/>
+<circle cx="274" cy="52" r="8" fill="#171D19"/>
+<path fill="#171D19" d="M197 201l-15 55h13l15-55M234 198l-14 58h13l14-58"/>
+<rect x="122" y="252" width="186" height="9" fill="#171D19"/>
+</g>
+<g transform="translate(675 1005) scale(0.3)">
+<path fill="#171D19" fill-rule="evenodd" d="M0 268L62 203 146 90 193 28A68 68 0 0 1 313 48L366 68 316 87V96C316 208 203 265 130 215L29 286 43 260Z M257 52a15 15 0 1 0 30 0a15 15 0 1 0 -30 0Z M95 178L173 104 128 166ZM135 179L206 113 165 168Z"/>
+<circle cx="274" cy="52" r="8" fill="#171D19"/>
+<path fill="#171D19" d="M197 201l-15 55h13l15-55M234 198l-14 58h13l14-58"/>
+<rect x="122" y="252" width="186" height="9" fill="#171D19"/>
+</g>
+<g transform="translate(843 1005) scale(0.3)">
+<path fill="#171D19" fill-rule="evenodd" d="M0 268L62 203 146 90 193 28A68 68 0 0 1 313 48L366 68 316 87V96C316 208 203 265 130 215L29 286 43 260Z M257 52a15 15 0 1 0 30 0a15 15 0 1 0 -30 0Z M95 178L173 104 128 166ZM135 179L206 113 165 168Z"/>
+<circle cx="274" cy="52" r="8" fill="#171D19"/>
+<path fill="#171D19" d="M197 201l-15 55h13l15-55M234 198l-14 58h13l14-58"/>
+<rect x="122" y="252" width="186" height="9" fill="#171D19"/>
+</g>
+<text x="58" y="1162" font-family="Courier New, monospace" text-anchor="start" font-size="25" fill="#171D19" letter-spacing="2.0" font-style="normal">SAT   09 MAY 2026     /     06:15 AM</text>
+<text x="55" y="1252" font-family="Georgia, Times New Roman, serif" text-anchor="start" font-size="72" fill="#171D19" letter-spacing="-2.88" font-style="normal">Central Park, West 72nd St.</text>
+<text x="60" y="1331" font-family="Georgia, Times New Roman, serif" text-anchor="start" font-size="31" fill="#171D19" letter-spacing="-1.24" font-style="italic">Meet at the gate. Free walk. We bring binoculars.</text></svg>

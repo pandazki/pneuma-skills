@@ -1,0 +1,19 @@
+.bansho-board-surface {
+  --hand: "Bradley Hand", "HanziPen SC", "Chalkboard SE", "Segoe Print", cursive;
+  --board: #fff9ea;
+  --board-fg: #142f52;
+  --accent: #bf4126;
+  --hl: #ffd348;
+  --hl-a: 0.62;
+  --bansho-chalk: 0;
+  --bansho-flaw: 0.72;
+}
+
+.bansho-board-surface[data-bansho-theme="dark"] {
+  --hand: "Chalkboard SE", "HanziPen SC", "Bradley Hand", "Segoe Print", cursive;
+  --board: #10293d;
+  --board-fg: #fff6df;
+  --accent: #ff9272;
+  --hl: #ffcf46;
+  --hl-a: 0.32;
+}

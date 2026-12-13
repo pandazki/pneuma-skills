@@ -242,6 +242,8 @@ The user just opened the lucid workspace. Greet them briefly (1-2 sentences): sa
     // budget is cleared so the demo does not open on "budget exhausted".
     seedFiles: {
       "modes/lucid/seed/ember-abbey/": "ember-abbey/",
+      "modes/lucid/seed/orrery/": "orrery/",
+      "modes/lucid/seed/ember-abbey/scene/vendor/": "orrery/scene/vendor/",
     },
     seeds: [
       {
@@ -259,6 +261,14 @@ The user just opened the lucid workspace. Greet them briefly (1-2 sentences): sa
           ja: "雨に濡れたアイソメトリックなボクセル修道院。夢に見た目標画像、採点済みの 3 ラウンド（3.35 → 4.0 → 4.25）と審査役が挙げた全ギャップ、クリック移動と遅延カメラ、濡れた石の反射を持つ実動の Three.js シーン。",
         },
         tags: ["voxel", "three.js"],
+      },
+      {
+        id: "orrery",
+        sourceKey: ["modes/lucid/seed/orrery/", "modes/lucid/seed/ember-abbey/scene/vendor/"],
+        thumbnail: "orrery.png",
+        displayName: { en: "Brass orrery", "zh-CN": "黄铜星仪", ja: "真鍮の太陽系儀" },
+        description: { en: "Compare an illustrated target with a live 3D model of a tabletop planetarium.", "zh-CN": "把插画目标和实时三维星仪叠在一起，对照构图与光影。", ja: "卓上の太陽系儀のイラストとリアルタイムの3Dモデルを重ねて比較できます。" },
+        tags: ["Three.js"],
       },
     ],
     params: [
