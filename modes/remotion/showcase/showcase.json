@@ -47,6 +47,20 @@
       },
       "media": "export-video.png",
       "mediaType": "image"
+    },
+    {
+      "title": {
+        "en": "Bass in Print",
+        "zh-CN": "低音套印",
+        "ja": "重なるインク"
+      },
+      "description": {
+        "en": "Scrub through eight seconds of a jazz poster coming off the press. Change the roller speed or shift a color plate and replay the result.",
+        "zh-CN": "拖动八秒动画的时间轴，看爵士海报逐色套印。改动滚筒速度或挪动色版，再回放看看效果。",
+        "ja": "8秒のジャズポスター印刷をコマ送りで確認。ローラーの速度や色版の位置を変えて再生できます。"
+      },
+      "media": "highlight-bass.png",
+      "mediaType": "image"
     }
   ]
 }
