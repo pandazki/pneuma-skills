@@ -1170,7 +1170,7 @@ export default function GridBoardPreview({
               minWidth: isViewMode ? undefined : boardConfig.board.width,
               minHeight: isViewMode ? undefined : boardConfig.board.height,
               position: "relative",
-              background: "var(--board-bg, #09090b)",
+              backgroundColor: "var(--board-bg, #09090b)",
               backgroundImage: (showGrid && !isViewMode) ? generateGridBackground(boardConfig) : undefined,
               borderRadius: isViewMode ? 0 : 8,
               border: isViewMode ? "none" : "1px solid rgba(255,255,255,0.06)",

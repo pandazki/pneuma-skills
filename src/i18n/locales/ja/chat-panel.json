@@ -12,7 +12,7 @@
   "reconnect": "再接続",
   "no_model": "モデルなし",
   "empty_send_message": "メッセージを送信して編集を開始",
-  "empty_connecting": "Claude に接続中…",
+  "empty_connecting": "エージェント未接続",
   "jump_to_bottom": "最下部へ移動",
   "system_error": "エラー: {{detail}}",
   "auth_error": "認証エラー: {{detail}}",

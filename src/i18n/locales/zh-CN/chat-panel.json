@@ -12,7 +12,7 @@
   "reconnect": "重新连接",
   "no_model": "未选择模型",
   "empty_send_message": "发送一条消息开始编辑",
-  "empty_connecting": "正在连接 Claude…",
+  "empty_connecting": "尚未连接智能体",
   "jump_to_bottom": "回到底部",
   "system_error": "错误：{{detail}}",
   "auth_error": "认证失败：{{detail}}",
