@@ -32,6 +32,7 @@ import type {
   MotionVideo,
   SpriteRefRole,
 } from "../domain.js";
+import type { NB3Perspective } from "../skill/scripts/nb3-row.mjs";
 import type { AtlasNote } from "./atlas.js";
 import type { LoopLine, SizeLine } from "./metrics.js";
 import type {
@@ -48,6 +49,14 @@ export type SpriteLocale = "en" | "zh-CN";
 
 export interface SpriteStrings {
   // ── Shell / header ──────────────────────────────────────────────────────
+  pixelActions: Record<string, string>;
+  pixelPerspective: Record<NB3Perspective, string>;
+  facings: string;
+  liftTitle: string;
+  liftHint: string;
+  facingCount: (count: number) => string;
+  facingKeys: string;
+  mirroredFrom: (label: string) => string;
   railShow: string;
   railHide: string;
   noCharacterTitle: string;
@@ -344,13 +353,26 @@ const scaleText = (scale: number): string =>
   `×${Number(scale.toFixed(4))}`;
 
 const en: SpriteStrings = {
+  pixelActions: {
+    idle: "Idle", walk: "Walk", run: "Run", uni_sleep_bed: "Sleep", uni_nap_desk: "Nap",
+    uni_chat: "Chat", uni_argue: "Argue", uni_happy: "Cheer", uni_toast_tea: "Tea toast",
+    uni_eat_bowl: "Eat", uni_snack: "Snack", uni_surprised: "Startle", uni_sad_sigh: "Sigh",
+    uni_bow_greet: "Bow", uni_wave_beckon: "Wave", uni_stretch_yawn: "Stretch", uni_clap_cheer: "Clap",
+  },
+  pixelPerspective: { iso8: "Isometric", topdown4: "Top-down", action: "Everyday" },
+  facings: "Directions",
+  liftTitle: "Bottom edge vs pivot",
+  liftHint: "Each mark tracks the lowest visible edge. Positive values sit above the pivot. Select a frame to pause.",
+  facingCount: (count) => `${count} direction${count === 1 ? "" : "s"}`,
+  facingKeys: "Turn with W A S D and Q E Z C for diagonals",
+  mirroredFrom: (label) => `Mirrored from ${label}`,
   railShow: "Show the rail",
   railHide: "Hide the rail",
   noCharacterTitle: "No character yet",
   noCharacterBody:
     "Sprite starts with a character. Tell the agent what you are making, or drop in a picture:",
   noCharacterRoutes: [
-    "A game character — the moves it needs (stand, walk, attack, jump) as a sprite sheet your engine can load.",
+    "A game character — make pixel art in four or eight directions with Nano Banana 3, or draw a custom move for your engine.",
     "A looping animation for a page — a small icon or element that never stops moving, as WebP, APNG, WebM or Lottie.",
     "A mascot for an app — a few states it switches between, packed into one Rive file.",
     "Bring your own picture to life — upload an image and it starts breathing, free, in seconds.",
@@ -783,12 +805,25 @@ const zhCommandHints: Record<string, string> = {
 };
 
 const zhCN: SpriteStrings = {
+  pixelActions: {
+    idle: "待机", walk: "行走", run: "奔跑", uni_sleep_bed: "安睡", uni_nap_desk: "小憩",
+    uni_chat: "交谈", uni_argue: "争论", uni_happy: "欢呼", uni_toast_tea: "举杯敬茶",
+    uni_eat_bowl: "吃饭", uni_snack: "吃点心", uni_surprised: "吃惊", uni_sad_sigh: "叹气",
+    uni_bow_greet: "鞠躬", uni_wave_beckon: "挥手", uni_stretch_yawn: "伸懒腰", uni_clap_cheer: "鼓掌",
+  },
+  pixelPerspective: { iso8: "等距视角", topdown4: "俯视", action: "日常动作" },
+  facings: "朝向",
+  liftTitle: "轮廓底边与轴心",
+  liftHint: "逐帧显示轮廓最低点。正值在轴心上方，负值在下方。点选任一帧暂停。",
+  facingCount: (count) => `${count} 个方向`,
+  facingKeys: "用 W A S D 转向，Q E Z C 切换斜向",
+  mirroredFrom: (label) => `镜像自${label}`,
   railShow: "显示侧栏",
   railHide: "收起侧栏",
   noCharacterTitle: "还没有角色",
   noCharacterBody: "精灵图从一个角色开始。告诉助手你想做什么，或者直接发一张图：",
   noCharacterRoutes: [
-    "游戏角色——它要做的动作（待机、行走、攻击、跳跃），做成游戏引擎能直接用的精灵图。",
+    "游戏角色——用 Nano Banana 3 做四向、八向像素角色，或给游戏引擎制作自定义动作。",
     "网页上的循环动画——一个一直在动的小图标或小元素，导出成 WebP、APNG、WebM 或 Lottie。",
     "应用里的吉祥物——几种能来回切换的状态，打包进一个 Rive 文件。",
     "让你的图动起来——发一张图过来，它就会轻轻呼吸，不花钱，几秒就好。",

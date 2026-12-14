@@ -67,16 +67,17 @@ const ICON_FOR: Record<string, (p: IconProps) => React.ReactElement> = {
  * Whether a command applies to this motion, by what it is and how its frames
  * were obtained.
  *
- * "Frames are misaligned" asks the agent to re-run `align`, and three kinds
+ * "Frames are misaligned" asks the agent to re-run `align`, and several kinds
  * of motion have nothing for it to do. A loop is never aligned: its frames
  * stay where the clip put them, because the movement IS the content. A
  * breathe's frames are warps of one still, so they share its footing by
  * construction. A mirror's are its source's flipped, so the fix belongs on
- * the source, and the mirror is made again from it.
+ * the source, and the mirror is made again from it. A native strip already
+ * carries its mannequin's placement, including vertical weight transfer.
  */
 function commandApplies(commandId: string, motion: Motion): boolean {
   if (commandId !== "fix-alignment") return true;
-  return motion.kind !== "loop" && motion.source !== "breathe" && motion.source !== "mirror";
+  return !motion.nb3 && motion.kind !== "loop" && motion.source !== "breathe" && motion.source !== "mirror";
 }
 
 /**

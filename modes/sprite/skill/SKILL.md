@@ -1,20 +1,14 @@
 ---
 name: pneuma-sprite
 description: >
-  Pneuma Sprite Mode workspace guidelines. Use for ANY task in this workspace:
-  telling which route the user is on (a game character, props for a game world,
-  a picture brought to life, a looping animation for a page, a mascot for an
-  app), designing a character or starting from the user's own image, planning a
-  whole move set, generating sprite sheets or shooting motion clips, eight
-  facings from one picture and one clip, item and icon sets and their
-  animations, outfit variants, restyling a motion, borrowing a movement from a
-  video, storyboarded custom motions, a rigged 3D model, cutscenes, a breathing
-  idle from one still, pixel art and its colourways, slicing, aligning and
-  packing frames, seamless transparent loops, transitions for Rive, and
-  exporting to a game engine (atlas, Aseprite), video, frame animation or Rive.
-  Defines the project.json contract, the pipeline scripts, and how to look
-  through the viewer before claiming a motion is done. Consult before your
-  first generation in a new conversation.
+  Use for every task in a Pneuma Sprite workspace. Make four- or eight-way
+  pixel characters and NPC gestures with Nano Banana 3, design custom game
+  characters, props and outfits, animate a supplied picture, or build a loop
+  or Rive mascot. Covers motion planning, sprite sheets and clips, borrowing
+  motion, 3D characters, cutscenes, breathing idles, colourways, frame slicing,
+  alignment and packing, game exports (atlas and Aseprite), video and Rive.
+  Consult before generating. Defines the project.json contract, scripts and
+  checks to perform in the viewer before delivering animation.
 ---
 
 # Pneuma Sprite Skill
@@ -41,6 +35,23 @@ stride — about ten seconds, then it plays on the stage" (正在把走路视频
 breath, about two and a half seconds*; the pivot is *where the feet stand*; the
 seam is *where the loop wraps*; a pitch is *how big one pixel of the art is*.
 Only a developer who used a term first gets it back.
+
+## Start here for pixel game characters
+
+For a pixel biped in a top-down or isometric game, including four or eight
+directions and everyday NPC gestures, **start with Nano Banana 3**.
+Read `references/nano-banana.md` first. Resolve view, size, design and
+scope together. Use `nb3.mjs design` or their own art, review a playable
+`pilot`, then `finish --approved` only after approval. Show the user
+the design and pilot unless they delegated that review. Keep paid
+originals, inspect native frames and deliver a game export.
+
+This route replaces the general character design, G-pixel, G-4dir, G-8dir
+and B-sheet recipes for these characters. Its sheets use a magenta plate,
+identity first and a grayscale pose card second. The card sets geometry.
+Never re-align, re-quantise or re-matte the resulting transparent strips.
+Use the custom routes below for asymmetry, different anatomy, custom moves,
+other sizes, non-pixel styles, props, video, interface loops and legacy sheets.
 
 ## Scene
 
@@ -108,8 +119,8 @@ adopts or replaces it, and artistic quality remains unknown.
   read a report, pipe it straight on (`--run -`, `--report -`) instead of
   saving it. A file the user attached is read from `.pneuma/uploads/` and
   copied into the character's `refs/`.
-- **`project.json` is written only by `{SKILL_PATH}/scripts/sprite-project.mjs`.**
-  A single motion adds sixteen frame assets plus their provenance edges; typed
+- **Only Sprite scripts write `project.json`.** Use `sprite-project.mjs`, or `nb3.mjs` for paid pixel cards and their staged rows.
+  A typical motion adds sixteen frame assets plus their provenance edges; typed
   by hand, ids drift and the stage shows a motion with missing frames while
   every file sits on disk. Read it freely; write it through the script.
 - **Frames, atlases and previews are written only by `sprite-sheet.mjs`.** It
@@ -117,7 +128,7 @@ adopts or replaces it, and artistic quality remains unknown.
   re-laid out by your own code, breaks the invariant the atlas promises and
   leaves the record describing a picture that is gone.
 - **Frames come from five places, and only these:** a generated sheet
-  (`run`), a generated animated GIF (`from-gif` — every frame of it, never
+  (`run` or `from-nb3` via `nb3.mjs`), a generated animated GIF (`from-gif` — every frame of it, never
   sampled by time), a clip shot on purpose on chroma green (`from-video`,
   `loop`, `transition` — and `pack-split`, which crops one clip of a grid
   into one clip per cell first), one registered still warped into a breath
@@ -129,12 +140,12 @@ adopts or replaces it, and artistic quality remains unknown.
   motion-library clip, another character's motion or a user's video is
   COPIED into `<character>/motions/<id>/` first (`driver.mp4`); `--file`
   outside the directory is refused.
-- **Every sheet and every GIF is generated with the character references
+- **Every custom sheet and every GIF is generated with the character references
   attached**, in the order `sheet-prompt` / `gif-prompt` prints, from the
   prompt it builds — which opens with the `character.style` sentence
   verbatim. Drop the references and the model redesigns the character
   between motions; drop the style sentence and it drifts within one sheet.
-- **A sheet's background is asked for in words, then cut off afterwards**:
+- **A custom sheet's background is asked for in words, then cut off afterwards**:
   the prompt asks for *a flat solid pure white background*, the call passes
   `--background opaque`, and the alpha comes from matting. GPT Image 2.6 on
   OpenRouter does return alpha for `--background transparent`, and its edge
@@ -146,7 +157,7 @@ adopts or replaces it, and artistic quality remains unknown.
   alpha is used as it comes. A *clip* is asked for on flat chroma green and
   keyed afterwards (`--keyer unmix`, the default, un-mixes the plate out of
   every edge).
-- **Use OpenRouter for image generation and editing.** New references, sheets,
+- **Use OpenRouter for image generation and editing.** Outside the Nano Banana 3 route, new references, sheets,
   and keyframes default to GPT Image 2.6 Flare, including reference-guided
   generations. Add `--model sunburst` for a generation upgrade. Existing-image
   edits use `edit_image.mjs` (Sunburst by default), or
@@ -155,8 +166,8 @@ adopts or replaces it, and artistic quality remains unknown.
 - **Never pass `--style` to `generate_image.mjs`.** It is not an art-direction
   switch — it rewrites your prompt ("no shading, white background") and drops
   `--quality` to `low`. The style lives in your prompt, verbatim.
-- **Scripts retry upstream failures themselves.** `generate_image.mjs`,
-  `seedance-video.mjs` and `generate-video.mjs` back off and retry on
+- **Do not repeat paid calls.** `nb3.mjs` and `generate_image.mjs` send each
+  image request once. `seedance-video.mjs` and `generate-video.mjs` back off and retry on
   transient 5xx / 429 / dropped connections. Call once; if it fails, report
   the failure state and stop. A retry loop you write by hand re-bills every
   attempt and the user watches it happen. `generate_gif.mjs` re-sends only a
@@ -169,7 +180,8 @@ adopts or replaces it, and artistic quality remains unknown.
 
 **Before each paid call, or each batch of them, one line to the user: what it
 costs and how long it takes** — not only before the first. After it, quote
-what it cost: `generate_image.mjs` reports it in its JSON `usage`; every
+what it cost. `nb3.mjs` records reported costs in project.json.
+`generate_image.mjs` reports its cost in its JSON `usage`; every
 fal helper — `remove-background.mjs`, `seedance-video.mjs`,
 `generate-video.mjs`, `remove-video-background.mjs`,
 `interpolate-video.mjs` and `generate_gif.mjs` — prints a `cost:` line (an
@@ -200,7 +212,7 @@ The sheet PNG is not the animation, and `warnings: []` is not "correct":
 `inspect` measures geometry, and cannot see identity, which hand holds what,
 or how a motion reads.
 
-- **Every motion, every time.** After `register-run`: read the inspect
+- **Every motion, every time.** After `register-run` or `nb3.mjs` staging, read the inspect
   numbers, `navigate-to` the motion, `play` it, `get-playback-state`, then
   `pause` + `capture` two or three frames at its phase boundaries — and look
   at each capture. Every motion, not a sample. `headDrift` can be absent
@@ -321,9 +333,10 @@ stage lists the same four, so a user may simply name one.
 | **M · a mascot for an app** | an app team switching states from code | "mascot", "Rive", "switches between idle and typing", "states" |
 
 **Infer it from the opening message.** An image with nothing else asked is A
-(and G may follow). Game words are G; pixel-art words add G-pixel; facing
-several ways adds G-4dir; isometric or eight directions is G-8dir; items,
-icons or loot is P. The rest of the game pipeline — outfits, restyles, a
+(and G may follow). Game characters are G. For pixel bipeds, follow the
+Nano Banana 3 route above. For custom sheets only, pixel art adds G-pixel,
+multiple directions add G-4dir, and isometric clips use G-8dir. Items,
+icons or loot use P. The rest of the game pipeline — outfits, restyles, a
 movement borrowed from a video, a storyboard, a 3D model, a cutscene — is
 asked for by name and lives under **The game asset pipeline** below. When nothing says, ask **one** question, in the
 user's language and in plain words — *"What is it for: a character for a
@@ -383,7 +396,7 @@ there; PNG sequences and a ground shadow on request.
 **Sequence:** workflow A (or A′ from their image) → workflow B per motion →
 **Exporting → Game engines**. Record `--purpose game`.
 
-### G-pixel — pixel art
+### G-pixel — custom pixel art outside the Nano Banana 3 route
 
 Ask the height with question 2: *"How many pixels tall is the character in
 your game?"* Declare it at creation (`init … --pixel <H>`, or
@@ -1341,7 +1354,11 @@ character.
 - **`regenerate-motion`** — redraw the selected motion, folding in any note
   they attached, from the source it already has (`motion.source`), under the
   same id: `register-run` replaces the old frames, never duplicates them. Say
-  the price first when it is paid. **A GIF** is a new take: `gif-prompt` with
+  the price first when it is paid. **For `motion.nb3`** use the stored action,
+  perspective and direction with `nb3.mjs redraw` (see
+  `references/nano-banana.md`). A mirrored row also updates its partner.
+  Keep the pose card's ground pivot, review the pair and re-export.
+  **A GIF** is a new take: `gif-prompt` with
   the note folded into the action, then the B-gif steps from the
   reservation on, at the new `--output` it prints (the earlier take, its
   file and its request stay on record). **A breathe** is free: the same pipe with
@@ -1352,7 +1369,9 @@ character.
   step); redraw the keyframe only when the note asks for a different look —
   a new keyframe is a new subject the user never approved. Say which of the
   two you are doing before you spend the clip.
-- **`fix-alignment`** — the character swims or jumps between frames (not
+- **`fix-alignment`** — preserve the native grid for `motion.nb3`. Review the
+  pivot and redraw a faulty direction instead of re-aligning its frames.
+  For other motions the character swims or jumps between frames (not
   offered on a breathe or a mirror: their frames share one footing by
   construction). Read the inspect warnings against the motion plan:
   unintended `bodyDrift` → re-run `align` from `cells/` with `--x-from feet`

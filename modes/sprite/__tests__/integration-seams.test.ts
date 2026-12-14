@@ -42,7 +42,7 @@ import type { RgbaImage } from "../skill/scripts/pixel-lattice.mjs";
 const SCRIPTS = join(import.meta.dir, "..", "skill", "scripts");
 const SHEET = join(SCRIPTS, "sprite-sheet.mjs");
 const PROJECT = join(SCRIPTS, "sprite-project.mjs");
-const LUMI_IDLE_00 = join(import.meta.dir, "..", "seed", "lumi", "motions", "idle", "frames", "00.png");
+const LUMI_IDLE_00 = join(import.meta.dir, "fixtures", "lumi", "motions", "idle", "frames", "00.png");
 
 const MEDIA_TIER = mediaTierEnabled("sprite");
 announceMediaTierSkip("sprite", "sprite integration-seams ffmpeg pipeline tests");

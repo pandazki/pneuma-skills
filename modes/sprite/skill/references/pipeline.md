@@ -1130,6 +1130,29 @@ The clip is only ever read. Unlike a sheet it is not copied into the motion
 directory, because it is already an asset in its own right and the frames'
 provenance points at it.
 
+### `from-nb3 <strip.png> --out <character>/motions/<id> --name <id> --fps N`
+
+Use an extracted, transparent single row from the Nano Banana 3 workflow.
+Create the motion first. Run this once for each canonical direction, register
+it, then import its mirrored partner with `--mirrored-from <canonicalMotionId>`
+in place of `--inputs`. The mirror input is already flipped per cell. The
+command checks its pixels against the registered canonical frames in order.
+
+```bash
+node {SKILL_PATH}/scripts/sprite-sheet.mjs from-nb3 fern/work/walk-se.png \
+  --out fern/motions/walk-se --name walk-se --fps 9 --action walk --direction SE \
+  --perspective iso8 --archetype studio_64 --inputs raw-walk-se --json |
+  node {SKILL_PATH}/scripts/sprite-project.mjs register-run --dir fern --motion walk-se --run -
+```
+
+For two joined half-strips give both raw image IDs in time order, separated
+by a comma. The ordinary sheet or mirror motion gets an `nb3` record with
+the action, perspective, archetype and compass direction. These rows keep
+their native pixels and foot pivot exactly. Their lattice check reports
+binary alpha at scale 1 without quantizing or claiming a shared palette.
+Use `--perspective action` with a `uni_…` ID and `studio_64` for four-frame
+everyday loops. An `iso8` or `topdown4` locomotion row has eight frames.
+
 ### `from-gif <gif> --out <motionDir> --name <motionId> [flags]`
 
 The GIF source, and the only path frames come out of an animated GIF by.

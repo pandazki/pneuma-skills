@@ -5,7 +5,7 @@
  * (`character.purpose`): a game character, a picture brought to life, a
  * looping animation for a page, or a mascot for an app. The character is
  * designed once (or taken from the user's image); each motion's frames come
- * from a GPT Image 2.6 sheet, a GPT Image 2.6 animated GIF (every frame kept),
+ * from a native Nano Banana 3 row, a GPT Image 2.6 sheet, a GPT Image 2.6 animated GIF (every frame kept),
  * a chroma-green clip, a breathe of one still or a mirror of another motion,
  * and a deterministic pipeline turns them into
  * aligned frames, a packed atlas and GIF/WebP previews.
@@ -23,8 +23,14 @@ import { loadRoster, saveRoster } from "./domain.js";
 
 const spriteManifest: ModeManifest = {
   name: "sprite",
-  version: "0.8.3",
+  version: "0.9.0",
   changelog: {
+    "0.9.0": [
+      "Design a pixel character with Nano Banana 3 or bring your own, then review one direction before drawing the rest",
+      "Make four-way and eight-way idle, walk and run cycles at 32, 48, 64 or 128 pixels, plus 14 everyday gestures at 64 pixels",
+      "Switch directions on the stage, check the feet and take transparent frames, a sheet and an atlas into your game",
+      "Explore a new cast of editable pixel characters in the example gallery",
+    ],
     "0.8.3": [
       "Seven finished characters from the showcase to open and explore: Pip in eight directions with a 3D model, Pip in three outfits, a props set, Kael's move set and cutscene, and Mira's storyboard; each downloads only when you pick it",
       "Removing a motion also removes the clip it borrowed its movement from and its storyboard pictures",
@@ -118,13 +124,12 @@ const spriteManifest: ModeManifest = {
     ja: "スプライト",
   },
   description: {
-    en: "Everything a game needs to move, from one character: a whole move set your engine loads, eight directions from one picture and one clip, props and icons in one visual language, new outfits, moves borrowed from any video, storyboarded custom motions, a rigged 3D model and cutscenes — plus seamless loops for a web page, a Rive mascot, or a breathing idle from a picture you already have. Every motion stays on-model, keyed, aligned and previewed on a live stage.",
-    "zh-CN":
-      "从一个角色出发，做出游戏需要的一整套会动的素材：引擎直接能用的整套动作、一张图加一段视频得到的 8 个方向、画风统一的道具和图标、换装、从任意视频借来的动作、按分镜编排的自定义动作、绑好骨骼的 3D 模型和过场动画——也能做网页上的无缝循环、Rive 吉祥物，或者让你手上的一张图轻轻呼吸。每个动作都保持角色一致，自动抠背景、对齐，在舞台上实时预览。",
-    ja: "キャラクター一体から、ゲームに必要な動く素材をまとめて。エンジンにそのまま読み込めるモーション一式、一枚の絵と一本のクリップから作る 8 方向、同じ画風の小物やアイコン、衣装替え、どんな動画からでも借りられる動き、絵コンテで組むカスタムモーション、リグ済みの 3D モデル、カットシーン —— Web ページのループ、Rive のマスコット、手元の絵の呼吸アニメも。どのモーションもキャラを保ったまま、背景抜きと整列まで自動で、ステージでそのままプレビューできます。",
+    en: "Create pixel characters with Nano Banana 3. Try one direction, then build four-way or eight-way animations with planted feet, transparent frames and engine-ready atlases. Also create custom motions, props, video and UI loops.",
+    "zh-CN": "用 Nano Banana 3 制作像素角色。先试一个朝向，再做四向或八向动画，逐帧查看落脚点，导出透明帧和游戏图集。也支持自定义动作、道具、视频和界面循环动画。",
+    ja: "Nano Banana 3 でドット絵のキャラクターを制作。まず一方向を確認してから、4・8 方向の動きに展開し、透過コマやゲーム用アトラスを書き出せます。小物、動画、UI ループにも対応。",
   },
-  // Methods ported from and adapted after it this round are itemised in
-  // NOTICE.md, with upstream's license shipped under licenses/.
+  // The original pipeline and the NB3 additions have separate credits and
+  // licenses. See NOTICE.md and skill/nb3/LICENSE.
   inspiredBy: {
     name: "aldegad/sprite-gen",
     url: "https://github.com/aldegad/sprite-gen",
@@ -135,7 +140,7 @@ const spriteManifest: ModeManifest = {
   skill: {
     sourceDir: "skill",
     installName: "pneuma-sprite",
-    mdScene: `You and the user are making what a game, a page or an app needs to move — a character's whole move set in two or eight directions, props for its world, new outfits, borrowed movements, a 3D model, a cutscene, a loop for a web page, a mascot for an app, or their own picture, breathing. The user watches a motion stage: a refs rail, a motion list, and a player that runs the selected motion at its own fps beside its GIF, video, atlas and an Export tab. You tell the route from what they say, design the character or take it from their image, run the generation and the deterministic pipeline, then look through the stage — playback state, the inspect report, a capture — before you tell them a motion is done.`,
+    mdScene: `Start pixel RPG characters with the Nano Banana 3 route in the Sprite skill. You and the user are making what a game, a page or an app needs to move — a character's move set in two, four or eight directions, props for its world, new outfits, borrowed movements, a 3D model, a cutscene, a loop for a web page, a mascot for an app, or their own picture, breathing. The user watches a motion stage: a refs rail, a motion list, and a player that runs the selected motion at its own fps beside its GIF, video, atlas and an Export tab. You tell the route from what they say, design the character or take it from their image, run the generation and the deterministic pipeline, then look through the stage — playback state, the inspect report, a capture — before you tell them a motion is done.`,
     envMapping: {
       OPENROUTER_API_KEY: "openrouterApiKey",
       FAL_KEY: "falApiKey",
@@ -148,6 +153,8 @@ const spriteManifest: ModeManifest = {
     // keyframe path, generate_gif.mjs the GIF motion source.
     sharedScripts: [
       "generate_image.mjs",
+      "craft-project.mjs",
+      "craft-project-io.mjs",
       "edit_image.mjs",
       "generate-video.mjs",
       "fal-queue.mjs",
@@ -332,162 +339,143 @@ const spriteManifest: ModeManifest = {
   agent: {
     permissionMode: "bypassPermissions",
     greeting: `<system-info pneuma-mode="Pneuma Sprite Mode" skill="pneuma-sprite" session="new"></system-info>
-The user just opened the sprite workspace. Greet them briefly (1-2 sentences) and mention that you start by designing a character — a name, a look, a style — and then generate motions for it.`,
+The user just opened the sprite workspace. Greet them in their language. Offer to design a pixel character with Nano Banana 3 or use their own art, then preview one direction. Other styles, props and loops are welcome.`,
   },
 
   init: {
     contentCheckPattern: "**/project.json",
-    // One content set per key. The key is the source path (relative to the
-    // repo root for a builtin mode), the value the destination inside the
-    // workspace — so this copies `modes/sprite/seed/lumi/` to `<workspace>/lumi/`,
-    // which is exactly one character directory, ready to play. A card may
-    // apply several keys (Pip and her outfits).
+    // Pipit ships in the mode. The other five sets have individually pinned archives.
     seedFiles: {
-      "modes/sprite/seed/lumi/": "lumi/",
-      "modes/sprite/seed/pip/": "pip/",
-      "modes/sprite/seed/pip-witch/": "pip-witch/",
-      "modes/sprite/seed/pip-frost/": "pip-frost/",
-      "modes/sprite/seed/pip-pirate/": "pip-pirate/",
-      "modes/sprite/seed/relics/": "relics/",
-      "modes/sprite/seed/kael/": "kael/",
-      "modes/sprite/seed/mira/": "mira/",
-      "modes/sprite/seed/cactus-crab/": "cactus-crab/",
+      "modes/sprite/seed/kiri/": "kiri/",
+      "modes/sprite/seed/pipit/": "pipit/",
+      "modes/sprite/seed/suzu/": "suzu/",
+      "modes/sprite/seed/lumen/": "lumen/",
+      "modes/sprite/seed/brio/": "brio/",
+      "modes/sprite/seed/vesper/": "vesper/",
     },
-    // The showcase characters are too large for the mode package; each
-    // is a pinned archive on the CDN, downloaded when its card is picked
-    // (built by showcase/build-seeds.mjs, published by scripts/publish-seed.ts).
     remoteSeeds: {
-      "modes/sprite/seed/pip/": {
-        url: "https://pneuma-storage.vibecoding.icu/official/seeds/sprite/pip-fce377bcb1815bff297306d263be85bdd8302ae241a59438278f600a047ba1fc.tar.gz",
-        size: 35683931,
-        sha256: "fce377bcb1815bff297306d263be85bdd8302ae241a59438278f600a047ba1fc",
+      "modes/sprite/seed/kiri/": {
+        url: "https://pneuma-storage.vibecoding.icu/official/seeds/sprite/kiri-f093bc98a9c31e4f20c2de6d136988cb1fde820fb057742b48501b1649535c6c.tar.gz",
+        size: 9420518,
+        sha256: "f093bc98a9c31e4f20c2de6d136988cb1fde820fb057742b48501b1649535c6c",
       },
-      "modes/sprite/seed/pip-witch/": {
-        url: "https://pneuma-storage.vibecoding.icu/official/seeds/sprite/pip-witch-f949232686d6aefd57baf7700c95566ef8c7e427138eabfd463303bf0a8a7f3f.tar.gz",
-        size: 8795733,
-        sha256: "f949232686d6aefd57baf7700c95566ef8c7e427138eabfd463303bf0a8a7f3f",
+      "modes/sprite/seed/suzu/": {
+        url: "https://pneuma-storage.vibecoding.icu/official/seeds/sprite/suzu-d7e6b1c0616eacec403c767731df102ff0744acc849fe6d690f4706cc37de2eb.tar.gz",
+        size: 4773019,
+        sha256: "d7e6b1c0616eacec403c767731df102ff0744acc849fe6d690f4706cc37de2eb",
       },
-      "modes/sprite/seed/pip-frost/": {
-        url: "https://pneuma-storage.vibecoding.icu/official/seeds/sprite/pip-frost-e318bf34ec5f27a254f0eecdb35ff843f1c615f478470544afe11d104f84e5cf.tar.gz",
-        size: 11301958,
-        sha256: "e318bf34ec5f27a254f0eecdb35ff843f1c615f478470544afe11d104f84e5cf",
+      "modes/sprite/seed/lumen/": {
+        url: "https://pneuma-storage.vibecoding.icu/official/seeds/sprite/lumen-cea9a1e4c2116acf5e781ffef997973e187f09aceae91ea7c323af848ad598ce.tar.gz",
+        size: 10891259,
+        sha256: "cea9a1e4c2116acf5e781ffef997973e187f09aceae91ea7c323af848ad598ce",
       },
-      "modes/sprite/seed/pip-pirate/": {
-        url: "https://pneuma-storage.vibecoding.icu/official/seeds/sprite/pip-pirate-3e846367a426036381e72744b02af3ed3ff67875a2f81d3fa2b10ca6d91cb812.tar.gz",
-        size: 5641794,
-        sha256: "3e846367a426036381e72744b02af3ed3ff67875a2f81d3fa2b10ca6d91cb812",
+      "modes/sprite/seed/brio/": {
+        url: "https://pneuma-storage.vibecoding.icu/official/seeds/sprite/brio-6daf12d02532bf0a52c6bf6de925c79e27e0fcba94fce00bb93ce63e4423a6f9.tar.gz",
+        size: 4686934,
+        sha256: "6daf12d02532bf0a52c6bf6de925c79e27e0fcba94fce00bb93ce63e4423a6f9",
       },
-      "modes/sprite/seed/relics/": {
-        url: "https://pneuma-storage.vibecoding.icu/official/seeds/sprite/relics-59794b4580098a50f1b2412fb373d873b2f5774d55afffc4a69765108b95a96a.tar.gz",
-        size: 12033440,
-        sha256: "59794b4580098a50f1b2412fb373d873b2f5774d55afffc4a69765108b95a96a",
-      },
-      "modes/sprite/seed/kael/": {
-        url: "https://pneuma-storage.vibecoding.icu/official/seeds/sprite/kael-d59191c839d06e595b40b194aae0fabea327ead278bdfb26d0be9a3c37ed0c0a.tar.gz",
-        size: 22910975,
-        sha256: "d59191c839d06e595b40b194aae0fabea327ead278bdfb26d0be9a3c37ed0c0a",
-      },
-      "modes/sprite/seed/mira/": {
-        url: "https://pneuma-storage.vibecoding.icu/official/seeds/sprite/mira-82fa39e131e7beb223272a52bb9ba4b5e32d88248013d45e5ce14f8e9f95556d.tar.gz",
-        size: 39717687,
-        sha256: "82fa39e131e7beb223272a52bb9ba4b5e32d88248013d45e5ce14f8e9f95556d",
-      },
+      "modes/sprite/seed/vesper/": {
+        url: "https://pneuma-storage.vibecoding.icu/official/seeds/sprite/vesper-89493a0d54505b09d80b9d8fbb1dedc9abf4f13e8c57da58dcd256a8cc889691.tar.gz",
+        size: 11348842,
+        sha256: "89493a0d54505b09d80b9d8fbb1dedc9abf4f13e8c57da58dcd256a8cc889691",
+      }
     },
     seeds: [
       {
-        id: "pip",
-        // Outfit variants point at their base by content set, so Pip and her
-        // three looks arrive together.
-        sourceKey: [
-          "modes/sprite/seed/pip/",
-          "modes/sprite/seed/pip-witch/",
-          "modes/sprite/seed/pip-frost/",
-          "modes/sprite/seed/pip-pirate/",
-        ],
-        thumbnail: "pip.png",
+        id: "kiri",
+        sourceKey: "modes/sprite/seed/kiri/",
+        thumbnail: "kiri.png",
         displayName: {
-          en: "Pip — eight directions, 3D and three outfits",
-          "zh-CN": "Pip · 八方向、3D 模型与三套换装",
-          ja: "Pip — 8 方向・3D モデル・衣装 3 種",
+          en: "Kiri · Island post",
+          "zh-CN": "Kiri · 海岛邮差",
+          ja: "キリと島の郵便",
         },
         description: {
-          en: "A young alchemist drawn once per facing: idle and walk in all eight directions, a rigged 3D model with its animations, a borrowed victory dance, and witch, frost and pirate outfits, each with the walk redrawn in the new look.",
-          "zh-CN": "每个朝向各画一次的小炼金师：八个方向的待机与行走、带动画的绑骨 3D 模型、一段借来的胜利舞，以及女巫、冰霜、海盗三套换装，各自把行走按新造型重绘了一遍。",
-          ja: "向きごとに一度ずつ描いた見習い錬金術師。8 方向の待機と歩き、アニメーション付きのリグ済み 3D モデル、借りてきた勝利のダンス、そして魔女・氷・海賊の衣装と、それぞれの姿で描き直した歩き。",
+          en: "A winged cap and a teal mailbag make Kiri easy to follow through eight turns. Compare the same step from every angle at 64 px.",
+          "zh-CN": "羽帽和薄荷绿邮包让你从背后也能一眼认出 Kiri。暂停这套 64 像素的八向步行，换角度看同一步。",
+          ja: "羽根つき帽子と青緑のかばんが目印のキリ。64 px の歩行を一時停止して、同じ一歩を 8 方向から見比べられます。",
         },
-        tags: ["8-direction", "3D", "outfits"],
+        tags: ["64px", "iso8", "walk"],
       },
       {
-        id: "relics",
-        sourceKey: "modes/sprite/seed/relics/",
-        thumbnail: "relics.png",
+        id: "pipit",
+        sourceKey: "modes/sprite/seed/pipit/",
+        thumbnail: "pipit.png",
         displayName: {
-          en: "Relics of the Ember Vale — props",
-          "zh-CN": "余烬谷遗物 · 道具集",
-          ja: "残り火の谷の遺物 — 小道具",
+          en: "Pipit · Weather scout",
+          "zh-CN": "Pipit · 天气观察员",
+          ja: "ピピットの天気観測",
         },
         description: {
-          en: "Ten items drawn on one sheet in one visual language, each cut into a clean icon and given its own looping glint, flame or glow.",
-          "zh-CN": "在同一张图上用统一画风画出的十件道具，各自切成干净的图标，并配上循环的闪光、火焰或辉光。",
-          ja: "1 枚のシートに同じ画風で描いた 10 点の道具。それぞれ切り出したアイコンに、きらめき・炎・光のループ付き。",
+          en: "Follow a lighthouse scout on a four-way sprint. Every tiny boot and flutter of the rain hat fits a 32 px tile.",
+          "zh-CN": "戴着雨帽的灯塔观察员向四个方向奔跑。放大查看 32 像素小格里每一步的靴子和帽檐。",
+          ja: "雨帽子をかぶって 4 方向に駆ける灯台の観測員。32 px のマスに収まる靴や帽子の動きを拡大してみましょう。",
         },
-        tags: ["props", "icons"],
+        tags: ["32px", "topdown4", "run"],
       },
       {
-        id: "kael",
-        sourceKey: "modes/sprite/seed/kael/",
-        thumbnail: "kael.png",
+        id: "suzu",
+        sourceKey: "modes/sprite/seed/suzu/",
+        thumbnail: "suzu.png",
         displayName: {
-          en: "Kael — move set and cutscene",
-          "zh-CN": "Kael · 招式套装与过场",
-          ja: "Kael — ムーブセットとカットシーン",
+          en: "Suzu · The last ferry",
+          "zh-CN": "Suzu · 末班渡船",
+          ja: "スズと最終便",
         },
         description: {
-          en: "A side-view swordsman with idle, walk and run booked together, a victory dance borrowed from a filmed performance, and an opening cutscene with the cast in it.",
-          "zh-CN": "横版剑士：一次排好的待机、行走、奔跑，一段从真人表演借来的胜利舞，以及一段有角色出演的开场过场。",
-          ja: "横視点の剣士。まとめて作った待機・歩き・走り、実写の演技から借りた勝利のダンス、そしてキャストが登場するオープニングのカットシーン。",
+          en: "Suzu waves a guest over and raises a cup at dusk. Compare a standing greeting with a seated toast in four-frame gestures.",
+          "zh-CN": "傍晚的茶馆里，Suzu 站着招手迎客，再坐下举杯。两组各四帧的小动作，可以直接放到游戏里。",
+          ja: "夕暮れの茶屋で、スズが立って手招きし、座って湯飲みを掲げます。各 4 コマのしぐさを見比べてください。",
         },
-        tags: ["side-view", "cutscene"],
+        tags: ["64px", "NPC", "gestures"],
       },
       {
-        id: "mira",
-        sourceKey: "modes/sprite/seed/mira/",
-        thumbnail: "mira.png",
+        id: "lumen",
+        sourceKey: "modes/sprite/seed/lumen/",
+        thumbnail: "lumen.png",
         displayName: {
-          en: "Mira — storyboarded ritual",
-          "zh-CN": "Mira · 分镜仪式动作",
-          ja: "Mira — 絵コンテの儀式",
+          en: "Lumen · Lantern dash",
+          "zh-CN": "Lumen · 灯火疾跑",
+          ja: "ルーメンと灯りの祭り",
         },
         description: {
-          en: "A forest druid's staff ritual made from timed keyframes, plus the same victory dance on a very different body.",
-          "zh-CN": "森林德鲁伊的法杖仪式，由按时间排好的关键帧做成；另有同一段胜利舞，跳在一个截然不同的角色身上。",
-          ja: "タイミングを決めたキーフレームから作った森のドルイドの杖の儀式。同じ勝利のダンスを、まったく違う体型で。",
+          en: "Turn a lantern dancer mid-stride in eight directions. Step through the airborne poses to check the clearance above her hair.",
+          "zh-CN": "灯节舞者在奔跑中八向转身。逐帧检查腾空时发髻离边界还有几格，再看落脚点。",
+          ja: "灯りの祭りを駆ける踊り手。8 方向を切り替えて、跳んだ瞬間の髪の上の余白と着地を確かめられます。",
         },
-        tags: ["storyboard", "motion transfer"],
+        tags: ["64px", "iso8", "run"],
       },
       {
-        id: "lumi",
-        sourceKey: "modes/sprite/seed/lumi/",
-        thumbnail: "lumi.png",
+        id: "brio",
+        sourceKey: "modes/sprite/seed/brio/",
+        thumbnail: "brio.png",
         displayName: {
-          en: "Lumi — lantern courier",
-          "zh-CN": "Lumi · 提灯信使",
-          ja: "Lumi — 提灯の配達人",
+          en: "Brio · Festival morning",
+          "zh-CN": "Brio · 庆典清晨",
+          ja: "ブリオと祭りの朝",
         },
         description: {
-          en: "A chibi courier with a floating paper lantern: two finished motions (16-frame idle loop and a lantern-swing attack), each with frames, atlas, GIF/WebP previews — plus one Seedance clip.",
-          "zh-CN": "带着飘浮纸灯笼的 Q 版信使：两套做完的动作（16 帧待机循环 + 提灯挥击），各自带切好的帧、atlas 与 GIF/WebP 预览，外加一段 Seedance 短片。",
-          ja: "浮かぶ提灯を連れたちび配達人。完成済みモーション 2 種（16 コマの待機ループと提灯スイング）に、フレーム・アトラス・GIF/WebP プレビュー、そして Seedance のクリップ 1 本。",
+          en: "A drummer off duty strolls across the square. Four clean outlines carry the same relaxed rhythm in a compact 48 px cell.",
+          "zh-CN": "休息日的鼓手悠闲穿过广场。四个朝向都收在 48 像素的小格里，换个方向也能看清步子的节拍。",
+          ja: "祭りの朝、広場を歩く太鼓奏者。48 px の小さなマスでも、4 方向でゆったりとした足取りが伝わります。",
         },
-        tags: ["chibi", "sprite-sheet"],
+        tags: ["48px", "topdown4", "walk"],
       },
       {
-        id: "cactus-crab",
-        sourceKey: "modes/sprite/seed/cactus-crab/",
-        thumbnail: "cactus-crab.png",
-        displayName: { en: "Cactus crab", "zh-CN": "仙人掌寄居蟹", ja: "サボテンヤドカリ" },
-        description: { en: "Preview a pixel-art walk cycle and inspect the tiny cactus riding along.", "zh-CN": "播放像素寄居蟹的行走循环，看看背上的小仙人掌怎么摇摆。", ja: "歩くヤドカリと背中で揺れる小さなサボテンをドット絵で再生できます。" },
-        tags: ["Pixel art"],
+        id: "vesper",
+        sourceKey: "modes/sprite/seed/vesper/",
+        thumbnail: "vesper.png",
+        displayName: {
+          en: "Vesper · Observatory walk",
+          "zh-CN": "Vesper · 观星人",
+          ja: "ヴェスパーと天文台",
+        },
+        description: {
+          en: "The observatory keeper turns in four directions at 128 px. Inspect where two four-pose drawings meet in a single stride.",
+          "zh-CN": "128 像素的观星人走向四方。每个方向由两张四姿势图拼成，逐帧看第四步如何衔接第五步。",
+          ja: "天文台の番人が 128 px で 4 方向に歩きます。二枚の原画をつなぐ 4 コマ目と 5 コマ目を見比べてください。",
+        },
+        tags: ["128px", "topdown4", "walk"],
       },
     ],
     params: [
@@ -495,7 +483,7 @@ The user just opened the sprite workspace. Greet them briefly (1-2 sentences) an
         name: "openrouterApiKey",
         label: "OpenRouter API Key",
         description:
-          "Required — GPT Image 2.6 draws every reference and every motion sheet through OpenRouter",
+          "Nano Banana 3 for pixel characters and GPT Image 2.6 for custom artwork. Pixel cards can also be imported manually",
         type: "string",
         defaultValue: "",
         sensitive: true,

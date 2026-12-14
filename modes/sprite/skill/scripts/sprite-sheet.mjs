@@ -12,7 +12,7 @@
  * maths in JS; every image is written by an ffmpeg filter chain.
  *
  * Subcommands: probe, key, flatten, slice, align, pack, gif, inspect, run,
- * contact, from-video, from-gif, retime, loop, lineup, sizes, export, rive, fit,
+ * contact, from-video, from-gif, from-nb3, retime, loop, lineup, sizes, export, rive, fit,
  * breathe, pixel, mirror, recolor, recolor-palette.
  *
  * `from-gif` is the one way frames come out of an animated GIF: every frame
@@ -44,6 +44,7 @@ import {
   renameSync, rmSync, statSync, unlinkSync, writeFileSync, lstatSync, realpathSync, rmdirSync,
 } from "node:fs";
 import { createHash } from "node:crypto";
+import { nb3RowPlan } from "./nb3-row.mjs";
 import { assertStaticPng } from "./static-png.mjs";
 import { loadFinalArtifact, runCompare } from "./compare.mjs";
 import { cleanAlphaHaze } from "./alpha-clean.mjs";
@@ -364,7 +365,7 @@ const EXPORT_CODECS = { mp4: "h264", mov: "prores", webm: "vp9" };
 const SUBCOMMANDS = [
   "guide",
   "probe", "compare", "alpha-clean", "key", "flatten", "slice", "clean", "align", "pack", "gif",
-  "inspect", "run", "contact", "from-video", "from-gif", "retime", "loop", "transition", "lineup", "sizes", "export", "rive",
+  "inspect", "run", "contact", "from-video", "from-gif", "from-nb3", "retime", "loop", "transition", "lineup", "sizes", "export", "rive",
   "fit", "breathe", "pixel",
   "mirror", "recolor", "recolor-palette",
   "pack-split", "split-facings", "pack-plate", "split-items",
@@ -732,6 +733,15 @@ Every subcommand accepts --json (one JSON object on stdout) and --help.
       a jump's travel above the floor it takes off from (see align); the
       summary's lift says how far each frame rose.
       The clip is only read: it is never copied or moved into <motionDir>.
+
+  from-nb3 <strip.png> --out <character>/motions/<id> --name <id> --fps N
+      --archetype chibi_32|cozy_48|studio_64|heroic_128 --perspective iso8|topdown4|action
+      --action idle|walk|run|uni_… --direction S|SE|E|NE|N|NW|W|SW
+      (--inputs <rawAssetId>[,<secondHalfId>] | --mirrored-from <motionId>)
+      Cut an extracted transparent row without re-aligning or scaling it.
+      The row has four native square cells for an everyday action, eight
+      otherwise. A mirrored row must match the registered canonical frames.
+      Register the JSON summary with sprite-project.mjs register-run.
 
   from-gif <gif> --out <motionDir> --name <motionId>
       [--fps N] [--loop|--no-loop] [--anchor bottom|center]
@@ -5480,6 +5490,101 @@ function stepFromVideo(clip, options) {
 }
 
 // ---------------------------------------------------------------------------
+/**
+ * The extractor has already found the virtual pixels, preserved the pose
+ * within each cell and grounded the row. The next step is a lossless cut.
+ * Re-aligning on a lifted foot here would destroy that registration.
+ */
+function stepFromNb3(path, options) {
+  const label = "from-nb3";
+  const name = requireFlag(options.name, "--name");
+  const motionDir = resolve(requireFlag(options.out, "--out"));
+  if (basename(motionDir) !== name || basename(dirname(motionDir)) !== "motions") {
+    fail(label + ": --out must be <character>/motions/" + name);
+  }
+  const character = readCharacterProject(dirname(dirname(motionDir)), label);
+  const fps = num(requireFlag(options.fps, "--fps"), "--fps", { min: 1 });
+  const inputs = options.inputs?.split(",").map(id => id.trim());
+  let plan;
+  try {
+    plan = nb3RowPlan(character.doc, name, {
+      action: options.action, perspective: options.perspective, direction: options.direction,
+      archetype: options.archetype, mirroredFrom: options["mirrored-from"],
+    }, inputs, fps);
+  } catch (error) {
+    fail(label + ": " + error.message);
+  }
+  const { nb3, cell, footY, count, source } = plan;
+  const input = resolve(path);
+  const framesDir = join(motionDir, "frames");
+  const cellsDir = join(motionDir, CELLS_DIRNAME);
+  if (!existsSync(input) || !statSync(input).isFile()) fail(label + ": no PNG at " + input);
+  if ([cellsDir, framesDir].includes(dirname(input)) && FRAME_RE.test(basename(input))) {
+    fail(label + ": keep the input row outside the output frame sequence");
+  }
+  if (statSync(input).size > MAX_RAW_BYTES) fail(label + ": input PNG exceeds the image byte limit");
+  const bytes = readFileSync(input);
+  try { assertStaticPng(bytes); } catch (error) { fail(label + ": " + error.message); }
+  if (bytes.length < 26 || bytes.readUInt32BE(16) !== cell * count || bytes.readUInt32BE(20) !== cell) {
+    fail(`${label}: expected one ${cell * count}x${cell} row with ${count} native cells`);
+  }
+
+  // Check each individual pose, including the orientation and order of a
+  // supplied mirrored row, before replacing a previous take.
+  const image = readRgba(input);
+  const mirror = source ? registeredFrames(character, source, label) : null;
+  for (let i = 0; i < count; i++) {
+    const crop = cropBuffer(image, i * cell, 0, cell, cell);
+    const original = mirror ? readRgba(mirror.paths[i]) : null;
+    if (original && (original.width !== cell || original.height !== cell)) fail(label + ": mirror source cell size changed");
+    let ink = 0;
+    for (let p = 0; p < crop.length; p += 4) {
+      const alpha = crop[p + 3];
+      if (alpha !== 0 && alpha !== 255) fail(`${label}: soft alpha in cell ${i}, use the original extracted PNG`);
+      if (alpha) ink++;
+      if (original) {
+        const x = (p / 4) % cell;
+        const q = p + (cell - 1 - 2 * x) * 4;
+        if (alpha !== original.data[q + 3] || (alpha && crop.readUInt32BE(p) !== original.data.readUInt32BE(q))) {
+          fail(`${label}: cell ${i} does not mirror ${source.id} frame ${i}`);
+        }
+      }
+    }
+    if (!ink || ink === cell * cell) fail(`${label}: cell ${i} needs a visible pose and transparent background`);
+  }
+
+  const sliced = stepSlice(input, { rows: 1, cols: count, margin: 0, gutter: 0, out: cellsDir });
+  resetFramesDir(framesDir);
+  const frames = sliced.frames.map((file, i) => {
+    const frame = join(framesDir, frameName(i));
+    copyFileSync(file, frame);
+    return frame;
+  });
+  const anchor = "bottom";
+  const loop = true;
+  writeJsonFile(join(framesDir, ALIGN_RECORD), {
+    anchor, cell: sliced.cell, xFrom: "cell", yFrom: "cell", anchorPoint: { x: cell / 2, y: footY },
+    pixel: { scale: 1, pitch: { x: 1, y: 1 } },
+  });
+  const packed = stepPack(framesDir, {
+    name, fps, loop, anchor, cols: count, scale: 1,
+    out: join(motionDir, "sheet.png"), atlas: join(motionDir, "atlas.json"),
+  });
+  const preview = stepGif(framesDir, {
+    fps, loop, out: join(motionDir, "preview.gif"), webp: join(motionDir, "preview.webp"),
+  });
+  const { summary } = stepInspect(motionDir, {
+    anchor, threshold: DEFAULT_THRESHOLD, cellsDir, keyColor: null,
+  });
+  return {
+    ...packed, motionDir, nb3,
+    ...(source ? { source: "mirror", mirrorOf: source.id, sourceStamps: plan.sourceStamps } : { source: "sheet", inputs }),
+    cells: cellsDir, frames, gif: preview.gif, webp: preview.webp, inspect: summary,
+    warnings: [...preview.warnings, ...summary.warnings],
+  };
+}
+
+// ---------------------------------------------------------------------------
 // from-gif — an animated GIF's own frames
 // ---------------------------------------------------------------------------
 
@@ -9842,6 +9947,11 @@ const OPTIONS = {
     keyer: { type: "string" },
     "no-clean": { type: "boolean", default: false }, "body-height": { type: "string" },
   },
+  "from-nb3": {
+    out: { type: "string" }, name: { type: "string" }, fps: { type: "string" },
+    archetype: { type: "string" }, perspective: { type: "string" }, action: { type: "string" },
+    direction: { type: "string" }, inputs: { type: "string" }, "mirrored-from": { type: "string" },
+  },
   "from-gif": {
     out: { type: "string" }, name: { type: "string" },
     fps: { type: "string" }, loop: { type: "boolean", default: false },
@@ -10585,6 +10695,14 @@ function main() {
         `${out.name}: ${out.frames.length} frames of ${out.cell.width}x${out.cell.height} sampled from ${basename(out.video)} at ${out.fps}fps → ${out.motionDir}`,
         ...residueLine(out.inspect),
         ...(out.warnings.length ? out.warnings : ["no warnings"]),
+      ]);
+      break;
+    }
+    case "from-nb3": {
+      const out = stepFromNb3(requirePositional(positionals, "<strip.png>"), values);
+      emit(values, out, [
+        `${out.name}: ${out.frameCount} native ${out.cell.width}x${out.cell.height} frames at ${out.fps} fps → ${out.motionDir}`,
+        ...out.warnings,
       ]);
       break;
     }

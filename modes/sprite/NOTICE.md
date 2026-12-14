@@ -12,6 +12,27 @@ holds nothing for this mode is a complete outcome that changes nothing here.
 Upstream moves fast (260 commits in its first six weeks); counting commits
 past the pin measures its pace, not a debt of ours.
 
+## Nano Banana 3 character tools
+
+The pixel character workflow adapts
+[cayden970207/nb3-pixel-character-craft](https://github.com/cayden970207/nb3-pixel-character-craft/tree/25acf57e25bb17b20681a972cdcd04a679315058)
+at commit `25acf57e25bb17b20681a972cdcd04a679315058` (v1.3.2).
+Its [dual license](skill/nb3/LICENSE) travels with the installed skill.
+The starter and mannequin catalogs designate their artwork as CC0 1.0.
+The tools and guidance are MIT licensed, copyright 2026
+nb3-pixel-character-craft contributors.
+
+- `skill/nb3/` bundles the style starters, pose cards and catalogs. Sprite
+  uses the upstream prompts and pilot workflow with its own generation,
+  project registration, stage and engine exports.
+- `skill/nb3/tools/` adapts `extract_nb3_strip.py`, `stabilize_strip.py` and
+  `assemble_sheet.py`. It samples each pose independently, keys the magenta
+  plate, preserves vertical gait, mirrors each frame within its own cell and
+  measures the published rows. Everyday actions use their 128×72 guide
+  grid with a narrow overlap for hands reaching beyond a slot. Foot-contact
+  checks apply to walk and run. Empty poses stop extraction before writing.
+  Motion warnings remain available for review alongside the playable strips.
+
 ## Transition review at 0.8.2
 
 The Rive transition review in `skill/references/loops.md` adopts the join
@@ -145,8 +166,8 @@ Their idea, our design; nothing of upstream's code.
   art belong to other modes.
 - **Grok-specific levers** (2 s clips — Seedance's minimum is 4 s — magenta
   painting, request staggering) and **magenta plates / automatic key choice**
-  — our sheets are white plus a matting model, and the green-screen matte we
-  use is green only; the plate check warns instead of switching plates.
+  — the original GPT Image route uses white plus a matting model. The NB3
+  route uses its own magenta cards and extractor.
 
 ## Upstream NOTICE — verbatim
 

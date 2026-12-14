@@ -1,0 +1,151 @@
+{
+  "perspectives": {
+    "iso8": {
+      "label": "等距 8 向 (Isometric 2:1)",
+      "dirs": [
+        {
+          "code": "S",
+          "dirNum": 0,
+          "yaw": 0.0
+        },
+        {
+          "code": "SE",
+          "dirNum": 1,
+          "yaw": 45.0
+        },
+        {
+          "code": "E",
+          "dirNum": 2,
+          "yaw": 90.0
+        },
+        {
+          "code": "NE",
+          "dirNum": 3,
+          "yaw": 135.0
+        },
+        {
+          "code": "N",
+          "dirNum": 4,
+          "yaw": 180.0
+        },
+        {
+          "code": "NW",
+          "dirNum": 5,
+          "yaw": 225.0
+        },
+        {
+          "code": "W",
+          "dirNum": 6,
+          "yaw": 270.0
+        },
+        {
+          "code": "SW",
+          "dirNum": 7,
+          "yaw": 315.0
+        }
+      ],
+      "canonicalCount": 5
+    },
+    "topdown4": {
+      "label": "俯视 4 向 (Top-Down RPG)",
+      "dirs": [
+        {
+          "code": "S",
+          "dirNum": 0,
+          "yaw": 0.0
+        },
+        {
+          "code": "E",
+          "dirNum": 2,
+          "yaw": 90.0
+        },
+        {
+          "code": "N",
+          "dirNum": 4,
+          "yaw": 180.0
+        },
+        {
+          "code": "W",
+          "dirNum": 6,
+          "yaw": 270.0
+        }
+      ],
+      "canonicalCount": 3
+    }
+  },
+  "archetypes": {
+    "chibi_32": {
+      "id": "chibi_32",
+      "name": "超萌 Q 版大头",
+      "enName": "Chibi Cute (32×32)",
+      "cell": 32,
+      "footY": 27,
+      "targetH": "22–24px",
+      "ratio": "~1.8 头身",
+      "games": "Pokémon GBA/DS · 塞尔达缩小帽 · 经典 16-bit 萌系 JRPG",
+      "styleNote": "超大圆头占身高近一半，短萌四肢，极致辨识度，预留帽子/兽耳顶空，适合轻量萌系/宠物/种田游戏",
+      "nb3Grid": [
+        96,
+        54
+      ],
+      "nb3Grid2x4": [
+        104,
+        78
+      ]
+    },
+    "cozy_48": {
+      "id": "cozy_48",
+      "name": "暖系生活 RPG",
+      "enName": "Cozy Indie RPG (48×48)",
+      "cell": 48,
+      "footY": 40,
+      "targetH": "33–35px",
+      "ratio": "~2.2 头身",
+      "games": "Stardew Valley 星露谷 · Eastward 东方 · Moonlighter",
+      "styleNote": "可爱圆润大头与服饰可读性的黄金平衡，比 64px 更敦实软萌，最具生活烟火感",
+      "nb3Grid": [
+        128,
+        72
+      ],
+      "nb3Grid2x4": [
+        140,
+        105
+      ]
+    },
+    "studio_64": {
+      "id": "studio_64",
+      "name": "精致等距学院/仙侠（全能主推）",
+      "enName": "Studio Iso/RPG (64×64)",
+      "cell": 64,
+      "footY": 58,
+      "targetH": "56–59px",
+      "ratio": "~2.7 头身",
+      "games": "Witchbrook · Sea of Stars 星之海 · Chrono Trigger",
+      "styleNote": "56–59px 顶配精致标杆比例：与 59px 造型母版 1:1 零缩水对齐，柔色闭合描边、宝石高光大眼、层叠衣袍/披风/发簪/赛博机能装备细节全拉满，全能首选",
+      "nb3Grid": [
+        160,
+        90
+      ],
+      "nb3Grid2x4": [
+        180,
+        135
+      ]
+    },
+    "heroic_128": {
+      "id": "heroic_128",
+      "name": "修长高精动作/战棋像素",
+      "enName": "Tall Heroic HD (128×128)",
+      "cell": 128,
+      "footY": 110,
+      "targetH": "84–88px",
+      "ratio": "~3.7 头身",
+      "games": "高清战棋/火纹 · 八方旅人高精立绘 · 恶魔城/渎神动作像素",
+      "styleNote": "经典高清战棋/动作像素 3.7 头身黄金比例：自然落肩、收腰分臂、修长收踝双腿与稳健步态，适合精细铠甲、披风与武器剪影",
+      "nb3Grid": [
+        256,
+        144
+      ],
+      "nb3Grid2x4": null
+    }
+  }
+}

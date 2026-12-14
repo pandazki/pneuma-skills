@@ -41,6 +41,7 @@ export interface FrameStripProps {
   images: StageImages;
   frame: number;
   playing: boolean;
+  nativeStrip?: boolean;
   count: number;
   /** Effective values (override, else the motion's own). */
   fps: number;
@@ -89,8 +90,8 @@ export function FrameStrip(props: FrameStripProps) {
   const loopDiffers = props.loop !== props.motionLoop;
 
   return (
-    <div className="flex shrink-0 flex-col gap-2 border-t border-cc-border bg-cc-surface/30 px-3 py-2">
-      <div className="flex flex-wrap items-center gap-2">
+    <div className={`flex shrink-0 flex-col border-t border-cc-border bg-cc-surface/30 px-3 ${props.nativeStrip ? "gap-1.5 py-1.5" : "gap-2 py-2"}`}>
+      <div className={`flex flex-wrap items-center ${props.nativeStrip ? "gap-1" : "gap-2"}`}>
         <TransportButton
           onClick={props.onTogglePlay}
           disabled={disabled}
@@ -138,7 +139,7 @@ export function FrameStrip(props: FrameStripProps) {
           >
             <span className="px-0.5 text-[13px] leading-none">−</span>
           </TransportButton>
-          <span className="min-w-[3.5rem] text-center font-mono text-xs tabular-nums text-cc-fg">
+          <span className="min-w-12 text-center font-mono text-xs tabular-nums text-cc-fg">
             {t.fps(props.fps)}
           </span>
           <TransportButton
@@ -186,7 +187,7 @@ export function FrameStrip(props: FrameStripProps) {
 
       <div
         ref={scrollerRef}
-        className="flex gap-1.5 overflow-x-auto pb-1"
+        className={`relative flex gap-1.5 overflow-x-auto ${props.nativeStrip ? "[&>button]:min-w-6 [&>button]:max-w-18 [&>button]:flex-1" : "pb-1"}`}
         role="listbox"
         aria-label={t.framesList}
       >
@@ -201,6 +202,7 @@ export function FrameStrip(props: FrameStripProps) {
               ref={index === activeFrame ? activeRef : undefined}
               index={index}
               active={index === activeFrame}
+              nativeStrip={props.nativeStrip}
               source={props.source}
               images={props.images}
               t={t}
@@ -257,6 +259,7 @@ const FrameThumb = memo(({
   ref,
   index,
   active,
+  nativeStrip,
   source,
   images,
   t,
@@ -265,6 +268,7 @@ const FrameThumb = memo(({
   ref?: React.Ref<HTMLButtonElement>;
   index: number;
   active: boolean;
+  nativeStrip?: boolean;
   source: FrameSource;
   images: StageImages;
   t: SpriteStrings;
@@ -306,7 +310,7 @@ const FrameThumb = memo(({
       <span
         className="flex items-center justify-center"
         style={{
-          height: THUMB_PX,
+          ...(nativeStrip ? { maxHeight: 40, aspectRatio: aspect } : { height: THUMB_PX }),
           backgroundImage:
             "linear-gradient(45deg, rgba(128,128,128,0.16) 25%, transparent 25%, transparent 75%, rgba(128,128,128,0.16) 75%), linear-gradient(45deg, rgba(128,128,128,0.16) 25%, transparent 25%, transparent 75%, rgba(128,128,128,0.16) 75%)",
           backgroundSize: "10px 10px",
@@ -323,7 +327,7 @@ const FrameThumb = memo(({
               // mounts, whether or not it is anywhere near the visible part.
               loading="lazy"
               decoding="async"
-              className="max-h-full max-w-full object-contain"
+              className={nativeStrip ? "h-full w-full object-contain" : "max-h-full max-w-full object-contain"}
               style={{ imageRendering: "pixelated" }}
               draggable={false}
             />

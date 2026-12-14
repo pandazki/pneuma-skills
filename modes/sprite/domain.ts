@@ -32,6 +32,7 @@
  */
 
 import type { ViewerFileContent } from "../../core/types/viewer-contract.js";
+import { NB3_FACING, validateNb3Row, type NB3Row } from "./skill/scripts/nb3-row.mjs";
 import { RecolorError, checkVariant, variantNameProblem } from "./skill/scripts/recolor.mjs";
 
 // ── Craft-owned shapes (mirrors modes/clipcraft/persistence.ts) ─────────────
@@ -740,6 +741,8 @@ export interface Motion {
   promptParts?: PromptParts;
   /** The direction this motion faces; its id is then `<state>-<direction>`. */
   direction?: Direction;
+  /** Native pixel strip. A turn selects its own motion id and export set. */
+  nb3?: NB3Row;
   /** Absent means a sprite motion; see `MotionKind`. */
   kind?: MotionKind;
   /** Loop and transition motions: the interview's answers, recorded before
@@ -1555,6 +1558,18 @@ function parseVariantOf(value: unknown): SpriteCharacter["variantOf"] {
   return { contentSet, note: str(value.note) };
 }
 
+function parseNativeRow(value: unknown, direction?: Direction, mirrorOf?: string): NB3Row | undefined {
+  if (value == null) return;
+  try {
+    const row = validateNb3Row(value);
+    if (direction && direction !== NB3_FACING[row.direction]) return;
+    return row.mirroredFrom === mirrorOf ? row : undefined;
+  } catch {
+    // A damaged compass record must not hide the underlying motion or its exports.
+    return undefined;
+  }
+}
+
 function parseMotion(value: unknown): Motion | null {
   if (!isRecord(value)) return null;
   const id = optionalStr(value.id);
@@ -1592,6 +1607,9 @@ function parseMotion(value: unknown): Motion | null {
   // Only a sheet is sliced: a clip's samples, a warped still or a flip were not.
   const slice = source === undefined || source === "sheet" ? parseSlice(value.slice) : undefined;
   const direction = member(DIRECTIONS, value.direction);
+  const nb3 = !kind && (!source || source === "sheet" || source === "mirror")
+    ? parseNativeRow(value.nb3, direction, mirrorOf)
+    : undefined;
   // Prompt parts record how a SHEET prompt was built; a breathe or a mirror
   // is drawn from no prompt (`register-run` drops them when one lands), so
   // parts beside one describe frames this motion does not have.
@@ -1612,6 +1630,7 @@ function parseMotion(value: unknown): Motion | null {
     prompt: str(value.prompt),
     ...(promptParts ? { promptParts } : {}),
     ...(direction ? { direction } : {}),
+    ...(nb3 ? { nb3 } : {}),
     // An unrecognised kind is not a kind: the panel opens a different first
     // tab and the stage drops its pivot guide on the strength of this word,
     // so anything that is not "loop" reads as the sprite motion it was

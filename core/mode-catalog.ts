@@ -30,7 +30,7 @@
  *       modes/_shared/              ← copy of this package's modes/_shared
  *
  * The `modes/<name>/` nesting is not decoration: first-party manifests
- * address their seeds package-relative (`"modes/sprite/seed/lumi/"`), so the
+ * address their seeds package-relative (`"modes/sprite/seed/pipit/"`), so the
  * install root has to stand in for the package root or every seed copy
  * breaks. `resolveCatalogMode()` returns both paths (`modeDir`, `seedBase`)
  * so callers never have to know the rule. An archive that unpacks flat is

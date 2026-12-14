@@ -42,6 +42,7 @@ export interface ImageResult {
   files: string[];
   urls: string[];
   description: string;
+  requestId?: string;
   usage?: { cost?: number; [key: string]: unknown };
   /**
    * Only present when `background: "transparent"` was requested: whether
@@ -64,6 +65,11 @@ export function buildImageRequest(options: ImageOptions): ImageRequest;
  * unreadable answer `false`.
  */
 export function hasAlphaChannel(image: Uint8Array | ArrayBufferView | ArrayLike<number>): boolean;
+export function sendImageRequest(
+  body: ImageRequest | (Omit<ImageRequest, "quality" | "output_format"> & { resolution: string }),
+  options: { apiKey?: string; outputDir?: string; filenamePrefix?: string; signal?: AbortSignal },
+  dependencies?: ImageDependencies,
+): Promise<ImageResult>;
 export function generateImage(
   options: ImageOptions & { apiKey?: string; outputDir?: string; filenamePrefix?: string; signal?: AbortSignal },
   dependencies?: ImageDependencies,

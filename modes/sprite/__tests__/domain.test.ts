@@ -902,7 +902,7 @@ describe("createCharacterProjectFile", () => {
  */
 describe("0.5.0 sidecar additions", () => {
   const SEED = readFileSync(
-    join(import.meta.dir, "..", "seed", "lumi", "project.json"),
+    join(import.meta.dir, "fixtures", "lumi", "project.json"),
     "utf-8",
   );
   const NEW_MOTION_KEYS = ["direction", "promptParts", "mirrorOf", "breathe", "variants", "slice"];
@@ -1155,5 +1155,25 @@ describe("0.5.0 sidecar additions", () => {
     expect(riveIsPixelArt(character((c) => { c.style = "soft plush render"; c.pixel = { logicalHeight: 0 }; }))).toBe(false);
     // The bare-string form the script still passes reads the style.
     expect(riveDefaultImages("16-bit pixel art")).toBe("webp-lossless");
+  });
+});
+
+describe("pixel direction rows", () => {
+  test("only recognised rows can claim a compass slot, and a broken row stays playable", () => {
+    const body = JSON.parse(MINI);
+    const motion = body.sprite.motions[0];
+    const row = { action: "walk", archetype: "studio_64", perspective: "iso8", direction: "SE" } as const;
+    body.sprite.motions = [
+      { ...motion, id: "se", direction: "front-right", nb3: row },
+      { ...motion, id: "sw", source: "mirror", mirrorOf: "se", direction: "front-left", nb3: { ...row, direction: "SW", mirroredFrom: "se" } },
+      { ...motion, id: "wrong", direction: "back", nb3: row },
+      { ...motion, id: "typo", nb3: { ...row, direction: "south" } },
+      { ...motion, id: "legacy", source: "video", nb3: row },
+    ];
+    const sprite = loadRoster(files({ "mini/project.json": JSON.stringify(body) }))!.byContentSet.mini.sprite;
+    expect(sprite.motions.map((m) => m.nb3)).toEqual([
+      row, { ...row, direction: "SW", mirroredFrom: "se" }, undefined, undefined, undefined,
+    ]);
+    expect(sprite.motions.every((m) => m.frames.length === 4)).toBeTrue();
   });
 });

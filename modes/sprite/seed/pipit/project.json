@@ -1,0 +1,1809 @@
+{
+  "$schema": "pneuma-craft/project/v1",
+  "title": "Pipit",
+  "composition": {
+    "settings": {
+      "width": 32,
+      "height": 32,
+      "fps": 8,
+      "aspectRatio": "1:1"
+    },
+    "tracks": [],
+    "transitions": []
+  },
+  "assets": [
+    {
+      "id": "ref-nb3",
+      "type": "image",
+      "uri": "refs/nb3/design.jpeg",
+      "name": "Character design",
+      "metadata": {
+        "width": 1024,
+        "height": 1024
+      },
+      "createdAt": 1797267065771,
+      "status": "ready",
+      "tags": [
+        "ref"
+      ]
+    },
+    {
+      "id": "nb3-topdown4-run-t1-s-2x4",
+      "type": "image",
+      "uri": "nb3/topdown4-run-t1/raw/S_2x4.jpeg",
+      "name": "S_2x4",
+      "metadata": {
+        "width": 2336,
+        "height": 1752
+      },
+      "createdAt": 1797267114044,
+      "status": "ready",
+      "tags": [
+        "nb3"
+      ]
+    },
+    {
+      "id": "run-s-frame-00",
+      "type": "image",
+      "uri": "motions/run-s/frames/00.png",
+      "name": "run-s frame 00",
+      "metadata": {
+        "width": 32,
+        "height": 32
+      },
+      "createdAt": 1797267202036,
+      "status": "ready"
+    },
+    {
+      "id": "run-s-frame-01",
+      "type": "image",
+      "uri": "motions/run-s/frames/01.png",
+      "name": "run-s frame 01",
+      "metadata": {
+        "width": 32,
+        "height": 32
+      },
+      "createdAt": 1797267202036,
+      "status": "ready"
+    },
+    {
+      "id": "run-s-frame-02",
+      "type": "image",
+      "uri": "motions/run-s/frames/02.png",
+      "name": "run-s frame 02",
+      "metadata": {
+        "width": 32,
+        "height": 32
+      },
+      "createdAt": 1797267202036,
+      "status": "ready"
+    },
+    {
+      "id": "run-s-frame-03",
+      "type": "image",
+      "uri": "motions/run-s/frames/03.png",
+      "name": "run-s frame 03",
+      "metadata": {
+        "width": 32,
+        "height": 32
+      },
+      "createdAt": 1797267202036,
+      "status": "ready"
+    },
+    {
+      "id": "run-s-frame-04",
+      "type": "image",
+      "uri": "motions/run-s/frames/04.png",
+      "name": "run-s frame 04",
+      "metadata": {
+        "width": 32,
+        "height": 32
+      },
+      "createdAt": 1797267202036,
+      "status": "ready"
+    },
+    {
+      "id": "run-s-frame-05",
+      "type": "image",
+      "uri": "motions/run-s/frames/05.png",
+      "name": "run-s frame 05",
+      "metadata": {
+        "width": 32,
+        "height": 32
+      },
+      "createdAt": 1797267202036,
+      "status": "ready"
+    },
+    {
+      "id": "run-s-frame-06",
+      "type": "image",
+      "uri": "motions/run-s/frames/06.png",
+      "name": "run-s frame 06",
+      "metadata": {
+        "width": 32,
+        "height": 32
+      },
+      "createdAt": 1797267202036,
+      "status": "ready"
+    },
+    {
+      "id": "run-s-frame-07",
+      "type": "image",
+      "uri": "motions/run-s/frames/07.png",
+      "name": "run-s frame 07",
+      "metadata": {
+        "width": 32,
+        "height": 32
+      },
+      "createdAt": 1797267202036,
+      "status": "ready"
+    },
+    {
+      "id": "run-s-sheet",
+      "type": "image",
+      "uri": "motions/run-s/sheet.png",
+      "name": "run-s atlas image",
+      "metadata": {
+        "width": 256,
+        "height": 32
+      },
+      "createdAt": 1797267202036,
+      "status": "ready"
+    },
+    {
+      "id": "run-s-atlas",
+      "type": "text",
+      "uri": "motions/run-s/atlas.json",
+      "name": "run-s atlas",
+      "metadata": {},
+      "createdAt": 1797267202036,
+      "status": "ready"
+    },
+    {
+      "id": "run-s-gif",
+      "type": "image",
+      "uri": "motions/run-s/preview.gif",
+      "name": "run-s preview",
+      "metadata": {
+        "width": 32,
+        "height": 32,
+        "fps": 12
+      },
+      "createdAt": 1797267202036,
+      "status": "ready"
+    },
+    {
+      "id": "nb3-topdown4-run-t1-e-2x4",
+      "type": "image",
+      "uri": "nb3/topdown4-run-t1/raw/E_2x4.jpeg",
+      "name": "E_2x4",
+      "metadata": {
+        "width": 2336,
+        "height": 1752
+      },
+      "createdAt": 1797267169211,
+      "status": "ready",
+      "tags": [
+        "nb3"
+      ]
+    },
+    {
+      "id": "nb3-topdown4-run-t1-n-2x4",
+      "type": "image",
+      "uri": "nb3/topdown4-run-t1/raw/N_2x4.jpeg",
+      "name": "N_2x4",
+      "metadata": {
+        "width": 2336,
+        "height": 1752
+      },
+      "createdAt": 1797267199404,
+      "status": "ready",
+      "tags": [
+        "nb3"
+      ]
+    },
+    {
+      "id": "run-e-frame-00",
+      "type": "image",
+      "uri": "motions/run-e/frames/00.png",
+      "name": "run-e frame 00",
+      "metadata": {
+        "width": 32,
+        "height": 32
+      },
+      "createdAt": 1797267204340,
+      "status": "ready"
+    },
+    {
+      "id": "run-e-frame-01",
+      "type": "image",
+      "uri": "motions/run-e/frames/01.png",
+      "name": "run-e frame 01",
+      "metadata": {
+        "width": 32,
+        "height": 32
+      },
+      "createdAt": 1797267204340,
+      "status": "ready"
+    },
+    {
+      "id": "run-e-frame-02",
+      "type": "image",
+      "uri": "motions/run-e/frames/02.png",
+      "name": "run-e frame 02",
+      "metadata": {
+        "width": 32,
+        "height": 32
+      },
+      "createdAt": 1797267204340,
+      "status": "ready"
+    },
+    {
+      "id": "run-e-frame-03",
+      "type": "image",
+      "uri": "motions/run-e/frames/03.png",
+      "name": "run-e frame 03",
+      "metadata": {
+        "width": 32,
+        "height": 32
+      },
+      "createdAt": 1797267204340,
+      "status": "ready"
+    },
+    {
+      "id": "run-e-frame-04",
+      "type": "image",
+      "uri": "motions/run-e/frames/04.png",
+      "name": "run-e frame 04",
+      "metadata": {
+        "width": 32,
+        "height": 32
+      },
+      "createdAt": 1797267204340,
+      "status": "ready"
+    },
+    {
+      "id": "run-e-frame-05",
+      "type": "image",
+      "uri": "motions/run-e/frames/05.png",
+      "name": "run-e frame 05",
+      "metadata": {
+        "width": 32,
+        "height": 32
+      },
+      "createdAt": 1797267204340,
+      "status": "ready"
+    },
+    {
+      "id": "run-e-frame-06",
+      "type": "image",
+      "uri": "motions/run-e/frames/06.png",
+      "name": "run-e frame 06",
+      "metadata": {
+        "width": 32,
+        "height": 32
+      },
+      "createdAt": 1797267204340,
+      "status": "ready"
+    },
+    {
+      "id": "run-e-frame-07",
+      "type": "image",
+      "uri": "motions/run-e/frames/07.png",
+      "name": "run-e frame 07",
+      "metadata": {
+        "width": 32,
+        "height": 32
+      },
+      "createdAt": 1797267204340,
+      "status": "ready"
+    },
+    {
+      "id": "run-e-sheet",
+      "type": "image",
+      "uri": "motions/run-e/sheet.png",
+      "name": "run-e atlas image",
+      "metadata": {
+        "width": 256,
+        "height": 32
+      },
+      "createdAt": 1797267204340,
+      "status": "ready"
+    },
+    {
+      "id": "run-e-atlas",
+      "type": "text",
+      "uri": "motions/run-e/atlas.json",
+      "name": "run-e atlas",
+      "metadata": {},
+      "createdAt": 1797267204340,
+      "status": "ready"
+    },
+    {
+      "id": "run-e-gif",
+      "type": "image",
+      "uri": "motions/run-e/preview.gif",
+      "name": "run-e preview",
+      "metadata": {
+        "width": 32,
+        "height": 32,
+        "fps": 12
+      },
+      "createdAt": 1797267204340,
+      "status": "ready"
+    },
+    {
+      "id": "run-n-frame-00",
+      "type": "image",
+      "uri": "motions/run-n/frames/00.png",
+      "name": "run-n frame 00",
+      "metadata": {
+        "width": 32,
+        "height": 32
+      },
+      "createdAt": 1797267206619,
+      "status": "ready"
+    },
+    {
+      "id": "run-n-frame-01",
+      "type": "image",
+      "uri": "motions/run-n/frames/01.png",
+      "name": "run-n frame 01",
+      "metadata": {
+        "width": 32,
+        "height": 32
+      },
+      "createdAt": 1797267206619,
+      "status": "ready"
+    },
+    {
+      "id": "run-n-frame-02",
+      "type": "image",
+      "uri": "motions/run-n/frames/02.png",
+      "name": "run-n frame 02",
+      "metadata": {
+        "width": 32,
+        "height": 32
+      },
+      "createdAt": 1797267206619,
+      "status": "ready"
+    },
+    {
+      "id": "run-n-frame-03",
+      "type": "image",
+      "uri": "motions/run-n/frames/03.png",
+      "name": "run-n frame 03",
+      "metadata": {
+        "width": 32,
+        "height": 32
+      },
+      "createdAt": 1797267206619,
+      "status": "ready"
+    },
+    {
+      "id": "run-n-frame-04",
+      "type": "image",
+      "uri": "motions/run-n/frames/04.png",
+      "name": "run-n frame 04",
+      "metadata": {
+        "width": 32,
+        "height": 32
+      },
+      "createdAt": 1797267206619,
+      "status": "ready"
+    },
+    {
+      "id": "run-n-frame-05",
+      "type": "image",
+      "uri": "motions/run-n/frames/05.png",
+      "name": "run-n frame 05",
+      "metadata": {
+        "width": 32,
+        "height": 32
+      },
+      "createdAt": 1797267206619,
+      "status": "ready"
+    },
+    {
+      "id": "run-n-frame-06",
+      "type": "image",
+      "uri": "motions/run-n/frames/06.png",
+      "name": "run-n frame 06",
+      "metadata": {
+        "width": 32,
+        "height": 32
+      },
+      "createdAt": 1797267206619,
+      "status": "ready"
+    },
+    {
+      "id": "run-n-frame-07",
+      "type": "image",
+      "uri": "motions/run-n/frames/07.png",
+      "name": "run-n frame 07",
+      "metadata": {
+        "width": 32,
+        "height": 32
+      },
+      "createdAt": 1797267206619,
+      "status": "ready"
+    },
+    {
+      "id": "run-n-sheet",
+      "type": "image",
+      "uri": "motions/run-n/sheet.png",
+      "name": "run-n atlas image",
+      "metadata": {
+        "width": 256,
+        "height": 32
+      },
+      "createdAt": 1797267206619,
+      "status": "ready"
+    },
+    {
+      "id": "run-n-atlas",
+      "type": "text",
+      "uri": "motions/run-n/atlas.json",
+      "name": "run-n atlas",
+      "metadata": {},
+      "createdAt": 1797267206619,
+      "status": "ready"
+    },
+    {
+      "id": "run-n-gif",
+      "type": "image",
+      "uri": "motions/run-n/preview.gif",
+      "name": "run-n preview",
+      "metadata": {
+        "width": 32,
+        "height": 32,
+        "fps": 12
+      },
+      "createdAt": 1797267206619,
+      "status": "ready"
+    },
+    {
+      "id": "run-w-frame-00",
+      "type": "image",
+      "uri": "motions/run-w/frames/00.png",
+      "name": "run-w frame 00",
+      "metadata": {
+        "width": 32,
+        "height": 32
+      },
+      "createdAt": 1797267209319,
+      "status": "ready"
+    },
+    {
+      "id": "run-w-frame-01",
+      "type": "image",
+      "uri": "motions/run-w/frames/01.png",
+      "name": "run-w frame 01",
+      "metadata": {
+        "width": 32,
+        "height": 32
+      },
+      "createdAt": 1797267209319,
+      "status": "ready"
+    },
+    {
+      "id": "run-w-frame-02",
+      "type": "image",
+      "uri": "motions/run-w/frames/02.png",
+      "name": "run-w frame 02",
+      "metadata": {
+        "width": 32,
+        "height": 32
+      },
+      "createdAt": 1797267209319,
+      "status": "ready"
+    },
+    {
+      "id": "run-w-frame-03",
+      "type": "image",
+      "uri": "motions/run-w/frames/03.png",
+      "name": "run-w frame 03",
+      "metadata": {
+        "width": 32,
+        "height": 32
+      },
+      "createdAt": 1797267209319,
+      "status": "ready"
+    },
+    {
+      "id": "run-w-frame-04",
+      "type": "image",
+      "uri": "motions/run-w/frames/04.png",
+      "name": "run-w frame 04",
+      "metadata": {
+        "width": 32,
+        "height": 32
+      },
+      "createdAt": 1797267209319,
+      "status": "ready"
+    },
+    {
+      "id": "run-w-frame-05",
+      "type": "image",
+      "uri": "motions/run-w/frames/05.png",
+      "name": "run-w frame 05",
+      "metadata": {
+        "width": 32,
+        "height": 32
+      },
+      "createdAt": 1797267209319,
+      "status": "ready"
+    },
+    {
+      "id": "run-w-frame-06",
+      "type": "image",
+      "uri": "motions/run-w/frames/06.png",
+      "name": "run-w frame 06",
+      "metadata": {
+        "width": 32,
+        "height": 32
+      },
+      "createdAt": 1797267209319,
+      "status": "ready"
+    },
+    {
+      "id": "run-w-frame-07",
+      "type": "image",
+      "uri": "motions/run-w/frames/07.png",
+      "name": "run-w frame 07",
+      "metadata": {
+        "width": 32,
+        "height": 32
+      },
+      "createdAt": 1797267209319,
+      "status": "ready"
+    },
+    {
+      "id": "run-w-sheet",
+      "type": "image",
+      "uri": "motions/run-w/sheet.png",
+      "name": "run-w atlas image",
+      "metadata": {
+        "width": 256,
+        "height": 32
+      },
+      "createdAt": 1797267209319,
+      "status": "ready"
+    },
+    {
+      "id": "run-w-atlas",
+      "type": "text",
+      "uri": "motions/run-w/atlas.json",
+      "name": "run-w atlas",
+      "metadata": {},
+      "createdAt": 1797267209319,
+      "status": "ready"
+    },
+    {
+      "id": "run-w-gif",
+      "type": "image",
+      "uri": "motions/run-w/preview.gif",
+      "name": "run-w preview",
+      "metadata": {
+        "width": 32,
+        "height": 32,
+        "fps": 12
+      },
+      "createdAt": 1797267209319,
+      "status": "ready"
+    },
+    {
+      "id": "pipit-export-aseprite",
+      "type": "image",
+      "uri": "exports/pipit-aseprite.zip",
+      "name": "Pipit (aseprite)",
+      "metadata": {
+        "width": 256,
+        "height": 128,
+        "frames": 32,
+        "motionCount": 4,
+        "scale": 1,
+        "container": "zip",
+        "size": 43080
+      },
+      "createdAt": 1797267287604,
+      "status": "ready"
+    }
+  ],
+  "provenance": [
+    {
+      "toAssetId": "ref-nb3",
+      "fromAssetId": null,
+      "operation": {
+        "type": "generate",
+        "actor": "agent",
+        "timestamp": 1797267047720,
+        "params": {
+          "model": "google/gemini-nano-banana-3",
+          "prompt": "Redesign Image 1 as one original full-body pixel RPG character. Match its precise block size, silhouette scale, shading craft, stance and camera. Replace the entire costume, hair, colours and identity.\nPipit, the watchful little weather scout of Tidepost's lighthouse island. Read instantly at tiny size as three bold shapes: signal-yellow sou'wester, dark petrol-blue cape, two poppy-red wellies. The oilskin rain hat is the signature silhouette: bright lemon-yellow low domed crown with a broad flared brim, a short raised lip above the eyes and a longer sloping rain flap over the nape. One buttery glint and a golden ochre underbrim. Round sun-warmed little face framed by a neat dark chestnut bob, alert eyes peering out from under the brim, wind-flushed cheeks. Short bell-shaped deep petrol-blue rain cape with a clear teal shoulder highlight, split front hem above the knees. One tiny ivory diamond lighthouse-lens clasp centered at the throat. Empty visible hands, short dark leggings, a flash of pale sock over each chunky scarlet rubber boot, deep oxblood soles. Bold separated colour clusters, dark ink-navy contours. Mirror-safe bilateral costume, no side details, no bag or tools.\n1.8 heads, 23-26 blocks tall, head about 11 blocks wide\nDark 1x2 vertical eyes, optional single pixel blush. No sclera, eyebrows or mouth.\nFlat solid pure #FF00FF magenta background. Hard square pixel blocks, closed one-pixel coloured outlines, three or four flat tones per material. No blur, shadows on ground, text, grid lines, magenta accents, anti-aliasing, gradients or halo.",
+          "provider": "openrouter",
+          "arch": "chibi_32",
+          "card": "starters/chibi_32/jp_urban_nb3_card.png",
+          "aspect": "1:1",
+          "resolution": "1K",
+          "finishedAt": 1797267065771,
+          "cost": {
+            "usd": 0.055047,
+            "basis": "reported"
+          }
+        }
+      }
+    },
+    {
+      "toAssetId": "nb3-topdown4-run-t1-s-2x4",
+      "fromAssetId": "ref-nb3",
+      "operation": {
+        "type": "generate",
+        "actor": "agent",
+        "timestamp": 1797267079496,
+        "params": {
+          "model": "google/gemini-nano-banana-3",
+          "prompt": "Dress every grey mannequin pose in Image 2 as the exact same character from Image 1. Copy identity and costume from Image 1, all positions, limb angles, scale, posture and foot contacts from Image 2.\nrun, three-quarter top-down, facing south, front towards camera.\nExactly 8 poses, 2 rows of 4. Read left to right, frames 1-4 above 5-8. Follow the second row's opposite stride.\nOutput 4:3 on Image 2's EXACT coarse 104x78 virtual grid. 1.8 heads, 23-26 blocks tall, head about 11 blocks wide. Keep clear magenta gutters. Each pose stays in its own slot.\nBright silver marks the character's right limbs and deep slate the left. Follow their swap. Animate head, shoulders, neck and hair as a connected spine following the weight shift. Let coat hems part at the leading knee. Contrast ankles, boots and hem.\nDark 1x2 vertical eyes, optional single pixel blush. No sclera, eyebrows or mouth.\nFlat solid pure #FF00FF magenta background. Hard square pixel blocks, closed one-pixel coloured outlines, three or four flat tones per material. No blur, shadows on ground, text, grid lines, magenta accents, anti-aliasing, gradients or halo.\nPipit runs with quick alternating red-boot strides and opposite arm pumps. Carry the bright yellow sou'wester and shoulders together through each dip and spring. Keep its broad brim and longer nape flap the same size throughout. Deep dark petrol-blue rain cape with restrained lighter teal highlights, short enough to show the legs, ivory clasp on front only. Keep both scarlet wellies distinct with dark soles and pale sock tops. Empty hands. Match the large, clean pixel clusters and strong dark outline. Keep all detailing bilateral.",
+          "provider": "openrouter",
+          "arch": "chibi_32",
+          "card": "mannequins/chibi_32/topdown4/cards/ref2_run_S_2x4.png",
+          "aspect": "4:3",
+          "resolution": "2K",
+          "finishedAt": 1797267114044,
+          "cost": {
+            "usd": 0.0759135,
+            "basis": "reported"
+          }
+        }
+      }
+    },
+    {
+      "toAssetId": "run-s-frame-00",
+      "fromAssetId": "nb3-topdown4-run-t1-s-2x4",
+      "operation": {
+        "type": "derive",
+        "actor": "agent",
+        "timestamp": 1797267202036,
+        "params": {
+          "tool": "sprite-sheet.mjs",
+          "step": "from-nb3",
+          "frameIndex": 0
+        }
+      }
+    },
+    {
+      "toAssetId": "run-s-frame-01",
+      "fromAssetId": "nb3-topdown4-run-t1-s-2x4",
+      "operation": {
+        "type": "derive",
+        "actor": "agent",
+        "timestamp": 1797267202036,
+        "params": {
+          "tool": "sprite-sheet.mjs",
+          "step": "from-nb3",
+          "frameIndex": 1
+        }
+      }
+    },
+    {
+      "toAssetId": "run-s-frame-02",
+      "fromAssetId": "nb3-topdown4-run-t1-s-2x4",
+      "operation": {
+        "type": "derive",
+        "actor": "agent",
+        "timestamp": 1797267202036,
+        "params": {
+          "tool": "sprite-sheet.mjs",
+          "step": "from-nb3",
+          "frameIndex": 2
+        }
+      }
+    },
+    {
+      "toAssetId": "run-s-frame-03",
+      "fromAssetId": "nb3-topdown4-run-t1-s-2x4",
+      "operation": {
+        "type": "derive",
+        "actor": "agent",
+        "timestamp": 1797267202036,
+        "params": {
+          "tool": "sprite-sheet.mjs",
+          "step": "from-nb3",
+          "frameIndex": 3
+        }
+      }
+    },
+    {
+      "toAssetId": "run-s-frame-04",
+      "fromAssetId": "nb3-topdown4-run-t1-s-2x4",
+      "operation": {
+        "type": "derive",
+        "actor": "agent",
+        "timestamp": 1797267202036,
+        "params": {
+          "tool": "sprite-sheet.mjs",
+          "step": "from-nb3",
+          "frameIndex": 4
+        }
+      }
+    },
+    {
+      "toAssetId": "run-s-frame-05",
+      "fromAssetId": "nb3-topdown4-run-t1-s-2x4",
+      "operation": {
+        "type": "derive",
+        "actor": "agent",
+        "timestamp": 1797267202036,
+        "params": {
+          "tool": "sprite-sheet.mjs",
+          "step": "from-nb3",
+          "frameIndex": 5
+        }
+      }
+    },
+    {
+      "toAssetId": "run-s-frame-06",
+      "fromAssetId": "nb3-topdown4-run-t1-s-2x4",
+      "operation": {
+        "type": "derive",
+        "actor": "agent",
+        "timestamp": 1797267202036,
+        "params": {
+          "tool": "sprite-sheet.mjs",
+          "step": "from-nb3",
+          "frameIndex": 6
+        }
+      }
+    },
+    {
+      "toAssetId": "run-s-frame-07",
+      "fromAssetId": "nb3-topdown4-run-t1-s-2x4",
+      "operation": {
+        "type": "derive",
+        "actor": "agent",
+        "timestamp": 1797267202036,
+        "params": {
+          "tool": "sprite-sheet.mjs",
+          "step": "from-nb3",
+          "frameIndex": 7
+        }
+      }
+    },
+    {
+      "toAssetId": "run-s-sheet",
+      "fromAssetId": "run-s-frame-00",
+      "operation": {
+        "type": "derive",
+        "actor": "agent",
+        "timestamp": 1797267202036,
+        "params": {
+          "tool": "sprite-sheet.mjs",
+          "step": "pack",
+          "inputs": [
+            "run-s-frame-00",
+            "run-s-frame-01",
+            "run-s-frame-02",
+            "run-s-frame-03",
+            "run-s-frame-04",
+            "run-s-frame-05",
+            "run-s-frame-06",
+            "run-s-frame-07"
+          ]
+        }
+      }
+    },
+    {
+      "toAssetId": "run-s-atlas",
+      "fromAssetId": "run-s-sheet",
+      "operation": {
+        "type": "derive",
+        "actor": "agent",
+        "timestamp": 1797267202036,
+        "params": {
+          "tool": "sprite-sheet.mjs",
+          "step": "pack"
+        }
+      }
+    },
+    {
+      "toAssetId": "run-s-gif",
+      "fromAssetId": "run-s-frame-00",
+      "operation": {
+        "type": "derive",
+        "actor": "agent",
+        "timestamp": 1797267202036,
+        "params": {
+          "tool": "sprite-sheet.mjs",
+          "step": "gif",
+          "inputs": [
+            "run-s-frame-00",
+            "run-s-frame-01",
+            "run-s-frame-02",
+            "run-s-frame-03",
+            "run-s-frame-04",
+            "run-s-frame-05",
+            "run-s-frame-06",
+            "run-s-frame-07"
+          ]
+        }
+      }
+    },
+    {
+      "toAssetId": "nb3-topdown4-run-t1-e-2x4",
+      "fromAssetId": "ref-nb3",
+      "operation": {
+        "type": "generate",
+        "actor": "agent",
+        "timestamp": 1797267147617,
+        "params": {
+          "model": "google/gemini-nano-banana-3",
+          "prompt": "Dress every grey mannequin pose in Image 2 as the exact same character from Image 1. Copy identity and costume from Image 1, all positions, limb angles, scale, posture and foot contacts from Image 2.\nrun, three-quarter top-down, facing east, strict right profile.\nExactly 8 poses, 2 rows of 4. Read left to right, frames 1-4 above 5-8. Follow the second row's opposite stride.\nOutput 4:3 on Image 2's EXACT coarse 104x78 virtual grid. 1.8 heads, 23-26 blocks tall, head about 11 blocks wide. Keep clear magenta gutters. Each pose stays in its own slot.\nBright silver marks the character's right limbs and deep slate the left. Follow their swap. Animate head, shoulders, neck and hair as a connected spine following the weight shift. Let coat hems part at the leading knee. Contrast ankles, boots and hem.\nDark 1x2 vertical eyes, optional single pixel blush. No sclera, eyebrows or mouth.\nFlat solid pure #FF00FF magenta background. Hard square pixel blocks, closed one-pixel coloured outlines, three or four flat tones per material. No blur, shadows on ground, text, grid lines, magenta accents, anti-aliasing, gradients or halo.\nPipit runs with quick alternating red-boot strides and opposite arm pumps. Carry the bright yellow sou'wester and shoulders together through each dip and spring. Keep its broad brim and longer nape flap the same size throughout. Deep dark petrol-blue rain cape with restrained lighter teal highlights, short enough to show the legs, ivory clasp on front only. Keep both scarlet wellies distinct with dark soles and pale sock tops. Empty hands. Match the large, clean pixel clusters and strong dark outline. Keep all detailing bilateral.",
+          "provider": "openrouter",
+          "arch": "chibi_32",
+          "card": "mannequins/chibi_32/topdown4/cards/ref2_run_E_2x4.png",
+          "aspect": "4:3",
+          "resolution": "2K",
+          "finishedAt": 1797267169211,
+          "cost": {
+            "usd": 0.070851,
+            "basis": "reported"
+          }
+        }
+      }
+    },
+    {
+      "toAssetId": "nb3-topdown4-run-t1-n-2x4",
+      "fromAssetId": "ref-nb3",
+      "operation": {
+        "type": "generate",
+        "actor": "agent",
+        "timestamp": 1797267169240,
+        "params": {
+          "model": "google/gemini-nano-banana-3",
+          "prompt": "Dress every grey mannequin pose in Image 2 as the exact same character from Image 1. Copy identity and costume from Image 1, all positions, limb angles, scale, posture and foot contacts from Image 2.\nrun, three-quarter top-down, facing north, straight away.\nExactly 8 poses, 2 rows of 4. Read left to right, frames 1-4 above 5-8. Follow the second row's opposite stride.\nOutput 4:3 on Image 2's EXACT coarse 104x78 virtual grid. 1.8 heads, 23-26 blocks tall, head about 11 blocks wide. Keep clear magenta gutters. Each pose stays in its own slot.\nBright silver marks the character's right limbs and deep slate the left. Follow their swap. Animate head, shoulders, neck and hair as a connected spine following the weight shift. Let coat hems part at the leading knee. Contrast ankles, boots and hem.\nBACK VIEW ONLY. Back of hair and clothing. ZERO eyes, ZERO face.\nFlat solid pure #FF00FF magenta background. Hard square pixel blocks, closed one-pixel coloured outlines, three or four flat tones per material. No blur, shadows on ground, text, grid lines, magenta accents, anti-aliasing, gradients or halo.\nPipit runs with quick alternating red-boot strides and opposite arm pumps. Carry the bright yellow sou'wester and shoulders together through each dip and spring. Keep its broad brim and longer nape flap the same size throughout. Deep dark petrol-blue rain cape with restrained lighter teal highlights, short enough to show the legs, ivory clasp on front only. Keep both scarlet wellies distinct with dark soles and pale sock tops. Empty hands. Match the large, clean pixel clusters and strong dark outline. Keep all detailing bilateral.",
+          "provider": "openrouter",
+          "arch": "chibi_32",
+          "card": "mannequins/chibi_32/topdown4/cards/ref2_run_N_2x4.png",
+          "aspect": "4:3",
+          "resolution": "2K",
+          "finishedAt": 1797267199404,
+          "cost": {
+            "usd": 0.0742845,
+            "basis": "reported"
+          }
+        }
+      }
+    },
+    {
+      "toAssetId": "run-e-frame-00",
+      "fromAssetId": "nb3-topdown4-run-t1-e-2x4",
+      "operation": {
+        "type": "derive",
+        "actor": "agent",
+        "timestamp": 1797267204340,
+        "params": {
+          "tool": "sprite-sheet.mjs",
+          "step": "from-nb3",
+          "frameIndex": 0
+        }
+      }
+    },
+    {
+      "toAssetId": "run-e-frame-01",
+      "fromAssetId": "nb3-topdown4-run-t1-e-2x4",
+      "operation": {
+        "type": "derive",
+        "actor": "agent",
+        "timestamp": 1797267204340,
+        "params": {
+          "tool": "sprite-sheet.mjs",
+          "step": "from-nb3",
+          "frameIndex": 1
+        }
+      }
+    },
+    {
+      "toAssetId": "run-e-frame-02",
+      "fromAssetId": "nb3-topdown4-run-t1-e-2x4",
+      "operation": {
+        "type": "derive",
+        "actor": "agent",
+        "timestamp": 1797267204340,
+        "params": {
+          "tool": "sprite-sheet.mjs",
+          "step": "from-nb3",
+          "frameIndex": 2
+        }
+      }
+    },
+    {
+      "toAssetId": "run-e-frame-03",
+      "fromAssetId": "nb3-topdown4-run-t1-e-2x4",
+      "operation": {
+        "type": "derive",
+        "actor": "agent",
+        "timestamp": 1797267204340,
+        "params": {
+          "tool": "sprite-sheet.mjs",
+          "step": "from-nb3",
+          "frameIndex": 3
+        }
+      }
+    },
+    {
+      "toAssetId": "run-e-frame-04",
+      "fromAssetId": "nb3-topdown4-run-t1-e-2x4",
+      "operation": {
+        "type": "derive",
+        "actor": "agent",
+        "timestamp": 1797267204340,
+        "params": {
+          "tool": "sprite-sheet.mjs",
+          "step": "from-nb3",
+          "frameIndex": 4
+        }
+      }
+    },
+    {
+      "toAssetId": "run-e-frame-05",
+      "fromAssetId": "nb3-topdown4-run-t1-e-2x4",
+      "operation": {
+        "type": "derive",
+        "actor": "agent",
+        "timestamp": 1797267204340,
+        "params": {
+          "tool": "sprite-sheet.mjs",
+          "step": "from-nb3",
+          "frameIndex": 5
+        }
+      }
+    },
+    {
+      "toAssetId": "run-e-frame-06",
+      "fromAssetId": "nb3-topdown4-run-t1-e-2x4",
+      "operation": {
+        "type": "derive",
+        "actor": "agent",
+        "timestamp": 1797267204340,
+        "params": {
+          "tool": "sprite-sheet.mjs",
+          "step": "from-nb3",
+          "frameIndex": 6
+        }
+      }
+    },
+    {
+      "toAssetId": "run-e-frame-07",
+      "fromAssetId": "nb3-topdown4-run-t1-e-2x4",
+      "operation": {
+        "type": "derive",
+        "actor": "agent",
+        "timestamp": 1797267204340,
+        "params": {
+          "tool": "sprite-sheet.mjs",
+          "step": "from-nb3",
+          "frameIndex": 7
+        }
+      }
+    },
+    {
+      "toAssetId": "run-e-sheet",
+      "fromAssetId": "run-e-frame-00",
+      "operation": {
+        "type": "derive",
+        "actor": "agent",
+        "timestamp": 1797267204340,
+        "params": {
+          "tool": "sprite-sheet.mjs",
+          "step": "pack",
+          "inputs": [
+            "run-e-frame-00",
+            "run-e-frame-01",
+            "run-e-frame-02",
+            "run-e-frame-03",
+            "run-e-frame-04",
+            "run-e-frame-05",
+            "run-e-frame-06",
+            "run-e-frame-07"
+          ]
+        }
+      }
+    },
+    {
+      "toAssetId": "run-e-atlas",
+      "fromAssetId": "run-e-sheet",
+      "operation": {
+        "type": "derive",
+        "actor": "agent",
+        "timestamp": 1797267204340,
+        "params": {
+          "tool": "sprite-sheet.mjs",
+          "step": "pack"
+        }
+      }
+    },
+    {
+      "toAssetId": "run-e-gif",
+      "fromAssetId": "run-e-frame-00",
+      "operation": {
+        "type": "derive",
+        "actor": "agent",
+        "timestamp": 1797267204340,
+        "params": {
+          "tool": "sprite-sheet.mjs",
+          "step": "gif",
+          "inputs": [
+            "run-e-frame-00",
+            "run-e-frame-01",
+            "run-e-frame-02",
+            "run-e-frame-03",
+            "run-e-frame-04",
+            "run-e-frame-05",
+            "run-e-frame-06",
+            "run-e-frame-07"
+          ]
+        }
+      }
+    },
+    {
+      "toAssetId": "run-n-frame-00",
+      "fromAssetId": "nb3-topdown4-run-t1-n-2x4",
+      "operation": {
+        "type": "derive",
+        "actor": "agent",
+        "timestamp": 1797267206619,
+        "params": {
+          "tool": "sprite-sheet.mjs",
+          "step": "from-nb3",
+          "frameIndex": 0
+        }
+      }
+    },
+    {
+      "toAssetId": "run-n-frame-01",
+      "fromAssetId": "nb3-topdown4-run-t1-n-2x4",
+      "operation": {
+        "type": "derive",
+        "actor": "agent",
+        "timestamp": 1797267206619,
+        "params": {
+          "tool": "sprite-sheet.mjs",
+          "step": "from-nb3",
+          "frameIndex": 1
+        }
+      }
+    },
+    {
+      "toAssetId": "run-n-frame-02",
+      "fromAssetId": "nb3-topdown4-run-t1-n-2x4",
+      "operation": {
+        "type": "derive",
+        "actor": "agent",
+        "timestamp": 1797267206619,
+        "params": {
+          "tool": "sprite-sheet.mjs",
+          "step": "from-nb3",
+          "frameIndex": 2
+        }
+      }
+    },
+    {
+      "toAssetId": "run-n-frame-03",
+      "fromAssetId": "nb3-topdown4-run-t1-n-2x4",
+      "operation": {
+        "type": "derive",
+        "actor": "agent",
+        "timestamp": 1797267206619,
+        "params": {
+          "tool": "sprite-sheet.mjs",
+          "step": "from-nb3",
+          "frameIndex": 3
+        }
+      }
+    },
+    {
+      "toAssetId": "run-n-frame-04",
+      "fromAssetId": "nb3-topdown4-run-t1-n-2x4",
+      "operation": {
+        "type": "derive",
+        "actor": "agent",
+        "timestamp": 1797267206619,
+        "params": {
+          "tool": "sprite-sheet.mjs",
+          "step": "from-nb3",
+          "frameIndex": 4
+        }
+      }
+    },
+    {
+      "toAssetId": "run-n-frame-05",
+      "fromAssetId": "nb3-topdown4-run-t1-n-2x4",
+      "operation": {
+        "type": "derive",
+        "actor": "agent",
+        "timestamp": 1797267206619,
+        "params": {
+          "tool": "sprite-sheet.mjs",
+          "step": "from-nb3",
+          "frameIndex": 5
+        }
+      }
+    },
+    {
+      "toAssetId": "run-n-frame-06",
+      "fromAssetId": "nb3-topdown4-run-t1-n-2x4",
+      "operation": {
+        "type": "derive",
+        "actor": "agent",
+        "timestamp": 1797267206619,
+        "params": {
+          "tool": "sprite-sheet.mjs",
+          "step": "from-nb3",
+          "frameIndex": 6
+        }
+      }
+    },
+    {
+      "toAssetId": "run-n-frame-07",
+      "fromAssetId": "nb3-topdown4-run-t1-n-2x4",
+      "operation": {
+        "type": "derive",
+        "actor": "agent",
+        "timestamp": 1797267206619,
+        "params": {
+          "tool": "sprite-sheet.mjs",
+          "step": "from-nb3",
+          "frameIndex": 7
+        }
+      }
+    },
+    {
+      "toAssetId": "run-n-sheet",
+      "fromAssetId": "run-n-frame-00",
+      "operation": {
+        "type": "derive",
+        "actor": "agent",
+        "timestamp": 1797267206619,
+        "params": {
+          "tool": "sprite-sheet.mjs",
+          "step": "pack",
+          "inputs": [
+            "run-n-frame-00",
+            "run-n-frame-01",
+            "run-n-frame-02",
+            "run-n-frame-03",
+            "run-n-frame-04",
+            "run-n-frame-05",
+            "run-n-frame-06",
+            "run-n-frame-07"
+          ]
+        }
+      }
+    },
+    {
+      "toAssetId": "run-n-atlas",
+      "fromAssetId": "run-n-sheet",
+      "operation": {
+        "type": "derive",
+        "actor": "agent",
+        "timestamp": 1797267206619,
+        "params": {
+          "tool": "sprite-sheet.mjs",
+          "step": "pack"
+        }
+      }
+    },
+    {
+      "toAssetId": "run-n-gif",
+      "fromAssetId": "run-n-frame-00",
+      "operation": {
+        "type": "derive",
+        "actor": "agent",
+        "timestamp": 1797267206619,
+        "params": {
+          "tool": "sprite-sheet.mjs",
+          "step": "gif",
+          "inputs": [
+            "run-n-frame-00",
+            "run-n-frame-01",
+            "run-n-frame-02",
+            "run-n-frame-03",
+            "run-n-frame-04",
+            "run-n-frame-05",
+            "run-n-frame-06",
+            "run-n-frame-07"
+          ]
+        }
+      }
+    },
+    {
+      "toAssetId": "run-w-frame-00",
+      "fromAssetId": "run-e-frame-00",
+      "operation": {
+        "type": "derive",
+        "actor": "agent",
+        "timestamp": 1797267209319,
+        "params": {
+          "tool": "sprite-sheet.mjs",
+          "step": "mirror",
+          "frameIndex": 0
+        }
+      }
+    },
+    {
+      "toAssetId": "run-w-frame-01",
+      "fromAssetId": "run-e-frame-01",
+      "operation": {
+        "type": "derive",
+        "actor": "agent",
+        "timestamp": 1797267209319,
+        "params": {
+          "tool": "sprite-sheet.mjs",
+          "step": "mirror",
+          "frameIndex": 1
+        }
+      }
+    },
+    {
+      "toAssetId": "run-w-frame-02",
+      "fromAssetId": "run-e-frame-02",
+      "operation": {
+        "type": "derive",
+        "actor": "agent",
+        "timestamp": 1797267209319,
+        "params": {
+          "tool": "sprite-sheet.mjs",
+          "step": "mirror",
+          "frameIndex": 2
+        }
+      }
+    },
+    {
+      "toAssetId": "run-w-frame-03",
+      "fromAssetId": "run-e-frame-03",
+      "operation": {
+        "type": "derive",
+        "actor": "agent",
+        "timestamp": 1797267209319,
+        "params": {
+          "tool": "sprite-sheet.mjs",
+          "step": "mirror",
+          "frameIndex": 3
+        }
+      }
+    },
+    {
+      "toAssetId": "run-w-frame-04",
+      "fromAssetId": "run-e-frame-04",
+      "operation": {
+        "type": "derive",
+        "actor": "agent",
+        "timestamp": 1797267209319,
+        "params": {
+          "tool": "sprite-sheet.mjs",
+          "step": "mirror",
+          "frameIndex": 4
+        }
+      }
+    },
+    {
+      "toAssetId": "run-w-frame-05",
+      "fromAssetId": "run-e-frame-05",
+      "operation": {
+        "type": "derive",
+        "actor": "agent",
+        "timestamp": 1797267209319,
+        "params": {
+          "tool": "sprite-sheet.mjs",
+          "step": "mirror",
+          "frameIndex": 5
+        }
+      }
+    },
+    {
+      "toAssetId": "run-w-frame-06",
+      "fromAssetId": "run-e-frame-06",
+      "operation": {
+        "type": "derive",
+        "actor": "agent",
+        "timestamp": 1797267209319,
+        "params": {
+          "tool": "sprite-sheet.mjs",
+          "step": "mirror",
+          "frameIndex": 6
+        }
+      }
+    },
+    {
+      "toAssetId": "run-w-frame-07",
+      "fromAssetId": "run-e-frame-07",
+      "operation": {
+        "type": "derive",
+        "actor": "agent",
+        "timestamp": 1797267209319,
+        "params": {
+          "tool": "sprite-sheet.mjs",
+          "step": "mirror",
+          "frameIndex": 7
+        }
+      }
+    },
+    {
+      "toAssetId": "run-w-sheet",
+      "fromAssetId": "run-w-frame-00",
+      "operation": {
+        "type": "derive",
+        "actor": "agent",
+        "timestamp": 1797267209319,
+        "params": {
+          "tool": "sprite-sheet.mjs",
+          "step": "pack",
+          "inputs": [
+            "run-w-frame-00",
+            "run-w-frame-01",
+            "run-w-frame-02",
+            "run-w-frame-03",
+            "run-w-frame-04",
+            "run-w-frame-05",
+            "run-w-frame-06",
+            "run-w-frame-07"
+          ]
+        }
+      }
+    },
+    {
+      "toAssetId": "run-w-atlas",
+      "fromAssetId": "run-w-sheet",
+      "operation": {
+        "type": "derive",
+        "actor": "agent",
+        "timestamp": 1797267209319,
+        "params": {
+          "tool": "sprite-sheet.mjs",
+          "step": "pack"
+        }
+      }
+    },
+    {
+      "toAssetId": "run-w-gif",
+      "fromAssetId": "run-w-frame-00",
+      "operation": {
+        "type": "derive",
+        "actor": "agent",
+        "timestamp": 1797267209319,
+        "params": {
+          "tool": "sprite-sheet.mjs",
+          "step": "gif",
+          "inputs": [
+            "run-w-frame-00",
+            "run-w-frame-01",
+            "run-w-frame-02",
+            "run-w-frame-03",
+            "run-w-frame-04",
+            "run-w-frame-05",
+            "run-w-frame-06",
+            "run-w-frame-07"
+          ]
+        }
+      }
+    },
+    {
+      "toAssetId": "pipit-export-aseprite",
+      "fromAssetId": "run-s-frame-00",
+      "operation": {
+        "type": "derive",
+        "actor": "agent",
+        "timestamp": 1797267287604,
+        "params": {
+          "tool": "sprite-sheet.mjs",
+          "step": "export",
+          "format": "aseprite",
+          "scale": 1,
+          "motions": [
+            "run-s",
+            "run-e",
+            "run-n",
+            "run-w"
+          ],
+          "tags": [
+            {
+              "name": "run-s",
+              "from": 0,
+              "to": 7
+            },
+            {
+              "name": "run-e",
+              "from": 8,
+              "to": 15
+            },
+            {
+              "name": "run-n",
+              "from": 16,
+              "to": 23
+            },
+            {
+              "name": "run-w",
+              "from": 24,
+              "to": 31
+            }
+          ],
+          "inputs": [
+            "run-s-frame-00",
+            "run-s-frame-01",
+            "run-s-frame-02",
+            "run-s-frame-03",
+            "run-s-frame-04",
+            "run-s-frame-05",
+            "run-s-frame-06",
+            "run-s-frame-07",
+            "run-e-frame-00",
+            "run-e-frame-01",
+            "run-e-frame-02",
+            "run-e-frame-03",
+            "run-e-frame-04",
+            "run-e-frame-05",
+            "run-e-frame-06",
+            "run-e-frame-07",
+            "run-n-frame-00",
+            "run-n-frame-01",
+            "run-n-frame-02",
+            "run-n-frame-03",
+            "run-n-frame-04",
+            "run-n-frame-05",
+            "run-n-frame-06",
+            "run-n-frame-07",
+            "run-w-frame-00",
+            "run-w-frame-01",
+            "run-w-frame-02",
+            "run-w-frame-03",
+            "run-w-frame-04",
+            "run-w-frame-05",
+            "run-w-frame-06",
+            "run-w-frame-07"
+          ]
+        }
+      }
+    }
+  ],
+  "sprite": {
+    "version": 1,
+    "character": {
+      "name": "Pipit",
+      "description": "Pipit, the watchful little weather scout of Tidepost's lighthouse island. Read instantly at tiny size as three bold shapes: signal-yellow sou'wester, dark petrol-blue cape, two poppy-red wellies. The oilskin rain hat is the signature silhouette: bright lemon-yellow low domed crown with a broad flared brim, a short raised lip above the eyes and a longer sloping rain flap over the nape. One buttery glint and a golden ochre underbrim. Round sun-warmed little face framed by a neat dark chestnut bob, alert eyes peering out from under the brim, wind-flushed cheeks. Short bell-shaped deep petrol-blue rain cape with a clear teal shoulder highlight, split front hem above the knees. One tiny ivory diamond lighthouse-lens clasp centered at the throat. Empty visible hands, short dark leggings, a flash of pale sock over each chunky scarlet rubber boot, deep oxblood soles. Bold separated colour clusters, dark ink-navy contours. Mirror-safe bilateral costume, no side details, no bag or tools.",
+      "style": "Pixel art",
+      "cell": {
+        "width": 32,
+        "height": 32
+      },
+      "facing": "right",
+      "purpose": "game"
+    },
+    "refs": [
+      {
+        "id": "nb3",
+        "asset": "ref-nb3",
+        "role": "custom",
+        "label": "Character design"
+      }
+    ],
+    "motions": [
+      {
+        "id": "run-s",
+        "label": "Run · S",
+        "direction": "front",
+        "prompt": "",
+        "grid": {
+          "rows": 1,
+          "cols": 8
+        },
+        "fps": 12,
+        "loop": true,
+        "anchor": "bottom",
+        "status": "ready",
+        "source": "sheet",
+        "nb3": {
+          "action": "run",
+          "direction": "S",
+          "perspective": "topdown4",
+          "archetype": "chibi_32"
+        },
+        "sheet": "run-s-sheet",
+        "atlas": "run-s-atlas",
+        "frames": [
+          "run-s-frame-00",
+          "run-s-frame-01",
+          "run-s-frame-02",
+          "run-s-frame-03",
+          "run-s-frame-04",
+          "run-s-frame-05",
+          "run-s-frame-06",
+          "run-s-frame-07"
+        ],
+        "gif": "run-s-gif",
+        "videos": [],
+        "inspect": {
+          "frameCount": 8,
+          "cell": {
+            "width": 32,
+            "height": 32
+          },
+          "anchorPoint": {
+            "x": 16,
+            "y": 27
+          },
+          "lift": [
+            -2,
+            -3,
+            -1,
+            0,
+            -2,
+            -3,
+            -1,
+            0
+          ],
+          "anchorDrift": {
+            "x": 0,
+            "y": 1.118
+          },
+          "bodyDrift": 1.5,
+          "headDrift": 0.041,
+          "sourceHeadDrift": 0.038,
+          "nearDuplicates": [],
+          "rowJumps": [],
+          "maxJump": 2,
+          "scaleDrift": 0.0426,
+          "emptyFrames": [],
+          "warnings": [],
+          "pixel": {
+            "pitch": {
+              "x": 1,
+              "y": 1
+            },
+            "scale": 1,
+            "held": true,
+            "paletteChecked": false
+          }
+        }
+      },
+      {
+        "id": "run-e",
+        "label": "Run · E",
+        "direction": "right",
+        "prompt": "",
+        "grid": {
+          "rows": 1,
+          "cols": 8
+        },
+        "fps": 12,
+        "loop": true,
+        "anchor": "bottom",
+        "status": "ready",
+        "source": "sheet",
+        "nb3": {
+          "action": "run",
+          "direction": "E",
+          "perspective": "topdown4",
+          "archetype": "chibi_32"
+        },
+        "sheet": "run-e-sheet",
+        "atlas": "run-e-atlas",
+        "frames": [
+          "run-e-frame-00",
+          "run-e-frame-01",
+          "run-e-frame-02",
+          "run-e-frame-03",
+          "run-e-frame-04",
+          "run-e-frame-05",
+          "run-e-frame-06",
+          "run-e-frame-07"
+        ],
+        "gif": "run-e-gif",
+        "videos": [],
+        "inspect": {
+          "frameCount": 8,
+          "cell": {
+            "width": 32,
+            "height": 32
+          },
+          "anchorPoint": {
+            "x": 16,
+            "y": 27
+          },
+          "lift": [
+            -1,
+            -2,
+            -2,
+            0,
+            0,
+            -1,
+            0,
+            1
+          ],
+          "anchorDrift": {
+            "x": 0,
+            "y": 0.992
+          },
+          "bodyDrift": 2.185,
+          "headDrift": 0.168,
+          "sourceHeadDrift": 0.168,
+          "nearDuplicates": [],
+          "rowJumps": [],
+          "maxJump": 2,
+          "scaleDrift": 0.0847,
+          "emptyFrames": [],
+          "warnings": [],
+          "pixel": {
+            "pitch": {
+              "x": 1,
+              "y": 1
+            },
+            "scale": 1,
+            "held": true,
+            "paletteChecked": false
+          }
+        }
+      },
+      {
+        "id": "run-n",
+        "label": "Run · N",
+        "direction": "back",
+        "prompt": "",
+        "grid": {
+          "rows": 1,
+          "cols": 8
+        },
+        "fps": 12,
+        "loop": true,
+        "anchor": "bottom",
+        "status": "ready",
+        "source": "sheet",
+        "nb3": {
+          "action": "run",
+          "direction": "N",
+          "perspective": "topdown4",
+          "archetype": "chibi_32"
+        },
+        "sheet": "run-n-sheet",
+        "atlas": "run-n-atlas",
+        "frames": [
+          "run-n-frame-00",
+          "run-n-frame-01",
+          "run-n-frame-02",
+          "run-n-frame-03",
+          "run-n-frame-04",
+          "run-n-frame-05",
+          "run-n-frame-06",
+          "run-n-frame-07"
+        ],
+        "gif": "run-n-gif",
+        "videos": [],
+        "inspect": {
+          "frameCount": 8,
+          "cell": {
+            "width": 32,
+            "height": 32
+          },
+          "anchorPoint": {
+            "x": 16,
+            "y": 27
+          },
+          "lift": [
+            -1,
+            0,
+            -1,
+            -1,
+            -1,
+            0,
+            -1,
+            -1
+          ],
+          "anchorDrift": {
+            "x": 0,
+            "y": 0.433
+          },
+          "bodyDrift": 1.359,
+          "headDrift": 0.102,
+          "sourceHeadDrift": 0.095,
+          "nearDuplicates": [],
+          "rowJumps": [],
+          "maxJump": 1,
+          "scaleDrift": 0.1263,
+          "emptyFrames": [],
+          "warnings": [],
+          "pixel": {
+            "pitch": {
+              "x": 1,
+              "y": 1
+            },
+            "scale": 1,
+            "held": true,
+            "paletteChecked": false
+          }
+        }
+      },
+      {
+        "id": "run-w",
+        "label": "Run · W",
+        "direction": "left",
+        "prompt": "",
+        "grid": {
+          "rows": 1,
+          "cols": 8
+        },
+        "fps": 12,
+        "loop": true,
+        "anchor": "bottom",
+        "status": "ready",
+        "source": "mirror",
+        "mirrorOf": "run-e",
+        "nb3": {
+          "action": "run",
+          "direction": "W",
+          "perspective": "topdown4",
+          "archetype": "chibi_32",
+          "mirroredFrom": "run-e"
+        },
+        "sheet": "run-w-sheet",
+        "atlas": "run-w-atlas",
+        "frames": [
+          "run-w-frame-00",
+          "run-w-frame-01",
+          "run-w-frame-02",
+          "run-w-frame-03",
+          "run-w-frame-04",
+          "run-w-frame-05",
+          "run-w-frame-06",
+          "run-w-frame-07"
+        ],
+        "gif": "run-w-gif",
+        "videos": [],
+        "inspect": {
+          "frameCount": 8,
+          "cell": {
+            "width": 32,
+            "height": 32
+          },
+          "anchorPoint": {
+            "x": 16,
+            "y": 27
+          },
+          "lift": [
+            -1,
+            -2,
+            -2,
+            0,
+            0,
+            -1,
+            0,
+            1
+          ],
+          "anchorDrift": {
+            "x": 0,
+            "y": 0.992
+          },
+          "bodyDrift": 2.185,
+          "headDrift": 0.168,
+          "sourceHeadDrift": 0.168,
+          "nearDuplicates": [],
+          "rowJumps": [],
+          "maxJump": 2,
+          "scaleDrift": 0.0847,
+          "emptyFrames": [],
+          "warnings": [],
+          "pixel": {
+            "pitch": {
+              "x": 1,
+              "y": 1
+            },
+            "scale": 1,
+            "held": true,
+            "paletteChecked": false
+          }
+        }
+      }
+    ],
+    "exports": {
+      "aseprite": "pipit-export-aseprite"
+    }
+  }
+}

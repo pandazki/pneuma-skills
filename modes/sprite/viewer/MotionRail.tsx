@@ -28,6 +28,7 @@ import { resolveAssetUri } from "../domain.js";
 import { BreathIcon, BridgeIcon, FilmIcon, LoopIcon, WarnIcon } from "./icons.js";
 import { hasGeneratingVideo, joinVerdict } from "./metrics.js";
 import { labelNamesDirection, motionLabel, railGroups } from "./panel.js";
+import { PixelActionRow, type PixelAction } from "./PixelDirections.js";
 import type { Look } from "./showpieces.js";
 import type { SpriteStrings } from "./strings.js";
 import { contentUrl } from "./urls.js";
@@ -75,6 +76,8 @@ export interface MotionRailProps {
   selectedRefId: string | null;
   /** The character's looks — its original and variants (empty: none). */
   family?: Look[];
+  actions: PixelAction[];
+  compass?: React.ReactNode;
   modelSelected?: boolean;
   onSelectModel?: () => void;
   onSelectLook?: (contentSet: string) => void;
@@ -89,6 +92,8 @@ export function MotionRail({
   selectedMotionId,
   selectedRefId,
   family = [],
+  actions,
+  compass,
   modelSelected = false,
   onSelectModel,
   onSelectLook,
@@ -99,9 +104,32 @@ export function MotionRail({
   const { refs, motions } = project.sprite;
   const items = project.sprite.items ?? [];
   const groups = railGroups(project);
+  const selected = selectedMotionId && !selectedRefId ? motions.find((m) => m.id === selectedMotionId) : null;
+  const singleRef = actions.length > 0 && refs.length === 1;
+  const ordinary = groups.motions.filter((motion) => !motion.nb3);
 
   return (
     <nav className="flex h-full w-60 shrink-0 flex-col gap-4 overflow-y-auto border-r border-cc-border bg-cc-surface/30 px-3 py-3">
+      {compass}
+      {actions.length > 0 && (
+        <section className="shrink-0">
+          <h2 className="px-1 pb-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-cc-muted">
+            {t.motions}
+          </h2>
+          <ul className="flex flex-col gap-1.5">
+            {actions.map((action) => (
+              <PixelActionRow
+                key={action.id}
+                action={action}
+                selected={selected?.nb3?.direction}
+                active={!!selected?.nb3 && action.faces.get(selected.nb3.direction) === selected}
+                t={t}
+                onSelect={onSelectMotion}
+              />
+            ))}
+          </ul>
+        </section>
+      )}
       {family.length > 1 ? (
         <section>
           <h2 className="px-1 pb-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-cc-muted">
@@ -218,7 +246,7 @@ export function MotionRail({
             {t.noReferences}
           </p>
         ) : (
-          <ul className="grid grid-cols-2 gap-2">
+          <ul className={singleRef ? "block" : "grid grid-cols-2 gap-2"}>
             {refs.map((ref) => {
               const uri = resolveAssetUri(project, ref.asset);
               const active = selectedRefId === ref.id;
@@ -233,14 +261,14 @@ export function MotionRail({
                         ? `${t.refRole[ref.role]} · ${t.direction[ref.direction]}`
                         : t.refRole[ref.role],
                     )}
-                    className={`group flex w-full flex-col gap-1 rounded-lg border p-1 text-left transition-colors focus-visible:ring-2 focus-visible:ring-cc-primary/60 ${
+                    className={`group flex w-full ${singleRef ? "items-center gap-2" : "flex-col gap-1"} rounded-lg border p-1 text-left transition-colors focus-visible:ring-2 focus-visible:ring-cc-primary/60 ${
                       active
                         ? "border-cc-primary/60 bg-cc-primary/10"
                         : "border-cc-border bg-cc-bg/40 hover:border-cc-primary/40"
                     }`}
                   >
                     <span
-                      className="flex h-16 w-full items-center justify-center overflow-hidden rounded"
+                      className={`flex h-16 ${singleRef ? "w-16 shrink-0" : "w-full"} items-center justify-center overflow-hidden rounded`}
                       style={CHECKER_STYLE}
                     >
                       {uri ? (
@@ -272,40 +300,41 @@ export function MotionRail({
       {/* The rail scrolls as a whole; its sections keep their height. A
           section allowed to shrink (min-h-0) in this column let its rows
           overflow onto the next section's. */}
-      <section className="shrink-0">
-        <h2 className="px-1 pb-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-cc-muted">
-          {t.motions}
-        </h2>
-        {motions.length === 0 ? (
-          <p className="px-1 text-xs leading-relaxed text-cc-muted">
-            {t.noMotions(project.sprite.character.purpose ?? null)}
-          </p>
-        ) : (
-          <ul className="flex flex-col gap-1">
-            {groups.motions.map((motion) => (
-              <Fragment key={motion.id}>
-                <MotionRow
-                  motion={motion}
-                  label={motion.label}
-                  frameCount={groups.cells[motion.id] ? Math.max(0, ...groups.cells[motion.id].map((c) => c.frames.length)) : undefined}
-                  t={t}
-                  active={selectedMotionId === motion.id && !selectedRefId}
-                  onSelect={() => onSelectMotion(motion.id)}
-                />
-                {groups.cells[motion.id]?.length ? (
-                  <PackCells
-                    cells={groups.cells[motion.id]}
-                    selectedMotionId={selectedRefId ? null : selectedMotionId}
-                    onSelect={onSelectMotion}
+      {(!actions.length || ordinary.length > 0) && (
+        <section className="shrink-0">
+          <h2 className="px-1 pb-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-cc-muted">
+            {t.motions}
+          </h2>
+          {motions.length === 0 ? (
+            <p className="px-1 text-xs leading-relaxed text-cc-muted">
+              {t.noMotions(project.sprite.character.purpose ?? null)}
+            </p>
+          ) : (
+            <ul className="flex flex-col gap-1">
+              {ordinary.map((motion) => (
+                <Fragment key={motion.id}>
+                  <MotionRow
+                    motion={motion}
+                    label={motion.label}
+                    frameCount={groups.cells[motion.id] ? Math.max(0, ...groups.cells[motion.id].map((c) => c.frames.length)) : undefined}
                     t={t}
+                    active={selectedMotionId === motion.id && !selectedRefId}
+                    onSelect={() => onSelectMotion(motion.id)}
                   />
-                ) : null}
-              </Fragment>
-            ))}
-          </ul>
-        )}
-      </section>
-
+                  {groups.cells[motion.id]?.length ? (
+                    <PackCells
+                      cells={groups.cells[motion.id]}
+                      selectedMotionId={selectedRefId ? null : selectedMotionId}
+                      onSelect={onSelectMotion}
+                      t={t}
+                    />
+                  ) : null}
+                </Fragment>
+              ))}
+            </ul>
+          )}
+        </section>
+      )}
       {groups.transitions.length > 0 ? (
         <section className="shrink-0">
           <h2 className="px-1 pb-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-cc-muted">

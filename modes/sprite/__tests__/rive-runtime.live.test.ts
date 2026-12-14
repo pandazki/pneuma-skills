@@ -49,7 +49,7 @@ import {
 
 const SCRIPT = join(import.meta.dir, "..", "skill", "scripts", "sprite-sheet.mjs");
 const PROJECT = join(import.meta.dir, "..", "skill", "scripts", "sprite-project.mjs");
-const SEED = join(import.meta.dir, "..", "seed", "lumi");
+const SEED = join(import.meta.dir, "fixtures", "lumi");
 const require = createRequire(import.meta.url);
 const RUNTIME_DIR = dirname(require.resolve("@rive-app/canvas/package.json"));
 

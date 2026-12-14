@@ -1,0 +1,168 @@
+{
+  "license": "CC0-1.0 Clean-Room Original",
+  "baseArchetype": "studio_64",
+  "cell": 64,
+  "frames": 4,
+  "actions": [
+    {
+      "id": "uni_sleep_bed",
+      "label": "🛏️ 卧床睡觉呼吸",
+      "enLabel": "Sleep in Bed (Breathing)",
+      "cat": "sit",
+      "heightMode": "lie",
+      "dirs": 2,
+      "propScope": "none",
+      "skeleton": "mannequins/actions/uni_sleep_bed_skeleton.png",
+      "ref2CardSE": "mannequins/actions/cards/ref2_uni_sleep_bed.png"
+    },
+    {
+      "id": "uni_nap_desk",
+      "label": "💤 趴桌打盹小憩",
+      "enLabel": "Nap on Desk",
+      "cat": "sit",
+      "heightMode": "sit",
+      "dirs": 4,
+      "propScope": "none",
+      "skeleton": "mannequins/actions/uni_nap_desk_skeleton.png",
+      "ref2CardSE": "mannequins/actions/cards/ref2_uni_nap_desk.png",
+      "ref2CardNE": "mannequins/actions/cards/ref2_uni_nap_desk_NE.png"
+    },
+    {
+      "id": "uni_chat",
+      "label": "💬 面对面自然聊天",
+      "enLabel": "Casual Conversation",
+      "cat": "idle",
+      "heightMode": "stand",
+      "dirs": 4,
+      "propScope": "none",
+      "skeleton": "mannequins/actions/uni_chat_skeleton.png",
+      "ref2CardSE": "mannequins/actions/cards/ref2_uni_chat.png",
+      "ref2CardNE": "mannequins/actions/cards/ref2_uni_chat_NE.png"
+    },
+    {
+      "id": "uni_argue",
+      "label": "💢 争执吵架理论",
+      "enLabel": "Heated Argument",
+      "cat": "idle",
+      "heightMode": "stand",
+      "dirs": 4,
+      "propScope": "none",
+      "skeleton": "mannequins/actions/uni_argue_skeleton.png",
+      "ref2CardSE": "mannequins/actions/cards/ref2_uni_argue.png",
+      "ref2CardNE": "mannequins/actions/cards/ref2_uni_argue_NE.png"
+    },
+    {
+      "id": "uni_happy",
+      "label": "🎉 开心欢呼雀跃",
+      "enLabel": "Happy Cheer / Jump",
+      "cat": "idle",
+      "heightMode": "stand",
+      "dirs": 2,
+      "propScope": "none",
+      "skeleton": "mannequins/actions/uni_happy_skeleton.png",
+      "ref2CardSE": "mannequins/actions/cards/ref2_uni_happy.png"
+    },
+    {
+      "id": "uni_toast_tea",
+      "label": "🍵 坐桌碰茶敬茶",
+      "enLabel": "Seated Tea Toast",
+      "cat": "sit",
+      "heightMode": "sit",
+      "dirs": 4,
+      "propScope": "handheld",
+      "skeleton": "mannequins/actions/uni_toast_tea_skeleton.png",
+      "ref2CardSE": "mannequins/actions/cards/ref2_uni_toast_tea.png",
+      "ref2CardNE": "mannequins/actions/cards/ref2_uni_toast_tea_NE.png"
+    },
+    {
+      "id": "uni_eat_bowl",
+      "label": "🍚 坐桌端碗吃饭",
+      "enLabel": "Seated Eating Bowl",
+      "cat": "sit",
+      "heightMode": "sit",
+      "dirs": 4,
+      "propScope": "handheld",
+      "skeleton": "mannequins/actions/uni_eat_bowl_skeleton.png",
+      "ref2CardSE": "mannequins/actions/cards/ref2_uni_eat_bowl.png",
+      "ref2CardNE": "mannequins/actions/cards/ref2_uni_eat_bowl_NE.png"
+    },
+    {
+      "id": "uni_snack",
+      "label": "🍡 站立边逛边吃",
+      "enLabel": "Standing Snack",
+      "cat": "idle",
+      "heightMode": "stand",
+      "dirs": 2,
+      "propScope": "handheld",
+      "skeleton": "mannequins/actions/uni_snack_skeleton.png",
+      "ref2CardSE": "mannequins/actions/cards/ref2_uni_snack.png"
+    },
+    {
+      "id": "uni_surprised",
+      "label": "❗ 吃惊吓一跳",
+      "enLabel": "Surprised Startle",
+      "cat": "idle",
+      "heightMode": "stand",
+      "dirs": 2,
+      "propScope": "none",
+      "skeleton": "mannequins/actions/uni_surprised_skeleton.png",
+      "ref2CardSE": "mannequins/actions/cards/ref2_uni_surprised.png"
+    },
+    {
+      "id": "uni_sad_sigh",
+      "label": "😔 委屈叹气沮丧",
+      "enLabel": "Sad Sigh",
+      "cat": "idle",
+      "heightMode": "stand",
+      "dirs": 2,
+      "propScope": "none",
+      "skeleton": "mannequins/actions/uni_sad_sigh_skeleton.png",
+      "ref2CardSE": "mannequins/actions/cards/ref2_uni_sad_sigh.png"
+    },
+    {
+      "id": "uni_bow_greet",
+      "label": "🙏 江湖抱拳作揖",
+      "enLabel": "Respectful Bow / Salute",
+      "cat": "idle",
+      "heightMode": "stand",
+      "dirs": 2,
+      "propScope": "none",
+      "skeleton": "mannequins/actions/uni_bow_greet_skeleton.png",
+      "ref2CardSE": "mannequins/actions/cards/ref2_uni_bow_greet.png"
+    },
+    {
+      "id": "uni_wave_beckon",
+      "label": "👋 挥手招呼招客",
+      "enLabel": "Wave & Beckon",
+      "cat": "idle",
+      "heightMode": "stand",
+      "dirs": 2,
+      "propScope": "none",
+      "skeleton": "mannequins/actions/uni_wave_beckon_skeleton.png",
+      "ref2CardSE": "mannequins/actions/cards/ref2_uni_wave_beckon.png"
+    },
+    {
+      "id": "uni_stretch_yawn",
+      "label": "🥱 伸懒腰打哈欠",
+      "enLabel": "Stretch & Yawn",
+      "cat": "idle",
+      "heightMode": "stand",
+      "dirs": 2,
+      "propScope": "none",
+      "skeleton": "mannequins/actions/uni_stretch_yawn_skeleton.png",
+      "ref2CardSE": "mannequins/actions/cards/ref2_uni_stretch_yawn.png"
+    },
+    {
+      "id": "uni_clap_cheer",
+      "label": "👏 鼓掌喝彩围观",
+      "enLabel": "Clap & Applaud",
+      "cat": "idle",
+      "heightMode": "stand",
+      "dirs": 4,
+      "propScope": "none",
+      "skeleton": "mannequins/actions/uni_clap_cheer_skeleton.png",
+      "ref2CardSE": "mannequins/actions/cards/ref2_uni_clap_cheer.png",
+      "ref2CardNE": "mannequins/actions/cards/ref2_uni_clap_cheer_NE.png"
+    }
+  ]
+}

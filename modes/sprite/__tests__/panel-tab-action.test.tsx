@@ -259,3 +259,65 @@ describe("an address outside params.address is refused, not answered as success"
     await stage.unmount();
   });
 });
+
+describe("pixel direction player", () => {
+  test("a turn keeps the playhead, updates selection and exports, and typing never steers", async () => {
+    const stage = await mount(roster((doc) => {
+      doc.sprite.motions = [
+        ["walk", "S", "front"], ["walk", "E", "right"], ["walk", "SE", "front-right"],
+        ["run", "E", "right"], ["run", "S", "front"], ["run", "N", "back"],
+      ].map(([action, direction, facing]) => ({
+        ...doc.sprite.motions[0],
+        id: action + direction,
+        label: action + " " + direction,
+        direction: facing,
+        nb3: { action, direction, perspective: "iso8", archetype: "studio_64" },
+        inspect: { ...doc.sprite.motions[0].inspect, anchorPoint: { x: 32, y: 58 }, lift: [-1, 1, null, 0] },
+        ...(direction === "N" ? {
+          status: "failed", frames: [], sheet: undefined, sheetRaw: undefined,
+          inspect: undefined, gif: undefined, atlas: undefined,
+        } : {}),
+      }));
+    }));
+    try {
+      const selected: unknown[] = [];
+      const onSelect = (value: unknown) => selected.push(value);
+      await stage.render({ ...action("pause", "navigate-to", { address: { motion: "walkS", frame: 2 }, tab: "export" }), onSelect });
+      const facing = (dir: string) => stage.host.querySelector<HTMLButtonElement>(`button[data-sprite-facing="${dir}"]`);
+      expect(stage.host.querySelectorAll("[data-sprite-action]")).toHaveLength(2);
+      expect(facing("S")?.getAttribute("aria-pressed")).toBe("true");
+      expect(facing("W")?.disabled).toBeTrue();
+      await stage.act(async () => facing("SE")!.click());
+      await stage.render({ ...action("click", "get-playback-state", {}), onSelect });
+      expect(stage.last().result.data).toMatchObject({ motion: "walkSE", frame: 2, playing: false, tab: "export" });
+      expect(selected.at(-1)).toMatchObject({ address: { contentSet: "mini", motion: "walkSE", frame: 2 } });
+      const input = document.createElement("textarea");
+      stage.host.appendChild(input);
+      const send = async (target: EventTarget, modifiers: KeyboardEventInit = {}) => stage.act(async () => {
+        target.dispatchEvent(new KeyboardEvent("keydown", { key: "d", bubbles: true, ...modifiers }));
+      });
+      await send(input);
+      await send(document, { metaKey: true });
+      expect(selected).toHaveLength(1);
+      await send(document);
+      expect(facing("E")?.getAttribute("aria-pressed")).toBe("true");
+      expect(selected.at(-1)).toMatchObject({ address: { motion: "walkE", frame: 2 } });
+      await stage.act(async () => stage.host.querySelector<HTMLButtonElement>('[data-sprite-action="run"]')!.click());
+      await stage.render(action("action", "get-playback-state", {}));
+      expect(stage.last().result.data).toMatchObject({ motion: "runE", frame: 0, playing: true });
+      expect(facing("SE")?.disabled).toBeTrue();
+      const bar = stage.host.querySelector<HTMLButtonElement>('[data-sprite-lift="1"]')!;
+      expect(bar.getAttribute("title")).toContain("+1 px");
+      await stage.act(async () => bar.click());
+      await stage.render(action("bar", "get-playback-state", {}));
+      expect(stage.last().result.data).toMatchObject({ motion: "runE", frame: 1, playing: false });
+      // A failed row has no transport, but its working neighbors are still reachable.
+      await send(document, { key: "w" });
+      expect(facing("N")?.getAttribute("aria-pressed")).toBe("true");
+      await send(document, { key: "s" });
+      expect(facing("S")?.getAttribute("aria-pressed")).toBe("true");
+    } finally {
+      await stage.unmount();
+    }
+  });
+});

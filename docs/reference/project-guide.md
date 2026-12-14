@@ -313,7 +313,8 @@ WebCodecs video render of the project's own page).
 
 | 场景 | mode 目录 | seedBase(`init.seedFiles` 键的根) |
 |------|-----------|-----------------------------------|
-| 仓库 checkout(无 `catalog.json`) | `modes/<name>/` 源码,不联网 | 包根 |
+| Repository checkout, by name or exact local path | `modes/<name>/` source, offline | Package root |
+| Other local paths, even with the same name | External mode directory | That directory |
 | 正式包,已安装且 sha 与 catalog 一致 | `~/.pneuma/catalog/<name>/modes/<name>/` | `~/.pneuma/catalog/<name>/` |
 | 正式包,未安装或 sha 不符(核心升级过) | 下载校验后同上 | 同上 |
 

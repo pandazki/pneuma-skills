@@ -1,6 +1,6 @@
 // scripts/smoke-sprite.ts — local end-to-end smoke harness for sprite in the player.
 //
-// Materializes a play package from a workspace holding the shipped Lumi seed as
+// Materializes a play package from a workspace holding the legacy Lumi fixture as
 // the `lumi/` content set, and serves it alongside the player build from ONE
 // origin — that single-origin detail is the point: the content service worker
 // (`public/player-content-sw.js`) only intercepts same-origin `/content/*`, so a
@@ -56,11 +56,11 @@ mkdirSync(join(serveRoot, "plays"), { recursive: true });
 cpSync(distPlayer, serveRoot, { recursive: true });
 
 // The character directory IS the content set (`init.seedFiles` copies
-// `modes/sprite/seed/lumi/` to `<workspace>/lumi/`), so the package carries the
+// `modes/sprite/__tests__/fixtures/lumi/` to `<workspace>/lumi/`), so the package carries the
 // same shape a real session would.
 mkdirSync(join(ws, ".pneuma"), { recursive: true });
 await initShadowGit(ws);
-cpSync(join(repoRoot, "modes/sprite/seed/lumi"), join(ws, "lumi"), { recursive: true });
+cpSync(join(repoRoot, "modes/sprite/__tests__/fixtures/lumi"), join(ws, "lumi"), { recursive: true });
 await enqueueCheckpoint(ws, 1);
 
 writeFileSync(
