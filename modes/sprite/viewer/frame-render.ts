@@ -145,11 +145,13 @@ export function stageScale(
   frameHeight: number,
   boxWidth: number,
   boxHeight: number,
+  reservedHeight = 0,
 ): number {
   if (zoom === "1x") return 1;
   if (zoom === "2x") return 2;
   if (frameWidth <= 0 || frameHeight <= 0) return 1;
-  const raw = Math.min((boxWidth * 0.86) / frameWidth, (boxHeight * 0.86) / frameHeight);
+  const available = Math.min(boxHeight * 0.86, Math.max(1, boxHeight - reservedHeight));
+  const raw = Math.min((boxWidth * 0.86) / frameWidth, available / frameHeight);
   if (raw >= 1) return Math.max(1, Math.floor(raw));
   return raw;
 }
@@ -294,6 +296,8 @@ export interface DrawStageOptions {
   /** `fit` sizes aligned frames by this box instead of the frame's own
    *  (`characterFitFrame`), so every sprite motion shares one scale. */
   fitFrame?: { width: number; height: number } | null;
+  /** Keep a fitted cell clear of controls on shorter stages. */
+  fitInsets?: { top: number; bottom: number };
 }
 
 export interface DrawStageResult {
@@ -349,17 +353,20 @@ export function drawStage(
   // largest cell (never smaller than the frame on screen), a sliced sheet or
   // a reference by its own size — those are other pictures, at other scales.
   const shared = opts.fitFrame && opts.source.kind === "frames" ? opts.fitFrame : null;
+  const insets = opts.zoom === "fit" ? opts.fitInsets : undefined;
   const scale = stageScale(
     opts.zoom,
     shared ? Math.max(shared.width, geometry.sw) : geometry.sw,
     shared ? Math.max(shared.height, geometry.sh) : geometry.sh,
     width,
     height,
+    insets ? insets.top + insets.bottom : 0,
   );
   const dw = geometry.sw * scale;
   const dh = geometry.sh * scale;
   const dx = Math.round((width - dw) / 2);
-  const dy = Math.round((height - dh) / 2);
+  const centered = (height - dh) / 2;
+  const dy = Math.round(insets ? Math.max(insets.top, Math.min(centered, height - dh - insets.bottom)) : centered);
 
   ctx.imageSmoothingEnabled = scale < 1;
 

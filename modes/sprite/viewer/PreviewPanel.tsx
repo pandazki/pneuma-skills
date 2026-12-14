@@ -26,7 +26,7 @@
 import { useState } from "react";
 
 import type { CharacterProject, Motion, MotionVideo } from "../domain.js";
-import { resolveAssetUri } from "../domain.js";
+import { measuredAnchor, resolveAssetUri } from "../domain.js";
 import { type AtlasGeometry, atlasPivot } from "./atlas.js";
 import {
   DownloadIcon,
@@ -97,6 +97,9 @@ export interface PreviewPanelProps {
   motion: Motion | null;
   imageVersion: number;
   tab: PanelTab;
+  /** null while a reference or model covers the motion. */
+  frame: number | null;
+  onSeek: (index: number) => void;
   onTab: (tab: PanelTab) => void;
   /** The shell's geometry for the selected motion — null when none is. */
   geometry: AtlasGeometry | null;
@@ -136,7 +139,7 @@ export function PreviewPanel(props: PreviewPanelProps) {
       {!motion ? (
         <Empty>{t.selectMotionForPanel}</Empty>
       ) : tab === "gif" ? (
-        <GifTab motion={motion} url={url} t={t} />
+        <GifTab motion={motion} url={url} t={t} compact={props.placement === "bottom" && !motion.kind} />
       ) : tab === "loop" ? (
         <LoopTab project={project} motion={motion} url={url} t={t} />
       ) : tab === "video" ? (
@@ -164,6 +167,10 @@ export function PreviewPanel(props: PreviewPanelProps) {
           sizeLine={props.sizeLine}
         />
       )}
+      {motion?.nb3 && props.frame !== null && measuredAnchor(motion) &&
+        motion.inspect?.lift?.length === motion.frames.length && motion.frames.length > 0 && motion.frames.length <= 8 && (
+        <LiftChart values={motion.inspect.lift} frame={props.frame} onSeek={props.onSeek} t={t} />
+      )}
       {motion ? <InspectBlock motion={motion} t={t} /> : null}
     </div>
   );
@@ -177,11 +184,11 @@ export function PreviewPanel(props: PreviewPanelProps) {
       data-sprite-panel={motion ? tab : "none"}
       className={`flex shrink-0 flex-col border-cc-border bg-cc-surface/30 ${
         props.placement === "side"
-          ? "h-full w-80 border-l"
-          : "h-64 w-full border-t"
+          ? motion?.nb3 ? "h-full w-72 border-l" : "h-full w-80 border-l"
+          : motion?.kind ? "h-64 w-full border-t" : "h-[clamp(120px,30%,216px)] w-full border-t"
       }`}
     >
-      <div className="flex shrink-0 items-center gap-1 border-b border-cc-border px-2 py-1.5">
+      <div className="flex shrink-0 items-center gap-1 overflow-x-auto border-b border-cc-border px-2 py-1.5">
         {tabs.map((id) => {
           const Icon = TAB_ICON[id];
           return (
@@ -209,45 +216,73 @@ export function PreviewPanel(props: PreviewPanelProps) {
 type UrlOf = (assetId: string | undefined) => string | null;
 
 function GifTab({
+  compact,
   motion,
   url,
   t,
 }: {
   motion: Motion;
+  compact: boolean;
   url: UrlOf;
   t: SpriteStrings;
 }) {
   const gif = url(motion.gif);
   const webp = url(motion.webp);
-  if (!gif && !webp) {
+  const preview = gif ?? webp;
+  if (!preview) {
     return <Empty>{t.noPreviewYet}</Empty>;
   }
+  const cell = motion.nb3 && motion.inspect?.cell;
+  const native = cell && cell.width === cell.height && cell.width > 0 && cell.width <= 128;
   return (
-    <div className="flex flex-col gap-3 p-3">
-      <div
-        className="flex items-center justify-center rounded-lg border border-cc-border p-3"
-        style={CHECKER_STYLE}
-      >
-        {/* A sprite preview is usually far smaller than this panel; letting it
-            sit at its natural size reads as a broken thumbnail, so it scales
-            to the box (nearest-neighbour, both directions). */}
-        <img
-          src={(gif ?? webp) as string}
-          alt={motion.label}
-          className="h-40 w-full object-contain"
-          style={{ imageRendering: "pixelated" }}
-        />
-      </div>
-      <p className="text-[11px] leading-relaxed text-cc-muted">
-        {t.previewMeta({
-          fps: motion.fps,
-          loop: motion.loop,
-          frames: motion.frames.length,
-        })}
-      </p>
-      <div className="flex flex-wrap gap-2">
-        {gif ? <DownloadLink href={gif} label="preview.gif" /> : null}
-        {webp ? <DownloadLink href={webp} label="preview.webp" /> : null}
+    <div className={compact ? "flex items-center gap-3 p-2" : "flex flex-col gap-3 p-3"}>
+      {native ? (
+        <div className="flex shrink-0 gap-2">
+          {(compact || cell.width > 64 ? [1] : [1, 2]).map((scale) => (
+            <div
+              key={scale}
+              className={`relative flex items-center justify-center rounded-lg border border-cc-border ${
+                compact ? "p-1" : "h-44 flex-1"
+              }`}
+              style={CHECKER_STYLE}
+            >
+              <img
+                src={preview}
+                alt={motion.label}
+                style={{ width: cell.width * scale, height: cell.height * scale, imageRendering: "pixelated", maxWidth: "none" }}
+              />
+              {!compact && <span className="absolute bottom-1.5 left-2 font-mono text-[10px] text-cc-muted">{scale}×</span>}
+            </div>
+          ))}
+        </div>
+      ) : (
+        <div
+          className={`flex items-center justify-center rounded-lg border border-cc-border ${compact ? "w-20 shrink-0 p-1" : "p-3"}`}
+          style={CHECKER_STYLE}
+        >
+          {/* A sprite preview is usually far smaller than this panel; letting it
+              sit at its natural size reads as a broken thumbnail, so it scales
+              to the box (nearest-neighbour, both directions). */}
+          <img
+            src={preview}
+            alt={motion.label}
+            className={compact ? "h-16 w-full object-contain" : "h-40 w-full object-contain"}
+            style={{ imageRendering: "pixelated" }}
+          />
+        </div>
+      )}
+      <div className="flex min-w-0 flex-col gap-2">
+        <p className="text-[11px] leading-relaxed text-cc-muted">
+          {t.previewMeta({
+            fps: motion.fps,
+            loop: motion.loop,
+            frames: motion.frames.length,
+          })}
+        </p>
+        <div className="flex flex-wrap gap-2">
+          {gif ? <DownloadLink href={gif} label="preview.gif" /> : null}
+          {webp ? <DownloadLink href={webp} label="preview.webp" /> : null}
+        </div>
       </div>
     </div>
   );
@@ -893,6 +928,54 @@ function ColorChoice({
       {invalid ? (
         <span className="text-[10px] text-cc-error">{t.exportColorInvalid}</span>
       ) : null}
+    </div>
+  );
+}
+
+/** A robe or a bag can extend below the boots. This is the silhouette's
+ * lower edge, never a claim about which foot touched the floor. */
+function LiftChart({ values, frame, onSeek, t }: {
+  values: (number | null)[];
+  frame: number;
+  onSeek: (index: number) => void;
+  t: SpriteStrings;
+}) {
+  const range = Math.max(1, ...values.map((value) => Math.abs(value ?? 0)));
+  const distance = (value: number | null) => value == null ? "—" : `${value > 0 ? "+" : ""}${value} px`;
+  return (
+    <div className="shrink-0 border-t border-cc-border p-3" title={t.liftHint}>
+      <h3 className="mb-2 flex items-center justify-between text-[10px] font-semibold uppercase tracking-[0.14em] text-cc-muted">
+        {t.liftTitle}
+        <span className="font-mono text-[11px] font-normal normal-case tracking-normal text-cc-fg">{distance(values[frame])}</span>
+      </h3>
+      <div className="flex rounded-lg border border-cc-border bg-cc-bg/50 p-1">
+        {values.map((value, index) => {
+          const label = t.frameTitle(String(index).padStart(2, "0"));
+          const selected = index === frame;
+          return (
+            <button
+              key={index}
+              type="button"
+              data-sprite-lift={index}
+              title={`${label} · ${distance(value)}`}
+              aria-label={`${label} · ${distance(value)}`}
+              aria-pressed={selected}
+              onClick={() => onSeek(index)}
+              className={`min-w-0 flex-1 rounded py-1 font-mono text-[10px] focus-visible:ring-2 focus-visible:ring-cc-primary/60 ${
+                selected ? "bg-cc-primary/15 text-cc-primary" : "text-cc-muted hover:bg-cc-hover hover:text-cc-fg"
+              }`}
+            >
+              <span className="relative block h-11">
+                <span className="absolute inset-x-0 top-1/2 border-t border-dashed border-cc-muted/40" />
+                {value !== null && (
+                  <span className="absolute inset-x-[20%] h-1 rounded-sm bg-current" style={{ bottom: `calc(${50 + 40 * value / range}% - 2px)` }} />
+                )}
+              </span>
+              {String(index).padStart(2, "0")}
+            </button>
+          );
+        })}
+      </div>
     </div>
   );
 }

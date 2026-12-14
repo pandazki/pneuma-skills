@@ -1245,6 +1245,12 @@ describe("one fit scale per character", () => {
     expect(characterFitFrame(none)).toBeNull();
   });
 
+  test("the native fit keeps a short stage clear of its toolbar and honors fixed zoom", () => {
+    expect(stageScale("fit", 64, 64, 498, 152, 44)).toBe(1);
+    expect(stageScale("fit", 64, 64, 498, 172, 44)).toBe(2);
+    expect(stageScale("2x", 64, 64, 498, 152, 44)).toBe(2);
+  });
+
   test("fitted by that box, every motion shares the scale the largest one needs", () => {
     const box = { width: 420, height: 502 };
     // A 600×480 stage: the attack alone fits at 0.82, the idle alone at 1 —
@@ -2726,7 +2732,7 @@ describe("routes, directions, breathe and mirror on the stage", () => {
     }
   });
 
-  test("\"frames are misaligned\" is not offered on a breathe or a mirror", () => {
+  test("\"frames are misaligned\" is not offered on a breathe, a mirror or a native strip", () => {
     const commands = [
       { id: "render-video", label: "Render a clip" },
       { id: "regenerate-motion", label: "Redraw" },
@@ -2742,6 +2748,12 @@ describe("routes, directions, breathe and mirror on the stage", () => {
     // for free with new parameters.
     expect(bySource("breathe")).toEqual(["render-video", "regenerate-motion"]);
     expect(bySource("mirror")).toEqual(["render-video", "regenerate-motion"]);
+    const native: Motion = {
+      ...motionOf(project()),
+      source: "sheet",
+      nb3: { perspective: "iso8", archetype: "studio_64", action: "walk", direction: "SE" },
+    };
+    expect(motionCommands(commands, native).map((c) => c.id)).toEqual(["render-video", "regenerate-motion"]);
     // Drawn or sampled frames keep it.
     for (const source of [undefined, "sheet", "video"]) expect(bySource(source)).toHaveLength(3);
   });

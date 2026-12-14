@@ -68,11 +68,14 @@ export function Stage(props: StageProps) {
   const toolbarRef = useRef<HTMLDivElement>(null);
   const [size, setSize] = useState({ width: 0, height: 0 });
   const [scale, setScale] = useState(1);
+  const compact = size.width < 580;
   /** Width the toolbar actually occupies. Measured rather than assumed: the
    *  status strip is capped so it can never slide under the toolbar, and a
    *  guessed cap is wrong by however much the label row grows or shrinks —
    *  which is invisible until two pieces of chrome overlap. */
   const [toolbarWidth, setToolbarWidth] = useState(0);
+  const stacked = size.width < toolbarWidth + 160;
+  const sprite = !props.motion?.kind;
 
   useEffect(() => {
     const box = boxRef.current;
@@ -151,12 +154,14 @@ export function Stage(props: StageProps) {
       measured,
       theme: props.theme,
       fitFrame: props.fitFrame ?? null,
+      // The 30px toolbar and the 26px status chip share a 12px edge inset.
+      fitInsets: sprite ? { top: EDGE_PX + 32, bottom: stacked ? EDGE_PX + 28 : 0 } : undefined,
     });
     setScale(result.scale);
     setPivotMeasured(result.pivot.measured);
   }, [
     size, props.source, props.images, props.frame, props.background,
-    props.zoom, props.onion, groundOn, props.theme, anchor, measured, props.fitFrame,
+    props.zoom, props.onion, groundOn, props.theme, anchor, measured, props.fitFrame, sprite, stacked,
   ]);
 
   return (
@@ -167,24 +172,44 @@ export function Stage(props: StageProps) {
           {...props}
           scale={scale}
           reserve={toolbarWidth > 0 ? toolbarWidth + 2 * EDGE_PX + CHROME_GAP_PX : 0}
+          stacked={stacked}
         />
       </div>
 
       <div
         ref={toolbarRef}
-        className="pointer-events-auto absolute right-3 top-3 z-10 flex items-center gap-1.5 rounded-lg border border-cc-border bg-cc-surface/80 p-1 shadow-lg backdrop-blur"
+        className="pointer-events-auto absolute right-3 top-3 z-10 flex max-w-[calc(100%-1.5rem)] items-center gap-1.5 overflow-x-auto rounded-lg border border-cc-border bg-cc-surface/80 p-1 shadow-lg backdrop-blur"
       >
-        <Segmented
-          icon={<CheckerIcon size={12} />}
-          title={props.t.stageBackground}
-          options={BACKGROUNDS}
-          value={props.background}
-          label={(option) => props.t.background[option]}
-          onChange={props.onBackground}
-        />
+        {compact ? (
+          <div className="flex gap-0.5" role="group" aria-label={props.t.stageBackground}>
+            {BACKGROUNDS.map((option) => (
+              <Toggle
+                key={option}
+                active={option === props.background}
+                title={props.t.background[option]}
+                onClick={() => props.onBackground(option)}
+              >
+                {option === "checker" ? <CheckerIcon size={12} /> : (
+                  <span className={`block size-3 rounded-full border border-cc-muted/70 ${
+                    (option === props.theme) ? "bg-cc-bg" : "bg-cc-fg"
+                  }`} />
+                )}
+              </Toggle>
+            ))}
+          </div>
+        ) : (
+          <Segmented
+            icon={<CheckerIcon size={12} />}
+            title={props.t.stageBackground}
+            options={BACKGROUNDS}
+            value={props.background}
+            label={(option) => props.t.background[option]}
+            onChange={props.onBackground}
+          />
+        )}
         <span className="h-4 w-px bg-cc-border" />
         <Segmented
-          icon={<ZoomIcon size={12} />}
+          icon={compact ? null : <ZoomIcon size={12} />}
           title={props.t.zoom}
           options={ZOOMS}
           value={props.zoom}
@@ -219,12 +244,12 @@ export function Stage(props: StageProps) {
 }
 
 /** Status, provenance and scale, said in words over the canvas. */
-function StageOverlays(props: StageProps & { scale: number; reserve: number }) {
+function StageOverlays(props: StageProps & { scale: number; reserve: number; stacked: boolean }) {
   const { motion, source, refLabel, images, reserve, t } = props;
 
   if (refLabel) {
     return (
-      <Corner reserve={reserve}>
+      <Corner reserve={reserve} stacked={props.stacked}>
         <span className={LABEL_CLASS}>{refLabel}</span>
         <span className="shrink-0 text-cc-muted">{t.referenceTag}</span>
         <ScaleTag scale={props.scale} />
@@ -275,7 +300,7 @@ function StageOverlays(props: StageProps & { scale: number; reserve: number }) {
 
   return (
     <>
-      <Corner reserve={reserve}>
+      <Corner reserve={reserve} stacked={props.stacked}>
         <span className={LABEL_CLASS}>{props.motionLabel ?? motion.label}</span>
         {/* The same one-image source means two different things: a sprite
             motion's sheet sliced client-side, and a loop's keyframe standing
@@ -304,7 +329,7 @@ function StageOverlays(props: StageProps & { scale: number; reserve: number }) {
         <ScaleTag scale={props.scale} />
       </Corner>
       {motion.status === "failed" && motion.notes ? (
-        <div className="pointer-events-none absolute inset-x-3 bottom-3 rounded-lg border border-cc-error/40 bg-cc-error/10 px-3 py-2 text-xs leading-relaxed text-cc-fg">
+        <div className={`pointer-events-none absolute inset-x-3 ${props.stacked ? "bottom-12" : "bottom-3"} rounded-lg border border-cc-error/40 bg-cc-error/10 px-3 py-2 text-xs leading-relaxed text-cc-fg`}>
           {motion.notes}
         </div>
       ) : null}
@@ -332,21 +357,24 @@ function ScaleTag({ scale }: { scale: number }) {
  */
 const LABEL_CLASS = "min-w-[4rem] truncate text-cc-fg";
 
-/** Top-left status strip. Width-capped so it can never slide under the stage
- *  toolbar sitting in the opposite corner and get painted over — `reserve` is
- *  the measured width of that toolbar plus the air around it (0 before the
- *  first measurement, where the class fallback holds the line). */
+/** The status strip shares the top edge with the toolbar when there is
+ *  room. On narrow stages it occupies the bottom edge instead. */
 function Corner({
   children,
   reserve,
+  stacked,
 }: {
   children: React.ReactNode;
   reserve: number;
+  stacked: boolean;
 }) {
   return (
     <div
-      style={reserve > 0 ? { maxWidth: `calc(100% - ${reserve}px)` } : undefined}
-      className="pointer-events-none absolute left-3 top-3 flex max-w-[calc(100%-28rem)] items-center gap-2 overflow-hidden rounded-lg border border-cc-border bg-cc-surface/70 px-2 py-1 text-[11px] whitespace-nowrap backdrop-blur"
+      style={{
+        maxWidth: `calc(100% - ${stacked ? 2 * EDGE_PX : reserve}px)`,
+        ...(stacked ? { bottom: EDGE_PX } : { top: EDGE_PX }),
+      }}
+      className="pointer-events-none absolute left-3 flex items-center gap-2 overflow-hidden rounded-lg border border-cc-border bg-cc-surface/70 px-2 py-1 text-[11px] whitespace-nowrap backdrop-blur"
     >
       {children}
     </div>
@@ -380,12 +408,13 @@ function Segmented<T extends string>({
 }) {
   return (
     <div className="flex items-center gap-0.5" title={title}>
-      <span className="px-1 text-cc-muted">{icon}</span>
+      {icon && <span className="px-1 text-cc-muted">{icon}</span>}
       {options.map((option) => (
         <button
           key={option}
           type="button"
           onClick={() => onChange(option)}
+          aria-pressed={option === value}
           className={`rounded px-1.5 py-0.5 text-[11px] capitalize transition-colors focus-visible:ring-2 focus-visible:ring-cc-primary/60 ${
             option === value
               ? "bg-cc-primary/20 text-cc-primary"
@@ -420,6 +449,7 @@ function Toggle({
       onClick={onClick}
       disabled={disabled}
       title={title}
+      aria-label={title}
       aria-pressed={active}
       className={`rounded p-1 transition-colors focus-visible:ring-2 focus-visible:ring-cc-primary/60 disabled:cursor-default disabled:opacity-30 ${
         active

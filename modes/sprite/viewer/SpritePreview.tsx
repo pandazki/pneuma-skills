@@ -57,6 +57,7 @@ import {
   type StageZoom,
 } from "./frame-render.js";
 import { generatingVideoMotions, loopLine, sizeLine, stageFacing } from "./metrics.js";
+import { facingShortcut, pixelActions, PixelCompass } from "./PixelDirections.js";
 import { MotionRail } from "./MotionRail.js";
 import {
   canAskAgent,
@@ -133,12 +134,13 @@ export default function SpritePreview(props: ViewerPreviewProps) {
   const [loopOverride, setLoopOverride] = useState<boolean | null>(null);
 
   // ── Stage chrome ─────────────────────────────────────────────────────────
-  const [background, setBackground] = useState<StageBackground>("checker");
+  const [background, setBackground] = useState<StageBackground | null>(null);
   const [zoom, setZoom] = useState<StageZoom>("fit");
   const [onion, setOnion] = useState(false);
-  const [ground, setGround] = useState(true);
+  const [ground, setGround] = useState<boolean | null>(null);
   const [tab, setTab] = useState<PanelTab>("gif");
   const [railOpen, setRailOpen] = useState(true);
+  const [drawerOpen, setDrawerOpen] = useState(false);
   const [paneWidth, setPaneWidth] = useState(1200);
   /** A command popover owns the keyboard while it is open (see the transport
    *  shortcuts below): its own buttons and note field must keep Space. */
@@ -194,6 +196,12 @@ export default function SpritePreview(props: ViewerPreviewProps) {
     () => (character && motionId ? (findMotion(character, motionId) ?? null) : null),
     [character, motionId],
   );
+
+  const actions = useMemo(() => character ? pixelActions(railGroups(character).motions) : [], [character]);
+  const selectedFacing = !refId && !modelView && motion?.nb3?.direction;
+  const activeAction = selectedFacing
+    ? actions.find((group) => group.faces.get(selectedFacing) === motion)
+    : undefined;
 
   // One `register-run` arrives as hundreds of separate file events, and each
   // one bumps the shell's `imageVersion`. Reading the pictures again on each
@@ -343,7 +351,7 @@ export default function SpritePreview(props: ViewerPreviewProps) {
       };
       if (frameIndex !== null) address.frame = frameIndex;
       const thumbnail =
-        frameIndex !== null ? frameThumbnail(stageSource, images, frameIndex) : null;
+        frameIndex !== null && target === motion && !refId ? frameThumbnail(stageSource, images, frameIndex) : null;
       // The chip in the composer is built from `content`, and `content` used
       // to be the motion's PROMPT — so pinning a frame put the style
       // paragraph in front of the user instead of the frame they had just
@@ -357,7 +365,7 @@ export default function SpritePreview(props: ViewerPreviewProps) {
         ...(thumbnail ? { thumbnail } : {}),
       });
     },
-    [character, onSelect, stageSource, images, t],
+    [character, onSelect, stageSource, images, motion, refId, t],
   );
 
   const reportRefSelection = useCallback(
@@ -408,6 +416,17 @@ export default function SpritePreview(props: ViewerPreviewProps) {
     setPlay(!playRef.current.playing);
   }, [setPlay]);
 
+  // Check a pose from another angle without dropping back to frame zero.
+  // This still goes through showMotion, including its live action state.
+  const turn = useCallback((target: Motion) => {
+    setDrawerOpen(false);
+    if (target.id === motionIdRef.current) return;
+    const play = playRef.current.playing && playable(target);
+    const frame = playRef.current.frame;
+    showMotion(target.id, { play, frame });
+    reportSelection(target, play || !target.frames.length ? null : playRef.current.frame);
+  }, [playable, showMotion, reportSelection]);
+
   /**
    * Keyboard transport.
    *
@@ -423,9 +442,19 @@ export default function SpritePreview(props: ViewerPreviewProps) {
    */
   const transportLive = !refId && count > 0;
   useEffect(() => {
-    if (!transportLive || popoverOpen || typeof document === "undefined") return;
+    if ((!transportLive && !activeAction) || popoverOpen || typeof document === "undefined") return;
     const onKeyDown = (event: KeyboardEvent) => {
       if (typingTarget(event.target as HTMLElement | null)) return;
+      if (activeAction && (event.target === document || event.target === document.body ||
+          rootRef.current?.contains(event.target as Node))) {
+        const next = facingShortcut(event, activeAction);
+        if (next) {
+          event.preventDefault();
+          turn(next);
+          return;
+        }
+      }
+      if (!transportLive) return;
       const intent = transportIntent(event);
       if (!intent) return;
       event.preventDefault();
@@ -437,7 +466,7 @@ export default function SpritePreview(props: ViewerPreviewProps) {
     };
     document.addEventListener("keydown", onKeyDown);
     return () => document.removeEventListener("keydown", onKeyDown);
-  }, [transportLive, popoverOpen, togglePlay, stepBy, seekTo]);
+  }, [transportLive, popoverOpen, togglePlay, stepBy, seekTo, activeAction, turn]);
 
   // ── Capture: the stage canvas, not the whole pane ────────────────────────
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -767,13 +796,20 @@ export default function SpritePreview(props: ViewerPreviewProps) {
     [character],
   );
   // One `fit` scale for every sprite motion of the character (see
-  // `characterFitFrame`); a loop, a transition or a reference on the stage is
-  // fitted by its own size.
+  // `characterFitFrame`). Native rows share their own fixed cell per action,
+  // and loops, transitions and references fit their own pictures.
   const characterFit = useMemo(() => characterFitFrame(character), [character]);
-  const stageFit = refId || motion?.kind ? null : characterFit;
+  const stageFit = refId || motion?.kind || motion?.nb3 ? null : characterFit;
   const headline = useMemo(() => {
     if (!character) return "";
     const facing = stageFacing(character, motion);
+    if (motion?.nb3) {
+      const row = motion.nb3;
+      return [
+        t.pixelPerspective[row.perspective], sizes.measured, t.pixelActions[row.action] ?? motion.label,
+        row.direction, row.mirroredFrom ? t.mirroredFrom(row.mirroredFrom) : null,
+      ].filter(Boolean).join(" · ");
+    }
     // A loop is measured by different facts: it has no declared cell to be
     // compared against and no pack to have scaled it, so the phrase becomes
     // what it actually is — its size, and how long the cycle runs. "from
@@ -808,7 +844,9 @@ export default function SpritePreview(props: ViewerPreviewProps) {
     return () => observer.disconnect();
   }, []);
 
-  const showRail = railOpen && paneWidth >= RAIL_PANE_PX;
+  const narrow = paneWidth < RAIL_PANE_PX;
+  const showRail = narrow ? drawerOpen : railOpen;
+  useEffect(() => { if (!narrow) setDrawerOpen(false); }, [narrow]);
   const panelPlacement = paneWidth >= WIDE_PANE_PX ? "side" : "bottom";
 
   const commandsEnabled = canAskAgent({
@@ -872,6 +910,18 @@ export default function SpritePreview(props: ViewerPreviewProps) {
     );
   }
 
+  const compass = activeAction && selectedFacing ? (
+    <PixelCompass
+      project={character}
+      action={activeAction}
+      selected={selectedFacing}
+      imageVersion={imageVersion}
+      onTurn={turn}
+      compact={!showRail}
+      t={t}
+      frame={frame}
+    />
+  ) : null;
   const identity = character.sprite.character;
   const family = lookFamily(roster, character, imageVersion);
   const modelUrl = (view: string): string | null => {
@@ -894,14 +944,22 @@ export default function SpritePreview(props: ViewerPreviewProps) {
   const renderVideoLabel = renderVideo ? commandLabel(renderVideo, t) : null;
 
   return (
-    <div ref={rootRef} className="flex h-full w-full flex-col bg-cc-bg text-cc-fg">
+    <div
+      ref={rootRef}
+      className="flex h-full w-full flex-col bg-cc-bg text-cc-fg"
+      onKeyDown={(event) => {
+        if (drawerOpen && event.key === "Escape") {
+          event.stopPropagation();
+          setDrawerOpen(false);
+        }
+      }}
+    >
       <header className="relative z-30 flex shrink-0 flex-wrap items-center gap-x-3 gap-y-2 border-b border-cc-border bg-cc-surface/40 px-3 py-2 backdrop-blur">
         <button
           type="button"
-          onClick={() => setRailOpen((value) => !value)}
+          onClick={() => narrow ? setDrawerOpen(!drawerOpen) : setRailOpen(!railOpen)}
           title={showRail ? t.railHide : t.railShow}
           aria-pressed={showRail}
-          disabled={paneWidth < RAIL_PANE_PX}
           className={`rounded p-1.5 transition-colors focus-visible:ring-2 focus-visible:ring-cc-primary/60 disabled:opacity-30 ${
             showRail
               ? "bg-cc-primary/15 text-cc-primary"
@@ -911,7 +969,7 @@ export default function SpritePreview(props: ViewerPreviewProps) {
           <RailIcon size={14} />
         </button>
 
-        <div className="flex min-w-0 flex-col">
+        <div className="flex min-w-0 max-w-[calc(100%-3rem)] flex-col">
           <h1 className="truncate text-sm font-medium text-cc-fg">
             {identity.name}
           </h1>
@@ -920,7 +978,7 @@ export default function SpritePreview(props: ViewerPreviewProps) {
           </p>
         </div>
 
-        {identity.style ? (
+        {identity.style && paneWidth >= 960 ? (
           <span
             className="hidden max-w-[22rem] truncate rounded-full border border-cc-border px-2 py-0.5 text-[11px] text-cc-muted lg:inline"
             title={identity.style}
@@ -929,7 +987,7 @@ export default function SpritePreview(props: ViewerPreviewProps) {
           </span>
         ) : null}
 
-        <div className="ml-auto flex items-center gap-1.5">
+        <div className="ml-auto flex items-center gap-1.5 empty:hidden">
           {/* A clip outlives the turn that asked for it: the agent says "six
               minutes" and stops, the composer unlocks, and the only sign of
               life used to be a shimmer inside a tab the user may not have
@@ -957,37 +1015,51 @@ export default function SpritePreview(props: ViewerPreviewProps) {
         </div>
       </header>
 
-      <div className="flex min-h-0 flex-1">
+      <div className="relative flex min-h-0 flex-1">
+        {showRail && narrow && (
+          <button type="button" aria-label={t.railHide} className="absolute inset-0 z-10 bg-cc-bg/60" onClick={() => setDrawerOpen(false)} />
+        )}
         {showRail ? (
-          <MotionRail
-            project={character}
-            imageVersion={imageVersion}
-            selectedMotionId={modelView ? null : motionId}
-            selectedRefId={refId}
-            family={family}
-            modelSelected={modelView !== null}
-            onSelectModel={() => {
-              showRef(null);
-              setPlay(false);
-              setModelView(character.sprite.model?.animations[0]?.id ?? "model");
-            }}
-            onSelectLook={(contentSet) => useStore.getState().setActiveContentSet(contentSet)}
-            t={t}
-            onSelectMotion={(id) => {
-              const next = findMotion(character, id);
-              showMotion(id, { play: playable(next) });
-              reportSelection(next ?? null, null);
-            }}
-            onSelectRef={(id) => {
-              setModelView(null);
-              showRef(id);
-              setPlay(false);
-              reportRefSelection(id);
-            }}
-          />
+          <div className={narrow ? "absolute inset-y-0 left-0 z-20 bg-cc-bg shadow-xl" : "shrink-0"}>
+            <MotionRail
+              actions={actions}
+              compass={compass}
+              project={character}
+              imageVersion={imageVersion}
+              selectedMotionId={modelView ? null : motionId}
+              selectedRefId={refId}
+              family={family}
+              modelSelected={modelView !== null}
+              onSelectModel={() => {
+                setDrawerOpen(false);
+                showRef(null);
+                setPlay(false);
+                setModelView(character.sprite.model?.animations[0]?.id ?? "model");
+              }}
+              onSelectLook={(contentSet) => {
+                setDrawerOpen(false);
+                useStore.getState().setActiveContentSet(contentSet);
+              }}
+              t={t}
+              onSelectMotion={(id) => {
+                setDrawerOpen(false);
+                const next = findMotion(character, id);
+                showMotion(id, { play: playable(next) });
+                reportSelection(next ?? null, null);
+              }}
+              onSelectRef={(id) => {
+                setDrawerOpen(false);
+                setModelView(null);
+                showRef(id);
+                setPlay(false);
+                reportRefSelection(id);
+              }}
+            />
+          </div>
         ) : null}
 
-        <div className="flex min-w-0 flex-1 flex-col">
+        <div inert={narrow && drawerOpen} className="isolate flex min-w-0 flex-1 flex-col">
+          {!showRail && compass}
           <div className="flex min-h-0 flex-1 flex-col">
             {!modelView && !refId && motion?.storyboard ? (
               <StoryboardStrip project={character} motion={motion} imageVersion={imageVersion} t={t} />
@@ -1013,10 +1085,10 @@ export default function SpritePreview(props: ViewerPreviewProps) {
               motionLabel={motion && character ? motionLabel(character, motion) : null}
               refLabel={activeRef ? activeRef.label : null}
               theme={props.theme}
-              background={background}
+              background={background ?? (motion?.nb3 && !refId ? props.theme : "checker")}
               zoom={zoom}
               onion={onion}
-              ground={ground}
+              ground={ground ?? !motion?.nb3}
               onBackground={setBackground}
               onZoom={setZoom}
               onOnion={setOnion}
@@ -1051,6 +1123,7 @@ export default function SpritePreview(props: ViewerPreviewProps) {
                 source={stageSource}
                 images={images}
                 frame={frame}
+                nativeStrip={!!motion?.nb3}
                 playing={playing}
                 count={count}
                 fps={fps}
@@ -1073,6 +1146,8 @@ export default function SpritePreview(props: ViewerPreviewProps) {
               motion={motion}
               imageVersion={imageVersion}
               tab={tab}
+              frame={modelView || refId ? null : frame}
+              onSeek={seekTo}
               onTab={applyTab}
               geometry={geometry}
               sizeLine={sizes}
@@ -1091,6 +1166,8 @@ export default function SpritePreview(props: ViewerPreviewProps) {
             motion={motion}
             imageVersion={imageVersion}
             tab={tab}
+            frame={modelView || refId ? null : frame}
+            onSeek={seekTo}
             onTab={applyTab}
             geometry={geometry}
             sizeLine={sizes}
