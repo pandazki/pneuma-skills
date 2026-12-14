@@ -36,7 +36,7 @@
     "waiting": "Esperando la conexión del CLI...",
     "busy": "Escribe para encolar el siguiente mensaje...",
     "annotations": "Añade notas (opcional)...",
-    "selection": "Dile a Claude qué cambiar...",
+    "selection": "Describe qué quieres cambiar...",
     "annotate_mode": "Haz clic en los elementos para anotar y luego envía...",
     "default": "Envía un mensaje... (arrastra archivos, pega imágenes, escribe / para comandos)"
   }

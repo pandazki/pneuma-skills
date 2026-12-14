@@ -36,7 +36,7 @@
     "waiting": "等待 CLI 连接…",
     "busy": "继续输入，下一条会自动排队…",
     "annotations": "添加备注（可选）…",
-    "selection": "告诉 Claude 想改什么…",
+    "selection": "描述想改的地方…",
     "annotate_mode": "点击元素逐个标注，标完后发送…",
     "default": "输入消息…（拖入文件、粘贴图片，或输入 / 触发命令）"
   }

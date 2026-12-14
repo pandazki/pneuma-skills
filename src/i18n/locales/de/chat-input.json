@@ -36,7 +36,7 @@
     "waiting": "Warten auf CLI-Verbindung…",
     "busy": "Tippen, um nächste Nachricht in die Warteschlange zu stellen…",
     "annotations": "Notizen hinzufügen (optional)…",
-    "selection": "Claude sagen, was geändert werden soll…",
+    "selection": "Gewünschte Änderung beschreiben…",
     "annotate_mode": "Elemente zum Annotieren anklicken, dann senden…",
     "default": "Nachricht senden… (Dateien ablegen, Bilder einfügen, / für Befehle tippen)"
   }
