@@ -1,5 +1,5 @@
 /**
- * The seed cards the gallery offers, and Lumi, the character shipped in the
+ * The seed cards the gallery offers, and Pipit, the character shipped in the
  * package. The showcase characters are remote seeds (`init.remoteSeeds`): their
  * files are pinned archives on the CDN, checked by `core/__tests__/remote-seeds`
  * and by the release gate, not here.
@@ -28,7 +28,7 @@ import { resolveSeedCatalog } from "../../../server/seed-installer.js";
 import spriteManifest from "../manifest.js";
 
 const REPO_ROOT = join(import.meta.dir, "..", "..", "..");
-const SEED_DIR = join(REPO_ROOT, "modes/sprite/seed/lumi");
+const PACKAGED = join(REPO_ROOT, "modes/sprite/seed/pipit");
 
 const init = spriteManifest.init!;
 
@@ -48,8 +48,7 @@ describe("the gallery cards", () => {
   const remote = init.remoteSeeds ?? {};
 
   test("every declared card resolves — each sourceKey matches a seedFiles key", () => {
-    // The showcase characters first, then the two in-package seeds.
-    expect(catalog.map((s) => s.id)).toEqual(["pip", "relics", "kael", "mira", "lumi", "cactus-crab"]);
+    expect(catalog.map((s) => s.id)).toEqual(["kiri", "pipit", "suzu", "lumen", "brio", "vesper"]);
     expect(catalog.length).toBe(init.seeds!.length);
   });
 
@@ -78,16 +77,13 @@ describe("the gallery cards", () => {
     }
   });
 
-  test("Pip's card brings her outfits, whose variants name her content set", () => {
-    // A variant points at its base by contentSet; picking it without the base
-    // would leave the looks strip pointing at nothing.
-    const pip = init.seeds!.find((s) => s.id === "pip")!;
-    expect(pip.sourceKey).toEqual([
-      "modes/sprite/seed/pip/",
-      "modes/sprite/seed/pip-witch/",
-      "modes/sprite/seed/pip-frost/",
-      "modes/sprite/seed/pip-pirate/",
-    ]);
+  test("the offline seed and five pinned characters each open independently", () => {
+    expect(Object.keys(remote)).toHaveLength(5);
+    for (const seed of init.seeds!) {
+      const key = "modes/sprite/seed/" + seed.id + "/";
+      expect(seed.sourceKey).toBe(key);
+      expect(key in remote).toBe(seed.id !== "pipit");
+    }
   });
 
   test("every card's thumbnail exists", () => {
@@ -112,7 +108,33 @@ describe("the gallery cards", () => {
   });
 });
 
-describe("the seed character on disk", () => {
+describe("the packaged Tidepost runner", () => {
+  const project = JSON.parse(readFileSync(join(PACKAGED, "project.json"), "utf8"));
+  test("32 native frames, four directions, a shared pivot and an Aseprite export", () => {
+    expect(project.sprite.character.name).toBe("Pipit");
+    expect(project.sprite.motions.map((m: { id: string }) => m.id)).toEqual(["run-s", "run-e", "run-n", "run-w"]);
+    for (const row of project.sprite.motions) {
+      expect(row.frames).toHaveLength(8);
+      expect(row.inspect.anchorPoint).toEqual({ x: 16, y: 27 });
+      expect(row.nb3.archetype).toBe("chibi_32");
+      expect(row.inspect.emptyFrames).toEqual([]);
+      expect(row.status).toBe("ready");
+    }
+    expect(project.sprite.motions[3].nb3.mirroredFrom).toBe("run-e");
+    expect(project.sprite.exports.aseprite).toBe("pipit-export-aseprite");
+  });
+  test("every registered file ships, including the three paid cards for redraw", () => {
+    expect(project.assets.filter((a: { uri: string }) => a.uri.includes("/raw/"))).toHaveLength(3);
+    for (const a of project.assets) {
+      expect(a.status).toBe("ready");
+      expect(statSync(join(PACKAGED, a.uri)).size).toBeGreaterThan(0);
+    }
+    expect(treeBytes(join(REPO_ROOT, "modes/sprite/seed"))).toBeLessThan(8_000_000);
+  });
+});
+
+describe("legacy sheet and clip compatibility", () => {
+  const SEED_DIR = join(import.meta.dir, "fixtures/lumi");
   const project = JSON.parse(readFileSync(join(SEED_DIR, "project.json"), "utf-8"));
 
   test("it is a craft project file with the sprite sidecar", () => {
@@ -214,10 +236,5 @@ describe("the seed character on disk", () => {
         rel.endsWith("last.png"),
     );
     expect(strays).toEqual([]);
-  });
-
-  test("the whole seed stays inside its 8 MB budget", () => {
-    const megabytes = treeBytes(join(REPO_ROOT, "modes/sprite/seed")) / 1_000_000;
-    expect(megabytes).toBeLessThan(8);
   });
 });

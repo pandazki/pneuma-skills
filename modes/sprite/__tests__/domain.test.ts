@@ -902,7 +902,7 @@ describe("createCharacterProjectFile", () => {
  */
 describe("0.5.0 sidecar additions", () => {
   const SEED = readFileSync(
-    join(import.meta.dir, "..", "seed", "lumi", "project.json"),
+    join(import.meta.dir, "fixtures", "lumi", "project.json"),
     "utf-8",
   );
   const NEW_MOTION_KEYS = ["direction", "promptParts", "mirrorOf", "breathe", "variants", "slice"];

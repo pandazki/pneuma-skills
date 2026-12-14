@@ -1,0 +1,286 @@
+{
+  "animation": {
+    "frameCount": 8,
+    "adjacentPairs": 7,
+    "adjacentDistinctDrawings": 7,
+    "drawingCount": 8,
+    "drawingCountDefinition": "contiguous drawing runs at the declared difference threshold; return poses count again",
+    "differenceMethod": "mean absolute premultiplied RGBA difference at 64x64",
+    "duplicateStep": 0.01,
+    "steps": [
+      0.06198491183101851,
+      0.06763940025348347,
+      0.06410366953082303,
+      0.054145604175459994,
+      0.05409486121493501,
+      0.06272786533588715,
+      0.06276903414789103
+    ],
+    "holds": [],
+    "heldMs": 0,
+    "heldFrameCount": 0,
+    "timing": {
+      "source": "atlas-frame-durations",
+      "durationsMs": [
+        83,
+        83,
+        83,
+        83,
+        83,
+        83,
+        83,
+        83
+      ],
+      "totalMs": 664
+    },
+    "loop": true,
+    "wrapStep": 0.05879193534656224,
+    "changeSpikes": [],
+    "alphaMass": [
+      0.2509765625,
+      0.2353515625,
+      0.2177734375,
+      0.2353515625,
+      0.2421875,
+      0.236328125,
+      0.2099609375,
+      0.2373046875
+    ],
+    "alphaChanges": [
+      {
+        "from": 0,
+        "to": 1,
+        "delta": -0.015625,
+        "certainty": "measured"
+      },
+      {
+        "from": 1,
+        "to": 2,
+        "delta": -0.017578125,
+        "certainty": "measured"
+      },
+      {
+        "from": 2,
+        "to": 3,
+        "delta": 0.017578125,
+        "certainty": "measured"
+      },
+      {
+        "from": 3,
+        "to": 4,
+        "delta": 0.0068359375,
+        "certainty": "measured"
+      },
+      {
+        "from": 4,
+        "to": 5,
+        "delta": -0.005859375,
+        "certainty": "measured"
+      },
+      {
+        "from": 5,
+        "to": 6,
+        "delta": -0.0263671875,
+        "certainty": "measured"
+      },
+      {
+        "from": 6,
+        "to": 7,
+        "delta": 0.02734375,
+        "certainty": "measured"
+      }
+    ],
+    "interpretation": {
+      "applicability": "unknown",
+      "certainty": "unknown",
+      "reason": "Holds and silhouette or alpha changes may be intentional, including smoke, glow, glass, particles and abstract effects. These measurements do not prove ghosts, anatomy errors or identity changes."
+    },
+    "artisticQuality": "unknown"
+  },
+  "frameCount": 8,
+  "cell": {
+    "width": 32,
+    "height": 32
+  },
+  "anchorPoint": {
+    "x": 16,
+    "y": 27
+  },
+  "lift": [
+    -1,
+    -2,
+    -2,
+    0,
+    0,
+    -1,
+    0,
+    1
+  ],
+  "anchorDrift": {
+    "x": 0,
+    "y": 0.992
+  },
+  "bodyDrift": 2.185,
+  "headDrift": 0.168,
+  "sourceHeadDrift": 0.168,
+  "maxJump": 2,
+  "scaleDrift": 0.0847,
+  "emptyFrames": [],
+  "nearDuplicates": [],
+  "rowJumps": [],
+  "warnings": [],
+  "pixel": {
+    "pitch": {
+      "x": 1,
+      "y": 1
+    },
+    "scale": 1,
+    "held": true,
+    "palette": null,
+    "paletteChecked": false
+  },
+  "anchor": "bottom",
+  "frames": [
+    {
+      "index": 0,
+      "bbox": {
+        "x": 9,
+        "y": 4,
+        "w": 16,
+        "h": 24
+      },
+      "coverage": 0.251,
+      "anchor": {
+        "x": 17,
+        "y": 28
+      },
+      "feetX": 20,
+      "headX": 0,
+      "step": 0.062
+    },
+    {
+      "index": 1,
+      "bbox": {
+        "x": 9,
+        "y": 5,
+        "w": 16,
+        "h": 24
+      },
+      "coverage": 0.2354,
+      "anchor": {
+        "x": 17,
+        "y": 29
+      },
+      "feetX": 20,
+      "headX": 0,
+      "step": 0.0676
+    },
+    {
+      "index": 2,
+      "bbox": {
+        "x": 9,
+        "y": 4,
+        "w": 16,
+        "h": 25
+      },
+      "coverage": 0.2178,
+      "anchor": {
+        "x": 17,
+        "y": 29
+      },
+      "feetX": 16.29,
+      "headX": -0.5,
+      "step": 0.0641
+    },
+    {
+      "index": 3,
+      "bbox": {
+        "x": 9,
+        "y": 3,
+        "w": 16,
+        "h": 24
+      },
+      "coverage": 0.2354,
+      "anchor": {
+        "x": 17,
+        "y": 27
+      },
+      "feetX": 13.5,
+      "headX": -0.09,
+      "step": 0.0541
+    },
+    {
+      "index": 4,
+      "bbox": {
+        "x": 9,
+        "y": 4,
+        "w": 16,
+        "h": 23
+      },
+      "coverage": 0.2422,
+      "anchor": {
+        "x": 17,
+        "y": 27
+      },
+      "feetX": 14.29,
+      "headX": -0.04,
+      "step": 0.0541
+    },
+    {
+      "index": 5,
+      "bbox": {
+        "x": 9,
+        "y": 5,
+        "w": 16,
+        "h": 23
+      },
+      "coverage": 0.2363,
+      "anchor": {
+        "x": 17,
+        "y": 28
+      },
+      "feetX": 16.59,
+      "headX": -0.09,
+      "step": 0.0627
+    },
+    {
+      "index": 6,
+      "bbox": {
+        "x": 9,
+        "y": 4,
+        "w": 16,
+        "h": 23
+      },
+      "coverage": 0.21,
+      "anchor": {
+        "x": 17,
+        "y": 27
+      },
+      "feetX": 16.5,
+      "headX": -0.26,
+      "step": 0.0628
+    },
+    {
+      "index": 7,
+      "bbox": {
+        "x": 9,
+        "y": 3,
+        "w": 16,
+        "h": 23
+      },
+      "coverage": 0.2373,
+      "anchor": {
+        "x": 17,
+        "y": 26
+      },
+      "feetX": 17.11,
+      "headX": 0.04,
+      "step": 0.0588
+    }
+  ],
+  "grid": {
+    "rows": 1,
+    "cols": 8
+  },
+  "loop": true
+}

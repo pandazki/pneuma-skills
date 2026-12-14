@@ -98,7 +98,7 @@
 | **bansho** | 板书式讲解 —— 用普通 Markdown 写一份讲稿，板子自己演出来：手写一笔一笔浮现，强调的地方变成手绘的圈和荧光，讲到哪就把图表和公式画到哪，还能像回看直播一样拖时间轴 |
 | **eli5** | 把任何东西讲给任何人听 —— 同一个主题爬一架「受众阶梯」，从五岁孩子一路讲到随时待命的工程师，每一级都是单独一页，字号、用词、节奏全按读它的人来调。受众分级参考 [DreambigOu/ELI5](https://github.com/DreambigOu/ELI5)（MIT） |
 | **plotwise** | 量身定制的学习片场 —— 用 MiniMax H3 Max 提前一场一场拍出来的剧情式课程：继续、走支线、或提问，每个知识点都由代码渲染的图、可查的引用和逐字核对的口播兜底 |
-| **sprite** | 人物、动物、道具、图标、特效与抽象动画素材，按你要做的东西分成几条路线：从一个角色做出一整套游戏素材、让你自己的一张图动起来、给网页做一段循环动画，或者给 App 做个吉祥物。做游戏时：一整套动作先报总价再生成；一张朝向图加一段视频出 8 个方向（切帧前逐格对照原画检查朝向）；同一画风的道具；换装变体；从动作库或你自己的视频借动作（Kling Motion Control），或者保持动作逐帧换造型；按节拍分镜的自定义动作；过场动画；以及带骨骼、配好动作库动画的 3D 模型（Meshy）。角色只定一次（也可以直接用你的图），每个动作再从带着角色参考图生成的精灵图、在纯绿背景上拍的视频里取帧，或者直接生成一段动图（约 20 秒出图，逐帧已经对齐，最适合描边和赛璐璐风格的角色）：按人物实际画到的位置切帧，让脚踩在同一个点上（跳跃保留起跳高度），用解混合抠像去掉绿边，最后打包成 Phaser、PixiJS 直接能读的 `atlas.json` 或 Aseprite 格式的帧表。动作诊断只报告测量结果；可选的边缘保护透明度清理与最终 PNG／图集／GIF 对比会单独输出证据，不自动替换素材。一张静态图就能做出呼吸待机，不调用模型；像素画对齐到像素网格、锁定调色板，还能换出几套配色；四个朝向的角色可以镜像出另一侧，也可以单独画。界面循环动画导出 WebP、APNG、WebM 和 Lottie，任何动作都能导出 MP4、MOV、WebM、APNG、Lottie 或 PNG 序列，整个角色能导成一个 Rive 文件。空白工作区里可以直接打开 showcase 里的几个角色当示例，选中哪个才下载哪个。抠像、循环检测、像素网格、切帧和呼吸动画的方法移植自 [aldegad/sprite-gen](https://github.com/aldegad/sprite-gen) |
+| **sprite** | 用 Nano Banana 3 把一个角色画成 32、48、64 或 128 像素的四向或八向动画。先试一个朝向，审过再补齐，在同一帧切换方向检查落脚。可单独重画一个方向、制作 NPC 日常动作、导出图集和 Aseprite JSON。内置「潮汐邮局」六个可编辑角色，也支持自定义精灵图、道具、换装、视频取帧、动态图标与 Rive 吉祥物。 像素角色和切帧工具分别借鉴了 [Pixel Character Craft](https://github.com/cayden970207/nb3-pixel-character-craft) 和 [sprite-gen](https://github.com/aldegad/sprite-gen)。 |
 | **lucid** | 一场画面与程序之间的闭环 —— agent 先用图像生成把成品截图「梦」出来并锁死，再用 Three.js 静态场景一轮轮往那张图上追；每一轮都由一个没看过前情的评审按构图、光照、材质、细节打分，直到实时画面真的对上；素材阶梯上还有 Blender 与图生 3D。移植自 [achimala/dream-loop](https://github.com/achimala/dream-loop)（MIT） |
 | **papercraft** | 任何题材都能做成立体纸艺世界 —— 印花卡纸在印花地面上沿折痕立起，移轴微距镜头俯看其中，阴影带着世界自己的颜色，折页动作克制，纸声轻柔。agent 在固定的 three.js 或 Canvas 2D 底座上写出世界；舞台实时播放，可逐帧拖动时钟（拖到哪一帧，导出的就是哪一帧），切换 16:9 / 9:16 / 1:1 / 4:5 画幅与黄金时刻 / 黄昏 / 夜晚光照，点一下画面就把那里的世界坐标交给 agent。导出在浏览器里把短片渲染成 MP4，纸声与配乐一并混入。移植自 [xikhar/papercraft](https://github.com/xikhar/papercraft)（MIT） |
 | **backlot** | 片场 —— 从一个念头拍到成片：剧本、人物与场景设定、分镜画稿、3D 白模预演、模型渲染的镜头、台词与配乐；每一道工序都要你点头才进下一道。白模那一关先把空间、动作和运镜定死，再让视频模型在它之上把质感画出来。做法改编自 [modengsir/blender-video-workflows](https://github.com/modengsir/blender-video-workflows)（MIT） |
@@ -110,7 +110,7 @@
 
 > 其中少数几个随安装包一起发布，其余的第一次用到时才下载。launcher 的卡片上写着下载体积，点开就先取回来、再照常启动。哪些随包、哪些按需，是这一版发布的安排（`modes/distribution.json`），不是 mode 自己的属性 —— 一个 mode 在两边挪动，对使用的人来说没有任何差别。
 
-各 mode 的图像工具统一通过 OpenRouter 使用 GPT Image 2.6：Flare 默认生图（包括参考图引导的新图生成），Sunburst 默认改图，两者都能直接出透明背景。`generate_image.mjs --model sunburst` 可升级生图模型；`edit_image.mjs` 默认使用 Sunburst。配置 OpenRouter API key 即可启用。sprite 和 sticker 的动图、brand 的 SVG 矢量素材走 fal.ai 上的 GPT Image 2.6；用到这两项，或者用到视频、语音、抠图、图生 3D 工具的 mode，还需要 fal.ai key。
+Sprite 的像素角色卡通过 OpenRouter 使用 Nano Banana 3，也可以手动交接给网页版。通用图像工具通过 OpenRouter 使用 GPT Image 2.6：Flare 默认生图（包括参考图引导的新图生成），Sunburst 默认改图，两者都能直接出透明背景。`generate_image.mjs --model sunburst` 可升级生图模型；`edit_image.mjs` 默认使用 Sunburst。配置 OpenRouter API key 即可启用。sprite 和 sticker 的动图、brand 的 SVG 矢量素材走 fal.ai 上的 GPT Image 2.6；用到这两项，或者用到视频、语音、抠图、图生 3D 工具的 mode，还需要 fal.ai key。
 
 ## 第一次进项目时，Pneuma 会带着你走一遍
 

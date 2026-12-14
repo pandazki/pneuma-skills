@@ -1,164 +1,80 @@
 {
   "tagline": {
-    "en": "One character in, a game's worth of art out",
-    "zh-CN": "一个角色进来，一整套游戏素材出去",
-    "ja": "キャラ一体から、ゲーム一本ぶんの素材へ"
+    "en": "One island. Six playable pixel characters.",
+    "zh-CN": "一座小岛，六位可直接上场的像素角色。",
+    "ja": "小さな島に、動かせる 6 人のドット絵。"
   },
   "hero": "hero.png",
   "highlights": [
     {
       "title": {
-        "en": "Whole Move Sets",
-        "zh-CN": "整套动作",
-        "ja": "モーション一式"
+        "en": "Tidepost, on the move",
+        "zh-CN": "潮汐邮局，出发",
+        "ja": "潮風の郵便局、出発"
       },
       "description": {
-        "en": "One picture or description in; idle, walk, run and the rest planned in one go with the price up front, each cut into aligned frames, a packed sheet and an atlas.",
-        "zh-CN": "给一张图或一句描述，待机、走、跑等整套动作一次排好，先报价；每个动作都切成对齐的帧、打包好的图集和 atlas。",
-        "ja": "絵か説明をひとつ渡せば、待機・歩き・走りなどを一度に計画し、先に費用を伝えます。各モーションは揃ったフレーム、パック済みシート、アトラスになります。"
+        "en": "Five islanders cross the quay together. Open any character from the gallery and take their actual frames straight into your game.",
+        "zh-CN": "五位岛民踏上海岸石板路。在图库打开任一角色，就能逐帧检查并导出片中用到的动画。",
+        "ja": "波止場を歩く 5 人の島民。ギャラリーから好きな人物を開いて、映像で使ったコマをそのままゲームに持ち込めます。"
       },
-      "media": "highlight-move-sets.webm",
+      "media": "highlight-hero.webm",
       "mediaType": "video"
     },
     {
       "title": {
-        "en": "Beat-by-Beat Motions",
-        "zh-CN": "按节拍编排动作",
-        "ja": "ビートで作るモーション"
+        "en": "One step, eight directions",
+        "zh-CN": "同一步，八个方向",
+        "ja": "同じ一歩を 8 方向から"
       },
       "description": {
-        "en": "Describe a custom move as timed beats and pin the key poses with keyframes; one clip performs them in order and becomes frames like any other motion.",
-        "zh-CN": "把自定义动作写成带时间点的节拍，关键姿势用关键帧钉住；一段视频按顺序演完，再像其他动作一样切成帧。",
-        "ja": "カスタムの動きを時刻つきのビートで書き、要のポーズはキーフレームで固定。一本のクリップが順に演じ、他と同じくフレームになります。"
+        "en": "Turn Kiri on the compass without losing her place in the walk cycle. Pause to compare her boots and mailbag across all eight facings.",
+        "zh-CN": "Kiri 走到哪一帧，转向后就从哪一帧继续。暂停比较八个角度的落脚点和邮包位置。",
+        "ja": "キリの歩くリズムを保ったまま方角を切り替えます。一時停止して、靴と郵便かばんの位置を 8 方向から比べましょう。"
       },
-      "media": "highlight-storyboard.webm",
+      "media": "highlight-directions.webm",
       "mediaType": "video"
     },
     {
       "title": {
-        "en": "Eight Directions, One Take",
-        "zh-CN": "8 个方向，一次拍完",
-        "ja": "8 方向をワンテイクで"
+        "en": "From pose to pixels",
+        "zh-CN": "从姿势到像素",
+        "ja": "ポーズからドットへ"
       },
       "description": {
-        "en": "The character is drawn once per facing on one sheet, and every state is one clip of all eight moving in sync — the same identity in every direction, every loop in phase.",
-        "zh-CN": "角色在一张图上按 8 个朝向各画一次，每个动作只拍一段视频，8 个方向同步动起来——每个方向都是同一个角色，循环节奏也一致。",
-        "ja": "1 枚のシートに向きごとに一度ずつ描き、各ステートは 8 方向が同時に動く 1 本のクリップ。どの向きも同じキャラのまま、ループの位相も揃います。"
+        "en": "Watch a pose card and Kiri step in sync. Review the first facing before Nano Banana 3 draws the rest, then redo just the direction you choose.",
+        "zh-CN": "对照动作模板和 Kiri 的八帧步态。先看一个朝向，再让 Nano Banana 3 补齐其余方向。需要时可单独重画。",
+        "ja": "ポーズ見本とキリが同じ歩調で動きます。最初の向きを確認してから Nano Banana 3 で残りを描き、必要な方向だけ描き直せます。"
       },
-      "media": "highlight-eight-directions.webm",
+      "media": "highlight-poses.webm",
       "mediaType": "video"
     },
     {
       "title": {
-        "en": "Props for Your World",
-        "zh-CN": "配套的道具",
-        "ja": "世界観に合う小物"
+        "en": "Three sizes in the square",
+        "zh-CN": "广场上的三种像素规格",
+        "ja": "広場を行き交う 3 サイズ"
       },
       "description": {
-        "en": "Weapons, potions and pickups drawn together in one visual language, cut into clean icons on one slot size — and one clip brings the whole set to life.",
-        "zh-CN": "武器、药水、拾取物在一张图里按同一种画风一起画出，切成同尺寸的干净图标；再拍一段视频，让整套道具都动起来。",
-        "ja": "武器・薬・拾得物を同じ画風で一緒に描き、同じ枠サイズのきれいなアイコンに切り出します。クリップ 1 本でセット全体が動き出します。"
+        "en": "Pipit runs at 32 px, Brio walks at 48 and Vesper at 128. Each set keeps its own pixel grid and foot pivot when exported.",
+        "zh-CN": "32 像素的 Pipit、48 像素的 Brio 和 128 像素的 Vesper 在广场相遇。导出时，各自的像素网格和脚底锚点都会保留。",
+        "ja": "32 px のピピット、48 px のブリオ、128 px のヴェスパーが広場に集まります。書き出してもそれぞれの格子と足元の基準点はそのままです。"
       },
-      "media": "highlight-props.webm",
+      "media": "highlight-sizes.webm",
       "mediaType": "video"
     },
     {
       "title": {
-        "en": "Same Character, New Looks",
-        "zh-CN": "同一个角色，换套装",
-        "ja": "同じキャラ、新しい装い"
+        "en": "Tea before the last ferry",
+        "zh-CN": "末班船前的一杯茶",
+        "ja": "最終便を待ちながら"
       },
       "description": {
-        "en": "Keep the face, the hair and the proportions; change the outfit. Each variation keeps the original's style, scale and camera, ready to animate.",
-        "zh-CN": "脸、发型、身材比例都不变，只换衣服。每个变体都沿用原版的画风、尺寸和镜头，可以直接拿去做动画。",
-        "ja": "顔も髪も体型もそのまま、衣装だけを変えます。どのバリエーションも元の画風・スケール・カメラを引き継ぎ、すぐに動かせます。"
+        "en": "A wave across the deck, then a quiet cup of tea. Two four-frame actions bring Suzu to life while the bench stays part of the scene.",
+        "zh-CN": "Suzu 朝露台外挥手，又坐下举杯。两段各四帧的动作就能让茶馆热闹起来，长凳留在场景里。",
+        "ja": "手を振って客を迎え、お茶を一杯。各 4 コマのしぐさでスズの人柄が伝わります。腰掛けは背景に残したまま使えます。"
       },
-      "media": "highlight-outfits.webm",
+      "media": "highlight-tea.webm",
       "mediaType": "video"
-    },
-    {
-      "title": {
-        "en": "Keep the Motion, Change the Look",
-        "zh-CN": "动作不变，换个样子",
-        "ja": "動きはそのまま、見た目を変える"
-      },
-      "description": {
-        "en": "A finished motion drives a new look frame for frame — the same steps and timing in a new outfit, with no motion rebuilt from scratch.",
-        "zh-CN": "用做好的动作逐帧驱动新造型——同样的步伐和节奏，换一身装扮，不用从头再做一遍动作。",
-        "ja": "完成したモーションが新しい見た目をフレームごとに動かします。同じ歩みとタイミングのまま、衣装だけが変わり、動きを作り直す必要はありません。"
-      },
-      "media": "highlight-restyle.webm",
-      "mediaType": "video"
-    },
-    {
-      "title": {
-        "en": "Any Move, Any Character",
-        "zh-CN": "任何动作，套到任何角色",
-        "ja": "どんな動きも、どのキャラにも"
-      },
-      "description": {
-        "en": "Pick a performance from the motion library or bring your own video, and every character performs it in their own look.",
-        "zh-CN": "从动作库里挑一段表演，或者上传自己的视频，每个角色都能按自己的样子演出来。",
-        "ja": "モーションライブラリから演技を選ぶか、自分の動画を持ち込めば、どのキャラも自分の姿のまま演じます。"
-      },
-      "media": "highlight-motion-library.webm",
-      "mediaType": "video"
-    },
-    {
-      "title": {
-        "en": "Picture to Animated 3D",
-        "zh-CN": "从一张图到会动的 3D",
-        "ja": "一枚の絵から動く 3D へ"
-      },
-      "description": {
-        "en": "One picture becomes a textured, rigged 3D model, animated from a library of hundreds of moves and turned on the stage from any angle.",
-        "zh-CN": "一张图变成带贴图、已绑骨的 3D 模型，从几百种动作库里挑动画，在舞台上随意转动查看。",
-        "ja": "一枚の絵が、テクスチャ付きでリグ済みの 3D モデルに。数百の動きのライブラリから動かし、ステージ上でどの角度からでも見られます。"
-      },
-      "media": "highlight-3d-model.webm",
-      "mediaType": "video"
-    },
-    {
-      "title": {
-        "en": "Cutscenes With Your Cast",
-        "zh-CN": "你的角色来演过场",
-        "ja": "自分のキャストでカットシーン"
-      },
-      "description": {
-        "en": "Your characters, cast from their own references, in a scored cinematic cutscene — shot by shot, with music and sound.",
-        "zh-CN": "用角色自己的参考图选角，生成带配乐的电影感过场动画——分镜头拍摄，有音乐也有音效。",
-        "ja": "キャラ自身の参照画像でキャスティングし、音楽と効果音つきの映画的なカットシーンをショットごとに作ります。"
-      },
-      "media": "highlight-cutscene.webm",
-      "mediaType": "video"
-    },
-    {
-      "title": {
-        "en": "Your Picture, Breathing",
-        "zh-CN": "让你的图呼吸起来",
-        "ja": "あなたの絵が息をする"
-      },
-      "description": {
-        "en": "Drop in a picture you love: it is cut out once, then breathes with no model call. The body swells on a slow wave, the head rides on top without changing a pixel, and the feet never move.",
-        "zh-CN": "发一张你喜欢的图，抠一次背景，它就开始呼吸，这一步不调用任何模型。身体随呼吸慢慢起伏，头整个跟着上下，一个像素都不变形，脚始终不动。",
-        "ja": "お気に入りの絵を渡せば、一度切り抜くだけで呼吸を始めます。この工程ではモデルを呼びません。体はゆっくり膨らんでは戻り、頭は形を変えずにそのまま上下し、足は動きません。"
-      },
-      "media": "highlight-picture-breathes.png",
-      "mediaType": "image"
-    },
-    {
-      "title": {
-        "en": "Pixel Art Stays Pixel",
-        "zh-CN": "像素画不走样",
-        "ja": "ドット絵はドットのまま"
-      },
-      "description": {
-        "en": "The soft, uneven blocks an image model draws are snapped back to one pixel each, on one pinned palette. Colourways are exact colour swaps across every motion, so the eyes and the highlight never change.",
-        "zh-CN": "图像模型画出的像素块边缘发虚、大小不一，这一步把每个块重新对齐成一个像素，并锁定同一套调色板。换色版本是逐色精确替换、所有动作一起换，眼睛和高光始终不变。",
-        "ja": "画像モデルが描く、にじんで不揃いなブロックを 1 ブロック 1 ピクセルに揃え直し、パレットも固定します。カラバリは全モーション共通の厳密な色の置き換えなので、目もハイライトも変わりません。"
-      },
-      "media": "highlight-pixel-stays-pixel.png",
-      "mediaType": "image"
     }
   ]
 }

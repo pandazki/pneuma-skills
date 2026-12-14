@@ -1,138 +1,79 @@
-#!/usr/bin/env bun
-/**
- * Record the 0.6.0 showcase compositions (`game.html`) into the launcher's
- * highlight videos: each view rendered frame by frame at a fixed time step
- * (`window.renderAt(t)` — sprites, clips and 3D all driven by `t`, so a
- * frame is the same picture on every run), screenshotted through headless
- * Chrome's DevTools protocol and encoded to silent VP9 WebM loops.
- *
- *   bun modes/sprite/showcase/record.mjs <artwork dir> [view …] [--fps 15] [--seconds 6] [--posters]
- *
- * `<artwork dir>` is the workspace the assets were made in (served as
- * `/art/`); it is not committed. Chrome is the system install.
- */
-import { spawn } from "node:child_process";
-import { mkdtempSync, rmSync } from "node:fs";
+// Render the exact published cast from six installed content sets. No API calls.
+import { spawnSync } from "node:child_process";
+import { createServer } from "node:http";
+import { createRequire } from "node:module";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { join, resolve } from "node:path";
 import { tmpdir } from "node:os";
-import { dirname, join, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const here = dirname(fileURLToPath(import.meta.url));
-const args = process.argv.slice(2);
-const flag = (name, fallback) => {
-  const i = args.indexOf(name);
-  return i >= 0 ? args.splice(i, 2)[1] : fallback;
+const [seedDir, requested] = process.argv.slice(2);
+if (!seedDir) throw Error("node record.mjs <workspace> [cards|hero|directions|poses|sizes|tea]");
+const { chromium } = createRequire(import.meta.url)(process.env.PLAYWRIGHT_CORE || "playwright-core");
+const root = fileURLToPath(new URL(".", import.meta.url));
+const source = join(root, "source");
+const cast = {
+  kiri: "iso8-walk-t1", lumen: "iso8-run-t2", pipit: "topdown4-run-t1",
+  brio: "topdown4-walk-t1", vesper: "topdown4-walk-t2",
+  "suzu-tea": "action-uni-toast-tea-t1", "suzu-wave": "action-uni-wave-beckon-t1",
 };
-const fps = Number(flag("--fps", "15"));
-const seconds = Number(flag("--seconds", "6"));
-const chromePath = flag("--chrome", "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome");
-const posterAt = args.indexOf("--posters");
-const posters = posterAt >= 0 ? Boolean(args.splice(posterAt, 1)) : false;
-const artwork = resolve(args.shift() ?? ".tmp-sprite-showcase");
-const VIEWS = {
-  hero: { file: "hero.webm", seconds: 6 },
-  moveset: { file: "highlight-move-sets.webm", seconds: 6 },
-  storyboard: { file: "highlight-storyboard.webm", seconds: 5.6 },
-  dirs: { file: "highlight-eight-directions.webm", seconds: 5 },
-  props: { file: "highlight-props.webm", seconds: 4 },
-  looks: { file: "highlight-outfits.webm", seconds: 1 },
-  restyle: { file: "highlight-restyle.webm", seconds: 4 },
-  transfer: { file: "highlight-motion-library.webm", seconds: 4.8 },
-  model: { file: "highlight-3d-model.webm", seconds: 6 },
-  cutscene: { file: "highlight-cutscene.webm", seconds: 8 },
-};
-const views = args.length ? args : Object.keys(VIEWS);
-
-const roots = {
-  "/art/": artwork,
-  "/fonts/": resolve(here, "../../../public/fonts"),
-  "/three/": resolve(here, "../../../node_modules/three"),
-};
-const types = { ".js": "text/javascript", ".mjs": "text/javascript", ".json": "application/json", ".mp4": "video/mp4", ".webm": "video/webm", ".glb": "model/gltf-binary", ".png": "image/png", ".woff2": "font/woff2" };
-const server = Bun.serve({
-  hostname: "127.0.0.1",
-  port: 0,
-  async fetch(req) {
-    const path = decodeURIComponent(new URL(req.url).pathname);
-    if (path === "/") return new Response(Bun.file(join(here, "game.html")), { headers: { "content-type": "text/html" } });
-    for (const [prefix, root] of Object.entries(roots)) {
-      if (!path.startsWith(prefix)) continue;
-      const file = resolve(root, path.slice(prefix.length));
-      if (!file.startsWith(root + sep)) break;
-      const data = Bun.file(file);
-      if (!(await data.exists())) break;
-      const ext = file.slice(file.lastIndexOf("."));
-      return new Response(data, { headers: { "content-type": types[ext] ?? data.type } });
-    }
-    return new Response("Not found", { status: 404 });
-  },
-});
-
-const profile = mkdtempSync(join(tmpdir(), "sprite-record-"));
-const debugPort = 9600 + Math.floor(Math.random() * 300);
-const chrome = spawn(chromePath, [
-  "--headless=new", `--remote-debugging-port=${debugPort}`, `--user-data-dir=${profile}`,
-  "--window-size=1376,768", "--hide-scrollbars", "--autoplay-policy=no-user-gesture-required",
-  "--enable-unsafe-swiftshader", "about:blank",
-], { stdio: "ignore" });
-const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-
-let target;
-for (let i = 0; i < 100 && !target; i++) {
-  try {
-    target = (await (await fetch(`http://127.0.0.1:${debugPort}/json`)).json()).find((t) => t.type === "page");
-  } catch {}
-  if (!target) await sleep(150);
+const files = new Map();
+function serve(url, path, type) { files.set("/" + url, { body: readFileSync(path), type }); }
+for (const [id, key] of Object.entries(cast)) {
+  const dir = resolve(seedDir, id.split("-")[0], "nb3", key);
+  serve("cast/" + id + ".png", join(dir, "sheet.png"), "image/png");
+  serve("cast/" + id + ".json", join(dir, "meta.json"), "application/json");
 }
-const ws = new WebSocket(target.webSocketDebuggerUrl);
-await new Promise((r) => ws.addEventListener("open", r));
-let seq = 0;
-const pending = new Map();
-ws.addEventListener("message", (e) => {
-  const m = JSON.parse(e.data);
-  if (m.id && pending.has(m.id)) { pending.get(m.id)(m); pending.delete(m.id); }
+serve("cast/poses.png", join(root, "../skill/nb3/mannequins/studio_64/iso8/walk.png"), "image/png");
+serve("", join(source, "index.html"), "text/html");
+serve("showcase.js", join(source, "showcase.js"), "text/javascript");
+for (const name of ["01-packet-quay.webp", "02-eight-winds.webp", "03-last-ferry.webp"]) {
+  serve(name, join(source, name), "image/webp");
+}
+const server = createServer((req, res) => {
+  const file = files.get(req.url);
+  if (!file) return res.writeHead(404).end();
+  res.writeHead(200, { "Content-Type": file.type }).end(file.body);
 });
-const send = (method, params = {}) => new Promise((r) => { const id = ++seq; pending.set(id, r); ws.send(JSON.stringify({ id, method, params })); });
-const evaluate = async (expression) => {
-  const r = await send("Runtime.evaluate", { expression, awaitPromise: true, returnByValue: true });
-  if (r.result?.exceptionDetails) throw new Error(r.result.exceptionDetails.exception?.description ?? r.result.exceptionDetails.text);
-  return r.result?.result?.value;
-};
-await send("Emulation.setDeviceMetricsOverride", { width: 1376, height: 768, deviceScaleFactor: 1, mobile: false });
-await send("Page.enable");
-await send("Runtime.enable");
+function run(tool, args, input) {
+  const r = spawnSync(tool, args, { input, stdio: ["pipe", "inherit", "inherit"] });
+  if (r.error || r.status !== 0) throw r.error || Error(tool + " failed");
+}
+function still(data, path) {
+  run("magick", ["png:-", "-strip", "-dither", "FloydSteinberg", "-colors", "256", "PNG8:" + path], data);
+}
 
+const browser = await chromium.launch({ channel: "chrome" });
+const frames = mkdtempSync(join(tmpdir(), "tidepost-"));
 try {
-  for (const view of views) {
-    const spec = VIEWS[view];
-    if (!spec) throw new Error(`no view '${view}' (${Object.keys(VIEWS).join(", ")})`);
-    await send("Page.navigate", { url: `${server.url}?view=${view}` });
-    for (let i = 0; i < 300 && !(await evaluate("window.ready === true").catch(() => false)); i++) await sleep(200);
-    const frames = Math.max(1, Math.round((spec.seconds ?? seconds) * fps));
-    const out = join(here, spec.file);
-    const ffmpeg = spawn("ffmpeg", [
-      "-loglevel", "error", "-y", "-f", "image2pipe", "-framerate", String(fps), "-i", "-",
-      "-an", "-c:v", "libvpx-vp9", "-crf", "32", "-b:v", "0", "-row-mt", "1", "-pix_fmt", "yuv420p", out,
-    ], { stdio: ["pipe", "inherit", "inherit"] });
-    for (let i = 0; i < frames; i++) {
-      await evaluate(`window.renderAt(${(i / fps).toFixed(4)})`);
-      const shot = await send("Page.captureScreenshot", { format: "png" });
-      ffmpeg.stdin.write(Buffer.from(shot.result.data, "base64"));
+  await new Promise(done => server.listen(0, "127.0.0.1", done));
+  const page = await browser.newPage({ viewport: { width: 1376, height: 768 } });
+  await page.goto("http://127.0.0.1:" + server.address().port);
+  if (!requested || requested === "cards") {
+    await page.addScriptTag({ path: join(source, "cards.js") });
+    for (const id of new Set(Object.keys(cast).map(key => key.split("-")[0]))) {
+      const data = await page.evaluate(key => window.portrait(key), id);
+      still(Buffer.from(data, "base64"), join(root, "../seed-gallery", id + ".png"));
     }
-    ffmpeg.stdin.end();
-    await new Promise((r) => ffmpeg.on("close", r));
-    // A still: the hero's is the launcher card (`showcase.json` hero); the
-    // others only with --posters, for looking at a frame without a player.
-    if (view === "hero" || posters) {
-      await evaluate(`window.renderAt(${((spec.seconds ?? seconds) / 3).toFixed(4)})`);
-      const poster = await send("Page.captureScreenshot", { format: "png" });
-      await Bun.write(out.replace(/\.webm$/, ".png"), Buffer.from(poster.result.data, "base64"));
+  }
+  for (const view of ["hero", "directions", "poses", "sizes", "tea"]) {
+    if (requested && view !== requested) continue;
+    for (let i = 0; i < 120; i++) {
+      const data = await page.evaluate(async ([key, t]) => {
+        await window.render(key, t);
+        return document.querySelector("canvas").toDataURL().split(",")[1];
+      }, [view, i / 24]);
+      const png = Buffer.from(data, "base64");
+      writeFileSync(join(frames, i + ".png"), png);
+      if (view === "hero" && i === 36) still(png, join(root, "hero.png"));
     }
-    console.log(`${view}: ${frames} frames → ${out}`);
+    run("ffmpeg", ["-v", "error", "-y", "-framerate", "24", "-i", join(frames, "%d.png"),
+      "-an", "-c:v", "libvpx-vp9", "-b:v", "0", "-crf", "20", "-pix_fmt", "yuv420p",
+      "-row-mt", "1", "-threads", "4", "-speed", "3", join(root, "highlight-" + view + ".webm")]);
+    console.log(view);
   }
 } finally {
-  ws.close();
-  chrome.kill();
-  server.stop();
-  rmSync(profile, { recursive: true, force: true });
+  await browser.close();
+  server.close();
+  rmSync(frames, { recursive: true, force: true });
 }

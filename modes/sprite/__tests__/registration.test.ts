@@ -185,6 +185,8 @@ describe("the skill install surface", () => {
     // runtime, in the user's session, with ERR_MODULE_NOT_FOUND.
     const declared = spriteManifest.skill.sharedScripts ?? [];
     for (const script of [
+      "craft-project.mjs",
+      "craft-project-io.mjs",
       "generate_image.mjs",
       "edit_image.mjs",
       "generate-video.mjs",
@@ -358,13 +360,13 @@ describe("the skill install surface", () => {
     // how `--prompt` gets written for a script that takes a positional.
     const invoked = spriteManifest.skill!.sharedScripts!.filter(
       // fal-queue.mjs is a dependency of the two video scripts and zip.mjs
-      // of sprite-sheet.mjs's exports — libraries, never commands the agent runs.
-      (name) => name !== "fal-queue.mjs" && name !== "zip.mjs",
+      // of sprite-sheet.mjs exports. craft-project.mjs backs the IO command.
+      (name) => name !== "fal-queue.mjs" && name !== "zip.mjs" && name !== "craft-project.mjs",
     );
     const corpus = skillMarkdown()
       .map((file) => readFileSync(file, "utf-8"))
       .join("\n");
-    for (const name of [...invoked, "sprite-sheet.mjs", "sprite-project.mjs"]) {
+    for (const name of [...invoked, "nb3.mjs", "sprite-sheet.mjs", "sprite-project.mjs"]) {
       expect({
         name,
         shown: corpus.includes(`node {SKILL_PATH}/scripts/${name}`),
@@ -406,20 +408,18 @@ describe("the skill install surface", () => {
 });
 
 describe("showcase copy", () => {
-  test("the nine game-pipeline highlights, then the two the mode alone has", () => {
-    // 0.6.0: one highlight per section of the game-asset pipeline, each a
-    // video recorded from real assets (`record.mjs`), then the breathing
-    // picture and the pixel lattice, which no other tool in the comparison
-    // offers.
+  test("five localized loops connect the cast to their source drawings", () => {
     const showcase = JSON.parse(read("modes/sprite/showcase/showcase.json"));
     expect(showcase.hero).toBe("hero.png");
-    expect(showcase.highlights).toHaveLength(11);
+    expect(showcase.highlights.map((h: { media: string }) => h.media)).toEqual([
+      "highlight-hero.webm", "highlight-directions.webm", "highlight-poses.webm",
+      "highlight-sizes.webm", "highlight-tea.webm",
+    ]);
     expect(Object.keys(showcase.tagline).sort()).toEqual(["en", "ja", "zh-CN"]);
-    for (const [i, highlight] of showcase.highlights.entries()) {
+    for (const highlight of showcase.highlights) {
       expect(Object.keys(highlight.title).sort()).toEqual(["en", "ja", "zh-CN"]);
       expect(highlight.description.en.length).toBeGreaterThan(80);
-      expect(highlight.media).toMatch(i < 9 ? /^highlight-[\w-]+\.webm$/ : /^highlight-[\w-]+\.png$/);
-      expect(highlight.mediaType ?? "image").toBe(i < 9 ? "video" : "image");
+      expect(highlight.mediaType).toBe("video");
       expect(JSON.stringify(highlight)).not.toContain("TODO");
     }
   });

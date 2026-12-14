@@ -1,0 +1,265 @@
+{
+  "meta": {
+    "app": "pneuma-sprite",
+    "version": 1,
+    "image": "sheet.png",
+    "size": {
+      "w": 256,
+      "h": 32
+    },
+    "scale": 1,
+    "fps": 12,
+    "loop": true,
+    "anchor": "bottom",
+    "anchorPoint": {
+      "x": 16,
+      "y": 27
+    }
+  },
+  "frames": {
+    "run-w_00": {
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      },
+      "sourceSize": {
+        "w": 32,
+        "h": 32
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.8438
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.8438
+      },
+      "duration": 83
+    },
+    "run-w_01": {
+      "frame": {
+        "x": 32,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      },
+      "sourceSize": {
+        "w": 32,
+        "h": 32
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.8438
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.8438
+      },
+      "duration": 83
+    },
+    "run-w_02": {
+      "frame": {
+        "x": 64,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      },
+      "sourceSize": {
+        "w": 32,
+        "h": 32
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.8438
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.8438
+      },
+      "duration": 83
+    },
+    "run-w_03": {
+      "frame": {
+        "x": 96,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      },
+      "sourceSize": {
+        "w": 32,
+        "h": 32
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.8438
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.8438
+      },
+      "duration": 83
+    },
+    "run-w_04": {
+      "frame": {
+        "x": 128,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      },
+      "sourceSize": {
+        "w": 32,
+        "h": 32
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.8438
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.8438
+      },
+      "duration": 83
+    },
+    "run-w_05": {
+      "frame": {
+        "x": 160,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      },
+      "sourceSize": {
+        "w": 32,
+        "h": 32
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.8438
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.8438
+      },
+      "duration": 83
+    },
+    "run-w_06": {
+      "frame": {
+        "x": 192,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      },
+      "sourceSize": {
+        "w": 32,
+        "h": 32
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.8438
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.8438
+      },
+      "duration": 83
+    },
+    "run-w_07": {
+      "frame": {
+        "x": 224,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      },
+      "sourceSize": {
+        "w": 32,
+        "h": 32
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.8438
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.8438
+      },
+      "duration": 83
+    }
+  },
+  "animations": {
+    "run-w": [
+      "run-w_00",
+      "run-w_01",
+      "run-w_02",
+      "run-w_03",
+      "run-w_04",
+      "run-w_05",
+      "run-w_06",
+      "run-w_07"
+    ]
+  }
+}

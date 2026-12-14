@@ -145,8 +145,8 @@ describe("every craft project seed", () => {
     // sprite's seed was written by a writer with the same key order and
     // formatting; clipcraft's seeds are hand-formatted (`13.0`), so only
     // their key order and values are comparable.
-    const source = join(ROOT, "modes/sprite/seed/lumi/project.json");
-    const copy = join(scratch, "lumi.json");
+    const source = join(ROOT, "modes/sprite/seed/pipit/project.json");
+    const copy = join(scratch, "pipit.json");
     copyFileSync(source, copy);
     saveProject(copy, loadProject(copy, { sidecarKey: "sprite" }));
     expect(readFileSync(copy, "utf-8")).toBe(readFileSync(source, "utf-8"));

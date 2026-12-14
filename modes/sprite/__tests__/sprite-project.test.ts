@@ -2713,7 +2713,7 @@ describe.skipIf(!HAS_FFMPEG)("sprite-project.mjs", () => {
    * The shapes are `domain.ts`'s and `references/project-json.md`'s.
    */
   describe("0.5.0 sidecar", () => {
-    const SEED = join(import.meta.dir, "..", "seed", "lumi", "project.json");
+    const SEED = join(import.meta.dir, "fixtures", "lumi", "project.json");
 
     /** A ready `bounce` (the canonical run) facing right. */
     function readyBounce() {

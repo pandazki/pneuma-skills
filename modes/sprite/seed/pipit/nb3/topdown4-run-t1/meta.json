@@ -1,0 +1,240 @@
+{
+  "archetype": "chibi_32",
+  "perspective": "topdown4",
+  "action": "run",
+  "pilot": false,
+  "grid": [
+    104,
+    78
+  ],
+  "cellSize": [
+    32,
+    32
+  ],
+  "footY": 27,
+  "cols": 8,
+  "rows": [
+    "S",
+    "E",
+    "N",
+    "W"
+  ],
+  "canonicalDirsUsed": [
+    "S",
+    "E",
+    "N"
+  ],
+  "autoMirroredDirs": [
+    "W"
+  ],
+  "inputs": [
+    {
+      "input": "S_2x4.jpeg",
+      "size": [
+        2336,
+        1752
+      ],
+      "pitch": 22.46,
+      "var_score": 1.65,
+      "leak_pct": 0.0,
+      "slotEdgeFrames": []
+    },
+    {
+      "input": "E_2x4.jpeg",
+      "size": [
+        2336,
+        1752
+      ],
+      "pitch": 22.46,
+      "var_score": 1.58,
+      "leak_pct": 0.0,
+      "slotEdgeFrames": []
+    },
+    {
+      "input": "N_2x4.jpeg",
+      "size": [
+        2336,
+        1752
+      ],
+      "pitch": 22.46,
+      "var_score": 1.52,
+      "leak_pct": 0.0,
+      "slotEdgeFrames": []
+    }
+  ],
+  "qc": {
+    "pass": true,
+    "totalClipFrames": 0,
+    "totalEmptyFrames": 0,
+    "floatingFootRows": [],
+    "maxBobSpanPx": 2,
+    "maxNeckShearPx": 1.0,
+    "maxHatTipWobblePx": 0.5,
+    "maxHeadCxWobblePx": 0.0,
+    "maxTorsoCxWobblePx": 1.0,
+    "maxHeadPixelBoilPct": 13.34,
+    "perRow": [
+      {
+        "dir": "S",
+        "frames": 8,
+        "clipFrames": 0,
+        "minH": 23,
+        "maxH": 24,
+        "bobSpanPx": 2,
+        "y0PerFrame": [
+          5,
+          6,
+          5,
+          4,
+          5,
+          6,
+          5,
+          4
+        ],
+        "y1PerFrame": [
+          28,
+          29,
+          27,
+          26,
+          28,
+          29,
+          27,
+          26
+        ],
+        "footPlantF4toF5Px": 2,
+        "footPlantF8toF1Px": 2,
+        "floatingFootAlert": false,
+        "neckShearSpanPx": 1.0,
+        "minFootSpanPx": 5,
+        "maxFootSpanPx": 8,
+        "hatTipWobblePx": 0.0,
+        "headWidthJitterPx": 0,
+        "headCxWobblePx": 0.0,
+        "torsoCxWobblePx": 1.0,
+        "headPixelBoilPct": 11.3
+      },
+      {
+        "dir": "E",
+        "frames": 8,
+        "clipFrames": 0,
+        "minH": 23,
+        "maxH": 25,
+        "bobSpanPx": 2,
+        "y0PerFrame": [
+          4,
+          5,
+          4,
+          3,
+          4,
+          5,
+          4,
+          3
+        ],
+        "y1PerFrame": [
+          27,
+          28,
+          28,
+          26,
+          26,
+          27,
+          26,
+          25
+        ],
+        "footPlantF4toF5Px": 0,
+        "footPlantF8toF1Px": 2,
+        "floatingFootAlert": false,
+        "neckShearSpanPx": 1.0,
+        "minFootSpanPx": 6,
+        "maxFootSpanPx": 14,
+        "hatTipWobblePx": 0.5,
+        "headWidthJitterPx": 1,
+        "headCxWobblePx": 0.0,
+        "torsoCxWobblePx": 1.0,
+        "headPixelBoilPct": 13.34
+      },
+      {
+        "dir": "N",
+        "frames": 8,
+        "clipFrames": 0,
+        "minH": 22,
+        "maxH": 25,
+        "bobSpanPx": 2,
+        "y0PerFrame": [
+          4,
+          5,
+          4,
+          3,
+          4,
+          5,
+          4,
+          3
+        ],
+        "y1PerFrame": [
+          27,
+          26,
+          27,
+          27,
+          27,
+          26,
+          27,
+          27
+        ],
+        "footPlantF4toF5Px": 0,
+        "footPlantF8toF1Px": 0,
+        "floatingFootAlert": false,
+        "neckShearSpanPx": 1.0,
+        "minFootSpanPx": 5,
+        "maxFootSpanPx": 8,
+        "hatTipWobblePx": 0.0,
+        "headWidthJitterPx": 0,
+        "headCxWobblePx": 0.0,
+        "torsoCxWobblePx": 1.0,
+        "headPixelBoilPct": 10.0
+      },
+      {
+        "dir": "W",
+        "frames": 8,
+        "clipFrames": 0,
+        "minH": 23,
+        "maxH": 25,
+        "bobSpanPx": 2,
+        "y0PerFrame": [
+          4,
+          5,
+          4,
+          3,
+          4,
+          5,
+          4,
+          3
+        ],
+        "y1PerFrame": [
+          27,
+          28,
+          28,
+          26,
+          26,
+          27,
+          26,
+          25
+        ],
+        "footPlantF4toF5Px": 0,
+        "footPlantF8toF1Px": 2,
+        "floatingFootAlert": false,
+        "neckShearSpanPx": 1.0,
+        "minFootSpanPx": 6,
+        "maxFootSpanPx": 14,
+        "hatTipWobblePx": 0.5,
+        "headWidthJitterPx": 1,
+        "headCxWobblePx": 0.0,
+        "torsoCxWobblePx": 1.0,
+        "headPixelBoilPct": 13.34
+      }
+    ]
+  },
+  "warnings": [],
+  "sheetSize": [
+    256,
+    128
+  ]
+}
