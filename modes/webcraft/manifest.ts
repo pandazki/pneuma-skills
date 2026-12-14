@@ -259,8 +259,7 @@ The user just opened the workspace. You are ready to assist with web design and 
       "modes/webcraft/seed/gazette/":        "gazette/",
       "modes/webcraft/seed/pneuma-console/": "pneuma-console/",
       "modes/webcraft/seed/night-mail/": "night-mail/",
-      "modes/webcraft/seed/gazette/assets/": "gazette-press/assets/",
-      "modes/webcraft/seed/gazette-press/": "gazette-press/",
+      "modes/webcraft/seed/harbor-gazette/": "harbor-gazette/",
     },
     seeds: [
       {
@@ -320,11 +319,11 @@ The user just opened the workspace. You are ready to assist with web design and 
         tags: ["Interactive"],
       },
       {
-        id: "gazette-press",
-        sourceKey: ["modes/webcraft/seed/gazette/assets/", "modes/webcraft/seed/gazette-press/"],
-        thumbnail: "gazette-press.png",
-        displayName: { en: "The Gazette · Two inks", "zh-CN": "公报 · 双色版" },
-        description: { en: "Read the same issue in black and vermilion, then follow its lead engraving to page A6.", "zh-CN": "同一期报纸改用朱红与黑色套印，点击头版版画进入 A6 版。" },
+        id: "harbor-gazette",
+        sourceKey: "modes/webcraft/seed/harbor-gazette/",
+        thumbnail: "harbor-gazette.png",
+        displayName: { en: "The Gazette · Harbor City", "zh-CN": "海港城公报" },
+        description: { en: "Read an illustrated morning paper and open its stories from the front page.", "zh-CN": "翻阅木刻插图晨报，从头版点开海港城的故事。" },
         tags: ["Editorial"],
       },
     ],

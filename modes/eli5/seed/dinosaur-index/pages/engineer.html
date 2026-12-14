@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Following a B+ tree index · PostgreSQL</title>
+<style>
+*{box-sizing:border-box}
+:root{
+ --bg:#fcfbf8;--ink:#172336;--text:#3e4a5e;--rule:#d4dbe1;--blue:#324eb8;--sea:#006859;
+ --monospace:"SFMono-Regular",Menlo,Consolas,"Liberation Mono",monospace;
+}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.57 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+main{max-width:1010px;margin:auto;padding:clamp(24px,4.5vw,50px) clamp(18px,5.2vw,60px) 56px}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--blue);font:600 13px/1.3 var(--monospace);letter-spacing:.035em}
+header span{display:flex;align-items:center;gap:11px}header svg{width:36px;height:28px}
+header .meta{color:#596477;font-size:12.5px;letter-spacing:0}
+h1,h2,p,figure,fieldset,pre{margin:0}p{color:var(--text);text-wrap:pretty}
+h1{font-size:clamp(35px,5.4vw,58px);font-weight:685;letter-spacing:-.054em;line-height:1.06;margin:21px 0 14px;text-wrap:balance}
+.lead{max-width:73ch;font-size:clamp(17px,2.02vw,20px);line-height:1.54;letter-spacing:-.012em}
+code,kbd,.row,.band{font-family:var(--monospace)}
+p code,figcaption code,td code{font-size:.91em;color:var(--ink);overflow-wrap:anywhere}
+strong{color:var(--ink)}
+figure{margin-top:28px}
+.band{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px 18px;padding:13px 18px;font-size:14px;background:#edf1f6;border-top:2px solid var(--ink)}
+legend{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+fieldset{padding:0;border:0;min-width:0;display:flex}
+label{position:relative;font-size:14px;font-weight:600;cursor:pointer;line-height:1.35}
+input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer;width:100%;height:100%}
+label span{border:1px solid #bcc5d5;background:white;color:#344261;display:block;padding:7px 13px}
+label:first-of-type span{border-radius:5px 0 0 5px}
+label:last-of-type span{border-radius:0 5px 5px 0}
+label:hover span{background:#e4e9f9}
+input:checked+span{color:white;background:var(--blue);border-color:var(--blue)}
+input:focus-visible+span{outline:3px solid #cc6826;outline-offset:2px}
+.panel{background-color:#f4f7fa;background-image:radial-gradient(#d4ddec .8px, transparent .9px);background-size:16px 16px;border-bottom:1px solid var(--rule);padding:16px 15px 11px}
+.tree{width:100%;max-width:795px;height:auto;margin:auto;display:block;font:600 23px var(--monospace);text-anchor:middle;overflow:visible}
+.tree .branch{fill:#fff;stroke:#97a5ba;stroke-width:1.8}
+.tree .chosen{fill:#e1e8ff;stroke:var(--blue);stroke-width:2.6}
+.tree .edge{stroke:#abb6c8;stroke-width:2.2;fill:none;stroke-linejoin:round;stroke-linecap:round}
+.tree .walk{stroke:var(--blue);stroke-width:4.4}
+.tree .little{font:500 17.5px var(--monospace);fill:#586678}
+.tree .highlight{fill:#075a53}
+.tree .blue{fill:var(--blue);font-weight:700}
+.tree .leaf{fill:#fff;stroke:#96a5bc;stroke-width:1.8}
+.tree .bound{fill:#dee6fa;stroke:var(--blue);stroke-width:2.1}
+.tree .value{font:600 20px var(--monospace);fill:var(--sea)}
+.tree .fetch{stroke:var(--sea);stroke-width:2.5;fill:none;stroke-linejoin:round;stroke-linecap:round}
+.tree .key{fill:white}
+.tree .link{stroke:#8695ab;stroke-width:2.5;fill:none}
+.point{display:none}
+main:has(#exact:checked) .range{display:none}
+main:has(#exact:checked) .point{display:inline}
+main:has(#exact:checked) .tree .multi{fill:var(--ink)}
+figcaption{padding:17px 0 6px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px 25px;line-height:1.5;font-size:15.5px}
+figcaption b{color:var(--blue);display:block;font-family:var(--monospace);font-size:14.5px;margin-bottom:3px}
+figcaption p:nth-child(3) b{color:var(--sea)}
+.model{font-size:14px;border-top:1px solid var(--rule);padding-top:12px;margin-top:13px;color:#566377}
+section{margin-top:clamp(33px,5.2vw,54px)}
+h2{font-size:clamp(25px,3.4vw,34px);line-height:1.2;letter-spacing:-.037em;margin-bottom:12px}
+section>p{max-width:79ch}
+pre{font:14.5px/1.55 var(--monospace);overflow:auto;white-space:pre;color:#1d2d40;tab-size:2}
+pre code{font:inherit}
+.sql{border-top:2px solid var(--ink);background:#eef1f6;margin:18px 0;padding:18px 20px 19px}
+.kw{color:#2545ac;font-weight:650}.cm{color:#51647b;font-style:italic}.n{color:#9a3b0d}
+.plan{border-top:2px solid var(--blue);display:grid;grid-template-columns:1fr 1fr;margin:15px 0 12px;background:#f2f5fa}
+.plan>div{padding:16px 20px}.plan>div+div{border-left:1px solid #c8d4e0}
+.plan p{font:600 14px/1.5 var(--monospace);color:#455879;margin-bottom:7px}
+.plan strong{font-size:clamp(22px,2.7vw,29px);letter-spacing:-.035em;line-height:1.1;display:block;margin-bottom:8px}
+.plan small{display:block;font-size:15px;color:var(--text)}
+.plan .good{color:var(--sea)}
+.source{font-size:14px;color:#566377;margin-bottom:14px}
+table{border-collapse:collapse;width:100%;margin:18px 0;line-height:1.45;font-size:15.5px}
+th,td{text-align:left;vertical-align:top;padding:12px 13px 12px 0;border-bottom:1px solid var(--rule)}
+thead th{font:600 13px/1.45 var(--monospace);letter-spacing:.03em;color:var(--blue);border-top:1.5px solid var(--ink)}
+tbody th{width:23%;font-weight:610}td{width:38.5%}
+@media(max-width:690px){
+ header .meta{font-size:11px}header{font-size:11.5px}header span{gap:6px}
+ figcaption{grid-template-columns:1fr;gap:8px}figcaption b{display:inline;margin-right:7px}
+ .band{padding:10px}.panel{padding:12px 2px}.panel,.band,.sql,.plan{margin-inline:-9px}
+ .tree .little{font-size:20.5px}.tree .value{font-size:21.5px}
+ .tree{font-size:25px}.tree .label{font-size:20px}
+ pre{font-size:clamp(11.5px,2.46vw,14.5px);white-space:pre-wrap;overflow-wrap:anywhere}.sql{padding:14px}
+ .plan{grid-template-columns:1fr}.plan>div+div{border:0;border-top:1px solid #c8d4e0}
+ .plan>div{padding:14px}
+ table,tbody,tr,td,th{display:block}thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ td,tbody th{width:100%;padding:0 0 8px;border:0}tr{border-top:1px solid var(--rule);padding:15px 0 8px}tbody th{font-size:17px}
+ td:before{content:attr(data-heading) "  ";color:var(--blue);font-weight:650}
+}
+@media(max-width:510px){
+ .band{display:grid;font-size:13px;gap:7px}label{font-size:13px}
+ .tree .little{font-size:21px}.tree .value{font-size:23px}
+ header .meta{display:none}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <span><svg viewBox="0 0 42 28" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+  <path d="M21 7V14M6 21V14H36V21M21 14V21"/><rect x="14" y="1" width="14" height="7" rx="1.5"/><rect x="1" y="20" width="10" height="7" rx="1.5"/><rect x="16" y="20" width="10" height="7" rx="1.5"/><rect x="31" y="20" width="10" height="7" rx="1.5"/>
+ </svg>DATABASE INTERNALS</span>
+ <span class="meta">PostgreSQL &nbsp;/&nbsp; Index scans</span>
+</header>
+<h1>Following a B+ tree index</h1>
+<p class="lead">A B+ tree index maps sorted keys to rows. Internal pages guide the search to a leaf. Links between leaves let a range scan continue in order without starting over at the root.</p>
+
+<figure id="tree">
+ <div class="band">
+  <span>customer_id = <b>42</b></span>
+  <fieldset>
+   <legend>Choose which orders to fetch</legend>
+   <label><input type="radio" name="mode" id="exact"><span>Order 17</span></label>
+   <label><input type="radio" name="mode" id="range" checked><span>Orders 17–21</span></label>
+  </fieldset>
+ </div>
+ <div class="panel">
+ <svg class="tree" viewBox="0 0 800 329" role="img" aria-labelledby="tree-title tree-desc" fill="#172336">
+  <title id="tree-title">B+ tree for customer 42, ordered by order number</title>
+  <desc id="tree-desc">The search for 17 goes left at 19, then right at 16. The leaf contains 16, 17 and 18. For a range ending before 22, the scan continues to the adjacent leaf with 19, 20 and 21. Each matching entry points to the row containing its total.</desc>
+  <defs>
+   <g id="cell">
+    <rect x="-69" width="138" height="53" rx="5" class="leaf"/>
+    <path d="M-23 1V52M23 1V52" class="edge" style="stroke-width:1.35"/>
+   </g>
+   <g id="side"><path d="M-26 0H23M15-6L23 0L15 6" class="link" stroke-linecap="round" stroke-linejoin="round"/></g>
+   <g id="read">
+    <path class="fetch" d="M0 243V281M-5 275L0 281L5 275"/>
+    <circle cy="246" r="3.2" fill="#006859"/>
+   </g>
+  </defs>
+  <!-- A separator partitions children into keys below it and keys at or above it. -->
+  <g class="edge">
+   <path d="M426 51L602 111M178 151L96 198M580 151L502 198M624 151L704 198"/>
+   <path d="M374 51L198 111M220 151L298 198" class="walk"/>
+  </g>
+  <g class="little">
+   <text x="307" y="57" class="blue">&lt; 19</text><text x="494" y="57">≥ 19</text>
+   <text x="90" y="172">&lt; 16</text><text x="309" y="172" class="blue">≥ 16</text>
+   <text x="491" y="172">&lt; 22</text><text x="708" y="172">≥ 22</text>
+  </g>
+  <g>
+   <rect x="350" y="8" width="100" height="45" rx="5" class="chosen"/>
+   <text x="400" y="39" class="blue">19</text>
+   <rect x="148" y="108" width="100" height="45" rx="5" class="chosen"/>
+   <text x="198" y="139" class="blue">16</text>
+   <rect x="552" y="108" width="100" height="45" rx="5" class="branch"/>
+   <text x="602" y="139">22</text>
+   <g fill="#324eb8"><circle cx="374" cy="52" r="4.7"/><circle cx="220" cy="152" r="4.7"/></g>
+   <g fill="#8290a5"><circle cx="426" cy="52" r="4"/><circle cx="178" cy="152" r="4"/><circle cx="580" cy="152" r="4"/><circle cx="624" cy="152" r="4"/></g>
+  </g>
+  <g class="little label" text-anchor="start">
+   <text x="27" y="38">Root</text>
+   <text x="27" y="137">Branches</text>
+   <text x="27" y="279">Linked leaves</text>
+   <text x="27" y="312" style="fill:#006859">total_cents</text>
+  </g>
+  <g>
+   <use href="#cell" x="97" y="196"/><use href="#cell" x="299" y="196"/>
+   <use href="#cell" x="501" y="196"/><use href="#cell" x="703" y="196"/>
+   <use href="#side" x="198" y="223"/><use href="#side" x="400" y="223"/><use href="#side" x="602" y="223"/>
+   <rect x="276" y="196" width="46" height="53" fill="#324eb8"/>
+   <g class="range">
+    <path d="M322 196H363Q368 196 368 201V244Q368 249 363 249H322Z" fill="#075a53"/>
+    <rect x="432" y="196" width="138" height="53" rx="5" fill="#075a53"/>
+    <path d="M478 197V248M524 197V248" stroke="#559a8e" stroke-width="1.5"/>
+    <path d="M375 223H424M414 215L424 223L414 231" fill="none" stroke="#076859" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+   </g>
+   <g transform="translate(0 231)">
+    <text x="51">13</text><text x="97">14</text><text x="143">15</text>
+    <text x="253">16</text><text class="key" x="299">17</text><text class="key multi" x="345">18</text>
+    <text class="key multi" x="455">19</text><text class="key multi" x="501">20</text><text class="key multi" x="547">21</text>
+    <text x="657">22</text><text x="703">23</text><text x="749">24</text>
+   </g>
+  </g>
+  <g class="value">
+   <use href="#read" x="299"/><text x="299" y="312">716</text>
+   <g class="range">
+    <use href="#read" x="345"/><use href="#read" x="455"/><use href="#read" x="501"/><use href="#read" x="547"/>
+    <text x="345" y="312">717</text><text x="455" y="312">718</text><text x="501" y="312">719</text><text x="547" y="312">720</text>
+   </g>
+  </g>
+ </svg>
+ </div>
+ <figcaption>
+  <p><b>01 &nbsp;Seek</b>Find the first key ≥ 17. Go left at 19 and right at 16. The leaf starts at 16, so skip its first entry.</p>
+  <p><b>02 &nbsp;Scan</b><span class="range">Read 17 and 18, then follow the leaf link for 19, 20 and 21. The upper bound excludes 22.</span><span class="point">Read all entries equal to 17. Here there’s just one. The next key, 18, ends the scan.</span></p>
+  <p><b>03 &nbsp;Fetch</b>Each matching entry holds a row reference. Follow it to the table for <code>total_cents</code>, which the index omits.</p>
+ </figcaption>
+ <p class="model">This teaching model shows only customer 42 and three keys per leaf. PostgreSQL calls its implementation a B-tree. Real page boundaries and tree height depend on the data and page size.</p>
+</figure>
+<section id="sql">
+ <h2>Run the lookup in PostgreSQL</h2>
+ <p>Fetch <span class="range">orders 17 through 21</span><span class="point">order 17</span> for customer 42. The index sorts by <code>customer_id</code> first, so one customer’s orders sit together. Within that group, <code>order_no</code> gives the search bounds and the requested sort order.</p>
+ <pre class="sql" tabindex="0" aria-label="PostgreSQL example, run in a fresh session"><code id="query"><span class="cm">-- 1,000 customers with 100 orders each</span>
+<span class="kw">CREATE TEMP TABLE</span> orders (
+  order_no integer,
+  customer_id integer,
+  total_cents integer
+);
+
+<span class="kw">INSERT INTO</span> orders
+<span class="kw">SELECT</span> n % <span class="n">100</span> + <span class="n">1</span>, n / <span class="n">100</span>, <span class="n">500</span> + n % <span class="n">2000</span>
+<span class="kw">FROM</span> generate_series(<span class="n">0</span>, <span class="n">99999</span>) <span class="kw">AS</span> g(n);
+
+<span class="kw">ANALYZE</span> orders;
+
+<span class="cm">-- Baseline plan</span>
+<span class="kw">EXPLAIN</span> (<span class="kw">ANALYZE</span>, <span class="kw">BUFFERS</span>, <span class="kw">COSTS OFF</span>, <span class="kw">TIMING OFF</span>)
+<span class="kw">SELECT</span> order_no, total_cents
+<span class="kw">FROM</span> orders
+<span class="kw">WHERE</span> customer_id = <span class="n">42</span>
+<span class="range">  <span class="kw">AND</span> order_no >= <span class="n">17</span>
+  <span class="kw">AND</span> order_no &lt; <span class="n">22</span></span><span class="point">  <span class="kw">AND</span> order_no = <span class="n">17</span></span>
+<span class="kw">ORDER BY</span> order_no;
+
+<span class="kw">CREATE INDEX</span> orders_customer_order
+<span class="kw">ON</span> orders (customer_id, order_no);
+
+<span class="cm">-- Same query with the index</span>
+<span class="kw">EXPLAIN</span> (<span class="kw">ANALYZE</span>, <span class="kw">BUFFERS</span>, <span class="kw">COSTS OFF</span>, <span class="kw">TIMING OFF</span>)
+<span class="kw">SELECT</span> order_no, total_cents
+<span class="kw">FROM</span> orders
+<span class="kw">WHERE</span> customer_id = <span class="n">42</span>
+<span class="range">  <span class="kw">AND</span> order_no >= <span class="n">17</span>
+  <span class="kw">AND</span> order_no &lt; <span class="n">22</span></span><span class="point">  <span class="kw">AND</span> order_no = <span class="n">17</span></span>
+<span class="kw">ORDER BY</span> order_no;</code></pre>
+</section>
+<section id="plan">
+ <h2>What changed in the plan?</h2>
+ <p class="source">Observed on PostgreSQL 19.0 in PGlite 0.6.3 with the temporary table above. The counts below are from the scan nodes.</p>
+ <div class="plan">
+  <div>
+   <p>Before CREATE INDEX</p>
+   <strong>Seq Scan<span class="range"> + Sort</span></strong>
+   <small>100,000 rows examined<br><span class="range">99,995</span><span class="point">99,999</span> rows removed by the filter</small>
+  </div>
+  <div>
+   <p>After CREATE INDEX</p>
+   <strong class="good">Index Scan</strong>
+   <small>One search on <code>orders_customer_order</code><br><span class="range">Five rows returned in order</span><span class="point">One row returned</span></small>
+  </div>
+ </div>
+ <p>Both plans returned <span class="range">the same five orders with totals of 716 through 720 cents. The index scan could emit them in order, so it needed no separate sort.</span><span class="point">order 17 with a total of 716 cents. Equality on both columns fixes the sort key, so neither plan needed a sort.</span> Compare <code>Index Cond</code>, actual rows and buffers on the target workload. Different statistics or costs can change the plan.</p>
+</section>
+<section id="tradeoffs">
+ <h2>When the tree helps</h2>
+ <p>With fan-out <em>F</em> and <em>N</em> entries, a lookup descends roughly <code>log<sub>F</sub>(N)</code> levels. A range adds the leaf pages it crosses and the table pages it must fetch. Scattered table reads can dominate the cost.</p>
+ <table>
+  <thead><tr><th scope="col">Workload</th><th scope="col">Access path</th><th scope="col">Trade-off</th></tr></thead>
+  <tbody>
+   <tr><th scope="row">One customer, few orders</th><td data-heading="Path">Seek by customer and walk the ordered range.</td><td data-heading="Cost">An index on customer alone still leaves every order for that customer to check.</td></tr>
+   <tr><th scope="row">Most of the table</th><td data-heading="Path">A sequential scan may read fewer pages overall.</td><td data-heading="Cost">Repeated row fetches can cost more than reading the table once.</td></tr>
+   <tr><th scope="row">Frequent writes</th><td data-heading="Path">Inserts and key changes must maintain the tree.</td><td data-heading="Cost">Budget for disk space and extra writes. A full leaf may split, adding work to the parent.</td></tr>
+  </tbody>
+ </table>
+</section>
+</main>
+</body>
+</html>

@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Where’s my red dinosaur?</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#392936;--red:#da3c2a;--green:#076b67}
+body{margin:0;background:#fffae9;color:var(--ink);font-family:"Arial Rounded MT Bold","Avenir Next",ui-rounded,"Trebuchet MS",sans-serif}
+main{max-width:1250px;margin:auto;padding:clamp(25px,4.5vw,60px) 3.6% 50px;text-align:center}
+h1{font-size:clamp(38px,5.85vw,76px);line-height:1.1;letter-spacing:-.044em;margin:0;font-weight:900;text-wrap:balance}
+h1 span{display:inline-block;color:var(--red);position:relative;white-space:nowrap;transform:rotate(-1.6deg)}
+h1 span svg{position:absolute;width:96%;height:.23em;bottom:-.16em;left:2%}
+.spread{display:grid;grid-template-columns:1fr 1fr;gap:3%;position:relative;margin:clamp(25px,3vw,41px) auto 0}
+figure{margin:0;position:relative}
+.art{width:100%;height:auto;display:block;overflow:visible}
+figcaption{margin:6px auto 0;font-size:clamp(19px,2.1vw,27px);font-weight:650;line-height:1.5;letter-spacing:-.018em}
+figcaption{max-width:32ch;text-wrap:balance}
+figcaption b{display:block;font-weight:900;font-size:1.23em;line-height:1.28;margin-bottom:.12em}
+figcaption i{color:var(--red);font-style:normal}
+.between{width:14%;position:absolute;top:28%;left:42.5%;transform:rotate(-6deg);overflow:visible}
+.lesson{display:flex;align-items:center;justify-content:center;gap:1.1em;background:#e2f2df;border-radius:40% 4% 36% 6% / 14% 24% 17% 25%;margin:clamp(32px,4.4vw,65px) auto 0;max-width:880px;text-align:left;padding:1.08em 1.6em;font-size:clamp(20px,2.06vw,26px);font-weight:600;line-height:1.44;letter-spacing:-.018em}
+.lesson p{margin:0;text-wrap:pretty}.lesson b{color:#06635c;font-weight:900}
+.lesson svg{width:17%;flex:none;transform:rotate(-6deg)}
+.defs{width:0;height:0;position:absolute;overflow:hidden}
+@media(max-width:720px){
+ main{max-width:570px;padding:32px 4% 36px}
+ h1{font-size:clamp(35px,9vw,52px)}
+ .spread{display:block;margin-top:18px}
+ figure+figure{margin-top:65px}
+ .between{width:78px;left:calc(50% - 39px);top:calc(50% - 22px);transform:rotate(88deg) scale(.76)}
+ figcaption{font-size:clamp(19px,5.1vw,24px)}
+ .lesson{display:block;text-align:center;padding:15px 5% 24px;line-height:1.5}
+ .lesson svg{width:95px;display:block;margin:auto auto 8px}
+}
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <filter id="paper" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+  <feTurbulence type="fractalNoise" baseFrequency=".67" numOctaves="3" stitchTiles="stitch" seed="18" result="noise"/>
+  <feColorMatrix in="noise" type="saturate" values="0"/>
+  <feComponentTransfer><feFuncA type="linear" slope=".27"/></feComponentTransfer>
+  <feComposite in2="SourceGraphic" operator="in"/>
+  <feBlend in2="SourceGraphic" mode="multiply"/>
+ </filter>
+ <pattern id="fleck" width="16" height="13" patternUnits="userSpaceOnUse" patternTransform="rotate(-18)">
+  <path d="M3 2h1m5 6h2" fill="none" stroke="white" stroke-opacity=".36" stroke-width="2.2" stroke-linecap="round"/>
+ </pattern>
+ <g id="star"><path d="M0-25Q3-27 10-9L27-6Q30-4 15 8L17 25Q16 28 0 18Q-18 29-18 25L-15 7Q-30-6-25-7L-9-9Z"/></g>
+ <g id="glint"><path d="M0-21Q4-3 16 0Q3 4 0 21Q-4 4-16 0Q-4-5 0-21Z"/></g>
+ <g id="bear">
+  <g fill="#c27d44"><circle cx="-39" cy="-33" r="21"/><circle cx="39" cy="-33" r="21"/></g>
+  <g fill="#854134" stroke="none"><circle cx="-39" cy="-33" r="11"/><circle cx="39" cy="-33" r="11"/></g>
+  <path d="M-49-3C-49-59 42-70 49-5C55 54-47 49-49-3Z" fill="#db9148"/>
+  <path d="M-32-24Q-24-38-11-35" stroke="#f6ba6f" fill="none" stroke-width="5"/>
+  <ellipse cx="0" cy="12" rx="24" ry="18" fill="#fff0c5" stroke="none"/>
+  <g fill="#3c2730" stroke="none"><ellipse cx="-23" cy="-8" rx="4.4" ry="6"/><ellipse cx="23" cy="-8" rx="4.4" ry="6"/><path d="M-9 6C-10 1 10 0 9 6Q1 19-9 6Z"/></g>
+  <path d="M0 11v5m-9 0q9 6 9 0q4 5 9 0" stroke-width="2.6" fill="none"/>
+ </g>
+ <g id="car" stroke-linejoin="round">
+  <path d="M-56-5L-39-10L-23-33Q-19-37 14-36Q19-36 36-12L54-6Q61-3 61 17Q60 22 50 22L-55 22Q-64 21-62 7Q-62-3-56-5Z" fill="#467ec9"/>
+  <path d="M-27-11L-15-28H10L24-10ZM-4-28V-11" fill="#d9f4fa" stroke-width="3.5"/>
+  <path d="M-58 5H-49" stroke="#fff9c6" stroke-width="7"/>
+  <g fill="#342b3b" stroke="none"><circle cx="-34" cy="21" r="15"/><circle cx="34" cy="21" r="15"/></g>
+  <path d="M-34 21h.5M34 21h.5" stroke-width="11" stroke="#ffecbd"/>
+ </g>
+ <g id="ball">
+  <circle r="46" fill="#ffcf43"/>
+  <path d="M-13-18Q-8 17-38 27A46 46 0 0 0-6 45Q9 9-13-18M-13-18Q-20-42 6-46Q-26-47-41-22Q-25-29-13-18" fill="#fffbdf" stroke="none"/>
+  <path d="M-13-18Q20-23 46 4A46 46 0 0 0 22-40Q-5-36-13-18M-13-18Q21 6 19 42A46 46 0 0 1-6 45Q9 9-13-18M-13-18Q-38-21-46-4Q-48 12-38 26Q-33 2-13-18" fill="#508edf" stroke="none"/>
+  <path d="M-43 11Q-9 48 44 2Q37 47-5 46Q-35 41-43 11Z" fill="#8c4a45" stroke="none" opacity=".14"/>
+  <circle r="46" fill="none"/><ellipse cx="-14" cy="-18" rx="11" ry="9" fill="#fff8d0" transform="rotate(-25 -14 -18)" stroke-width="3"/>
+ </g>
+ <g id="cube">
+  <path d="M-27-24L9-33L32-20L-6-10Z" fill="#ffe6a0"/>
+  <path d="M-27-24L-6-10V28L-27 12Z" fill="#ce7646"/>
+  <path d="M-6-10L32-20V17L-6 28Z" fill="#fcb940"/>
+  <path d="M3-4L25-10" fill="none" stroke="#ffdf69" stroke-width="3"/>
+  <use href="#star" transform="translate(13 4) skewY(-14) scale(.41)" fill="#fffae2" stroke="none"/>
+ </g>
+ <g id="dino" stroke-linecap="round" stroke-linejoin="round">
+  <!-- A little long-neck with a scalloped yellow back. -->
+  <path d="M139 159Q119 206 138 215Q160 221 164 212L173 167M240 168Q234 203 243 215Q275 225 278 210L276 158" fill="#bc2929"/>
+  <path d="M97 32Q120-2 134 9L140 34Q166 12 172 29L170 55Q195 45 198 61L185 86Q222 83 217 98L206 112Q239 87 247 103L247 125Q279 103 279 118L278 137Q296 117 305 134L303 148Q319 128 328 134L326 149L272 164L179 137L137 70L97 32Z" fill="#ffbe32"/>
+  <path d="M61 120C25 126-3 104 4 78C8 61 21 53 43 53C49 25 76 13 104 14C142 15 167 41 169 79C170 107 181 115 200 114C237 109 253 125 278 140C314 164 346 127 360 114C374 102 376 120 369 137C357 168 326 190 276 193C264 210 192 213 153 203C117 194 101 173 100 124Q85 133 61 120Z" fill="#f0442d"/>
+  <path d="M38 115Q72 118 99 96Q123 99 127 138C132 167 152 181 182 187Q221 196 265 188L246 202Q181 222 128 193Q99 177 100 124Q77 132 61 120Z" fill="#ffce6b" stroke="none"/>
+  <path d="M27 112Q40 122 61 120Q78 132 100 124Q101 179 126 190Q153 209 195 209" fill="none"/>
+  <path d="M61 45Q77 26 104 27M17 79Q22 68 31 69" stroke="#ff8b5d" stroke-width="7.5" fill="none"/>
+  <path d="M25 87Q33 116 74 95" fill="#692237" stroke-width="3.5"/>
+  <path d="M21 89Q42 104 76 93M72 88Q77 89 80 96" fill="none" stroke-width="4.4"/>
+  <g fill="#422934" stroke="none"><ellipse cx="25" cy="78" rx="3" ry="4"/><ellipse cx="43" cy="75" rx="3.2" ry="4.1"/><ellipse cx="94" cy="63" rx="9" ry="13"/></g>
+  <circle cx="91" cy="58" r="3.6" stroke="none" fill="white"/>
+  <path d="M81 40Q89 33 98 38" fill="none" stroke-width="4"/>
+  <ellipse cx="119" cy="83" rx="17" ry="10" fill="#fa8a76" stroke="none"/>
+  <path d="M115 84l2-5m6 5 2-5" stroke="#ffb89b" stroke-width="2.5"/>
+  <g fill="#ff9855" stroke="none"><circle cx="200" cy="137" r="10"/><circle cx="224" cy="150" r="6"/><circle cx="251" cy="144" r="8"/><circle cx="138" cy="104" r="6"/><circle cx="320" cy="162" r="5"/></g>
+  <path d="M155 170Q156 182 142 204Q130 226 151 228L179 228Q193 227 192 183M253 171Q250 194 239 207Q227 228 246 229L277 228Q290 221 289 182" fill="#f0442d"/>
+  <path d="M151 224q0-7 4-7m7 7q1-7 5-7m80 7q0-7 4-7m7 7q1-7 5-7" fill="none" stroke="#ffdca4" stroke-width="4"/>
+ </g>
+ <g id="sticker">
+  <path d="M-54-29Q-15-33 53-29L55 29Q-1 33-55 29Z" fill="#fffae7" stroke="#59372d" stroke-width="3.7"/>
+  <use href="#dino" transform="translate(-41 -25) scale(.217)" stroke-width="8"/>
+ </g>
+</defs>
+</svg>
+<main>
+<h1>Where’s my <span>red dinosaur<svg viewBox="0 0 360 17" aria-hidden="true" preserveAspectRatio="none"><path fill="#f8b73e" d="M2 15Q64-5 235 2Q339 5 357 12Q365 17 346 15Q205 7 108 12Q27 17 2 15"/></svg></span>?</h1>
+<div class="spread">
+<figure id="hunt">
+<svg class="art" viewBox="0 0 540 475" role="img" aria-labelledby="hunt-title hunt-desc">
+<title id="hunt-title">Hunting in the toy box</title>
+<desc id="hunt-desc">A child peers through a magnifying glass at a jumble of toys. Just the red dinosaur’s face peeks out between a teddy bear, a rocket and a ball.</desc>
+<g stroke="#3b2932" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" filter="url(#paper)">
+ <!-- Rug and the child's striped shirt -->
+ <path fill="#ffe9ab" stroke="none" d="M12 399C16 371 138 352 247 362C366 350 530 372 524 408C516 445 369 434 298 457C208 478 13 443 12 399"/>
+ <path fill="#ecad5e" stroke="none" opacity=".56" d="M40 408Q47 394 158 391L404 384Q538 397 467 418Q389 437 249 440T40 408"/>
+ <path d="M22 394l24 6m-10 15 6 1m431 4 16-5m-186 33 16-3m9-2 13-2" stroke="#efa83f" stroke-width="3.5"/>
+ <path d="M45 354Q21 290 56 220Q71 184 126 180Q199 178 226 268L205 359L98 391Q57 380 45 354Z" fill="#ffbe34"/>
+ <path d="M49 261Q73 292 167 296M43 300Q81 330 140 334M62 221Q83 245 156 250" stroke="#fff6b9" stroke-width="14" fill="none"/>
+ <path d="M97 180C76 221 124 237 150 208L149 182" fill="#dd8252"/>
+ <!-- Windblown curls, face and ear -->
+ <g transform="rotate(12 132 139)">
+  <path d="M67 189Q29 199 29 168Q5 155 20 129Q-4 99 24 81Q15 50 53 48Q54 23 85 31Q105 1 136 23Q160 5 178 31Q222 24 223 60Q253 76 228 104L178 142Z" fill="#402e3b"/>
+  <path d="M72 145Q63 72 149 58Q202 48 221 97L232 134Q254 144 237 156L227 159Q219 198 174 211Q104 225 73 174C41 179 34 137 53 132Q65 128 72 145Z" fill="#f6ae74"/>
+  <path d="M59 147Q65 144 70 158" fill="none" stroke-width="3.6"/>
+  <path d="M90 74Q123 27 197 42L221 82Q199 87 180 72Q165 109 137 87Q104 118 91 99Q103 130 77 145L65 112" fill="#402e3b"/>
+  <path d="M57 60Q69 37 91 52M101 42Q111 31 124 39M24 104Q28 92 39 94M153 47Q171 36 178 48" fill="none" stroke="#694454" stroke-width="6"/>
+  <path d="M152 29Q167 9 186 11M94 34Q90 14 72 10" fill="none"/>
+  <ellipse cx="106" cy="163" rx="20" ry="11" fill="#ee7760" stroke="none"/>
+  <path d="M100 167l3-7m7 7 3-7" stroke="#ffba91" stroke-width="2.8"/>
+  <ellipse cx="215" cy="130" rx="5.2" ry="9" fill="#392834" stroke-width="2"/>
+  <path d="M204 106q8-8 15-5" stroke-width="5.2" fill="none"/>
+ </g>
+ <ellipse cx="200" cy="181" rx="5" ry="6.8" fill="#532c35" stroke-width="2.3"/>
+ <!-- A magnifying glass held up to one eye -->
+ <path d="M147 157L76 246Q66 255 57 244Q48 238 57 227L130 145Z" fill="#4a9b9a"/>
+ <path d="M64 231l39-46" stroke="#9fddd0" stroke-width="5"/>
+ <circle cx="157" cy="139" r="54" fill="#63c8ba"/>
+ <circle cx="157" cy="139" r="44" fill="#ffca8c"/>
+ <path d="M142 116Q155 109 169 118" fill="none" stroke-width="5"/>
+ <ellipse cx="166" cy="145" rx="11" ry="16" fill="#3b2932" stroke="none"/>
+ <circle cx="162" cy="139" r="4" fill="#fff" stroke="none"/>
+ <path d="M121 141Q125 116 143 107M129 157l5 6" fill="none" stroke="#fffceb" stroke-width="7"/>
+ <path d="M40 255C22 236 41 207 59 202C55 184 70 179 79 191L99 211C111 224 98 233 90 228Q93 245 76 245Q69 264 40 255Z" fill="#f6af75"/>
+ <path d="M60 202l30 26m-40-10 26 27" stroke-width="3.3" fill="none"/>
+ <path d="M16 91l-8-6m12-14L7 45m24 17-2-12M249 69l8-17m4 32 19-6" stroke="#da7330" stroke-width="6" fill="none"/>
+ <!-- Open box and its cargo -->
+ <path d="M82 282L146 232L464 221L501 260L461 324Z" fill="#166b6e"/>
+ <g transform="translate(321 165) rotate(19)">
+  <path d="M-26-2Q-73 13-58 75L-16 43M28-3Q68 16 56 72L9 36" fill="#658ad2"/>
+  <path d="M-24 42Q-51-40-5-107Q2-115 8-107Q61-31 25 43Z" fill="#fff4cb"/>
+  <path d="M-26-63Q-21-84-5-107Q2-115 8-107Q30-77 31-62Q1-52-26-63" fill="#fa9141"/>
+  <circle cy="-22" r="21" fill="#67c5cf"/><path d="M-12-23Q-8-34 1-34" stroke="#fff" fill="none" stroke-width="5"/>
+  <path d="M-24 35H26L33 59H-28Z" fill="#ffb63f"/>
+ </g>
+ <g transform="translate(408 186) rotate(22) scale(1.17)">
+  <path d="M-32 17Q-91 0-73 37L-49 60Q-69 110-28 118L28 116Q62 103 47 69Q93 37 65 26L32 19Z" fill="#c37b40"/>
+  <ellipse cy="78" rx="30" ry="32" fill="#ffe0a7" stroke="none"/>
+  <use href="#bear"/>
+  <path d="M-27 38Q-7 45 21 38L40 48L14 60L-29 53Z" fill="#5890cc"/>
+ </g>
+ <use href="#dino" transform="translate(215 199) rotate(-8) scale(.56)" stroke-width="7"/>
+ <use href="#cube" transform="translate(188 252) rotate(20) scale(1.18)"/>
+ <g transform="translate(333 281) rotate(-28)">
+  <use href="#ball" transform="scale(1.03)"/>
+ </g>
+ <path d="M94 296L422 295L412 425Q277 440 93 417Z" fill="#34b2a0"/>
+ <path d="M99 291H420L418 417Q229 457 97 414L97 398Q290 429 403 401L401 318L97 314Z" fill="#198c85" stroke="none"/>
+ <path d="M420 284L493 263L479 385L412 425Z" fill="#148383"/>
+ <path d="M439 326L473 309L471 326L437 345Z" fill="#24545a"/>
+ <path d="M439 354l20-10m-24 40 25-15m-19 18 7-5" fill="none" stroke="#106b6b" stroke-width="3"/>
+ <path d="M76 270Q240 281 422 274L419 301Q247 310 77 297Z" fill="#76d6b9"/>
+ <path d="M422 274L496 244L499 270L419 301Z" fill="#3daa9e"/>
+ <path d="M94 282Q150 286 260 287M299 288l30-1" fill="none" stroke="#cef1c8" stroke-width="5"/>
+ <path d="M114 318Q161 315 184 322M277 410Q343 415 382 404M116 388l54 6m-27 6 43 4m168-86 43-2" stroke="#198a83" stroke-width="3" fill="none"/>
+ <g fill="#ffde63" stroke="#63422c" stroke-width="3.2">
+  <use href="#star" transform="translate(251 362) rotate(-9) scale(1.52)"/>
+  <use href="#star" transform="translate(175 355) rotate(13) scale(.68)"/>
+  <use href="#star" transform="translate(332 359) rotate(10) scale(.66)"/>
+ </g>
+ <path d="M241 345l8-14m-25 28-8-7" stroke="#fffada" stroke-width="5.4" fill="none"/>
+ <g fill="#276865" stroke="none">
+  <circle cx="111" cy="311" r="4"/><circle cx="398" cy="312" r="4"/><circle cx="396" cy="409" r="4"/>
+ </g>
+ <!-- Little fingers and a duck droop over the edge -->
+ <path d="M105 265Q115 241 144 255Q165 262 158 290Q150 309 139 295Q129 307 117 293Q96 303 105 265Z" fill="#f6ad71"/>
+ <path d="M119 275l-2 18m25-17-3 19" fill="none" stroke-width="3"/>
+ <g transform="translate(409 265) rotate(-7) scale(.81)">
+  <path d="M-24-4Q-48-45-10-53Q23-59 22-24L17-7Q40 4 64-11Q63 43 13 42Q-63 43-42 3Z" fill="#ffce39"/>
+  <path d="M-31-29Q-46-23-60-30Q-59-8-30-9Z" fill="#f57d31"/>
+  <path fill="#f8a11e" d="M2 10Q14 7 35 11Q11 37-1 17" stroke-width="3.5"/>
+  <circle cx="-16" cy="-33" r="4.5" fill="#342531"/>
+ </g>
+ <use href="#ball" transform="translate(84 395) rotate(33) scale(.98)"/>
+ <use href="#car" transform="translate(417 419) rotate(-7) scale(1.06)"/>
+ <use href="#cube" transform="translate(172 428) rotate(10) scale(.86)"/>
+ <g fill="#ffbb26" stroke="none"><use href="#glint" transform="translate(480 132) rotate(15)"/><use href="#glint" transform="translate(438 93) scale(.59)"/></g>
+ <path d="M388 62l8-17m5 28 19-11" stroke="#419d93" stroke-width="5"/>
+</g>
+</svg>
+<figcaption><b>Dig, dig, dig…</b>Is he under the ball?</figcaption>
+</figure>
+<figure id="found">
+<svg class="art" viewBox="0 0 540 475" role="img" aria-labelledby="found-title found-desc">
+<title id="found-title">Found him in one drawer!</title>
+<desc id="found-desc">A smiling red dinosaur pops out of a drawer with his picture on the front. The two drawers with a bear picture and a blue car picture stay shut.</desc>
+<g stroke="#3b2932" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" filter="url(#paper)">
+ <path fill="#ffeab1" stroke="none" d="M12 419Q4 398 120 375C220 347 492 352 524 386Q555 422 425 440Q321 461 198 454C115 450 33 446 12 419"/>
+ <path fill="#eeba64" stroke="none" opacity=".74" d="M82 417Q114 378 436 380Q547 390 411 425Q238 456 82 417"/>
+ <path d="M32 417l40-5m423-6 12-3M182 442l13 2m120 1 26-3m-238-13 22 4" stroke="#efb64e" stroke-width="3"/>
+ <!-- Carcass, tapered legs and inset drawers -->
+ <g fill="#b87543">
+  <path d="M134 389L182 394L166 436L141 435Z"/>
+  <path d="M371 395H414L408 431L381 433Z"/>
+  <path d="M433 367H467L455 411L432 411Z"/>
+ </g>
+ <path d="M406 143L479 121L474 385L410 411Z" fill="#c58441"/>
+ <path d="M418 158L477 135L476 183L424 198Z" fill="#a95930" stroke="none"/>
+ <path d="M452 285Q468 232 464 164M441 343L445 317M462 327Q451 381 445 360Q444 351 453 338M427 367l2-43" fill="none" stroke="#a76438" stroke-width="3"/>
+ <path d="M111 141Q259 146 416 140L418 411Q259 421 114 411Z" fill="#ffbc61"/>
+ <path d="M128 163L400 160L401 394Q245 400 129 394Z" fill="#7d452e"/>
+ <path d="M101 158L100 135L178 113H489L487 137L427 159Z" fill="#e99a48"/>
+ <path d="M101 136L427 135L427 159L101 158Z" fill="#ffd285"/>
+ <path d="M101 135L171 108H490L427 135Z" fill="#ffe3a7"/>
+ <path d="M132 246Q277 252 396 245L398 318L133 318Z" fill="#fcb54a"/>
+ <path d="M133 324Q250 328 397 324L396 390Q256 398 133 390Z" fill="#69c4b3"/>
+ <path d="M138 305Q249 314 393 305L393 314H138Z" fill="#dc8634" stroke="none"/>
+ <path d="M137 377Q262 386 393 378V387Q231 393 137 387Z" fill="#32988e" stroke="none"/>
+ <path d="M143 263l45 1m-48 73 55 1m168-74 21-1m-61 75 43-1m-50 68 31-1" fill="none" stroke="#fff8ce" stroke-width="4" opacity=".78"/>
+ <path d="M211 258L317 259L318 313L211 312Z" fill="#fffae7" stroke="#59372d" stroke-width="3.4"/>
+ <path d="M212 333L316 331L318 385L211 387Z" fill="#fffae7" stroke="#59372d" stroke-width="3.4"/>
+ <use href="#bear" transform="translate(265 292) rotate(-4) scale(.445)" stroke-width="6.2"/>
+ <use href="#car" transform="translate(264 359) rotate(-3) scale(.56)" stroke-width="5.5"/>
+ <defs><g id="knob">
+  <ellipse cx="3" cy="5" rx="13" ry="12" fill="#492c2c" opacity=".3" stroke="none"/>
+  <circle r="12" fill="#ffe5a4" stroke-width="3.7"/>
+  <path d="M-6-2Q-5-6-1-7" stroke="#fffbed" stroke-width="4" fill="none"/>
+ </g></defs>
+ <use href="#knob" x="170" y="284"/><use href="#knob" x="359" y="284"/>
+ <use href="#knob" x="170" y="359"/><use href="#knob" x="359" y="359"/>
+ <!-- The top drawer slides toward the reader -->
+ <path d="M132 169L392 164L343 209L66 201Z" fill="#854732"/>
+ <path d="M70 199L70 184L132 164L131 190Z" fill="#e89b4a"/>
+ <path d="M144 183Q170 166 188 183Z" fill="#854732" stroke="none"/>
+ <use href="#dino" transform="translate(79 5) rotate(-4 183 120) scale(1.025)"/>
+ <path d="M356 190L400 163L402 231L356 269Z" fill="#267f78"/>
+ <path d="M359 191L400 163L400 177L357 205Z" fill="#8bd7b2" stroke-width="3.2"/>
+ <path d="M65 183Q205 189 360 183L359 269Q208 278 67 267Z" fill="#39bba7"/>
+ <path d="M72 251Q209 264 354 252V265Q217 272 72 263Z" fill="#158f82" stroke="none"/>
+ <path d="M64 182Q195 187 361 183L360 197Q182 202 64 197Z" fill="#a0e2bf" stroke-width="3.6"/>
+ <path d="M80 214h36m-19 6h16m193 29 34-2m-26 7h12" stroke-width="3" stroke="#269184" fill="none"/>
+ <use href="#knob" transform="translate(110 229) scale(1.16)"/><use href="#knob" transform="translate(319 229) scale(1.16)"/>
+ <use href="#sticker" transform="translate(215 230) rotate(-2.2) scale(1.18 1.08)"/>
+ <path d="M173 240l2-10m78-13 1 10" stroke="#d59e54" stroke-width="3" opacity=".4"/>
+ <!-- Two red paws curl over the lip -->
+ <g fill="#f0442d">
+  <path d="M205 165Q185 202 208 205L229 205Q248 205 247 168"/>
+  <path d="M301 167Q291 199 310 200L328 200Q352 203 341 160"/>
+ </g>
+ <path d="M205 200q-1-8 4-10m7 10q0-7 4-10m-1 10m89-5q-1-7 3-10m9 10q0-6 4-9" stroke="#ffd79b" stroke-width="4" fill="none"/>
+ <!-- Matching picture and the delighted dinosaur -->
+ <g stroke="none" fill="#ffb629">
+  <use href="#glint" transform="translate(49 126) rotate(-3) scale(1.16)"/>
+  <use href="#glint" transform="translate(373 56) rotate(9) scale(1.38)"/>
+  <use href="#glint" transform="translate(406 31) scale(.62)"/>
+  <use href="#glint" transform="translate(65 315) scale(.77)"/>
+  <use href="#glint" transform="translate(502 246) scale(.79)"/>
+ </g>
+ <path d="M70 58L43 44m50-5L83 16M62 84l-35 2M295 50l11-23m8 39 21-11" stroke="#e56b33" stroke-width="7" fill="none"/>
+ <path d="M31 278l18-12m-23-18 20-2m-15-26 16 7" stroke="#149287" stroke-width="6" fill="none"/>
+ <use href="#cube" transform="translate(466 415) rotate(-13) scale(.92)"/>
+ <use href="#cube" transform="translate(81 414) rotate(9) scale(1.1)"/>
+ <path d="M58 377L93 331L123 385Z" fill="#5995d8"/>
+ <path d="M68 374L92 343" stroke="#a7e0ee" stroke-width="4.4"/>
+</g>
+</svg>
+<figcaption><b>There he is!</b>His <i>picture</i> shows me which drawer.</figcaption>
+</figure>
+<svg class="between" viewBox="0 0 158 95" aria-hidden="true">
+ <path d="M8 80C8 25 71 12 80 38C93 78 17 67 53 24Q83-9 142 32" fill="none" stroke="#147c71" stroke-width="6.2" stroke-linecap="round" stroke-dasharray="5 12"/>
+ <path d="M129 12Q143 27 148 42Q134 43 113 42" fill="none" stroke="#147c71" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+</div>
+<aside id="index" class="lesson">
+<svg viewBox="0 0 148 106" aria-hidden="true" stroke="#3b2932" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M8 15Q67 19 139 10L141 91Q77 99 7 94Z" fill="#259587" stroke-width="4.8"/>
+ <use href="#sticker" transform="translate(74 55) scale(.95)"/>
+</svg>
+<p>A computer keeps things in a <b>database</b>. An <b>index</b> is like the picture on the drawer. It shows the computer where to look.</p>
+</aside>
+</main>
+</body>
+</html>

@@ -163,7 +163,7 @@ The user just opened the papercraft workspace. Greet them briefly (1-2 sentences
       "modes/papercraft/seed/lantern-harbour/": "lantern-harbour/",
       "modes/papercraft/seed/countryside/": "countryside/",
       "modes/papercraft/seed/high-summer/": "high-summer/",
-      "modes/papercraft/seed/harbour-festival/": "harbour-festival/",
+      "modes/papercraft/seed/harbour-homecoming/": "harbour-homecoming/",
     },
     seeds: [
       {
@@ -207,11 +207,11 @@ The user just opened the papercraft workspace. Greet them briefly (1-2 sentences
         tags: ["2D"],
       },
       {
-        id: "harbour-festival",
-        sourceKey: "modes/papercraft/seed/harbour-festival/",
-        thumbnail: "harbour-festival.png",
-        displayName: { en: "Lantern Harbour · Festival", "zh-CN": "灯火港湾 · 庆典", ja: "ランタンの港 · 祭り" },
-        description: { en: "Watch a paper boat unfurl its sails as the harbour rises and the lighthouse sweeps the quay.", "zh-CN": "纸船扬帆，港口从纸面立起，灯塔的光掠过码头。", ja: "港が立ち上がり、紙の船が帆を広げ、灯台の光が岸壁を照らします。" },
+        id: "harbour-homecoming",
+        sourceKey: "modes/papercraft/seed/harbour-homecoming/",
+        thumbnail: "harbour-homecoming.png",
+        displayName: { en: "Lantern Harbour · Homecoming", "zh-CN": "灯火港湾 · 归航", ja: "ランタンの港 · 帰港" },
+        description: { en: "Follow a red fishing boat home as lanterns light up along a folded paper quay.", "zh-CN": "跟着红色渔船归港，看纸码头上的灯火依次亮起。", ja: "赤い漁船が港に戻ると、紙の波止場に明かりがともります。" },
         tags: ["film", "three.js"],
       },
     ],

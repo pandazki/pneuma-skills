@@ -211,7 +211,6 @@ const kamiManifest: ModeManifest = {
       "modes/kami/seed/kaku-portfolio/":     "kaku-portfolio/",
       "modes/kami/seed/nvda-equity-report/": "nvda-equity-report/",
       "modes/kami/seed/lunar-atlas/": "lunar-atlas/",
-      "modes/kami/seed/kaku-ink/": "kaku-ink/",
     },
     seeds: [
       {
@@ -266,14 +265,6 @@ const kamiManifest: ModeManifest = {
         displayName: { en: "Lunar moth atlas", "zh-CN": "月蛾图鉴" },
         description: { en: "A single A4 natural history plate of three imaginary moths. Zoom in on the wing patterns.", "zh-CN": "一页 A4 博物图谱，放大细看三种虚构月蛾的翅纹。" },
         tags: ["A4"],
-      },
-      {
-        id: "kaku-ink",
-        sourceKey: "modes/kami/seed/kaku-ink/",
-        thumbnail: "kaku-ink.png",
-        displayName: { en: "Kaku · Ink edition", "zh-CN": "Kaku · 墨印本" },
-        description: { en: "Flip through seven A4 sheets about Kaku, from an engraved pen nib to the terminal it represents.", "zh-CN": "翻阅七页 A4 作品集，从封面的钢笔尖版画读到 Kaku 终端的设计。" },
-        tags: ["A4", "Portfolio"],
       },
     ],
     params: [

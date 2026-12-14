@@ -6,8 +6,8 @@
  * properties a user depends on the moment they click the seed card — the
  * manifest parses clean, every capture the rail shows is on disk, the scene
  * carries the SAME bridge the skill ships, and the vendored three.js is the
- * complete six-file set — plus a size guard, because the launcher ships every
- * seed inside the npm package.
+ * complete six-file set — plus a size guard, to bound the size of the local
+ * example shipped in the Lucid catalog archive.
  */
 
 import { describe, expect, test } from "bun:test";
@@ -31,19 +31,18 @@ describe("seed registration", () => {
   test("the manifest maps the projects to gallery cards", () => {
     const orrery = "modes/lucid/seed/orrery/";
     const vendor = SEED_KEY + "scene/vendor/";
-    const vault = "modes/lucid/seed/ember-vault/";
-    const scene = SEED_KEY + "scene/";
-    const target = SEED_KEY + "target.png";
+    const rain = "modes/lucid/seed/abbey-rain/";
+    const media = "modes/lucid/seed/abbey-rain-media/";
     expect(lucidManifest.init?.seedFiles).toEqual({
       [SEED_KEY]: "ember-abbey/",
       [orrery]: "orrery/",
       [vendor]: "orrery/scene/vendor/",
-      [vault]: "ember-vault/",
-      [scene]: "ember-vault/scene/",
-      [target]: "ember-vault/target.png",
+      [rain]: "abbey-rain/",
+      [media]: "abbey-rain/",
     });
+    expect(lucidManifest.init?.remoteSeeds?.[media]?.sha256).toMatch(/^[a-f0-9]{64}$/);
     const seeds = lucidManifest.init?.seeds ?? [];
-    expect(seeds.map((s) => s.sourceKey)).toEqual([SEED_KEY, [orrery, vendor], [scene, target, vault]]);
+    expect(seeds.map((s) => s.sourceKey)).toEqual([SEED_KEY, [orrery, vendor], [rain, media]]);
     for (const seed of seeds) {
       expect(existsSync(join(REPO_ROOT, "modes/lucid/seed-gallery", seed.thumbnail!))).toBe(true);
       for (const key of ["en", "zh-CN", "ja"]) {
@@ -53,18 +52,25 @@ describe("seed registration", () => {
     }
   });
 
-  test("the vaulted courtyard reuses the target without inheriting verdicts on the original scene", () => {
-    const dir = join(REPO_ROOT, "modes/lucid/seed/ember-vault");
-    const loop = parseLoop("ember-vault", readFileSync(join(dir, "lucid.json"), "utf-8"))!;
+  test("the rainy abbey keeps its own judged rounds and clears the original session clock", () => {
+    const dir = join(REPO_ROOT, "modes/lucid/seed/abbey-rain");
+    const loop = parseLoop("abbey-rain", readFileSync(join(dir, "lucid.json"), "utf-8"))!;
     expect(loop.warnings).toEqual([]);
-    expect(loop.rounds).toEqual([]);
-    expect(loop.evaluation?.trend).toEqual([]);
+    expect(loop.budget).toBeNull();
     expect(loop.target.path).toBe("target.png");
-    const modules = loop.assets.find((asset) => asset.id === "vault")?.files ?? [];
-    expect(modules.length).toBeGreaterThan(0);
-    for (const file of modules) {
+    expect(loop.rounds.map((round) => round.capture)).toEqual(
+      ["01", "02", "03", "04"].map((id) => `rounds/${id}/capture.png`),
+    );
+    expect(loop.evaluation?.best?.index).toBe(3);
+    expect(loop.status).toBe("stalled");
+    for (const file of loop.assets.flatMap((asset) => asset.files)) {
+      // Only the binary assets come from the pinned media archive.
+      if (file.startsWith("scene/models/") || file.startsWith("scene/textures/")) continue;
       expect(existsSync(join(dir, file))).toBe(true);
     }
+    expect(readFileSync(join(dir, "scene/lucid-bridge.js"))).toEqual(
+      readFileSync(join(REPO_ROOT, "modes/lucid/skill/scripts/lucid-bridge.js")),
+    );
   });
 
   test("the orrery starts at its first comparison with a target and all declared assets", () => {

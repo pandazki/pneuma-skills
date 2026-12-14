@@ -140,6 +140,7 @@ The user just opened the workspace. You are ready to explain anything to anyone.
       "modes/eli5/seed/database-index/": "database-index/",
       "modes/eli5/seed/how-llms-work/": "how-llms-work/",
       "modes/eli5/seed/echo/": "echo/",
+      "modes/eli5/seed/dinosaur-index/": "dinosaur-index/",
     },
     seeds: [
       {
@@ -199,6 +200,14 @@ The user just opened the workspace. You are ready to explain anything to anyone.
         displayName: { en: "How far did the echo travel?", "zh-CN": "回声走了多远？" },
         description: { en: "Compare explanations of the same round trip and try measuring distance with sound.", "zh-CN": "对照不同年龄的讲解，试试用声音往返的时间测距离。" },
         tags: ["Physics"],
+      },
+      {
+        id: "dinosaur-index",
+        sourceKey: "modes/eli5/seed/dinosaur-index/",
+        thumbnail: "dinosaur-index.png",
+        displayName: { en: "Find the red dinosaur", "zh-CN": "寻找红恐龙" },
+        description: { en: "Explore database indexes with a toy box, a cost calculator and an interactive B+ tree.", "zh-CN": "从玩具箱到成本计算器和交互式 B+ 树，逐步理解数据库索引。" },
+        tags: ["Databases"],
       },
     ],
     params: [

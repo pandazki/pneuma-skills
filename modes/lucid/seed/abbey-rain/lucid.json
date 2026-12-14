@@ -1,0 +1,692 @@
+{
+  "format": "pneuma-lucid/v1",
+  "title": "Ember Abbey · In the rain",
+  "brief": "Build Ember Abbey, an interactive isometric dark fantasy scene. A lone knight crosses a rain-soaked Gothic abbey courtyard toward a glowing gate. I want a vast living world with a voxel feel, realistic lighting and wet stone reflecting fire. Let me click to walk, drag to rotate, and zoom, with the camera following gently. Aim for 60 fps. This is an exploration demo, no combat.",
+  "status": "stalled",
+  "createdAt": "2026-12-14T07:10:29.741Z",
+  "updatedAt": "2026-12-14T07:55:22.640Z",
+  "fpsTarget": 60,
+  "budget": null,
+  "target": {
+    "path": "target.png",
+    "version": 1,
+    "lockedAt": "2026-12-14T07:11:33.721Z",
+    "history": []
+  },
+  "rounds": [
+    {
+      "index": 1,
+      "kind": "iterate",
+      "targetVersion": 1,
+      "at": "2026-12-14T07:35:39.816Z",
+      "capture": "rounds/01/capture.png",
+      "fps": 60.04,
+      "verdict": {
+        "composition": 2.25,
+        "lighting": 1.9,
+        "materials": 1.65,
+        "details": 0.45,
+        "total": 6.25,
+        "summary": "The knight, four fires, gate, banners and bare tree land close to their target positions. The largest differences are the enclosing foreground walls, the missing depth and scale of the distant city, and the hard, clean edges of the stonework. The warm and cool palette is recognizable, but the pale gate, glowing candle perimeter and dark mirror-like pavement pull attention away from the intended fiery threshold and open rain-soaked court.",
+        "gaps": [
+          {
+            "id": "foreground-enclosure",
+            "area": "composition",
+            "issue": "Tall, stepped, candle-lined walls occupy most of the lower edge and both flanks. The lower-right wall hides the front brazier pedestal. The target leaves a broad view of the courtyard down to the bottom edge between two isolated ruined corners.",
+            "fix": "Remove or lower the near-center wall sections, push the side ruins outward and break their tops into irregular, substantial masses. Keep paving visible along the bottom from roughly 30% to 63% of frame width and expose the entire front brazier."
+          },
+          {
+            "id": "left-parapet-angle",
+            "area": "composition",
+            "issue": "The left parapet recedes steeply toward the upper left of the abbey, slicing off the left paving and crowding the tree. The target has a much shallower receding line and more space between the tree and courtyard.",
+            "fix": "Realign this wall locally toward a line running from about 5% across and 53% down to 39% across and 37% down. Add intermittent taller square piers and vary the heights of the intervening bays."
+          },
+          {
+            "id": "distant-abbey-depth",
+            "area": "composition",
+            "issue": "The upper-left vista has a few large featureless bridge spans and cropped roof towers. The target shows multiple levels of arcades, a dense skyline, illuminated towers, a lower causeway and a deep chasm.",
+            "fix": "Use smaller, more numerous arches with visible tapered supports on offset near, middle and far bridges. Add clustered spires, rooflines and tiny windowed towers in the gaps and below the tree. Keep the farther skyline visible through layered mist."
+          },
+          {
+            "id": "gate-and-facade-proportions",
+            "area": "composition",
+            "issue": "The gate opening ends higher, its gable is shorter, and repeated window towers fill the facade. The target has a more prominent, taller entrance framed by stretches of dark masonry and two dominant lower window groups.",
+            "fix": "Keep the stair feet anchored. Lower the bright threshold by about 3% of image height, carry the gable tip nearly to the upper edge, lengthen the jambs and separate the outer window bays with deeper blank wall sections."
+          },
+          {
+            "id": "threshold-light",
+            "area": "lighting",
+            "issue": "The gate is a pale yellow-white panel with a broad peach halo and a small white fog patch. The target has a saturated gold core, billowing amber mist spilling over the sill and sharply lit flanks and stair lips.",
+            "fix": "Reduce the near-white fill and surround bloom, warm the portal emission, layer uneven translucent mist across the bottom third and project strong directional gold light onto the inner arch, wet landing and individual stair edges."
+          },
+          {
+            "id": "paving-light-balance",
+            "area": "lighting",
+            "issue": "Broad portions of the center are nearly black. The blue sky reflection is a patch at left, while the fire reflections form dense, fine, oily streaks. The target has a brighter broken blue path extending to the bottom, a softer gray stone midtone and distinct gold pools under each light.",
+            "fix": "Lift cool diffuse sky illumination on upward faces. Extend the irregular sky reflection through the lower middle. Break up the gold streaks by paver height and puddle coverage, concentrating the brightest points under the threshold and fires."
+          },
+          {
+            "id": "fire-and-candle-hierarchy",
+            "area": "lighting",
+            "issue": "Repeated white-hot candles and orange halos around the perimeter compete with the four fires. The braziers have large pale triangular cores and little illumination on their pedestals.",
+            "fix": "Retain small candle groups on the two corner ruins only. Reduce candle intensity and halo radius, separate each brazier flame into uneven orange tongues with a small yellow core and light the bowl rim, top courses and nearby ground."
+          },
+          {
+            "id": "atmospheric-depth",
+            "area": "lighting",
+            "issue": "The background is a flat muted slate blue with horizontal haze bands. Foreground shadows are very dark with thin blue outlines. The target has brighter pockets of blue mist between bridges and cool highlights describing the volumes of the masonry.",
+            "fix": "Vary fog density with height and distance, brighten pockets in the chasm, leave some nearer structures crisp and add soft blue sky fill to the parapets, buttresses and tree."
+          },
+          {
+            "id": "masonry-surface",
+            "area": "materials",
+            "issue": "Walls, steps and pedestals show long, nearly black, uniform brick courses with bright hairline seams, large smooth caps and pristine edges. The target uses smaller irregular, chipped, rain-darkened blocks with substantial faces.",
+            "fix": "Vary course length, depth, stone hue and top height. Use small bevels or chipped voxel corners, localized wet face highlights, dark recessed mortar, mottled normals and patches of grime or moss. Break large cap slabs into smaller stones."
+          },
+          {
+            "id": "courtyard-pavers",
+            "area": "materials",
+            "issue": "The paving reads as alternating smooth square slabs and noisy mirror patches. The target has individually readable, slightly uneven small rectangular cobbles, recessed joints, thin sheets of water and discrete quiet puddles.",
+            "fix": "Reduce typical slab size, stagger joints, vary face normals and introduce edge wear. Mask smoother water to connected low spots while retaining a subdued wet sheen on raised faces. Reduce high-frequency specular noise and include fine circular impact rings."
+          },
+          {
+            "id": "window-tracery",
+            "area": "materials",
+            "issue": "Bright flat yellow lancets have repeating thick black zigzags, while the gate is covered by a regular diamond grid. The target shows intricate golden panes with recessed stone tracery, rosettes and dark mullions inside deep pointed arches.",
+            "fix": "Build paired slender lancets beneath a shared arch, add small pierced rosettes and slender vertical bars, vary pane emission and recess the glazing. Give the gate a visible decorated door leaf and a more irregular luminous opening beyond it."
+          },
+          {
+            "id": "banner-cloth",
+            "area": "materials",
+            "issue": "The red banners have glossy highlights, busy gold flourishes and distorted emblems. The target has dark wine-colored cloth, a single readable gold sun disk with rays, heavy folds near the rod and deeply split torn hems.",
+            "fix": "Darken and roughen the fabric, simplify and center the motif, keep the center relatively flat, drape the top between attachment points and cut long asymmetric tears into the bottom silhouette."
+          },
+          {
+            "id": "tree-and-vegetation",
+            "area": "materials",
+            "issue": "The tree has a thick, smooth, almost black trunk and roots, and foliage is bright green and evenly distributed along ledges. The target tree is slimmer, finely stepped and blue-rimmed, with sparse muted ivy and scattered weeds.",
+            "fix": "Taper the trunk and branches earlier, add angular twig forks and broken bark highlights, hide the broad roots behind the parapet, and cluster darker olive vines, grass and tiny yellow flowers around cracks and debris."
+          },
+          {
+            "id": "knight-silhouette",
+            "area": "details",
+            "issue": "The knight is correctly placed but the limbs merge into the floor. The short plume, narrow straight cape and dim armor lose the target's strong silhouette.",
+            "fix": "Separate the boots into a clear stride, bring out the sword-side arm and segmented metal with cool and gold rim highlights, extend the plume leftward and spread the torn cloak into several windblown folds."
+          },
+          {
+            "id": "gothic-ornament",
+            "area": "details",
+            "issue": "The repeated tower caps, broad steps around the arch and bare gable lack the target's fine vertical accents, recessed niches, circular gable opening and carved edge rhythm.",
+            "fix": "Add thin tiered pinnacles and finials, inset a small round opening over the arch, break the buttresses into narrower columns with projecting ledges and pick out individual arch stones with slight depth changes."
+          },
+          {
+            "id": "weather-and-debris",
+            "area": "details",
+            "issue": "Rain appears as conspicuous long uniform streaks, fire sparks as square pale flecks, and the floor lacks the target's clear ripple rings, small rubble piles and scattered isolated warm embers.",
+            "fix": "Vary streak opacity, length and focus by depth, shrink most sparks and give them orange falloff, and distribute small splash rings, loose blocks and sparse drifting embers around the wet ground and ruined corners."
+          }
+        ],
+        "judgedAt": "2026-12-14T07:38:10.494Z"
+      }
+    },
+    {
+      "index": 2,
+      "kind": "iterate",
+      "targetVersion": 1,
+      "at": "2026-12-14T07:45:01.868Z",
+      "capture": "rounds/02/capture.png",
+      "fps": 59.98,
+      "verdict": {
+        "composition": 2.45,
+        "lighting": 2.05,
+        "materials": 1.85,
+        "details": 0.56,
+        "total": 6.91,
+        "summary": "The camera, knight, four fires and glowing entrance align closely. The open floor and warm reflections against blue mist establish the right composition. The largest discrepancies are the uniform blue bands on the paving, thin and repetitive masonry, the shallow luminous gate and the sparse, washed-out city beyond the tree. The target has much more local variation in stone relief, water, shadow and firelight.",
+        "gaps": [
+          {
+            "id": "distant-abbey-depth",
+            "area": "composition",
+            "issue": "The upper-left bridge ends at two squat towers. A hazy strip and a few cropped piers stand in for the upper arcade, and the low crossing lacks the deep chasm and clustered buildings below it.",
+            "fix": "Raise the rear arched bridge to the top eighth, expose its piers through thinner mist, extend the two main towers into taller clusters of spires and add a lower diagonal causeway with tiny lit roofs at several depths."
+          },
+          {
+            "id": "gate-and-facade-proportions",
+            "area": "composition",
+            "issue": "The facade begins too far left. Several narrow window turrets crowd the left banner, and most of the two broad lower windows are hidden. The right banner hangs lower than its counterpart in the target, almost touching the fire.",
+            "fix": "At capture scale move the left facade edge right by about 35 px. Replace alternating turrets with broad recessed bays centered near x=565 and x=1075. Raise the right banner hem about 35 px and keep a strip of dark wall between each banner and window."
+          },
+          {
+            "id": "left-parapet-angle",
+            "area": "composition",
+            "issue": "The parapet rises from roughly y=400 at the left edge to y=250 near x=390. In the target it runs from about y=360 to y=265 near x=420. This makes the space below the tree too deep and the far corner too narrow.",
+            "fix": "Move the near end up the frame, move the far end slightly right and down, and space out the taller square posts."
+          },
+          {
+            "id": "foreground-enclosure",
+            "area": "composition",
+            "issue": "The front fire is visible, but the foreground corners form long, low, evenly coursed terraces. The target has much taller broken masses at the extreme edges and a small scatter of detached blocks behind the left fire.",
+            "fix": "Build a broken high pier at each outer edge, especially on the right starting around y=410, shorten the level ledges and break the inner ends into individual fallen stones. Preserve the open center."
+          },
+          {
+            "id": "threshold-light",
+            "area": "lighting",
+            "issue": "The whole opening reads as a luminous yellow pane with a level white-hot sill. The target concentrates the strongest light deep on the right, with an amber cloud curling out along the floor, golden inner jambs and darker outer stone.",
+            "fix": "Recess and narrow the bright panel, darken the left door leaves, and layer amber fog lobes across the sill and landing. Light inward-facing reveals and selected wet stair edges strongly while reducing the uniform glow at the base."
+          },
+          {
+            "id": "paving-light-balance",
+            "area": "lighting",
+            "issue": "A broad matte blue stripe covers the left floor, then cuts off behind the knight. The lower center is dark, and the near-right fire has almost no reflected trail below it. The target carries a broken strip of sky reflection through the lower center and bright amber marks to the bottom edge.",
+            "fix": "Modulate sky specular by water depth and surface normals, concentrating it from the rear-left corner through x=460 at the bottom. Lift neutral midtones between pools, add a broken near-right fire reflection toward x=595 at the bottom and separate the gate and right fire reflections."
+          },
+          {
+            "id": "fire-and-candle-hierarchy",
+            "area": "lighting",
+            "issue": "The four fire bowls contain similarly sized solid peach cones within pink halos. Their supports are evenly pale, and the tiny candle clusters look like orange dots on flat ledges.",
+            "fix": "Split each flame into thin irregular yellow-white tongues with deeper orange bases and gaps. Restrict glow to the flame, catch light on the bowl and upper stone lips, darken the supports below, and use a few visibly taller ivory candles at the two corners."
+          },
+          {
+            "id": "atmospheric-depth",
+            "area": "lighting",
+            "issue": "Blue haze flattens the distant upper bridge while the main arch openings contain almost solid pale blue. Near walls, especially the parapet and foreground ruins, drop quickly to black with thin blue lines.",
+            "fix": "Vary fog density by height and depth, leaving pockets of dark air and bright drifting mist between the bridge levels. Add cool sky bounce on upward and outward stone faces and stronger contact shadows beneath the projecting caps."
+          },
+          {
+            "id": "courtyard-pavers",
+            "area": "materials",
+            "issue": "Long, flat rectangular tiles meet at sharp dark lines across the left half. In the firelight they turn into a nearly continuous rippled metallic texture. The target retains distinct chipped cobbles throughout, with calmer pools filling low areas.",
+            "fix": "Shorten and stagger the long tiles, vary their heights and beveled edges, add recessed mortar and give the wet film a separate low-frequency depth mask. Keep several still reflective patches with visible paving underneath."
+          },
+          {
+            "id": "masonry-surface",
+            "area": "materials",
+            "issue": "The front walls and buttresses show repeated thin black courses, smooth oversized caps and bright hairline seams. The fire supports look like slim matching posts with continuous pale trim.",
+            "fix": "Use taller, shorter blocks with visible front faces, varied bevels, damaged corners and mottled slate tones. Break caps and trim into separate pieces. Widen the fire plinths and recess their center panels beneath stepped slabs."
+          },
+          {
+            "id": "window-tracery",
+            "area": "materials",
+            "issue": "The side windows read as narrow strips of broken orange glass with little internal structure. The doorway is filled with repeating fine diamonds and straight bars, obscuring the depth of the entrance.",
+            "fix": "Build paired golden lancets under a shared recessed pointed arch, with a small open rosette, dark mullions and varied pane brightness. Move the gate glazing behind the entrance, leaving the near side open with receding dark panels."
+          },
+          {
+            "id": "banner-cloth",
+            "area": "materials",
+            "issue": "Glossy crimson folds distort the small sun emblems into diagonal starbursts. The target has broad dark wine fabric, large circular gold centers, long separated rays and deeper torn ends.",
+            "fix": "Reduce cloth sheen and contrast, concentrate gathering at the rods, enlarge each disk and keep its center planar. Use wider spaced rays and cut asymmetrical notches through the lower quarter."
+          },
+          {
+            "id": "tree-and-vegetation",
+            "area": "materials",
+            "issue": "The tree resembles smooth parallel twisted strands. It has fewer small stepped forks and a smaller canopy than the target. The ivy hangs in thin dark strips, with few rounded leaf clusters and little grass around the paving.",
+            "fix": "Thicken the central trunk, replace the parallel ridges with angular irregular bark, extend fine forked tips to about x=260 and catch blue light on their upper sides. Cluster olive leaves on the broken walls and scatter short weeds and small yellow flecks along joints."
+          },
+          {
+            "id": "knight-silhouette",
+            "area": "details",
+            "issue": "The knight and windblown cape are well placed, but the silver armor is speckled and bright on every edge. The helmet lacks a dark visor, the plume is flat, and the lower legs merge into a compact stance.",
+            "fix": "Use larger dark steel planes with selective blue and gold glints, a deep visor slit and a higher curved plume. Separate the boots into a stride, broaden the shoulder silhouette and split the cape tips."
+          },
+          {
+            "id": "gothic-ornament",
+            "area": "details",
+            "issue": "The gable has a black triangular hole and wide concentric stair-step outlines. The target has a circular stone opening, thin carved ridges, individual finials and deep vertical niches.",
+            "fix": "Add an inset ring over the arch, small repeating edge stones and narrow pinnacles on each side. Vary their heights and deepen the recessed strips between buttresses."
+          },
+          {
+            "id": "weather-and-debris",
+            "area": "details",
+            "issue": "Rain is faint against the walls, and the lower paving lacks the target's legible concentric splash rings. Sparks are mostly straight bright marks directly over the flames, with little scattered debris or stray embers.",
+            "fix": "Add intermittent fine diagonal rain over dark surfaces, a handful of thin blue ripple rings in the foreground puddles, sparse stray warm embers and small piles of chipped stone near the parapet and ruined corners."
+          }
+        ],
+        "judgedAt": "2026-12-14T07:47:27.436Z"
+      }
+    },
+    {
+      "index": 3,
+      "kind": "iterate",
+      "targetVersion": 1,
+      "at": "2026-12-14T07:50:11.189Z",
+      "capture": "rounds/03/capture.png",
+      "fps": 59.93,
+      "verdict": {
+        "composition": 2.61,
+        "lighting": 2.19,
+        "materials": 2.08,
+        "details": 0.62,
+        "total": 7.5,
+        "summary": "The camera, central knight, sweep of the cape, gate and four fires align closely. The strongest differences are the crowded block towers behind the tree, the broad flat foreground terraces, the uniform luminous gate and the sharp tile grid under the blue reflection. The target has deeper atmospheric layers, more irregular masonry and distinctly different reflections from the sky, entry and individual fires.",
+        "gaps": [
+          {
+            "id": "distant-abbey-depth",
+            "area": "composition",
+            "issue": "Large square towers crowd the upper left and obscure much of the second viaduct. The near bridge has a pale, almost solid fill between its broad arches, and the view down into the chasm ends just below it.",
+            "fix": "Reduce the width of the distant towers and move the middle cluster to the right. Expose a longer upper arcade with at least three visible pointed openings, taper the lower piers, and layer tiny spires, roofs and a diagonal lower bridge at several depths behind the tree."
+          },
+          {
+            "id": "gate-and-facade-proportions",
+            "area": "composition",
+            "issue": "The large doorway is well placed, but its right pier cuts across much of the lit interior. The right banner starts about 34 pixels too low at capture scale. The far-right window sits too far in from the edge and the side windows have narrow, vertical silhouettes.",
+            "fix": "Trim the right inner pier, raise the right banner rod and hem, broaden the large flanking window recesses and move the outermost one about 30 pixels right. Keep the arch apex and stair landing in place."
+          },
+          {
+            "id": "left-parapet-angle",
+            "area": "composition",
+            "issue": "The left wall descends too steeply toward the viewer and meets the left edge around y=390 instead of y=355. Its far end merges into a wide dark landing below the facade.",
+            "fix": "Raise the near end on screen, maintain the far corner near x=420, y=260 and break the long runs of coping into spaced crenellations and distinct square end piers."
+          },
+          {
+            "id": "foreground-enclosure",
+            "area": "composition",
+            "issue": "Long flat ledges expose much more of the tops of both foreground ruins. The near-right fire is around 40 pixels too low and its base almost meets the frame. The near-left fire is about 20 pixels too low.",
+            "fix": "Move the front fires up the court to approximately (306,457) and (678,568) at 1104 by 725. Build taller irregular corner masses at the extreme edges, especially on the right. Separate small fallen blocks from the wall behind the left fire and leave a broken gap to the terrace."
+          },
+          {
+            "id": "threshold-light",
+            "area": "lighting",
+            "issue": "The entry has a smooth yellow illuminated panel and a strong straight edge to the dark center. A white patch at the sill washes out the landing, with relatively little orange light on the recessed jambs.",
+            "fix": "Concentrate the white-gold source deeper on the right behind a patterned window. Add broken amber mist rolling forward along the floor, lower the white floor emission and graze the inner stone ribs with warm light while keeping the outside arch cool."
+          },
+          {
+            "id": "paving-light-balance",
+            "area": "lighting",
+            "issue": "A hard-edged pale blue band snakes along the left of the knight, and a very bright peach reflection runs to the lower-left edge. The lower center loses the sky and the amber trail left of the nearest right brazier nearly disappears.",
+            "fix": "Modulate sky specularity with a broad irregular puddle mask through the center foreground, dim the near-left reflection, lengthen the warm broken trail below and left of the near-right fire, and retain bright stair-edge highlights below the door."
+          },
+          {
+            "id": "fire-and-candle-hierarchy",
+            "area": "lighting",
+            "issue": "All four flames have similarly broad pale peach bases, straight spiky tips and reddish halos. The supports have evenly glowing horizontal bands. The right foreground has one tiny candle, and the left candles barely illuminate the nearby walls.",
+            "fix": "Vary fire height and shape, leave gaps of exposed charcoal between tongues and restrict the white core to a few points. Use amber falloff on one side of each support. Group candles of several heights at both edges with warm pools lighting the vertical blocks beneath them."
+          },
+          {
+            "id": "atmospheric-depth",
+            "area": "lighting",
+            "issue": "Background towers are nearly as sharp as the foreground, with flat medium blue fog in the openings. Near stone falls into black strips outlined by icy blue seams, while the gable above the entry has a brown wash.",
+            "fix": "Layer lighter, uneven blue mist through the bridges and vary contrast with distance. Add broad cool ambient fill on shadow faces, reduce the fine edge gleam and localize amber spill below the portal apex."
+          },
+          {
+            "id": "courtyard-pavers",
+            "area": "materials",
+            "issue": "The brightest blue paving exposes repeated flat rectangular slabs with long straight joints and a smooth finish. Under the fire reflections the joints dissolve into a finely rippled texture. The target has individual uneven cobbles with pools standing among them.",
+            "fix": "Vary stone dimensions, orientation, height and corner chips. Raise roughness on the crowns, use finer wet highlights on bevels and lower the ripple amplitude in recessed pools so the block edges survive even in bright reflections."
+          },
+          {
+            "id": "masonry-surface",
+            "area": "materials",
+            "issue": "The foreground has smooth oversized horizontal caps, repeated thin courses and open black slots. The four fire pedestals have identical pale stepped trim and flat black vertical panels punctuated by small orange squares.",
+            "fix": "Subdivide the caps into weathered blocks, stagger joints, thicken the most repetitive courses and introduce chipped bevels and mottled blue-gray faces. Give each pedestal a stone frame with inset arched niches, a darker metal bowl and selective light on its upper rim."
+          },
+          {
+            "id": "window-tracery",
+            "area": "materials",
+            "issue": "The large side windows have bright circular dots above two unbroken amber strips, while the narrow upper windows are largely black. The portal has fine uniform diamonds against a smooth yellow field.",
+            "fix": "Recess the glazing, add a stone trefoil or branching tracery above two broad lancets and break up each pane with dark leading and uneven gold fragments. Illuminate selected upper windows, and separate the portal's iron bars from its more distant patterned light source."
+          },
+          {
+            "id": "banner-cloth",
+            "area": "materials",
+            "issue": "Both dark red banners have small, fine-rayed stars with little center decoration. Their top hems are straight and the left lower edge has a short, nearly level fringe.",
+            "fix": "Enlarge the solar disks and rays, add concentric gold borders and stepped alternating rays, gather the upper fabric in a visible sag between rings, and cut longer irregular tails into the lower hems."
+          },
+          {
+            "id": "tree-and-vegetation",
+            "area": "materials",
+            "issue": "The tree trunk looks like smooth parallel cords winding together, with long rounded branches. The target has stepped, gnarled bark and a more open network of tiny angular twigs. Foreground ivy is narrow and nearly black.",
+            "fix": "Break the spiral with short angular bark plates, knots, short lateral forks and blue wet highlights. Add thick trailing clusters of olive leaves over the front walls, and scatter taller yellow-green tufts and tiny flowers along wall bases and around the fires."
+          },
+          {
+            "id": "knight-silhouette",
+            "area": "details",
+            "issue": "The cape has a strong silhouette but the silver helmet and limbs show fine bright noise and the stance reads as rigid. The red plume is a thin loop, and the lower cape terminates in a few smooth points.",
+            "fix": "Simplify the armor highlights to broad dark steel planes with a gold rim toward the gate, define the visor and pauldrons, thicken the swept plume, offset the feet into a clear stride and add small tears along the lower cape."
+          },
+          {
+            "id": "gothic-ornament",
+            "area": "details",
+            "issue": "The gable has a small black circular hole with a wide stepped top and few distinct finials. Plain dark rectangular wall expanses replace the vertical carved recesses around both banners.",
+            "fix": "Give the oculus a visible inset rim and radial stone divisions, narrow the sloped gable ribs and frame the doorway and side bays with slender spired buttresses, pointed niches and projecting carved ledges."
+          },
+          {
+            "id": "weather-and-debris",
+            "area": "details",
+            "issue": "Fine rain is visible, but the foreground has no clearly readable splash rings. Numerous bright sparks collect directly above and below each fire, while the lower court lacks scattered grit and embers.",
+            "fix": "Add sparse overlapping concentric rings in the central blue puddles, vary rain streak length and brightness against dark walls, let a few larger embers drift sideways into the court and place small wet chips and leaves in the joints."
+          }
+        ],
+        "judgedAt": "2026-12-14T07:52:11.778Z"
+      }
+    },
+    {
+      "index": 4,
+      "kind": "rethink",
+      "targetVersion": 1,
+      "at": "2026-12-14T07:53:13.023Z",
+      "capture": "rounds/04/capture.png",
+      "fps": 59.77,
+      "verdict": {
+        "composition": 2.68,
+        "lighting": 2.09,
+        "materials": 1.96,
+        "details": 0.51,
+        "total": 7.24,
+        "summary": "The camera angle, central knight, diagonal staircase, gate, four fires and tree place the main action very close to the target. The clearest remaining differences are the truncated depth beyond the parapet, the narrow and uniformly bright entrance, the regular stepped foreground walls, and the broad smooth reflections on the paving. The target gives individual wet blocks, foliage and carved stone much more definition at every distance.",
+        "gaps": [
+          {
+            "id": "distant-abbey-depth",
+            "area": "composition",
+            "issue": "The nearest viaduct disappears behind a large square tower at x=335, and a second wide tower fills the gap to the facade. The target shows multiple tall open arches across the upper left, a clear second bridge above them, and lower roofs and a crossing below the tree branches.",
+            "fix": "Narrow the two rightmost background towers and move their mass toward the facade. Extend the near arcade across the cleared space, lower its pier bases into mist, and expose a thinner, higher arcade and a small lower crossing at distinct depths."
+          },
+          {
+            "id": "gate-and-facade-proportions",
+            "area": "composition",
+            "issue": "The broad right pier cuts into the gate, leaving a narrow illuminated slot. The gable flares outward at the top, the slender spires beside it merge into the wall, and the rightmost illuminated window sits about 25 pixels too far left. Both banners are narrower than the target.",
+            "fix": "Keep the gate centered, recess the inner face of the right pier and open the visible sill by about 12 pixels on that side. Taper the gable toward a single high apex, separate the two slender pinnacle silhouettes, widen the banners by about 10 pixels and move the outer window toward the crop."
+          },
+          {
+            "id": "left-parapet-angle",
+            "area": "composition",
+            "issue": "The parapet meets the left edge near y=385 instead of y=355. Its far end is hidden beneath a prominent stepped block and dark shelf, so the wall and courtyard read as a continuous diagonal ramp.",
+            "fix": "Raise the near end at the left frame by roughly 30 pixels, lower or remove the shelf near x=390, and separate the square crenellations from the dark floor behind them with a continuous wet coping."
+          },
+          {
+            "id": "foreground-enclosure",
+            "area": "composition",
+            "issue": "Long parallel courses of wall tops and regular steps run in from both lower corners, with the right candles set too far inside the frame. The front-right brazier is shorter and narrower than in the target, and the mid-left brazier nearly touches the ruins.",
+            "fix": "Break the foreground into fewer, taller irregular pier groups. Move the right candle ledge about 70 pixels toward the right edge and cut back the left wall near the brazier. Enlarge the front-right pedestal by about 18 percent, lifting its bowl about 10 pixels while extending the base down."
+          },
+          {
+            "id": "threshold-light",
+            "area": "lighting",
+            "issue": "The gate reads as an intensely yellow sheet with a dark vertical stripe and a rectangular pool of blown-out light at its base. The jambs have pale outlines, and the steps carry a wide bright stripe. The target shows a recessed glowing window, mottled gold stone, orange curls of vapor and small isolated glints on the stairs.",
+            "fix": "Reduce the emissive floor and broad bloom. Illuminate recessed stones from the interior with warm falloff, separate the interior glass from its near wall, layer irregular amber mist low across the opening, and confine the strongest white highlights to the glass and scattered wet tread edges."
+          },
+          {
+            "id": "paving-light-balance",
+            "area": "lighting",
+            "issue": "A pale blue zigzag left of the knight ends in a dark lower center. A pale peach streak from the near-left fire reaches the bottom edge. The target carries blue sky reflections through the bottom center, with more broken gold trails below the gate and along the right side.",
+            "fix": "Spread sky reflection into the lower middle and soften the hard borders of the blue pools. Shorten and darken the near-left reflection, keep amber rather than pale pink highlights, and strengthen narrow broken highlights beneath the gate and to the left of the front-right fire."
+          },
+          {
+            "id": "fire-and-candle-hierarchy",
+            "area": "lighting",
+            "issue": "All four bowls glow solid apricot, with similarly tall vertical spikes, pink halos and bright bands around the supports. Candles appear in tight pairs of short yellow sticks, and their light barely reaches the wall faces.",
+            "fix": "Make each fire a different uneven cluster with a white-yellow core, translucent orange tongues, visible dark coals and a thin rim. Reduce the surrounding pink haze and bright pedestal strips. Give the corners staggered candle heights, isolated small flames and warm light on adjoining vertical blocks."
+          },
+          {
+            "id": "atmospheric-depth",
+            "area": "lighting",
+            "issue": "Distant tower edges and peach windows remain sharply defined against fairly uniform blue fog. The near facade is outlined in cold speckles with a broad rust wash above the entry. The target separates more layers with drifting pale cloud and keeps the gable dark blue.",
+            "fix": "Vary fog density by distance and height, put brighter billows behind and below the near bridge, soften and cool the far windows, and keep orange spill local to the inner gate moldings. Reduce high-frequency white edge lighting on shaded walls."
+          },
+          {
+            "id": "courtyard-pavers",
+            "area": "materials",
+            "issue": "The paving reads as straight rows of flat, uniformly sized plates. Its warm highlights turn into a finely rippled continuous sheet, while the blue areas expose large polygons with straight black joints. The target resolves uneven stones and irregular standing water together.",
+            "fix": "Vary block lengths, widths, corner cuts, height and tilt, with smaller chipped pieces at intersections. Sink and darken the joints selectively. Introduce connected shallow puddles in low spots and vary reflectivity with water depth so that raised edges interrupt reflections."
+          },
+          {
+            "id": "masonry-surface",
+            "area": "materials",
+            "issue": "The foreground caps are long, smooth blue-gray strips with deep black slots between some courses. All four pedestals have identical fine pale steps, plain dark faces and small orange squares. The target shows squat individual rough stones, dark niches, heavier inset courses and occasional moss.",
+            "fix": "Subdivide the caps into thick irregular blocks, fill unintended holes, recess some joints and soften or chip exposed corners. Rebuild the pedestal sides as visible vertical stones and arched recesses, with heavier broken ledges and restrained warm top edges."
+          },
+          {
+            "id": "window-tracery",
+            "area": "materials",
+            "issue": "The main side windows have a glowing round rosette and two nearly uninterrupted parallel strips. Several upper windows are fully black, including the prominent opening above the right banner. The gate glass is a faint uniform grid on yellow.",
+            "fix": "Use thicker stone mullions and distinct pointed arches with branching tracery, add irregular amber and pale gold panes with dark lead lines, light the high right lancet, and show a brighter patterned window deep inside the gate."
+          },
+          {
+            "id": "banner-cloth",
+            "area": "materials",
+            "issue": "The banners have straight smooth edges, a very dark red field, and small round gold emblems with thin straight rays. The target has deep hanging folds, patterned central discs, broad crooked embroidered rays and long ragged tips.",
+            "fix": "Gather each top hem over several loops, model brighter ridges and shadowed drapes, enlarge the gold embroidery vertically and add the concentric center and kinked sun rays. Split the lower edge into uneven hanging strips."
+          },
+          {
+            "id": "tree-and-vegetation",
+            "area": "materials",
+            "issue": "The tree has long cylindrical intertwined strands and many heavy, curved outer branches. The target has knotted, chunky bark and progressively finer angular twigs. Ivy on the near walls is thin and dark, while the target has broad green cascades and many tufts of gold-tipped weeds at the wall bases.",
+            "fix": "Use segmented facets and stepped bark on the main trunk, taper the branches sooner and replace the thick outer curves with sparse forked twigs. Enlarge and vary leaf clusters down the near piers and spread thin grass and seed heads around the parapet, steps and pedestals."
+          },
+          {
+            "id": "knight-silhouette",
+            "area": "details",
+            "issue": "The cape reads clearly, but the plume outlines a loop, the helmet and legs sparkle with fine light flecks and the feet appear planted on the same line. The target has a solid bent crest, defined dark armor plates, staggered feet and a more torn cape edge.",
+            "fix": "Fill and taper the swept plume, simplify the armor into larger dark steel planes with selective rim highlights, advance one leg and angle the other back, and cut several distinct notches and loose tips into the trailing cloth."
+          },
+          {
+            "id": "gothic-ornament",
+            "area": "details",
+            "issue": "The small gable opening is buried among jagged horizontal ridges. Repeated broad brick bands and large blank piers dominate the spaces near the banners. The target shows a distinct trefoil opening, carved vertical niches, pinnacles and layered pointed surrounds.",
+            "fix": "Cut a readable lobed opening into a darker triangular gable panel, simplify the horizontal steps and add grouped slender shafts, shadowed pointed recesses and small staggered finials to the adjacent piers."
+          },
+          {
+            "id": "weather-and-debris",
+            "area": "details",
+            "issue": "Rain streaks are visible but there are no distinct circular impacts across the blue foreground puddles. Uniform sparks cluster densely over each fire. The target has a few bright drifting embers, scattered grit and individually legible concentric rings near the lower edge.",
+            "fix": "Add several partial concentric ripple highlights in the lower-center pools, thin the dense sprays over the bowls, scatter isolated glowing flecks farther across the court and distribute small stone chips, leaves and moss in the wider paving joints."
+          }
+        ],
+        "judgedAt": "2026-12-14T07:55:22.640Z"
+      }
+    }
+  ],
+  "assets": [
+    {
+      "id": "pilgrim",
+      "role": "hero",
+      "source": "image-to-3d",
+      "state": "placed",
+      "files": [
+        "scene/models/pilgrim.glb",
+        "scene/pilgrim.js"
+      ],
+      "note": "Cut out by Sunburst, Tripo rest mesh, Blender prep height 2.32 m yaw +90, 2048 maps. Custom Three.js skeleton and procedural stride, no supplied animation clips.",
+      "updatedAt": "2026-12-14T07:27:19.935Z"
+    },
+    {
+      "id": "thorn",
+      "role": "hero",
+      "source": "image-to-3d",
+      "state": "placed",
+      "files": [
+        "scene/models/thorn.glb"
+      ],
+      "note": "Cut out by Sunburst, Tripo geometry prepared at 7.68 m crown width yaw -90. Rotated instances, 1024 maps.",
+      "updatedAt": "2026-12-14T07:27:20.025Z"
+    },
+    {
+      "id": "stone",
+      "role": "environment",
+      "source": "image",
+      "state": "placed",
+      "files": [
+        "scene/textures/ashlar.png",
+        "scene/textures/normal.png",
+        "scene/textures/orm.png"
+      ],
+      "note": "Flare basalt scan with tile-tested albedo, derived normal and roughness maps.",
+      "updatedAt": "2026-12-14T07:24:45.669Z"
+    },
+    {
+      "id": "standards",
+      "role": "prop",
+      "source": "image",
+      "state": "placed",
+      "files": [
+        "scene/textures/sun.png",
+        "scene/abbey.js"
+      ],
+      "note": "Sunburst heraldry on wind-deformed, torn fabric.",
+      "updatedAt": "2026-12-14T07:24:45.762Z"
+    },
+    {
+      "id": "abbey",
+      "role": "hero",
+      "source": "procedural",
+      "state": "placed",
+      "files": [
+        "scene/abbey.js",
+        "scene/beyond.js"
+      ],
+      "note": "Repeated voxel ashlar, stepped archivolts, cusped lancets, tracery, buttresses and an open arch of firelight.",
+      "updatedAt": "2026-12-14T07:24:45.852Z"
+    },
+    {
+      "id": "court",
+      "role": "environment",
+      "source": "procedural",
+      "state": "placed",
+      "files": [
+        "scene/world.js",
+        "scene/stone.js"
+      ],
+      "note": "Individually set wet flagstones with a planar reflection pass, stairs, parapets, candle niches and ruined walls.",
+      "updatedAt": "2026-12-14T07:24:45.944Z"
+    },
+    {
+      "id": "cressets",
+      "role": "prop",
+      "source": "blender",
+      "state": "placed",
+      "files": [
+        "assets/cresset.py",
+        "scene/models/cresset.glb"
+      ],
+      "note": "Blender kit carved square plinth and bronze fire pan, height 1.9 m, fourfold symmetry yaw 0, shared weathered basalt.",
+      "updatedAt": "2026-12-14T07:27:20.203Z"
+    },
+    {
+      "id": "hinterland",
+      "role": "environment",
+      "source": "procedural",
+      "state": "placed",
+      "files": [
+        "scene/beyond.js"
+      ],
+      "note": "Tiered aqueducts, towers and cliffside chapels in blue mist. Repeated voxel modules.",
+      "updatedAt": "2026-12-14T07:24:46.225Z"
+    },
+    {
+      "id": "weather",
+      "role": "environment",
+      "source": "procedural",
+      "state": "placed",
+      "files": [
+        "scene/weather.js",
+        "scene/scattering.js"
+      ],
+      "note": "World-space light scattering with animated density around the threshold, four fires and suspended bridges. Rain, steam and sparks.",
+      "updatedAt": "2026-12-14T07:52:31.305Z"
+    },
+    {
+      "id": "garden",
+      "role": "prop",
+      "source": "procedural",
+      "state": "placed",
+      "files": [
+        "scene/garden.js"
+      ],
+      "note": "Blocky crumbled stone, ivy, meadow grasses, tiny flowers and candle clusters.",
+      "updatedAt": "2026-12-14T07:24:46.036Z"
+    },
+    {
+      "id": "cloak",
+      "role": "prop",
+      "source": "procedural",
+      "state": "placed",
+      "files": [
+        "scene/pilgrim.js"
+      ],
+      "note": "Torn crimson fabric deforms with motion and the wind.",
+      "updatedAt": "2026-12-14T07:27:20.113Z"
+    },
+    {
+      "id": "vesper",
+      "role": "prop",
+      "source": "blender",
+      "state": "placed",
+      "files": [
+        "assets/vesper.py",
+        "scene/models/vesper.glb",
+        "scene/outworks.js"
+      ],
+      "note": "Blender kit hollow bronze bells with crown loops, clappers and studs. Height 1.58 m, yaw 0. Proximity-driven swing at the end of the southern causeway.",
+      "updatedAt": "2026-12-14T07:34:13.277Z"
+    },
+    {
+      "id": "rooks",
+      "role": "environment",
+      "source": "procedural",
+      "state": "placed",
+      "files": [
+        "scene/beyond.js"
+      ],
+      "note": "Three flocks circle above the chasm. Articulated low-poly wing silhouettes follow banked paths.",
+      "updatedAt": "2026-12-14T07:35:39.530Z"
+    }
+  ],
+  "evaluation": {
+    "exit": "stalled",
+    "reasons": [
+      "round 4 was a rethink and scored 7.24/10, no better than the 7.5/10 before it"
+    ],
+    "targetVersion": 1,
+    "best": {
+      "index": 3,
+      "total": 7.5
+    },
+    "last": {
+      "index": 4,
+      "total": 7.24
+    },
+    "trend": [
+      6.25,
+      6.91,
+      7.5,
+      7.24
+    ],
+    "repeatedGaps": [
+      "distant-abbey-depth",
+      "gate-and-facade-proportions",
+      "left-parapet-angle",
+      "foreground-enclosure",
+      "threshold-light",
+      "paving-light-balance",
+      "fire-and-candle-hierarchy",
+      "atmospheric-depth",
+      "courtyard-pavers",
+      "masonry-surface",
+      "window-tracery",
+      "banner-cloth",
+      "tree-and-vegetation",
+      "knight-silhouette",
+      "gothic-ornament",
+      "weather-and-debris"
+    ],
+    "stubbornGaps": [
+      "distant-abbey-depth",
+      "gate-and-facade-proportions",
+      "left-parapet-angle",
+      "foreground-enclosure",
+      "threshold-light",
+      "paving-light-balance",
+      "fire-and-candle-hierarchy",
+      "atmospheric-depth",
+      "courtyard-pavers",
+      "masonry-surface",
+      "window-tracery",
+      "banner-cloth",
+      "tree-and-vegetation",
+      "knight-silhouette",
+      "gothic-ornament",
+      "weather-and-debris"
+    ],
+    "fpsOk": true,
+    "computedAt": "2026-12-14T07:55:22.640Z"
+  }
+}
