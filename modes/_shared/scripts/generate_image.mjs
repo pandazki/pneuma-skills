@@ -188,9 +188,14 @@ export function hasAlphaChannel(image) {
 
 /** One request only: a lost response may still have incurred a generation charge. */
 export async function generateImage(options, { fetchImpl = fetch } = {}) {
+  return sendImageRequest(buildImageRequest(options), options, { fetchImpl });
+}
+
+// The Images endpoint and byte handling are the same for GPT Image and
+// Gemini. Each caller validates its own model-specific request parameters.
+export async function sendImageRequest(body, options, { fetchImpl = fetch } = {}) {
   const { apiKey, outputDir = ".", filenamePrefix = "illustration", signal } = options;
-  const body = buildImageRequest(options);
-  if (!apiKey) throw new Error("OPENROUTER_API_KEY not found. Add it to the skill .env or environment for GPT Image 2.6.");
+  if (!apiKey) throw new Error("OPENROUTER_API_KEY not found. Add it to the skill .env or environment for OpenRouter Images.");
   console.error(`[openrouter:${body.model}] Sending request...`);
   const response = await fetchImpl(IMAGE_ENDPOINT, {
     method: "POST",
@@ -224,6 +229,7 @@ export async function generateImage(options, { fetchImpl = fetch } = {}) {
     return filepath;
   });
   const output = { backend: "openrouter", model: body.model, endpoint: IMAGE_ENDPOINT, generatedAt: new Date().toISOString(), files, urls: [], description: "", usage: result.usage };
+  if (result.id) output.requestId = result.id;
   if (body.background === "transparent") {
     // The provider may ignore the request and hand back a flat background.
     // Whoever cuts these frames up needs to know which one they got.
