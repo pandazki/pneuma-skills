@@ -1,11 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="480" height="400" viewBox="0 0 480 400"><title>Perching finch</title><g transform="translate(57 57) scale(1)">
-<path fill="#171D19" d="M197 201l-15 55h13l15-55M234 198l-14 58h13l14-58"/>
-<path fill="#171D19" d="M0 268L151 112 198 167 29 286 43 260Z"/>
-<path fill="#F44320" d="M80 185L193 28A68 68 0 0 1 316 68V96C316 210 195 274 80 185Z"/>
-<path fill="#171D19" d="M312 48L366 68 316 87Z"/>
-<circle cx="272" cy="52" r="15" fill="#F7EFD9"/>
-<circle cx="274" cy="52" r="8" fill="#171D19"/>
-<path fill="#171D19" d="M62 203L146 90Q185 41 248 86L184 172Q145 219 62 203Z"/>
-<path fill="#F7EFD9" d="M95 178L173 104 128 166ZM135 179L206 113 165 168Z"/>
-<rect x="122" y="252" width="186" height="9" fill="#171D19"/>
-</g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="480" height="400" viewBox="0 0 480 400" role="img" aria-labelledby="title desc">
+  <title id="title">Finch • Perching finch</title>
+  <desc id="desc">A right-facing vermilion finch on a short wire. Two pale feather bars draw a letter F on the folded wing.</desc>
+<g transform="translate(35 31) scale(1)">
+<g id="finch">
+<path fill="#171D19" d="M200 237H215L194 302H179ZM248 237H263L242 302H227Z"/>
+<rect x="124" y="298" width="208" height="13" fill="#171D19"/>
+<path fill="#171D19" d="M0 317L144.8 111L207 158L58 338L57 301Z"/>
+<path fill="#F44320" d="M81.6 201L196.8 37.1A87 87 0 0 1 345.8 48L355 94V121C355 203 290 264 208 264C149 264 108 244 82 201Z"/>
+<path fill="#171D19" d="M345.8 48L410 56L355 94Z"/>
+<circle cx="303" cy="59" r="22" fill="#F7EFD9"/>
+<path fill="#171D19" d="M63 227L137.05 122.1C169 76 235 60 291 101L230 183C198 226 136 241 63 227Z"/>
+<path fill="#F7EFD9" d="M101 209L160 125C177 102 219 97 253 109L237 131C215 123 191 125 179 136L168 152C185 141 205 140 226 146L210 168C191 162 166 166 153 179C137 197 124 205 101 209Z"/>
+<circle cx="306" cy="58" r="12" fill="#171D19"/>
+</g>
+</g>
+
+</svg>

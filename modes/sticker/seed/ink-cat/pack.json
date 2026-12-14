@@ -2,15 +2,15 @@
   "version": 1,
   "rights": {
     "basis": "original",
-    "note": "Original character drawn in code for this brief on the date recorded. No reference assets or human likeness. Provisional draft for review, no user approval or release granted.",
+    "note": "Provisional draft for review. Nib and the lettering are original drawings made locally in source/nib.mjs. No human likeness or third-party artwork. No approval or release granted.",
     "confirmedAt": "2026-12-14"
   },
   "platforms": [
     "telegram"
   ],
   "character": {
-    "description": "Nib is a round drop of midnight black ink with two pointed ears lined in coral, a hooked tail, three white wet-ink glints on the left brow, rosy cheek ovals and tiny bean paws.",
-    "style": "Glossy brush shapes with a white cut edge, warm ivory features and chunky hand lettering.",
+    "description": "Nib is a round black ink cat with coral ear folds, three wet glints over the left eye and a hooked tail tipped with a bead of ink on the right. Nib has warm ivory eyes, a tiny pink nose, striped rosy cheeks and pink paw pads.",
+    "style": "Black lacquer with indigo reflections, rounded brush strokes and a white cut edge. Glossy hand lettering arches above the ears.",
     "anchor": "character-1"
   },
   "motion": {
@@ -30,7 +30,7 @@
       "word": "Yep",
       "caption": "YEP!",
       "emoji": "😸",
-      "action": "Eyes curl shut in delight. Nib nods twice, cheeks dipping with each beat as mint stars pop.",
+      "action": "Nib flashes a paw, squeezes both eyes shut and nods twice under mint sparks. The paw dips as Nib peeks up, then pops back up for another nod.",
       "take": "s01-take-1"
     },
     {
@@ -38,7 +38,7 @@
       "word": "What",
       "caption": "WHAT?",
       "emoji": "🙀",
-      "action": "Nib springs up with huge round eyes and paws to cheeks, hangs for a beat and bounces down.",
+      "action": "Nib springs up wide-eyed with paws pressed to cheeks and feet kicking. Gold bolts flash. Nib lands, glances both ways and crouches for another jump.",
       "take": "s02-take-1"
     },
     {
@@ -46,7 +46,7 @@
       "word": "Oof",
       "caption": "OOF",
       "emoji": "😵",
-      "action": "Nib flops into a puddle with crossed eyes and tongue out. Drops scatter before the puddle pulls itself upright.",
+      "action": "Nib flops into a puddle with X eyes and a dangling tongue. Ink flies and three gold stars whirl overhead. Nib slowly sits up, sways and splats again.",
       "take": "s03-take-1"
     }
   ]

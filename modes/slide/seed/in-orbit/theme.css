@@ -1,33 +1,91 @@
-:root{
-  --color-surface:#121821; --label-primary:"#ff601c";
-  --color-bg:#090c11; --color-fg:#fff9e9; --color-primary:#ff601c;
-  --color-muted:#bac0c6; --color-border:#49505a;
-  --font-sans:"Helvetica Neue",Helvetica,Arial,"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;
-  --font-mono:"SFMono-Regular",Menlo,Consolas,monospace;
-  --slide-padding:64px;
+:root {
+  --color-bg: #090c11;
+  --color-fg: #fff7e6;
+  --color-primary: #ff601c;
+  --color-secondary: #ffab55;
+  --color-accent: #ff601c;
+  --color-muted: #c0c4c7;
+  --color-surface: #121821;
+  --color-border: #565c65;
+  --font-sans: "Helvetica Neue", Helvetica, Arial, "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+  --font-mono: "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+  --slide-padding: 64px;
 }
-.slide,.slide *{box-sizing:border-box;margin:0;padding:0}
-.slide{position:relative;display:flex;flex-direction:column;justify-content:center;width:1280px;height:720px;overflow:hidden;background:var(--color-bg);color:var(--color-fg);font:400 26px/1.29 var(--font-sans);letter-spacing:-.025em;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.slide svg{position:absolute;inset:0;width:100%;height:100%;display:block}
-.slide h1,.slide h2{font-weight:700;letter-spacing:-.075em;line-height:.92}
-.slide header,.slide .tag,.slide text{font:600 16px/1.25 var(--font-mono);letter-spacing:.055em;text-transform:uppercase}
-.slide header{position:absolute;top:40px;left:64px;right:64px;display:flex;align-items:center;justify-content:space-between}
-.slide header b{color:var(--color-primary);margin-right:19px}
-.slide header span:last-child{letter-spacing:.02em}
-.slide .copy{position:relative;margin-left:64px}
-.cover h1{font-size:221px;line-height:.79;margin:0 0 47px -11px}
-.cover .copy{top:26px}
-.cover p{font-size:32px;line-height:1.16;letter-spacing:-.04em}
-.throw h2{position:absolute;top:106px;left:59px;font-size:77px}
-.throw p{position:absolute;top:204px;left:64px;font-size:25px}
-.example{background:var(--color-primary);color:var(--color-bg)}
-.example header b{color:inherit}
-.example h2{position:absolute;top:102px;left:54px;font-size:210px;line-height:1}
-.example h2 small{font-size:96px;letter-spacing:-.07em}
-.example .context{position:absolute;left:854px;top:175px;font-size:29px;font-weight:600;line-height:1.14}
-.example .explain{position:absolute;left:815px;top:393px;width:408px;font-size:25px;line-height:1.29}
-.example p+p{margin-top:22px}
-.lap .copy{margin-left:698px;top:8px}
-.lap h2{font-size:95px;margin:0 0 38px -5px}
-.lap strong{color:var(--color-primary);font-weight:inherit}
-.lap p{width:486px;font-size:27px}
+
+.slide, .slide * { box-sizing: border-box; margin: 0; padding: 0; }
+.slide {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 1280px;
+  height: 720px;
+  overflow: hidden;
+  color: var(--color-fg);
+  background: var(--color-bg);
+  font: 400 27px/1.23 var(--font-sans);
+  letter-spacing: -.028em;
+  -webkit-font-smoothing: antialiased;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+.slide > svg { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.slide header, .slide text {
+  font: 600 16px/1.25 var(--font-mono);
+  letter-spacing: .064em;
+}
+.slide header {
+  position: absolute;
+  top: 41px;
+  left: var(--slide-padding);
+  display: flex;
+  align-items: center;
+  text-transform: uppercase;
+}
+.slide header b {
+  display: flex;
+  align-items: center;
+  color: var(--color-primary);
+  font-weight: 700;
+  letter-spacing: .025em;
+}
+.slide header b::after { content: ""; width: 42px; height: 1.5px; margin: 0 18px; background: currentColor; }
+.slide h1, .slide h2 { font-weight: 700; line-height: .94; letter-spacing: -.057em; }
+.slide .copy, .slide > h2, .slide > p { position: absolute; }
+.slide p { text-wrap: pretty; }
+.slide text.annotation { font: 500 23px var(--font-sans); letter-spacing: -.028em; }
+.slide text.measure { font: 700 43px var(--font-sans); letter-spacing: -.055em; }
+.slide text.timer { font-size: 16px; letter-spacing: .015em; }
+
+/* The two lines of the title share an optical left edge. */
+.cover .copy { left: var(--slide-padding); top: 117px; }
+.cover h1 { font-size: 232px; line-height: .844; letter-spacing: -.061em; }
+.cover h1 span { display: block; width: max-content; }
+.cover h1 span:first-child { margin-left: -14px; }
+.cover h1 span:last-child { margin-left: -8px; }
+.cover p { margin-top: 46px; font-size: 34px; line-height: 1.14; letter-spacing: -.041em; }
+
+/* The horizontal throw starts below both columns. */
+.throw h2 { left: 60px; top: 99px; font-size: 80px; }
+.throw p { left: 684px; top: 110px; font-size: 26px; line-height: 1.245; }
+
+/* A tangerine plate for the one-second close-up. */
+.example { background: var(--color-primary); color: var(--color-bg); }
+.example header b { color: inherit; }
+.example h2 { left: 54px; top: 83px; font-size: 201px; line-height: 1; letter-spacing: -.07em; }
+.example h2 small { font-size: 94px; letter-spacing: -.056em; margin-left: .25em; }
+.example .context { left: 735px; top: 111px; font-size: 27px; line-height: 1.22; }
+.example .note {
+  right: var(--slide-padding);
+  bottom: 42px;
+  font: 600 15px/1.3 var(--font-mono);
+  letter-spacing: .02em;
+  text-transform: uppercase;
+}
+
+/* The complete orbit faces the answer to the opening question. */
+.lap .copy { left: 701px; width: 532px; top: 165px; }
+.lap h2 { font-size: 89px; margin-left: -5px; line-height: .97; }
+.lap h2 strong { display: block; color: var(--color-primary); font-size: 100px; font-weight: 700; letter-spacing: -.063em; }
+.lap p { font-size: 28px; line-height: 1.23; margin-top: 35px; }
+.lap p + p { margin-top: 21px; }

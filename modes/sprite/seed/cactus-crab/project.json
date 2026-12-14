@@ -21,7 +21,7 @@
         "width": 576,
         "height": 576
       },
-      "createdAt": 1797185816719,
+      "createdAt": 1797225261033,
       "status": "ready",
       "tags": [
         "ref"
@@ -36,7 +36,7 @@
         "width": 1152,
         "height": 1152
       },
-      "createdAt": 1797185816853,
+      "createdAt": 1797225261257,
       "status": "ready"
     },
     {
@@ -48,7 +48,7 @@
         "width": 96,
         "height": 96
       },
-      "createdAt": 1797185817000,
+      "createdAt": 1797225267193,
       "status": "ready"
     },
     {
@@ -60,7 +60,7 @@
         "width": 96,
         "height": 96
       },
-      "createdAt": 1797185817000,
+      "createdAt": 1797225267193,
       "status": "ready"
     },
     {
@@ -72,7 +72,7 @@
         "width": 96,
         "height": 96
       },
-      "createdAt": 1797185817000,
+      "createdAt": 1797225267193,
       "status": "ready"
     },
     {
@@ -84,7 +84,7 @@
         "width": 96,
         "height": 96
       },
-      "createdAt": 1797185817000,
+      "createdAt": 1797225267193,
       "status": "ready"
     },
     {
@@ -96,7 +96,7 @@
         "width": 96,
         "height": 96
       },
-      "createdAt": 1797185817000,
+      "createdAt": 1797225267193,
       "status": "ready"
     },
     {
@@ -108,7 +108,7 @@
         "width": 96,
         "height": 96
       },
-      "createdAt": 1797185817000,
+      "createdAt": 1797225267193,
       "status": "ready"
     },
     {
@@ -120,7 +120,7 @@
         "width": 96,
         "height": 96
       },
-      "createdAt": 1797185817000,
+      "createdAt": 1797225267193,
       "status": "ready"
     },
     {
@@ -132,7 +132,7 @@
         "width": 96,
         "height": 96
       },
-      "createdAt": 1797185817000,
+      "createdAt": 1797225267193,
       "status": "ready"
     },
     {
@@ -144,7 +144,7 @@
         "width": 96,
         "height": 96
       },
-      "createdAt": 1797185817000,
+      "createdAt": 1797225267193,
       "status": "ready"
     },
     {
@@ -156,7 +156,7 @@
         "width": 96,
         "height": 96
       },
-      "createdAt": 1797185817000,
+      "createdAt": 1797225267193,
       "status": "ready"
     },
     {
@@ -168,7 +168,7 @@
         "width": 96,
         "height": 96
       },
-      "createdAt": 1797185817000,
+      "createdAt": 1797225267193,
       "status": "ready"
     },
     {
@@ -180,7 +180,7 @@
         "width": 96,
         "height": 96
       },
-      "createdAt": 1797185817000,
+      "createdAt": 1797225267193,
       "status": "ready"
     },
     {
@@ -192,7 +192,7 @@
         "width": 96,
         "height": 96
       },
-      "createdAt": 1797185817000,
+      "createdAt": 1797225267193,
       "status": "ready"
     },
     {
@@ -204,7 +204,7 @@
         "width": 96,
         "height": 96
       },
-      "createdAt": 1797185817000,
+      "createdAt": 1797225267193,
       "status": "ready"
     },
     {
@@ -216,7 +216,7 @@
         "width": 96,
         "height": 96
       },
-      "createdAt": 1797185817000,
+      "createdAt": 1797225267193,
       "status": "ready"
     },
     {
@@ -228,7 +228,7 @@
         "width": 96,
         "height": 96
       },
-      "createdAt": 1797185817000,
+      "createdAt": 1797225267193,
       "status": "ready"
     },
     {
@@ -237,11 +237,11 @@
       "uri": "motions/scuttle/palette.json",
       "name": "Pico palette",
       "metadata": {
-        "colors": 27,
-        "size": 509,
-        "sha256": "b290511768464d1e69447738dda35fe86aafc51268857a7e3b9bdd11ccf1c438"
+        "colors": 36,
+        "size": 645,
+        "sha256": "9132a195d4c68c49513949e284b53c38dc2211c081ff3804b02aab926982ae0c"
       },
-      "createdAt": 1797185817000,
+      "createdAt": 1797225267193,
       "status": "ready"
     },
     {
@@ -253,7 +253,7 @@
         "width": 384,
         "height": 384
       },
-      "createdAt": 1797185817000,
+      "createdAt": 1797225267193,
       "status": "ready"
     },
     {
@@ -262,7 +262,7 @@
       "uri": "motions/scuttle/atlas.json",
       "name": "scuttle atlas",
       "metadata": {},
-      "createdAt": 1797185817000,
+      "createdAt": 1797225267193,
       "status": "ready"
     },
     {
@@ -275,7 +275,7 @@
         "height": 96,
         "fps": 16
       },
-      "createdAt": 1797185817000,
+      "createdAt": 1797225267193,
       "status": "ready"
     }
   ],
@@ -286,7 +286,7 @@
       "operation": {
         "type": "generate",
         "actor": "agent",
-        "timestamp": 1797185816719
+        "timestamp": 1797225261033
       }
     },
     {
@@ -295,7 +295,7 @@
       "operation": {
         "type": "generate",
         "actor": "agent",
-        "timestamp": 1797185816853,
+        "timestamp": 1797225261257,
         "params": {
           "background": "transparent"
         }
@@ -307,7 +307,7 @@
       "operation": {
         "type": "derive",
         "actor": "agent",
-        "timestamp": 1797185817000,
+        "timestamp": 1797225267193,
         "params": {
           "tool": "sprite-sheet.mjs",
           "step": "run",
@@ -321,7 +321,7 @@
       "operation": {
         "type": "derive",
         "actor": "agent",
-        "timestamp": 1797185817000,
+        "timestamp": 1797225267193,
         "params": {
           "tool": "sprite-sheet.mjs",
           "step": "run",
@@ -335,7 +335,7 @@
       "operation": {
         "type": "derive",
         "actor": "agent",
-        "timestamp": 1797185817000,
+        "timestamp": 1797225267193,
         "params": {
           "tool": "sprite-sheet.mjs",
           "step": "run",
@@ -349,7 +349,7 @@
       "operation": {
         "type": "derive",
         "actor": "agent",
-        "timestamp": 1797185817000,
+        "timestamp": 1797225267193,
         "params": {
           "tool": "sprite-sheet.mjs",
           "step": "run",
@@ -363,7 +363,7 @@
       "operation": {
         "type": "derive",
         "actor": "agent",
-        "timestamp": 1797185817000,
+        "timestamp": 1797225267193,
         "params": {
           "tool": "sprite-sheet.mjs",
           "step": "run",
@@ -377,7 +377,7 @@
       "operation": {
         "type": "derive",
         "actor": "agent",
-        "timestamp": 1797185817000,
+        "timestamp": 1797225267193,
         "params": {
           "tool": "sprite-sheet.mjs",
           "step": "run",
@@ -391,7 +391,7 @@
       "operation": {
         "type": "derive",
         "actor": "agent",
-        "timestamp": 1797185817000,
+        "timestamp": 1797225267193,
         "params": {
           "tool": "sprite-sheet.mjs",
           "step": "run",
@@ -405,7 +405,7 @@
       "operation": {
         "type": "derive",
         "actor": "agent",
-        "timestamp": 1797185817000,
+        "timestamp": 1797225267193,
         "params": {
           "tool": "sprite-sheet.mjs",
           "step": "run",
@@ -419,7 +419,7 @@
       "operation": {
         "type": "derive",
         "actor": "agent",
-        "timestamp": 1797185817000,
+        "timestamp": 1797225267193,
         "params": {
           "tool": "sprite-sheet.mjs",
           "step": "run",
@@ -433,7 +433,7 @@
       "operation": {
         "type": "derive",
         "actor": "agent",
-        "timestamp": 1797185817000,
+        "timestamp": 1797225267193,
         "params": {
           "tool": "sprite-sheet.mjs",
           "step": "run",
@@ -447,7 +447,7 @@
       "operation": {
         "type": "derive",
         "actor": "agent",
-        "timestamp": 1797185817000,
+        "timestamp": 1797225267193,
         "params": {
           "tool": "sprite-sheet.mjs",
           "step": "run",
@@ -461,7 +461,7 @@
       "operation": {
         "type": "derive",
         "actor": "agent",
-        "timestamp": 1797185817000,
+        "timestamp": 1797225267193,
         "params": {
           "tool": "sprite-sheet.mjs",
           "step": "run",
@@ -475,7 +475,7 @@
       "operation": {
         "type": "derive",
         "actor": "agent",
-        "timestamp": 1797185817000,
+        "timestamp": 1797225267193,
         "params": {
           "tool": "sprite-sheet.mjs",
           "step": "run",
@@ -489,7 +489,7 @@
       "operation": {
         "type": "derive",
         "actor": "agent",
-        "timestamp": 1797185817000,
+        "timestamp": 1797225267193,
         "params": {
           "tool": "sprite-sheet.mjs",
           "step": "run",
@@ -503,7 +503,7 @@
       "operation": {
         "type": "derive",
         "actor": "agent",
-        "timestamp": 1797185817000,
+        "timestamp": 1797225267193,
         "params": {
           "tool": "sprite-sheet.mjs",
           "step": "run",
@@ -517,7 +517,7 @@
       "operation": {
         "type": "derive",
         "actor": "agent",
-        "timestamp": 1797185817000,
+        "timestamp": 1797225267193,
         "params": {
           "tool": "sprite-sheet.mjs",
           "step": "run",
@@ -531,12 +531,12 @@
       "operation": {
         "type": "derive",
         "actor": "agent",
-        "timestamp": 1797185817000,
+        "timestamp": 1797225267193,
         "params": {
           "tool": "sprite-sheet.mjs",
           "step": "palette",
           "motion": "scuttle",
-          "colors": 27,
+          "colors": 36,
           "inputs": [
             "scuttle-frame-00",
             "scuttle-frame-01",
@@ -564,7 +564,7 @@
       "operation": {
         "type": "derive",
         "actor": "agent",
-        "timestamp": 1797185817000,
+        "timestamp": 1797225267193,
         "params": {
           "tool": "sprite-sheet.mjs",
           "step": "pack",
@@ -595,7 +595,7 @@
       "operation": {
         "type": "derive",
         "actor": "agent",
-        "timestamp": 1797185817000,
+        "timestamp": 1797225267193,
         "params": {
           "tool": "sprite-sheet.mjs",
           "step": "pack"
@@ -608,7 +608,7 @@
       "operation": {
         "type": "derive",
         "actor": "agent",
-        "timestamp": 1797185817000,
+        "timestamp": 1797225267193,
         "params": {
           "tool": "sprite-sheet.mjs",
           "step": "gif",
@@ -638,8 +638,8 @@
     "version": 1,
     "character": {
       "name": "Pico",
-      "description": "A coral hermit crab carrying a flowering cactus in a sun-painted pot on a violet spiral shell.",
-      "style": "Hand-pixelled tidepool miniature with midnight outlines, jewel tones and warm ivory highlights.",
+      "description": "Pico is a coral hermit crab with a pearl-tipped claw. A flowering cactus rides in a painted clay pot on the curl of a violet shell.",
+      "style": "Hand-pixelled in vermilion, amethyst and sea glass, with ink outlines and pearl highlights.",
       "cell": {
         "width": 96,
         "height": 96
@@ -649,7 +649,7 @@
       "pixel": {
         "logicalHeight": 88,
         "palette": "cactus-crab-palette",
-        "colors": 27
+        "colors": 36
       },
       "asymmetric": "The large claw leads on the left of the picture, the spiral sits on the right."
     },
@@ -667,7 +667,7 @@
         "id": "scuttle",
         "label": "Scuttle",
         "direction": "front-left",
-        "prompt": "Scuttle left in place, lifting the big claw for a quick snap as the cactus bobs.",
+        "prompt": "Scuttle left in place. Rock into the first step, hoist the large claw, then snap it shut with a wink and a gold glint. The smaller claw swings back as the cactus and its blossom follow the bounce.",
         "grid": {
           "rows": 4,
           "cols": 4
@@ -710,16 +710,16 @@
             "y": 92
           },
           "anchorDrift": {
-            "x": 1.398,
+            "x": 0.788,
             "y": 0
           },
-          "bodyDrift": 2.856,
-          "headDrift": 0.909,
-          "sourceHeadDrift": 0.902,
+          "bodyDrift": 2.459,
+          "headDrift": 0.694,
+          "sourceHeadDrift": 0.721,
           "nearDuplicates": [],
           "rowJumps": [],
-          "maxJump": 1.5,
-          "scaleDrift": 0.0347,
+          "maxJump": 1,
+          "scaleDrift": 0.0342,
           "emptyFrames": [],
           "warnings": [],
           "pixel": {

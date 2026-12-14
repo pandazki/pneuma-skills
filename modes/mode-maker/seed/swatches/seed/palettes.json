@@ -3,37 +3,37 @@
     {
       "name": "Solar Radio",
       "colors": [
-        { "name": "Midnight", "hex": "#192039" },
-        { "name": "Ultramarine", "hex": "#304EEA" },
-        { "name": "Lagoon", "hex": "#30BCAC" },
-        { "name": "Marigold", "hex": "#FFCA32" },
-        { "name": "Tangerine", "hex": "#FF852F" },
-        { "name": "Flamingo", "hex": "#FF95AD" },
+        { "name": "Midnight", "hex": "#181934" },
+        { "name": "Ultramarine", "hex": "#354DF4" },
+        { "name": "Lagoon", "hex": "#35C7AE" },
+        { "name": "Marigold", "hex": "#FFCD26" },
+        { "name": "Tangerine", "hex": "#FF8129" },
+        { "name": "Flamingo", "hex": "#FF99B8" },
         { "name": "Signal", "hex": "#FF4926" }
       ]
     },
     {
       "name": "Night Bloom",
       "colors": [
-        { "name": "Blackberry", "hex": "#271637" },
-        { "name": "Iris", "hex": "#6842DA" },
-        { "name": "Wisteria", "hex": "#B6A0FF" },
-        { "name": "Blush", "hex": "#FFD1E2" },
-        { "name": "Orchid", "hex": "#E64DAB" },
-        { "name": "Spruce", "hex": "#076357" },
-        { "name": "Firefly", "hex": "#D5F763" }
+        { "name": "Blackberry", "hex": "#23152F" },
+        { "name": "Iris", "hex": "#5E3ADB" },
+        { "name": "Wisteria", "hex": "#AD96FF" },
+        { "name": "Blush", "hex": "#FFD3E4" },
+        { "name": "Orchid", "hex": "#F647A1" },
+        { "name": "Spruce", "hex": "#086252" },
+        { "name": "Firefly", "hex": "#DCFA66" }
       ]
     },
     {
       "name": "Salt Air",
       "colors": [
-        { "name": "Deep Sea", "hex": "#002F44" },
-        { "name": "Sound", "hex": "#007284" },
-        { "name": "Glass", "hex": "#62CEC2" },
-        { "name": "Foam", "hex": "#DEF1DC" },
-        { "name": "Dune", "hex": "#ECCA93" },
-        { "name": "Clay", "hex": "#B74B2C" },
-        { "name": "Tide", "hex": "#86C7FF" }
+        { "name": "Deep Sea", "hex": "#072D43" },
+        { "name": "Sound", "hex": "#036E80" },
+        { "name": "Glass", "hex": "#5DD2C5" },
+        { "name": "Foam", "hex": "#E2F1D7" },
+        { "name": "Dune", "hex": "#FFD08E" },
+        { "name": "Clay", "hex": "#AE462C" },
+        { "name": "Tide", "hex": "#88C7FC" }
       ]
     }
   ]

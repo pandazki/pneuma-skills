@@ -1,96 +1,593 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Pip and the echo</title>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pip and the echo!</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#fffae8;color:#182f43;text-align:center;font: bold clamp(20px,2.5vw,27px)/1.55 ui-rounded,"Avenir Next",Arial,sans-serif}main{max-width:1100px;margin:auto;padding:32px 3% 60px}h1{font: 1000 clamp(39px,8vw,94px)/1.04 ui-rounded,"Arial Rounded MT Bold",Arial,sans-serif;letter-spacing:-.055em;margin:0}em{color:#cc411c;font-style:normal}p{margin:14px auto;max-width:34ch;text-wrap:balance}svg{display:block;width:100%;border-radius:6% / 14%;margin:22px auto 0;background:#91dfdf}button{font:inherit;border:0;cursor:pointer;color:inherit;background:transparent;border-radius:40px;padding:8px 22px}#call{color:white;background:#c73d18;box-shadow:0 5px #812d1b;padding:12px 32px}button:active{transform:translateY(3px)}nav{display:flex;gap:18px;align-items:center;justify-content:center;flex-wrap:wrap;margin:20px auto}span{background:#f2e9ca;border-radius:40px;padding:4px;display:flex;font-size:.8em}[aria-pressed=true]{background:white;box-shadow:0 2px 4px #182f4326}output{display:block;font-size:.85em;color:#12605c}footer{margin:32px auto 0;border-top:3px dotted #decda5;padding-top:14px}h2{margin:0;letter-spacing:-.04em}
-</style></head>
-<body><main><h1>Pip and the <em>echo!</em></h1>
-<p>Pip calls out. The cliff sends his voice right back. That’s an echo!</p>
-<svg viewBox="0 0 1000 428" role="img" aria-label="Pip the fox calls from a green hill. Follow the sound to the rocky cliff and back.">
+*{box-sizing:border-box}
+:root{--paper:#fff9e9;--ink:#15334b;--poppy:#d73515}
+body{margin:0;color:var(--ink);background:var(--paper);font:750 clamp(20px,2.55vw,29px)/1.45 ui-rounded,"Arial Rounded MT Bold","Avenir Next",system-ui,sans-serif;text-align:center}
+main{max-width:1540px;margin:auto;overflow:hidden}
+.hero{position:relative;background:#7fd5ef;overflow:hidden}
+svg{display:block;width:100%}
+h1{position:absolute;top:min(2.4vw,37px);left:11%;width:78%;margin:0}
+h1 span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+.intro{position:absolute;top:24.1%;width:100%;margin:0;line-height:1.25;font-size:min(2.62vw,40px);letter-spacing:-.022em}
+#scene{overflow:visible}
+button{display:inline-flex;align-items:center;justify-content:center;gap:.46em;border:0;border-radius:99px;color:inherit;background:none;cursor:pointer;font:inherit;font-weight:850;line-height:1.15;letter-spacing:-.02em;transition:transform .15s;touch-action:manipulation}
+button svg{width:1.35em;flex-shrink:0}
+button:focus-visible{outline:4px solid #2769cb;outline-offset:4px}
+button:enabled:hover{transform:translateY(-2px)}
+button:enabled:active{transform:translateY(3px)}
+button:disabled{cursor:default;opacity:.48}
+.play,.guess{display:flex;align-items:center;justify-content:center;gap:clamp(14px,2.4vw,34px);flex-wrap:wrap}
+.play{position:relative;margin:clamp(4px,.8vw,14px) auto 0}
+.choice{display:flex;padding:5px;gap:3px;border-radius:99px;background:#f0e5c8;font-size:.88em}
+.choice button{padding:.61em 1.03em;min-height:44px}
+.choice svg{width:1.6em}
+.choice [aria-pressed=true]{background:#fffefa;box-shadow:0 2px 5px #70552238;color:#085750}
+.big{padding:.67em 1.26em .72em;background:var(--poppy);color:#fff;box-shadow:0 5px #982b17,inset 0 2px 1px #ff784e}
+.big svg{width:1.15em}
+output{display:block;margin: .95em auto .5em;font-size:.86em;color:#175c5e;line-height:1.4;max-width:42ch;text-wrap:balance}
+.story{margin:clamp(36px,5vw,70px) auto 0;padding:0 5%}
+.story>svg{max-width:390px;margin:0 auto 16px}
+h2{margin:0 auto .28em;font-weight:950;font-size:clamp(34px,5.1vw,61px);letter-spacing:-.05em;line-height:1.1}
+p{margin:.5em auto;letter-spacing:-.015em;text-wrap:balance}
+.story p{max-width:32ch}
+em{font-style:normal;color:#be3417}
+.game{margin-top:1.4em;background:#daefec;padding:0 5% 48px}
+.game>svg{width:112%;margin:0 -6% .4em}
+.game p{max-width:33ch}
+.guess{margin:1em auto;gap:12px;font-size:.9em}
+.guess button:not(.big){background:#fffdf6;padding:.64em 1.1em;box-shadow:0 4px #aecdc6}
+.game #result{min-height:2.8em}
+#listenText{font:1000 52px ui-rounded,"Arial Rounded MT Bold",system-ui,sans-serif}
+@media(max-width:680px){
+ .hero{padding-top:calc(61px + 5vw)}
+ #scene{width:112%;margin-left:-6%}
+ h1{width:96%;left:2%;top:4vw}
+ .intro{top:19.2vw;font-size:clamp(18px,4.5vw,23px);width:75%;left:12.5%}
+ .play{margin-top:12px;padding:0 10px;font-size:clamp(16px,4vw,21px)}
+ .choice button{padding:.62em .8em}
+ .big{padding:.8em 1.05em}
+ output{width:90%;margin-top:1.2em}
+ .game>svg{width:165%;margin-left:-32.5%}
+}
+@media(max-width:450px){
+ .play{gap:10px}
+ .choice button{padding:.7em .86em}
+ .choice svg{display:none}
+ .guess .big{flex-basis:62%}
+}
+@media(prefers-reduced-motion:reduce){button{transition:none}button:enabled:hover,button:enabled:active{transform:none}}
+</style>
+</head>
+<body>
+<main>
+<div class="hero">
+<svg id="scene" viewBox="0 0 1200 672" role="img" aria-label="Pip, a little red fox in a yellow scarf, calls across a valley. Follow his yip to the cliff and back.">
 <defs>
-<path id="tree" d="M-4 0h8v-22h22L13-46h8L8-67h6L0-98l-15 31h6l-13 21h9l-14 24h23Z"/>
-<g id="pine"><use href="#tree" fill="#124652"/><path d="M0-98v76h26L13-46h8L8-67h6Z" fill="#21655f"/></g>
-<path id="bird" d="M0 0q11-3 16 8 5-12 17-12" fill="none" stroke="#23445a" stroke-width="4" stroke-linecap="round"/>
-<path id="flower" d="M0 0v-15" stroke="#164f42" stroke-width="3"/><g id="bud"><use href="#flower"/><circle cy="-18" r="6" fill="#ffdb58"/></g>
+  <linearGradient id="sky" x2="0" y2="1">
+    <stop stop-color="#7fd5ef"/><stop offset=".54" stop-color="#a7e7ed"/><stop offset="1" stop-color="#fff2bc"/>
+  </linearGradient>
+  <linearGradient id="ridge" x2=".18" y2="1">
+    <stop stop-color="#4da6bd"/><stop offset="1" stop-color="#9bd5cd"/>
+  </linearGradient>
+  <linearGradient id="valley" x2=".02" y2="1">
+    <stop stop-color="#117888"/><stop offset="1" stop-color="#49b3a2"/>
+  </linearGradient>
+  <linearGradient id="field" x2=".2" y2="1">
+    <stop stop-color="#c4de59"/><stop offset=".45" stop-color="#85c348"/><stop offset="1" stop-color="#369457"/>
+  </linearGradient>
+  <linearGradient id="fur" x1=".2" y1="0" x2=".65" y2="1">
+    <stop stop-color="#ff9a24"/><stop offset=".53" stop-color="#ff6019"/><stop offset="1" stop-color="#dd3814"/>
+  </linearGradient>
+  <linearGradient id="rust" x1=".22" x2=".78" y2="1">
+    <stop stop-color="#ff781d"/><stop offset="1" stop-color="#c33317"/>
+  </linearGradient>
+  <linearGradient id="stone" x2=".35" y2="1">
+    <stop stop-color="#ae7270"/><stop offset="1" stop-color="#56405b"/>
+  </linearGradient>
+  <pattern id="flecks" width="35" height="32" patternUnits="userSpaceOnUse">
+    <path d="M2 15l4-1m12-8 1-2m9 19 3-2M6 30h3" stroke="#fff0b6" stroke-width="1.8" stroke-linecap="round" opacity=".35"/>
+    <path d="M18 25h2m9-17 2-2M6 2h2m1 17h1" stroke="#371835" stroke-width="1.6" stroke-linecap="round" opacity=".25"/>
+  </pattern>
+  <filter id="tooth" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency=".53" numOctaves="3" stitchTiles="stitch"/>
+    <feColorMatrix type="saturate" values="0"/>
+  </filter>
+  <path id="cloud" d="M0 60Q12 39 47 43Q48 16 81 21C100-20 162-10 171 28Q198 12 217 42Q251 37 264 55Q228 60 177 57L112 63Z"/>
+  <path id="swift" d="M0 0Q18 0 24 15Q29-1 47-5Q31 3 26 24Q22 24 20 18Q14 6 0 0" fill="#23536a"/>
+  <g id="fir">
+    <path fill="currentColor" d="M-4 4 4 2 5-29 41-26 31-38 36-37 18-62 33-57 19-79 24-78 11-103 22-99 11-118 15-118 1-157-10-126-8-126-21-101-12-102-26-75-18-77-33-53-17-58-39-31-31-32-42-21-5-28Z"/>
+    <path fill="#061e3f" opacity=".25" d="M1-157Q2-88-7-33L0-26 41-26 31-38 36-37 18-62 33-57 19-79 24-78 11-103 22-99 11-118 15-118Z"/>
+    <path d="M-9-100l9-6-15 1m-9 33 20-11-13 3m-9 29 15-6-9 10M2-42l10 7-9-14" fill="#91d18e" opacity=".43"/>
+  </g>
+  <g id="copse">
+    <use href="#fir" transform="translate(15) scale(.34 .31)"/><use href="#fir" transform="translate(30) scale(.5 .49)"/>
+    <use href="#fir" transform="translate(51) scale(.35 .32)"/><use href="#fir" transform="translate(65) scale(.33 .41)"/>
+    <use href="#fir" transform="translate(80) scale(.35 .24)"/><use href="#fir" transform="translate(95) scale(.27)"/>
+  </g>
+  <path id="grass" fill="currentColor" d="M0 0q-9-11-18-12 14-3 18 6-5-14 2-21 4 9 1 22 8-13 17-12L6 0Z"/>
+  <g id="daisy">
+    <path d="M1 1q-6-39-1-55" fill="none" stroke="#1f6747" stroke-width="3"/>
+    <path d="M-2-10Q-2-27-19-25Q-11-9-2-10M-3-21Q0-41 11-35Q7-21-3-21" fill="#2e8050"/>
+    <path fill="#fffce6" d="M-4-59c-17-19 10-24 7-4 13-20 26 4 6 6 21 4 6 26-5 9-1 23-23 14-11-4-22 10-20-14 3-7"/>
+    <circle cy="-56" r="6.4" fill="#ffb518"/>
+  </g>
+  <g id="poppy">
+    <path d="M0 3q-6-38 5-49" fill="none" stroke="#136348" stroke-width="3"/>
+    <path d="M-1-12q-12-4-11-16 10 1 11 16M0-7q7-13 16-15-4 14-16 15" fill="#1a704a"/>
+    <path d="M5-42q-16 0-13-14 4-5 10 0 6-13 12 0 12-3 8 5-4 10-17 9" fill="currentColor"/>
+    <path d="M3-42q3-9 7 0" stroke="#e16418" fill="none" stroke-width="3"/>
+  </g>
 </defs>
-<circle cx="702" cy="92" r="61" fill="#ffe064"/>
-<path fill="#fff9df" d="M-15 95q35-44 76-24c11-70 117-58 119-1q49-13 64 25ZM555 124q5-23 37-20c9-47 81-48 88-5q45-14 62 25Z"/>
-<use href="#bird" x="335" y="71"/><use href="#bird" transform="translate(389 46) scale(.68)"/>
-<path fill="#63bfc3" d="M0 227 154 110l98 95 66-44 102 109L595 91l222 189 183-89v237H0"/>
-<path fill="#fff7df" d="m527 161 68-70 86 73-58-24-8 19-30-24-18 23-9-10ZM98 154l56-44 63 61-48-22-11 10-15-18Z"/>
-<path fill="#399a99" d="M0 263q111-122 287-12T594 261 1000 186v242H0"/>
-<path fill="#1a7377" d="M0 267Q220 210 410 334Q541 376 711 265T1000 257v171H0"/>
-<path fill="#7ddad4" d="M411 349q282-18 91 23t75 56H341q-12-38 132-60t-62-19"/>
+
+<!-- The high valley -->
+<path fill="url(#sky)" d="M-100 0h1400v500H-100z"/>
+<circle cx="1065" cy="160" r="75" fill="#fff6b3" opacity=".46"/>
+<circle cx="1065" cy="160" r="63" fill="#ffdc56"/>
+<g fill="none" stroke="#fff5a2" stroke-width="7" stroke-linecap="round">
+  <path d="M1048 71l-5-23m45 28 11-29m23 46 15-17m4 44 25-9M981 143l-26-6m23 44-13 4"/>
+</g>
+<g fill="#fff9dc">
+  <use href="#cloud" transform="translate(-95 96) scale(1.36 1.2)"/>
+  <use href="#cloud" transform="translate(977 177) scale(1.14 .84)"/>
+  <use href="#cloud" transform="translate(126 198) scale(.98 .7)"/>
+  <use href="#cloud" transform="translate(803 205) scale(.76 .65)"/>
+  <path d="M20 201q98-10 177-6l-73 8zm237 66q43-13 130-12l88 1-109 5zm334-39q54-9 99-7l-76 7zm200 39 146-11-54 11z"/>
+</g>
+<g opacity=".62" fill="#fff">
+  <path d="M-8 109q58-39 81 8 32-17 54 14l-46-3-11 2zM957 214q27-7 59 0l27-9q7-17 46-9l-15 16-66 9z"/>
+</g>
+<use href="#swift" transform="translate(242 186) rotate(-12) scale(.68)"/>
+<use href="#swift" transform="translate(202 211) rotate(9) scale(.44)"/>
+<use href="#swift" transform="translate(390 216) rotate(15) scale(.4)"/>
+<path fill="#97d4db" d="M0 321 81 253 153 287 255 232 330 278 371 250 483 333 556 268 591 284 673 235 797 317 932 251 977 291 1100 241 1200 293V527H0"/>
+<path fill="#fff9da" d="m207 258 48-26 42 27-32-10-16 8-2-10zm430 2 36-25 59 39-54-19-6 7-10-8z"/>
+<path fill="url(#ridge)" d="M0 257 94 194 158 284 230 238 320 333 372 279 418 306 431 302 544 380 624 312 656 305 753 205 771 220 785 223 867 307 880 300 973 391V536H0"/>
+<path fill="#408aa8" d="M751 208 767 263 812 317 772 299 791 336 713 286 650 363 701 341 622 419 872 377 837 350 916 377 880 300 867 307 785 223Z"/>
+<path fill="#fffce4" d="M648 311 706 250 753 205 772 220 785 223 863 304 811 278 787 252 793 271 757 244 768 274 726 251 695 303 699 281 674 306 677 294ZM329 326 372 279 417 305 430 302 466 331 412 315 397 318 382 306 359 317 363 304ZM55 231 94 194 144 262 106 232 91 238 87 214Z"/>
+<path fill="#c6eced" d="M753 205 772 220 785 223 863 304 811 278 787 252 793 271 757 244 768 274 751 265 742 231Z"/>
+<path fill="#d0e8d7" opacity=".72" d="m741 265-36 59 34-37-6 1zm-59 48-54 54 44-25-11 1zm73-27 37 38-29-18zm-385 31-45 46 56-34Z"/>
+<path fill="#3c9ba8" d="M0 301Q165 220 389 369T664 405Q726 348 808 333T1080 288L1200 546H0Z"/>
+<path fill="#2d8995" d="M354 391Q495 383 590 432T781 450L973 392 964 509H312"/>
+<path fill="url(#valley)" d="M1085 292Q936 293 768 402T498 472L574 543 1127 514Z"/>
+<path fill="#2a9f92" d="M0 341Q292 268 452 408T691 503L0 563Z"/>
+<path fill="#92e3d6" d="M503 469q134 8 201 1l59 111-346 89-70-79Z"/>
+<path fill="#fff8c2" d="M507 482q113-5 145 0l-79 3 16 3-128 2zm125 15 71 2-90 6-39-2zm-97 24 26-5 62 2-23 4zm46 14 72-2-30 6h-37z"/>
+<g color="#167a73">
+  <use href="#copse" transform="translate(393 459) rotate(15) scale(.75 .5)"/>
+  <use href="#copse" transform="translate(693 469) rotate(-14) scale(.92 .61)"/>
+  <use href="#copse" transform="translate(762 448) rotate(-20) scale(.82 .8)"/>
+</g>
+<path d="M120 403Q337 393 482 470L545 479Q405 483 302 504L206 485Z" fill="#1c7f71"/>
+<path d="M587 496q118-33 189-71t206-55v121l-288 16z" fill="#196965"/>
+<g color="#175f61">
+  <use href="#copse" transform="translate(738 493) scale(1.13 1.3)"/>
+  <use href="#copse" transform="translate(845 476) scale(1.45 1.7)"/>
+</g>
+<path d="M470 603Q699 472 814 476T1067 448L1220 488V686H469Z" fill="#135b5a"/>
+<path d="M508 624Q711 526 826 536L718 635Z" fill="#27816b"/>
+<g color="#114957">
+  <use href="#copse" transform="translate(730 561) rotate(-20) scale(1.45 1.3)"/>
+  <use href="#copse" transform="translate(838 544) scale(2 2.15)"/>
+</g>
+
+<!-- One rock face moves by half the length of the sound path. -->
 <g id="cliff">
-<path fill="#61507b" d="M780 428V110l47-40 89 8 53-57h348v407"/>
-<path fill="#a47a8c" d="M780 110l47-40 89 8-43 27-23 152-24 9-10 115-36 23ZM897 335l34-218 38-96 52 11-49 146-27 26-15 131Z"/>
-<path fill="#e29a88" d="M780 110l47-40 89 8-43 27ZM780 110l29 8-18 106-11 20Z"/>
-<path fill="#493e67" d="M815 195l12-71-4 57 23 6ZM889 265l25-141-10 115 13 6ZM780 296l44-18-44 32Z"/>
-<use href="#pine" transform="translate(879 82) scale(.72)"/><use href="#pine" transform="translate(843 78) scale(.46)"/>
-<path fill="#3d865b" d="M777 105q-1-26 25-24 8-30 44-15 39-13 72 10l-49 18Z"/>
+  <g id="tallTrees" color="#115555">
+    <use href="#fir" transform="translate(1026 280) scale(.42 .5)"/>
+    <use href="#fir" transform="translate(1063 262) scale(.59 .75)"/>
+    <use href="#fir" transform="translate(1133 246) scale(.83 .92)"/>
+    <use href="#fir" transform="translate(1176 229) scale(1.1 1.16)"/>
+  </g>
+  <g id="lowTrees" color="#115555" visibility="hidden">
+    <use href="#fir" transform="translate(998 284) scale(.41 .43)"/>
+    <use href="#fir" transform="translate(1030 278) scale(.32 .33)"/>
+    <use href="#fir" transform="translate(1083 252) scale(.29)"/>
+    <use href="#fir" transform="translate(1237 196) scale(.48 .62)"/>
+    <use href="#fir" transform="translate(1278 202) scale(.42 .38)"/>
+    <use href="#fir" transform="translate(1408 181) scale(.71 .87)"/>
+    <use href="#fir" transform="translate(1447 184) scale(.39 .47)"/>
+  </g>
+  <path d="M963 552 981 490 968 456 958 449 958 308 982 278 1054 260 1091 232 1173 212 1234 172H1520V674H967Z" fill="url(#stone)"/>
+  <path fill="#864f57" d="m960 304 20-20 80-19-19 30-21 9-21 105-41 9z"/>
+  <path fill="#e49364" d="M958 308 982 278 1059 258 1050 293 1014 306 996 363 969 370 958 391Z"/>
+  <path fill="#ffc279" d="m958 308 24-30 54-13-8 13 21 2-39 9-29 29-11 37-12 16Z"/>
+  <path fill="#c77858" d="m958 390 19-22 41-6-15 53-45 34Z"/>
+  <path fill="#ffb773" d="m958 389 21-22 27-2-21 12-19 53-8 7Z"/>
+  <path fill="#663c51" d="m958 449 58-58 23-81 24-4-37 111-6 43-37 28 9-40 12-30zM1063 388l54-118 31-13-49 107 11 4-54 78z"/>
+  <path fill="#c77c62" d="m1040 312 19-54 34-25 51-9-33 44z"/>
+  <path fill="#f9ab6d" d="m1043 307 16-49 34-25 27-2-25 20-22 40Z"/>
+  <path fill="#b1726c" d="m1195 225-59 149-3 36-32 70 115-62 29-186z"/>
+  <path fill="#855065" d="m1214 210-47 147 14-6-44 100 84-52z"/>
+  <path fill="#ffc47d" d="M985 484l41-47 27-7-50 63zM1100 229l88-16-41 43-23 9 15-28z"/>
+  <path fill="#523d54" d="m1031 318-19 40-32 6 24-1 22-10zm28 90 21-56-20 24-9 27-20 11zm66-11-29 10 17-14 34-70-26 69zm-148-78 10 23-8 20 12-21z"/>
+  <path d="M957 307q-7-12 7-23 0-18 26-19 15-29 50-15 18-15 31-8 22-35 66-31 37-39 97-37l97 20-141 22-62 24-33-2-30 29-61 13-23 21-3-9-13 18Z" fill="#568d44"/>
+  <path d="M954 293q1-15 16-19 2-10 24-12 18-21 49-12l21-5-18 12-48 12-25 13zM1073 238q18-30 64-27l52-10-45 17-42 5z" fill="#b3ce52"/>
+  <path fill="#305d42" d="M982 296q4-15 24-17l49-16-16 14-8 22-5-10-9 18-1-22zm95-53 36-12-14 14 1 11-12-7-20 18Z"/>
+  <path d="M958 448V310l24-28 78-22 32-22 122-27v266l-76-10-125 27z" fill="url(#flecks)" opacity=".55"/>
+  <path d="M1017 524q-19-26 24-47 0-40 47-35 17-26 50-22 5-64 89-59 124-38 322-18v337H813q25-108 204-156" fill="#184752"/>
+  <path d="M1255 190 1366 157l217 46v241l-76-16-40-88-100-21-7-67-110 111z" fill="#613b52"/>
+  <path d="M1255 190 1366 157l-52 59-75 95z" fill="#935363"/>
+  <g color="#103f48">
+    <use href="#fir" transform="translate(1114 532) scale(1.02 1.1)"/>
+    <use href="#fir" transform="translate(1166 523) scale(.84 1.66)"/>
+    <use href="#fir" transform="translate(1062 562) scale(.65 .92)"/>
+    <use href="#fir" transform="translate(1270 514) scale(1.28 1.54)"/>
+    <use href="#fir" transform="translate(1356 599) scale(1.8 2.26)"/>
+    <use href="#fir" transform="translate(1442 535) scale(1.32 1.57)"/>
+  </g>
 </g>
-<path fill="#144653" d="M533 428Q767 301 1000 301v127"/>
-<use href="#pine" transform="translate(958 364) scale(1.7)"/><use href="#pine" transform="translate(898 379) scale(1.1)"/><use href="#pine" transform="translate(841 381) scale(.84)"/>
-<use href="#pine" transform="translate(45 332) scale(2.2)"/><use href="#pine" transform="translate(118 332) scale(1.15)"/>
-<path fill="#4b9955" d="M0 303Q324 266 467 428H0"/>
-<path fill="#a6cb4d" d="M0 311Q267 257 388 358Q168 317 0 386"/>
-<ellipse cx="207" cy="320" rx="97" ry="12" fill="#507e48"/>
-<g fill="#f56321">
-<path d="M225 294Q172 205 87 230q39 116 138 82Z"/><path fill="#fff2d0" d="M87 230q35-10 73 7l-20 8 13 13-22-1 6 23q-32-13-50-50"/>
-<path d="M176 307q1-71 55-91l25 94Z"/><path fill="#fff2d0" d="M221 236q-18 55 24 66l8-7-10-64Z"/>
-<path fill="#282c44" d="M178 301h28q20 12 7 19h-36ZM234 295h18q26 16 8 23h-25Z"/>
-<path d="M177 201 154 116q41 8 63 36l38-44 5 66 53 16q-28 60-101 47Z"/>
-<path fill="#502c3a" d="m176 171-11-40 34 28Zm56-18 17-28 1 39Z"/>
-<path fill="#fff2d0" d="M177 201q37-34 69 5l67-16q-30 67-105 46Z"/>
-<circle cx="305" cy="191" r="10" fill="#202a40"/><path d="M231 180q8-16 19-3" fill="none" stroke="#202a40" stroke-width="6" stroke-linecap="round"/>
-<circle cx="219" cy="195" r="8" fill="#ff9566"/>
-<path fill="#ffd535" d="M181 224q29 15 72 6l5 17q-48 13-77-6l-50 20 6-16-22-4 66-12Z"/>
+
+<!-- The meadow -->
+<g color="#126159">
+  <use href="#fir" transform="translate(90 500) scale(1.12 1.38)"/>
+  <use href="#fir" transform="translate(142 500) scale(.82 1.02)"/>
+  <use href="#fir" transform="translate(470 568) scale(.65 .78)"/>
+  <use href="#fir" transform="translate(430 555) scale(.39 .51)"/>
+  <use href="#fir" transform="translate(507 585) scale(.37 .51)"/>
 </g>
-<use href="#bud" x="52" y="353"/><use href="#bud" x="72" y="367"/><use href="#bud" x="317" y="376"/><use href="#bud" x="344" y="397"/>
-<path d="M11 428q-3-50 18-18 20-73 30 0 50-43 38 18M698 428q20-52 52-31 14-48 48-6 51-30 61 10 78-49 156-32v59" fill="#216453"/>
-<g id="trail" stroke="#fff8da" stroke-width="5" stroke-dasharray="2 15" stroke-linecap="round"><path id="line" d="M330 191H780"/></g>
-<g id="wave" transform="translate(401 191)" fill="none" stroke="#fffbea" stroke-width="9" stroke-linecap="round"><path d="M-13-24q14 24 0 48M6-40q25 40 0 80M26-55q36 55 0 110"/></g>
-<text id="word" transform="translate(309 128) rotate(-10)" font-size="52" font-weight="1000" fill="#18334a">Yip!</text>
+<g color="#103f4a">
+  <use href="#fir" transform="translate(14 520) scale(1.76 2.34)"/>
+  <use href="#fir" transform="translate(50 539) scale(1.13 1.48)"/>
+  <use href="#fir" transform="translate(885 630) scale(1.02 1.27)"/>
+  <use href="#fir" transform="translate(935 615) scale(1.12 1.47)"/>
+</g>
+<path d="M-32 499q30-56 68-19 41-8 60 20 67-11 90 46H-32M712 629q46-69 112-71 44-38 90-10 38-46 72-34 30-48 79-11 60-31 157-5v197H699Z" fill="#207557"/>
+<path d="M0 524C142 486 399 493 510 549Q647 625 796 653L766 706H-20Z" fill="url(#field)"/>
+<path d="M0 551Q164 472 438 528L378 532Q248 502 0 567Z" fill="#e4e657"/>
+<path d="M-32 634Q101 568 300 592T584 674H-31ZM298 545q113-9 226 21l39 26z" fill="#409a45"/>
+<path d="M20 545Q212 500 456 544L654 644 11 686Z" fill="url(#flecks)" opacity=".72"/>
+<ellipse cx="235" cy="558" rx="168" ry="21" fill="#437a38"/>
+<ellipse cx="245" cy="559" rx="133" ry="11" fill="#285e39"/>
+
+<!-- Pip -->
+<g id="pip">
+  <g id="tail">
+    <path d="M237 528C200 439 99 496 51 388Q34 414 44 444L30 432Q30 520 101 547Q164 578 237 528" fill="url(#rust)"/>
+    <path d="M232 517Q134 557 75 502Q146 537 151 485Q201 482 232 517" fill="#e84915"/>
+    <path d="M107 537Q170 553 217 506L207 546Q138 575 107 537" fill="#ba3819"/>
+    <path d="M51 388Q73 439 126 453L109 464 127 476 106 478 117 501 87 489 86 511Q57 503 41 485Q31 467 30 432L44 444Q34 414 51 388Z" fill="#fff4ce"/>
+    <path d="M42 484Q64 495 80 494L87 511Q61 506 42 484M46 460 30 432Q32 477 72 492Z" fill="#efbb7e"/>
+    <path d="M51 390Q85 444 118 449L105 453Q73 437 51 390" fill="#fffdeb"/>
+    <path d="M126 465q15 5 29 5m-24 5 12 3m-8 8 7 1" stroke="#ff9c2b" stroke-width="4" stroke-linecap="round" fill="none"/>
+  </g>
+  <path d="M260 408Q209 423 179 480Q150 532 189 552L308 549Q334 526 332 480Q331 435 305 418Z" fill="url(#rust)"/>
+  <path d="M301 503Q304 520 329 532Q366 528 366 551Q365 560 353 560H313L291 538Z" fill="#472536"/>
+  <path d="M317 530Q350 529 358 540Q336 536 325 544Z" fill="#753737"/>
+  <path d="M265 429Q230 468 265 501L266 489Q282 530 316 539Q347 506 326 467L340 474Q343 445 313 420Z" fill="#ffe9b7"/>
+  <path d="M283 452Q265 487 321 523Q339 498 326 461L340 474Q342 460 328 439Z" fill="#fff5d2"/>
+  <path d="M192 475C240 445 282 499 242 540Q231 557 186 552Q157 535 178 494Z" fill="url(#fur)"/>
+  <path d="M185 496q6-13 16-16m-9 22q4-8 10-11m3 8 4-4" stroke="#ffac40" stroke-width="4" stroke-linecap="round" fill="none"/>
+  <path d="M194 545Q227 547 238 521Q245 491 211 474Q256 479 258 506L251 535Z" fill="#ce3813"/>
+  <path d="M196 539Q209 528 237 533Q263 529 261 553L258 561H194Q183 554 196 539" fill="#452538"/>
+  <path d="M195 539Q208 528 242 535L204 541Z" fill="#813738"/>
+  <path d="M244 456Q239 493 263 535L294 540Q293 486 272 465Z" fill="url(#fur)"/>
+  <path d="M254 514L266 521L271 512L289 520L296 535Q339 539 328 562H267Z" fill="#47283a"/>
+  <path d="M275 538Q313 531 322 546L290 544Z" fill="#773338"/>
+  <path d="M308 560q0-9-6-11m18 10q0-7-5-9m-73 8q0-8-5-10m118 9-4-8" fill="none" stroke="#271e31" stroke-width="3" stroke-linecap="round"/>
+  <path d="M222 422C191 401 149 436 102 389L112 414 83 416Q112 465 213 440Z" fill="#ffbf16"/>
+  <path d="M218 430Q132 449 95 420Q134 471 218 438Z" fill="#eb8315"/>
+  <path d="M126 410 110 433m26-20-15 25" stroke="#fff39a" stroke-width="5"/>
+  <path d="M211 423Q170 432 155 471L171 467 179 482Q185 459 227 445Z" fill="#ffad10"/>
+  <path d="M159 461 183 469m-18-17 22 9" stroke="#ffe687" stroke-width="4"/>
+  <g id="head">
+    <path d="M263 294Q280 258 327 222Q337 216 341 231Q355 285 329 336Z" fill="url(#rust)"/>
+    <path d="M294 288Q304 258 329 241Q338 274 325 318Z" fill="#542336"/>
+    <path d="M193 348Q158 306 149 240Q148 224 165 229Q207 238 252 277Q309 263 345 313Q367 338 401 332Q408 350 371 371Q373 399 321 430Q276 457 208 411L167 390 186 380 162 363 191 361Z" fill="url(#fur)"/>
+    <path d="M153 233Q162 222 212 253L244 278Q218 260 183 254L154 247Z" fill="#ffb531"/>
+    <path d="M164 250Q193 252 228 290L202 327Q175 305 164 250Z" fill="#522638"/>
+    <path d="M183 275Q210 280 223 301L203 324Z" fill="#ff8870"/>
+    <path d="M198 329L192 301 203 310 207 295 215 303 233 291 215 331Z" fill="#ff8125"/>
+    <path d="M238 289q37-34 55-31l-7 18q18-13 33-11l-10 17 20 7-46 14Z" fill="#ff8721"/>
+    <path d="M187 362Q212 327 251 353Q297 391 348 350L399 334Q401 353 371 367Q366 423 301 439Q245 445 205 411L167 390 189 382 162 363Z" fill="#fff4d3"/>
+    <path d="M169 390Q243 424 290 419L283 430Q315 426 354 400Q314 448 266 438L226 425 209 413Z" fill="#ffc878"/>
+    <path d="M245 326Q235 334 229 350M259 334l-11 13M209 340l5-10" stroke="#e94716" stroke-width="5" stroke-linecap="round" fill="none"/>
+    <path d="M276 318q4-11 15-12" stroke="#a9371a" stroke-width="5" stroke-linecap="round" fill="none"/>
+    <path id="eye" d="M280 341q14-26 34-7" stroke="#322438" stroke-linecap="round" stroke-width="9" fill="none"/>
+    <ellipse cx="265" cy="364" rx="18" ry="11" transform="rotate(14 265 364)" fill="#ff9870"/>
+    <path d="M296 379Q335 383 378 355Q362 405 330 402Q311 400 296 379" fill="#452033"/>
+    <path d="M309 391Q329 379 345 398Q329 408 309 391" fill="#fb7560"/>
+    <path d="M293 381l5-5" stroke="#432434" stroke-width="4" stroke-linecap="round"/>
+    <g fill="#bb632e">
+      <circle cx="350" cy="351" r="2.5"/><circle cx="360" cy="355" r="2.5"/><circle cx="365" cy="346" r="2.5"/>
+    </g>
+    <path d="M376 330Q381 318 403 320Q418 324 409 340Q402 353 393 349Q379 343 376 330Z" fill="#28243a"/>
+    <ellipse cx="391" cy="327" rx="8" ry="3" fill="#656078" transform="rotate(-11 391 327)"/>
+  </g>
+  <path d="M219 408Q271 437 326 417Q340 416 336 436L327 448Q249 470 208 431Z" fill="#e67a0a"/>
+  <path d="M210 402Q270 437 329 414Q340 415 338 431Q281 466 208 427Q200 415 210 402Z" fill="#ffd32c"/>
+  <path d="M220 411Q280 439 329 418" fill="none" stroke="#fff076" stroke-width="6" stroke-linecap="round"/>
+  <path d="M208 401q-23-2-22 24 0 20 22 15 20-13 0-39" fill="#ffb51b"/>
+  <path d="M193 417q-3-9 9-10" fill="none" stroke="#ffe478" stroke-width="6" stroke-linecap="round"/>
+</g>
+
+<!-- Flowers and foreground -->
+<g color="#348444">
+  <use href="#grass" x="127" y="564"/><use href="#grass" x="155" y="573"/>
+  <use href="#grass" transform="translate(394 556) scale(.8)"/>
+  <use href="#grass" transform="translate(454 566) scale(.5)"/>
+  <use href="#grass" x="492" y="594"/>
+</g>
+<path d="M0 582q40-16 50 7 33-32 65 11 36-15 65 18 60-10 95 35H0ZM685 662q46-61 122-55 18-36 61-16 30-54 64-25 14-48 79-33 38-43 85-6 65-40 139-17v182z" fill="#125445"/>
+<path d="M860 660q33-60 85-57 2-35 41-21 12-50 49-47 29-5 34 29 25-28 50 2 39-53 118-24v164zM0 639q14-37 61-28 15-9 27 12 52-11 72 42H0Z" fill="#0b3e40"/>
+<g color="#479552">
+  <use href="#grass" transform="translate(1028 595) scale(2)"/><use href="#grass" transform="translate(1178 583) scale(2.5)"/>
+  <use href="#grass" transform="translate(95 625) scale(1.7)"/><use href="#grass" x="877" y="621"/>
+</g>
+<g color="#ffba13">
+  <use href="#poppy" transform="translate(401 577) rotate(8) scale(.76)"/>
+  <use href="#poppy" transform="translate(425 582) rotate(-12) scale(.54)"/>
+  <use href="#poppy" transform="translate(536 599) rotate(9) scale(.53)"/>
+  <use href="#poppy" transform="translate(990 617) rotate(-8) scale(1.2)"/>
+  <use href="#poppy" transform="translate(955 629) rotate(10)"/>
+  <use href="#poppy" transform="translate(187 627) rotate(-12)"/>
+  <use href="#poppy" transform="translate(202 639) rotate(12) scale(.81)"/>
+</g>
+<g color="#ff6036">
+  <use href="#poppy" transform="translate(57 614) rotate(-12) scale(1.41)"/>
+  <use href="#poppy" transform="translate(75 620) rotate(7) scale(.92)"/>
+  <use href="#poppy" transform="translate(1114 602) rotate(-10) scale(1.36)"/>
+  <use href="#poppy" transform="translate(1152 622) rotate(12) scale(1.84)"/>
+  <use href="#poppy" transform="translate(848 629) rotate(-22) scale(.86)"/>
+</g>
+<use href="#daisy" transform="translate(121 626) rotate(-12) scale(1.04)"/>
+<use href="#daisy" transform="translate(146 634) rotate(20) scale(.78)"/>
+<use href="#daisy" transform="translate(257 630) rotate(13) scale(.72)"/>
+<use href="#daisy" transform="translate(463 610) rotate(-7) scale(.76)"/>
+<use href="#daisy" transform="translate(486 606) rotate(22) scale(.53)"/>
+<use href="#daisy" transform="translate(902 641) rotate(10) scale(1.21)"/>
+<use href="#daisy" transform="translate(1063 621) rotate(-10) scale(1.36)"/>
+<use href="#daisy" transform="translate(1094 640) rotate(20) scale(.84)"/>
+<path d="M362 595l17-1m-128 8h7m130 3 5-2m-90 20 32-2m168 4 27-1m-98-44 9-2m81 23h6m121 40 13-1" fill="none" stroke="#c1db57" stroke-width="5" stroke-linecap="round"/>
+<rect x="0" width="1200" height="672" fill="#fff" filter="url(#tooth)" opacity=".12" style="mix-blend-mode:soft-light" pointer-events="none"/>
+
+<!-- The line is level with the mouth. Both legs take the same time. -->
+<path id="line" d="M426 370H958" stroke="#fff9d6" stroke-width="6" stroke-dasharray="1 18" stroke-linecap="round"/>
+<g id="burst" transform="translate(958 370)" fill="none" stroke="#ffef6b" stroke-width="7" stroke-linecap="round" opacity="0">
+  <path d="M-18-24l-21-12m35 6-5-24M-18 24l-21 12m35-6-5 24M13 0h19"/>
+</g>
+<g id="wave" transform="translate(526 370)" fill="none" stroke-linecap="round">
+  <path d="M-29-24q16 24 0 48M-9-40q27 40 0 80M13-57q40 57 0 114" stroke="#12526b" opacity=".42" stroke-width="15"/>
+  <path d="M-29-24q16 24 0 48M-9-40q27 40 0 80M13-57q40 57 0 114" stroke="#fffbe6" stroke-width="10"/>
+</g>
+<g id="cry" transform="translate(415 311) rotate(-12)">
+  <g fill="none" stroke="#ffdb38" stroke-width="7" stroke-linecap="round">
+    <path d="M-15-26l-19-7m29-9-9-17m125 14 17-11m-13 28 23-1"/>
+  </g>
+  <text id="word" fill="#19354a" stroke="#fff9df" stroke-width="9" stroke-linejoin="round" paint-order="stroke" font-size="58" font-weight="1000" textLength="107" lengthAdjust="spacingAndGlyphs">Yip!</text>
+</g>
+<path d="M-100 661Q42 603 250 639T655 645Q812 622 1000 627T1290 575V700H-100Z" fill="#fff9e9"/>
 </svg>
-<nav><span><button id="near" aria-pressed="false">Near</button><button id="far" aria-pressed="true">Far</button></span><button id="call">Call with Pip!</button></nav>
-<output aria-live="polite" id="note">Try both cliffs. Which echo takes longer?</output>
-<footer><h2>How can Pip tell?</h2><p>His yip goes all the way there and all the way back.</p><p>When the cliff is far away, the yip has farther to go. Pip has to wait longer!</p><p>Close your eyes. Can you tell which cliff a friend picked just by listening?</p></footer>
-</main><script>
-const el=id=>document.getElementById(id)
-let far=true,frame,ctx,tones=[]
-function reset(f){
- cancelAnimationFrame(frame)
- tones.forEach(o=>o.stop());tones=[]
- far=f
- el('cliff').setAttribute('transform','translate('+(f?0:-225)+' 0)')
- el('line').setAttribute('d','M330 191H'+(f?780:555))
- el('near').setAttribute('aria-pressed',!f);el('far').setAttribute('aria-pressed',f)
- el('word').textContent='Yip!'
- el('wave').setAttribute('transform','translate(401 191)')
- el('note').textContent=(f?'Far':'Near')+' cliff. Ready to call?'
-}
-el('near').onclick=()=>reset(false)
-el('far').onclick=()=>reset(true)
-el('call').onclick=()=>{
- reset(far)
- const duration=far?2400:1200,start=performance.now(),still=matchMedia('(prefers-reduced-motion:reduce)').matches
- try{
- ctx??=new AudioContext();ctx.resume()
- for(let i=0;i<2;i++){
- let o=ctx.createOscillator(),v=ctx.createGain(),t=ctx.currentTime+i*duration/1000
- o.type='triangle';o.frequency.setValueAtTime(530,t);o.frequency.exponentialRampToValueAtTime(970,t+.09);o.frequency.exponentialRampToValueAtTime(670,t+.18)
- v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(i?.07:.17,t+.02);v.gain.exponentialRampToValueAtTime(.0001,t+.22)
- o.connect(v).connect(ctx.destination);o.start(t);o.stop(t+.23);tones.push(o)
- }
- }catch{}
- function tick(now){
- const p=Math.min(1,(now-start)/duration)
- const pos=still?401:365+(far?380:155)*(1-Math.abs(2*p-1))
- el('wave').setAttribute('transform','translate('+pos+' 191) scale('+(p<.5?1:-1)+' 1)')
- el('word').textContent=p===1?'yip!':p<.23?'Yip!':''
- const msg=p===1?(far?'A long wait! The cliff is far away.':'A short wait! The cliff is near.'):p<.5?'Off to the cliff…':'Back to Pip…'
- if(el('note').textContent!==msg)el('note').textContent=msg
- if(p<1)frame=requestAnimationFrame(tick)
- }
- tick(start)
-}
-</script></body></html>
+
+<h1><span>Pip and the echo!</span>
+<svg viewBox="0 0 1000 135" aria-hidden="true">
+<defs>
+  <!-- Hand lettering. All the round terminals use the same pen. -->
+  <path id="letterE" d="M3 54 43 51C48 18 6 14 1 46C-4 76 22 87 43 71"/>
+  <path id="letterH" d="M0 3V77M0 54C0 25 41 16 43 48L44 76"/>
+  <g id="titleInk" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <g stroke="var(--blue,#143349)">
+      <path transform="translate(62 24) rotate(-4)" d="M0 78V4C70-9 67 59 1 47"/>
+      <path transform="translate(140 18) rotate(-1)" d="M0 4v1M0 31V76"/>
+      <path transform="translate(172 18) rotate(3)" d="M0 32V98M1 52C1 20 49 15 48 52S1 86 1 52"/>
+      <g transform="translate(263 35) scale(.82)">
+        <path transform="rotate(-4 22 52)" d="M44 30V77M43 52C42 18 0 22 0 53S43 86 43 52"/>
+        <path transform="translate(73 -3) rotate(1)" d="M0 30V77M1 54C1 25 42 15 44 47V77"/>
+        <path transform="translate(143 -1) rotate(3 26 43)" d="M45 1V77M44 52C43 19-1 21 0 53S44 86 44 52"/>
+        <path transform="translate(242 0) rotate(-4 20 45)" d="M14 12V60Q14 81 36 76M0 33H34"/>
+        <use href="#letterH" transform="translate(308 -5) rotate(1)"/>
+        <use href="#letterE" transform="translate(377 -2) rotate(3 20 50)"/>
+      </g>
+    </g>
+    <g stroke="var(--red,#e44219)">
+      <use href="#letterE" transform="translate(641 20) rotate(-7 20 50) scale(1.06)"/>
+      <path transform="translate(713 19) rotate(-3 20 50)" d="M42 35C24 18-1 32 1 56S30 87 45 71"/>
+      <use href="#letterH" transform="translate(788 13) rotate(3) scale(1.03)"/>
+      <path transform="translate(856 18) rotate(5 24 54)" d="M25 28C-9 27-9 81 24 80S58 28 25 28Z"/>
+      <path transform="translate(937 19) rotate(10)" d="M0 1 2 46M3 75v1"/>
+    </g>
+  </g>
+</defs>
+<use href="#titleInk" style="--blue:#328b9c;--red:#328b9c" transform="translate(0 5)" opacity=".26" stroke-width="33"/>
+<use href="#titleInk" style="--blue:#fff9df;--red:#fff9df" stroke-width="34"/>
+<use href="#titleInk" stroke-width="20.5"/>
+<path d="M26 53 10 42m16 41-19 4m965-50 14-12m-16 43 20 5" stroke="#fff7ca" stroke-width="10" fill="none" stroke-linecap="round"/>
+</svg>
+</h1>
+<p class="intro">An echo is a sound that bounces back.</p>
+</div>
+
+<div class="play">
+  <div class="choice" role="group" aria-label="How far away is the cliff?">
+    <button id="near" aria-pressed="false">
+      <svg viewBox="0 0 40 30" aria-hidden="true"><path d="M1 26 16 3q2-3 4 0l9 15 3-4 7 12Z" fill="#267864"/><path d="M11 11 17 2q1-2 3 1l6 10-6-3-3 4-3-4Z" fill="#faffec"/></svg>Near
+    </button>
+    <button id="far" aria-pressed="true">
+      <svg viewBox="0 0 40 30" aria-hidden="true"><path d="M1 26 10 14l5 5 10-13q2-2 3 1l11 19Z" fill="#267864"/><path d="m20 13 5-7q2-2 3 1l4 7-5-2-3 3-2-3Z" fill="#fffde8"/></svg>Far
+    </button>
+  </div>
+  <button id="call" class="big">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 11H8L16 4V28L8 21H2Z" stroke="currentColor" stroke-linejoin="round" stroke-width="2" fill="currentColor"/><path d="M21 11Q26 16 21 21M25 6Q35 16 25 26" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+    Call with Pip!
+  </button>
+</div>
+<output id="note" aria-live="polite">Which cliff makes Pip wait longer?</output>
+
+<section class="story">
+<svg viewBox="0 0 440 90" aria-hidden="true">
+  <path d="M32 47 22 14 48 26 75 14 70 47Q49 83 32 47Z" fill="#ff6b21"/>
+  <path d="M31 45q6-12 19 1 8-13 21-1-19 37-40 0" fill="#ffebc0"/>
+  <path d="M38 41q3-5 6 0m12 0q3-5 6 0m-15 9 3 3 3-3" stroke="#15334b" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+  <path d="M93 31H338M338 57H93" stroke="#247e75" stroke-width="5" stroke-dasharray="1 13" stroke-linecap="round"/>
+  <path d="m321 21 16 10-16 10m-213 6L93 57l15 10" stroke="#247e75" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M359 76V28L414 12V76Z" fill="#a45b45"/><path d="M359 76V28L386 20L377 63Z" fill="#eb9357"/><path d="M355 33q-4-19 17-17 13-15 42-7l5 9Z" fill="#6ba74a"/>
+</svg>
+<h2>There and back!</h2>
+<p>Pip’s yip goes to the cliff. It bounces off the rock and comes right back to his ears.</p>
+<p>The farther it goes, <em>the longer he waits.</em></p>
+</section>
+<section class="game">
+<svg viewBox="0 0 1200 202" aria-hidden="true">
+  <path fill="#fff9e9" d="M-2 0h1204v108q-56-75-191-47Q901 99 755 68T449 33Q229 79 0 70Z"/>
+  <path d="M745 157 822 83 842 91 909 23 1069 177ZM38 152 222 49 357 170Z" fill="#8ecac6"/>
+  <path d="M882 50 909 23 966 77 919 54 915 64 902 48 887 62Z" fill="#fffce9"/>
+  <g color="#448883"><use href="#copse" transform="translate(293 175) scale(1.7 1.4)"/><use href="#copse" transform="translate(710 166) scale(1.64)"/></g>
+  <path d="M0 202V91q80-48 145 8 37-23 93 6 65-10 90 37 76-42 135 0 40-39 131-34 89-28 155 30 45-39 112-15 94-55 190-36 80-23 149 4v111Z" fill="#b0ded9"/>
+  <path d="M0 202v-64q137-35 261 36 120-69 199 2 91-60 196-30 56-52 148 10 74-45 153-7 49-35 104-9 60-51 139-5v67z" fill="#daefec"/>
+  <path d="M475 132q-68-89 14-99 19-27 77-13 49-28 86 17 93-2 75 66-15 46-100 42l-19 26-21-24q-80 18-112-15Z" fill="#fffdf1"/>
+  <text id="listenText" x="600" y="106" fill="#143549" text-anchor="middle">?</text>
+</svg>
+<h2>Lost in the fog</h2>
+<p>Pip can’t see the cliff. Can you tell how far away it is by the wait?</p>
+<div class="guess">
+  <button class="big" id="listen">Play a yip</button>
+  <button id="guessNear" disabled>Near</button>
+  <button id="guessFar" disabled>Far</button>
+</div>
+<output id="result" aria-live="polite">Listen for two yips. Then take a guess!</output>
+</section>
+</main>
+<script>
+(() => {
+  const el = id => document.getElementById(id)
+  const attr = (id, name, value) => el(id).setAttribute(name, value)
+  const move = (id, value) => attr(id, 'transform', value)
+  const say = (id, value) => {
+    if (el(id).textContent !== value) el(id).textContent = value
+  }
+  const still = matchMedia('(prefers-reduced-motion: reduce)')
+  let far = true, animation, audio, voices = [], hiddenCliff = null
+  const duration = isFar => isFar ? 2400 : 1200
+  const guesses = locked => {
+    el('guessNear').disabled = locked
+    el('guessFar').disabled = locked
+  }
+
+  function stop() {
+    cancelAnimationFrame(animation)
+    for (const voice of voices) {
+      try { voice.stop() } catch {}
+    }
+    voices = []
+  }
+
+  // A rising call and the same quieter voice after the round trip.
+  function yip(wait) {
+    try {
+      audio ??= new (window.AudioContext || window.webkitAudioContext)()
+      if (audio.state === 'suspended') audio.resume().catch(() => {})
+      const start = audio.currentTime + .012
+      for (const repeat of [0, 1]) {
+        const t = start + repeat * wait / 1000
+        const voice = audio.createOscillator()
+        const gain = audio.createGain()
+        voice.type = 'triangle'
+        const pitch = voice.frequency
+        pitch.setValueAtTime(525, t)
+        pitch.exponentialRampToValueAtTime(960, t + .065)
+        pitch.exponentialRampToValueAtTime(850, t + .125)
+        pitch.exponentialRampToValueAtTime(605, t + .23)
+        gain.gain.setValueAtTime(0, t)
+        gain.gain.linearRampToValueAtTime(repeat ? .068 : .15, t + .021)
+        gain.gain.exponentialRampToValueAtTime(.0001, t + .25)
+        voice.connect(gain).connect(audio.destination)
+        voice.start(t)
+        voice.stop(t + .26)
+        voices.push(voice)
+      }
+    } catch { /* The two printed yips carry the same timing. */ }
+  }
+
+  function ready(isFar) {
+    stop()
+    far = isFar
+    const end = far ? 958 : 692
+    move('cliff', 'translate(' + (end - 958) + ')')
+    attr('tallTrees', 'visibility', far ? 'visible' : 'hidden')
+    attr('lowTrees', 'visibility', far ? 'hidden' : 'visible')
+    move('burst', 'translate(' + end + ' 370)')
+    attr('line', 'd', 'M426 370H' + end)
+    attr('near', 'aria-pressed', !far)
+    attr('far', 'aria-pressed', far)
+    attr('cry', 'opacity', 1)
+    attr('burst', 'opacity', 0)
+    attr('wave', 'opacity', 1)
+    move('head', 'rotate(0)')
+    move('tail', 'rotate(0)')
+    move('wave', 'translate(526 370)')
+    say('word', 'Yip!')
+    say('note', far ? 'Far away. Ready to call?' : 'Up close. Ready to call?')
+    guesses(true)
+    hiddenCliff = null
+    say('listenText', '?')
+    say('result', 'Listen for two yips. Then take a guess!')
+    say('listen', 'Play a yip')
+  }
+
+  function play(mystery) {
+    ready(far)
+    const target = mystery ? Math.random() >= .5 : far
+    const wait = duration(target)
+    const start = performance.now()
+    if (mystery) {
+      say('result', 'Listen for the echo…')
+      say('listen', 'Start over')
+    }
+    yip(wait)
+    function tick(now) {
+      const p = Math.min(1, Math.max(0, (now - start) / wait))
+      const done = p === 1
+      if (mystery) {
+        say('listenText', done ? 'yip!' : now - start < 320 ? 'Yip!' : '…')
+        if (done) {
+          hiddenCliff = target
+          guesses(false)
+          say('listen', 'New yip')
+          say('result', 'Was the cliff near or far?')
+        }
+      } else {
+        const returning = p >= .5
+        const leg = 1 - Math.abs(2 * p - 1)
+        const step = p < .33 ? 0 : p < .67 ? 1 : 0
+        const x = 426 + (target ? 532 : 266) * (still.matches ? step : leg)
+        const size = still.matches ? .78 : .57 + .43 * Math.sin(Math.PI * leg)
+        move('wave', 'translate(' + x + ' 370) scale(' + (returning ? -size : size) + ' ' + size + ')')
+        attr('wave', 'opacity', done ? 0 : 1)
+        attr('burst', 'opacity', Math.abs(p - .5) < .065 ? 1 : 0)
+        attr('cry', 'opacity', p < .18 || done ? 1 : 0)
+        if (!still.matches) {
+          move('tail', 'rotate(' + (Math.sin(4 * Math.PI * p) * 7) + ' 208 527)')
+          const lift = Math.sin(Math.PI * Math.min(p * 5, 1))
+          move('head', 'rotate(' + (-5 * lift) + ' 265 415)')
+        }
+        if (done) say('word', 'yip!')
+        say('note', done
+          ? (target ? 'A long wait! The cliff is far away.' : 'A short wait! The cliff is near.')
+          : (returning ? 'It bounces back to Pip…' : 'Off to the cliff…'))
+      }
+      if (!done) animation = requestAnimationFrame(tick)
+    }
+    tick(start)
+  }
+
+  function answer(guess) {
+    if (hiddenCliff === null) return
+    say('listenText', hiddenCliff ? 'Far!' : 'Near!')
+    say('result', (guess === hiddenCliff ? 'You got it! ' : 'Try again! ') +
+      (hiddenCliff ? 'A long wait means far.' : 'A short wait means near.'))
+    guesses(true)
+  }
+  el('near').onclick = () => ready(false)
+  el('far').onclick = () => ready(true)
+  el('call').onclick = () => play(false)
+  el('listen').onclick = () => play(true)
+  el('guessNear').onclick = () => answer(false)
+  el('guessFar').onclick = () => answer(true)
+})()
+</script>
+</body>
+</html>

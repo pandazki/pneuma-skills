@@ -1,67 +1,77 @@
 # Ten folds, one punch
 
-Fold a paper strip in half ten times. Punch one tiny hole through the center of the stack.
+Fold a strip of paper in half ten times, end to end.
 
-Unfold it. **How many holes?**
+> Assume perfect folds and ignore the paper’s thickness.
 
-@wait 2
+Punch a tiny hole through the center of the stack.
 
-Assume perfect folds. Ignore thickness and stiffness.
-
-Watch the edge of the strip for two folds.
-
-$$\begin{array}{ccccc}\rule{6em}{0.1em} & \to & \begin{array}{c}\rule{3em}{0.1em}\\[-0.8em]\rule{3em}{0.1em}\end{array} & \to & \begin{array}{c}\rule{1.5em}{0.1em}\\[-0.8em]\rule{1.5em}{0.1em}\\[-0.8em]\rule{1.5em}{0.1em}\\[-0.8em]\rule{1.5em}{0.1em}\end{array} \\ 1 & & 2 & & 4 \end{array}$$
-
-Half the length. ==Twice the layers.==
+Unfold the strip. **How many holes?**
 
 @wait 2
+
+Try just two folds. Punch once. Open one fold at a time.
+
+$$\begin{array}{|c|}\hline \textcolor{#cf562f}{\circ} \\ \hline\end{array} \xrightarrow{\text{open}} \begin{array}{|c:c|}\hline \textcolor{#cf562f}{\circ} & \textcolor{#cf562f}{\circ} \\ \hline\end{array} \xrightarrow{\text{open}} \begin{array}{|c:c:c:c|}\hline \textcolor{#cf562f}{\circ} & \textcolor{#cf562f}{\circ} & \textcolor{#cf562f}{\circ} & \textcolor{#cf562f}{\circ} \\ \hline\end{array}$$
+
+Four holes, one for each of the ==four layers==.
 
 @erase
 
-## Where do the next four come from?
+## Follow the fold
 
-At the third fold, bend the **whole stack** at its midpoint.
+Look at the edge. Swing the *left half* onto the right.
 
-```graph halves
-4 layers → Left half → 8 layers
-4 layers → Right half → 8 layers
-Left half: 4 layers
-Right half: 4 layers
-```
+$$\begin{array}{c}\textcolor{#cf562f}{\rule[0.2em]{2.8em}{0.1em}}\,\rule[0.2em]{2.8em}{0.1em}\end{array} \longrightarrow \begin{array}{c}\textcolor{#cf562f}{\rule[0.2em]{2.8em}{0.1em}}\\[-0.8em]\rule[0.2em]{2.8em}{0.1em}\end{array} \qquad \textcolor{#cf562f}{1} + 1 = 2$$
 
-The left half lands on the right. All four layers come along.
+Zoom in. Fold again. Now **both layers** move together.
 
-@underline "whole stack"
+$$\begin{array}{c}\textcolor{#cf562f}{\rule[0.2em]{2.8em}{0.1em}}\,\rule[0.2em]{2.8em}{0.1em}\\[-0.8em]\textcolor{#cf562f}{\rule[0.2em]{2.8em}{0.1em}}\,\rule[0.2em]{2.8em}{0.1em}\end{array} \longrightarrow \begin{array}{c}\textcolor{#cf562f}{\rule[0.2em]{2.8em}{0.1em}}\\[-0.8em]\textcolor{#cf562f}{\rule[0.2em]{2.8em}{0.1em}}\\[-0.8em]\rule[0.2em]{2.8em}{0.1em}\\[-0.8em]\rule[0.2em]{2.8em}{0.1em}\end{array} \qquad \textcolor{#cf562f}{2} + 2 = 4$$
 
-$$4 + 4 = 8$$
+If the stack has $L$ layers, so does each half.
 
-For any stack of $L$ layers, the same fold gives
-
-$$L + L = 2L$$
-
-@wait 2
+$\textcolor{#cf562f}{L} + L = 2L$. Half the length, ==twice the layers==.
 
 @erase
 
-## Ten folds, ten factors of two
+## Stop one fold short
 
-Start with one layer. Five folds take us here.
+Start with one layer. Fold five times.
 
 $$1 \to 2 \to 4 \to 8 \to 16 \to 32$$
 
-Five more folds multiply the stack by ==32 again==.
+Four more doublings bring us to fold nine.
 
-$$2^{10} = 2^5 \times 2^5 = 32 \times 32 = 1024$$
+$$32 \to 64 \to 128 \to 256 \to 512$$
 
----
-
-One punch goes through all **1024 layers**.
+How many layers will the last fold **add**?
 
 @wait 2
 
-Unfold the strip. Each layer opens into a separate panel.
+$$\textcolor{#cf562f}{512} + 512 = 1024$$
 
+Ten doublings give $2^{10}$, or ==1024 layers==.
+
+@erase
+
+## Ten folds, 1024 layers
+
+Punch through the center of the stack. Now open the strip.
+
+Each layer opens into a panel with a hole in the middle.
+
+$${\underbrace{\begin{array}{|c:c:c:c:c|}\hline \textcolor{#cf562f}{\circ} & \textcolor{#cf562f}{\circ} & \cdots & \textcolor{#cf562f}{\circ} & \textcolor{#cf562f}{\circ} \\ \hline\end{array}}_{512\ \text{panels}}}\qquad {\underbrace{\begin{array}{|c:c:c:c:c|}\hline \textcolor{#cf562f}{\circ} & \textcolor{#cf562f}{\circ} & \cdots & \textcolor{#cf562f}{\circ} & \textcolor{#cf562f}{\circ} \\ \hline\end{array}}_{512\ \text{panels}}}$$
 
 One punch, ((1024 holes)).
 
-@wait 3
+---
+
+@underline "center of the stack"
+
+What lies at the **center of the strip**?
+
+@wait 2
+
+The ==first crease==, between holes 512 and 513.
+
+@overview

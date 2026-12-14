@@ -1,17 +1,21 @@
-# One punch, ten folds
+# Ten folds, one punch
 
-How many holes would a single punch leave in the unfolded strip?
-Follow the paper edge, count the doublings, then open the strip.
+How many holes does one punch leave after ten folds?
 
-Use the default strip as three successive full-width boards. Two complete
-erases separate the views. All figures use native board marks and math.
+Each fold doubles the layers. One punch leaves 1024 holes, yet the exact
+middle of the open strip falls between two of them.
 
 | Passage | Medium | Room | Estimate |
 | --- | --- | --- | --- |
-| Pose the puzzle and draw the first two folds | Tier 1 edge diagram in display math | First board, full | 25 s |
-| Account for both halves of the four-layer stack | Tier 1 branching graph and formula | Second board, full | 22 s |
-| Count ten folds in two groups of five | Worked example and display math | Third board, full | 16 s |
-| Open the paper and count the holes | Prose and tier 1 circle | Third board, full below the calculation | 10 s |
+| Predict the result. Try two folds and open them one at a time. | Tier 1 strip diagram in display math | First board, full | 24 s |
+| Turn the strip on edge. Follow the moving half into the sum. | Tier 1 paired edge diagrams and arithmetic | Second board, full | 20 s |
+| Stop one fold short. Predict what the tenth fold adds. | Worked example and tier 1 ink | Third board, full | 19 s |
+| Open the strip. Find the original midpoint among the holes. | Tier 1 strip diagram and ink | Fourth board, full | 20 s |
 
-Hold the question before counting, the doubling rule before clearing,
-and the folded stack before revealing the holes.
+Use the single strip. Erase after the small example, the doubling rule
+and the completed stack. Pause for the opening guess, the last addition
+and the location of the first crease.
+
+Draw every figure in board math. In the edge views, rust follows the
+moving half. In the overhead views, rings mark holes. The final strip
+omits equal runs on both sides so the first crease stays in view.

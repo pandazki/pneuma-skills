@@ -1,75 +1,361 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>When to refill</title>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When to refill</title>
 <style>
-*{box-sizing:border-box}body{background:#f5f3eb;color:#103e39;margin:0;font:17px/1.55 "Helvetica Neue",Arial,sans-serif}main{max-width:1060px;margin:auto;padding:28px 5% 64px}header,section,aside,label{display:flex;align-items:center;justify-content:space-between;gap:16px}header,small,label,aside{font:bold 12px/1.4 "Helvetica Neue",Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase}header{border-top:5px solid;padding:14px 0;border-bottom:1px solid}i{display:inline-block;width:24px;height:14px;background:repeating-linear-gradient(115deg,#087962 0 4px,transparent 4px 7px);vertical-align:middle;margin-right:10px}h1{font:normal clamp(46px,7.6vw,84px)/1 Georgia,serif;letter-spacing:-.055em;margin:30px 0 15px}p{max-width:62ch;margin:0 0 20px}section{background:#fffefa;border-block:1px solid #a6b8af;margin:26px 0 12px;padding:20px 4%;gap:5%}svg{width:48%;display:block}article{flex:1;min-width:0;padding:10px 0}strong{display:block;font-size:clamp(46px,6vw,76px);line-height:1.15;letter-spacing:-.055em}aside{background:#d6f2df;color:#005840;padding:12px;margin:14px 0 24px;letter-spacing:.06em}aside.low{background:#ffe5ca;color:#913000}input{width:100%;accent-color:#087962;height:32px;margin:4px 0}button{font:inherit;font-size:14px;border:1px solid #9aafa6;padding:7px 12px;background:none;color:inherit;cursor:pointer}button:hover{background:#edf5ee}output{letter-spacing:0;font-size:16px;text-transform:none}div{font-size:14px}h2{font-size:22px;letter-spacing:-.03em;margin:32px 0 8px}b{font-variant-numeric:tabular-nums}footer{border-top:1px solid;margin-top:28px;padding-top:18px}
-@media(max-width:680px){section{display:block}svg{width:100%;height:260px}header{font-size:10px}aside{margin:8px 0 14px}}
-</style></head><body><main>
-<header><span><i></i>Water operations</span><span>Decision brief &nbsp; / &nbsp; 07</span></header>
-<h1>When to refill</h1>
-<p>A roof sensor times an echo to measure the empty space above the water. The longer it waits, the lower the water sits.</p>
-<section>
-<svg viewBox="0 0 400 360" role="img" aria-label="Cutaway of a four metre tank with a downward pulse and reflected echo above the changing water level">
-<defs>
-<pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 6 6 0" stroke="#78958b" stroke-width="1"/></pattern>
-<pattern id="ticks" width="14" height="17" patternUnits="userSpaceOnUse"><path d="M0 0h14M0 8.5h7" stroke="#113f37" stroke-width="1.5"/></pattern>
-<marker id="arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0 6 3 0 6Z" fill="#13483f"/></marker>
-</defs>
-<path d="M52 318V46H306V318Z" fill="#edf1ea"/>
-<rect id="water" x="52" y="182" width="254" height="136" fill="#66d3b3"/>
-<path d="M39 328V46Q39 24 63 24H295Q319 24 319 46V328Z M52 318H306V46H52Z" fill-rule="evenodd" fill="url(#hatch)" stroke="#19433d" stroke-width="2"/>
-<path d="M16 329H344" stroke="#19433d" stroke-width="4"/>
-<rect x="159" y="6" width="40" height="40" fill="#103e39" rx="3"/><path d="M168 14h22" stroke="#77e6ba" stroke-width="4"/>
-<path id="down" stroke="#13483f" stroke-width="2" marker-end="url(#arrow)"/><path id="up" stroke="#13483f" stroke-width="2" marker-end="url(#arrow)"/>
-<path id="pulse" d="M-12 0Q0 5 12 0M-8-5Q0-2 8-5" fill="none" stroke="#07856a" stroke-width="3"/>
-<rect x="328" y="46" width="14" height="273" fill="url(#ticks)"/>
-<g fill="#103e39" font-family="Arial" font-size="15" font-weight="bold"><text x="350" y="51">4 m</text><text x="350" y="187">2 m</text><text x="350" y="323">0 m</text>
-<text id="gap" x="68" y="100">Air</text><text id="level" x="68" y="215">Water</text></g>
-<path d="M52 216H306" stroke="#9c380a" stroke-dasharray="6 4" stroke-width="2"/>
-<path d="M52 216 33 208V224Z" fill="#9c380a"/>
-<text x="179" y="352" text-anchor="middle" fill="#903408" font-family="Arial" font-weight="bold" font-size="14">Refill line · 1.50 m</text>
-</svg>
-<article><small>Water depth</small><strong id="depth"></strong>
-<aside id="decision" aria-live="polite"></aside>
-<label for="delay">Echo delay <output id="ms"></output></label>
-<input id="delay" type="range" min="3" max="20" step=".1" value="12">
-<button id="full">Morning · 8 ms</button> <button id="empty">Evening · 16 ms</button>
-</article></section>
-<div>Example policy &nbsp; / &nbsp; Order water at or below 1.50 m. The dashed line marks that depth.</div>
-<h2>What changes over a shift?</h2>
-<p>At 8 milliseconds the tank holds 2.63 m of water. At 16 milliseconds it holds 1.26 m. If the reading checks out, order the refill. The delay doubled because the <b>air gap</b> doubled.</p>
-<h2>Check the reading</h2>
-<p>Assume sound travels at 343 metres per second in still air. Multiply by the wait in seconds to get the full trip. Half of that is the drop to the surface. Subtract it from the sensor’s height above the floor.</p>
-<p id="math"></p>
-<footer><small>Before placing an order</small><p>Compare with the sight gauge. Foam or a pipe can change which echo the sensor picks up. If the readings disagree, verify the level on site before relying on the alert.</p></footer>
+*{box-sizing:border-box}
+:root{--paper:#f8f6ed;--ink:#103e38;--green:#006b57;--line:#b2bfb3;--rust:#a53d16;--mono:"SFMono-Regular",Menlo,Consolas,monospace}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.5 "Helvetica Neue",Arial,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1240px;padding:clamp(18px,2.6vw,35px) 4.6% 56px;margin:auto}
+svg{display:block;width:100%}
+header,.brand,.tag,.readout,.status,label,.presets,button,.ends,footer{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{border-bottom:2px solid;padding:0 0 15px}
+.brand{font-weight:700;letter-spacing:-.035em;font-size:clamp(18px,2.2vw,26px);gap:10px}
+.brand svg{width:1.55em;color:var(--green)}
+.tag,small,dt,th,.kicker{font:600 12px/1.4 var(--mono);letter-spacing:.085em;text-transform:uppercase}
+.tag{gap:16px}
+.tag span{padding-left:15px;border-left:1px solid #94aba1}
+.spread{display:grid;grid-template-columns:45% 55%;align-items:center;padding:clamp(24px,3.6vw,50px) 0}
+h1,h2{font:normal 1em/1.04 Georgia,"Times New Roman",serif;letter-spacing:-.055em;text-wrap:balance;margin:0}
+h1{font-size:clamp(44px,7vw,86px)}
+p{margin:0;max-width:59ch;text-wrap:pretty}
+.lede{margin:.82em 0 1.22em;max-width:36ch;font-size:clamp(16px,1.9vw,21px);line-height:1.42;letter-spacing:-.014em}
+.monitor{max-width:480px}
+.readout{align-items:stretch;border-top:1px solid var(--line);padding:17px 0;flex-wrap:wrap;gap:10px}
+.readout>div:first-child{display:flex;flex-direction:column;justify-content:center;gap:6px}
+small{color:#44645c}
+#depth{font-weight:550;font-size:clamp(43px,6.4vw,75px);line-height:1;letter-spacing:-.065em}
+#depth span{font-size:.59em;letter-spacing:-.04em}
+.status{flex-direction:column;align-items:flex-start;justify-content:center;gap:5px;border-left:3px solid #11806a;padding:8px 4px 8px 14px;flex:1 0 136px;background:linear-gradient(90deg,#dbeee1,#e9f0e537);color:#006047}
+.status.low{background:linear-gradient(90deg,#f9e1c7,#ffe5c22e);border-color:#c24b17;color:#943009}
+#action{font-size:clamp(19px,2.28vw,27px);line-height:1.15;letter-spacing:-.035em}
+#margin{font-size:clamp(13px,1.48vw,16px);line-height:1.25}
+.controls{border-top:1px solid var(--line);padding-top:16px}
+label,output{font-size:16px;font-weight:600;letter-spacing:-.015em}
+output{font-family:var(--mono);font-size:17px;color:var(--green)}
+.slider{position:relative;margin-top:4px;--cut:68.099%}
+.track{position:absolute;left:11px;right:11px;top:17px;height:6px;border-radius:5px;background:linear-gradient(to right,#76b6a0 var(--cut),#efa479 var(--cut));pointer-events:none}
+.track::after{position:absolute;content:"";left:var(--cut);height:16px;top:-5px;width:2px;background:var(--rust)}
+input{position:relative;display:block;padding:0;margin:0;appearance:none;-webkit-appearance:none;background:transparent;width:100%;height:40px;cursor:ew-resize;accent-color:var(--green)}
+input::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;border:3px solid var(--paper);background:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+input::-moz-range-thumb{width:16px;height:16px;border-radius:50%;border:3px solid var(--paper);background:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.ends{font:12px/1.2 var(--mono);color:#435e56;margin-top:-1px}
+.ends span:nth-child(2){color:var(--rust);font-weight:600}
+.presets{gap:10px;margin-top:16px}
+button{background:none;cursor:pointer;border:1px solid #92a99c;border-radius:5px;min-height:45px;justify-content:center;flex:1;gap:7px;padding:9px 5px;font:600 clamp(13px,1.5vw,16px)/1.25 "Helvetica Neue",Arial,sans-serif;color:inherit}
+button svg{width:20px;min-width:17px}
+button span{white-space:nowrap;font-size:.92em;font-weight:450}
+button:hover{background:#e6ede2;border-color:var(--green)}
+button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:white}
+button:focus-visible,input:focus-visible{outline:3px solid #2072a8;outline-offset:3px}
+figure{margin:0 0 0 3.2%}
+#tank{overflow:visible}
+.analysis{border-top:2px solid;display:grid;grid-template-columns:1fr 1fr;gap:7%;padding:32px 0}
+h2{font-size:clamp(32px,3.6vw,46px);margin:.1em 0 .55em}
+dl{margin:1em 0 0}
+dl div{display:flex;align-items:baseline;justify-content:space-between;border-top:1px solid var(--line);padding:10px 0;gap:6px}
+dt{letter-spacing:.03em}
+dd{font:500 clamp(14px,1.55vw,17px)/1.5 var(--mono);margin:0;text-align:right}
+table{border-collapse:collapse;width:100%;margin:1em 0 0;text-align:left}
+th,td{border-top:1px solid var(--line);padding:9px 0}
+th{font-size:11px;letter-spacing:.04em}
+td{font-size:16px}
+td:last-child,th:last-child{text-align:right}
+td:last-child{font-weight:600;color:var(--green)}
+tr:last-child td:last-child{color:var(--rust)}
+footer{border-top:1px solid var(--ink);padding-top:21px;align-items:flex-start;justify-content:start;gap:5%}
+footer b{font-size:18px;letter-spacing:-.025em;flex:0 0 28%}
+footer p{max-width:68ch}
+@media(min-width:1240px){main{padding-inline:57px}}
+@media(max-width:855px) and (min-width:741px){
+ .spread{grid-template-columns:46% 54%}
+ #depth{font-size:5.5vw}
+ .status{padding-left:10px}
+ .presets{gap:6px}
+ button{gap:4px}
+}
+@media(max-width:740px){
+ .spread,.analysis{display:block}
+ .spread{padding-bottom:20px}
+ .monitor{max-width:none}
+ h1{font-size:clamp(43px,11.8vw,73px)}
+ .lede{max-width:45ch;margin:.7em 0 1em;font-size:17px}
+ .brand{font-size:18px;gap:6px}
+ .tag{font-size:10px;gap:8px;letter-spacing:.04em}
+ .tag span{padding-left:8px}
+ figure{max-width:480px;margin:8px auto 0}
+ #depth{font-size:clamp(37px,11vw,60px)}
+ .readout{padding:14px 0}
+ .status{flex:1 0 126px;padding-left:10px}
+ .analysis section+section{margin-top:30px}
+ footer{display:block}
+ footer p{margin-top:8px}
+ .presets{gap:8px}
+ button{font-size:14px;gap:5px}
+}
+@media(max-width:400px){
+ .tag{max-width:96px;line-height:1.16}
+ button{font-size:13px}
+ button svg{display:none}
+ dt,th{font-size:10px}
+ td{font-size:14px}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="brand">
+    <svg viewBox="0 0 40 34" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="5" d="M1 10Q10 3 20 9T39 8M1 19Q10 12 20 18T39 17M1 28Q10 21 20 27T39 26"/></svg>
+    Water operations
+  </div>
+  <div class="tag">Decision brief <span>07</span></div>
+</header>
+
+<div class="spread">
+  <section class="monitor">
+    <h1>When to refill</h1>
+    <p class="lede">Order water at <b>1.50 m or below.</b> A roof sensor listens for an echo from the surface. The longer the wait, the lower the water.</p>
+    <div class="readout">
+      <div><small>Water depth</small><strong id="depth">1.94 <span>m</span></strong></div>
+      <div class="status" id="decision" aria-live="polite" aria-atomic="true"><b id="action">Hold</b><span id="margin">44 cm above the line</span></div>
+    </div>
+    <div class="controls">
+      <label for="delay">Echo delay <output id="ms" for="delay">12.0 ms</output></label>
+      <div class="slider">
+        <div class="track"></div>
+        <input id="delay" type="range" min="3" max="20" step=".1" value="12" aria-describedby="delay-hint">
+      </div>
+      <div class="ends" id="delay-hint"><span>3 ms</span><span>Refill ≈ 14.58 ms</span><span>20 ms</span></div>
+      <div class="presets">
+        <button id="full" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M1 12h2M21 12h2M4 4l1.6 1.6M18.4 18.4 20 20M4 20l1.6-1.6M18.4 5.6 20 4"/>
+          </svg>Morning <span>8 ms</span>
+        </button>
+        <button id="empty" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true">
+            <path d="M14 2C-1 0-2 21 12 22q8 0 10-9-5 3-9-1t1-10Z"/>
+          </svg>Evening <span>16 ms</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <figure>
+    <svg id="tank" viewBox="0 0 540 552" role="img" aria-labelledby="tankTitle tankDesc">
+      <title id="tankTitle">Cutaway of the storage tank</title>
+      <desc id="tankDesc">The sensor is 4 metres above the floor. The echo travels across the air gap twice.</desc>
+      <defs>
+        <linearGradient id="steel">
+          <stop stop-color="#a1b9ab"/><stop offset=".12" stop-color="#e1e7d7"/><stop offset=".28" stop-color="#fffef2"/>
+          <stop offset=".53" stop-color="#e0e6dc"/><stop offset=".86" stop-color="#8ba79b"/><stop offset="1" stop-color="#547b71"/>
+        </linearGradient>
+        <linearGradient id="pipe">
+          <stop stop-color="#477367"/><stop offset=".43" stop-color="#dce5d3"/><stop offset=".64" stop-color="#a4c0b5"/><stop offset="1" stop-color="#5c887b"/>
+        </linearGradient>
+        <linearGradient id="liquid" x2=".12" y2="1">
+          <stop stop-color="#51d2bd"/><stop offset=".64" stop-color="#17aa9f"/><stop offset="1" stop-color="#158682"/>
+        </linearGradient>
+        <linearGradient id="air" x2=".4" y2="1"><stop stop-color="#e2eae0"/><stop offset=".8" stop-color="#fffef6"/></linearGradient>
+        <pattern id="knurl" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 0v4" stroke="#234e44" stroke-width="2"/></pattern>
+        <pattern id="engrave" width="4" height="4" patternUnits="userSpaceOnUse"><path d="m0 4 4-4" stroke="#2c5548" stroke-width="1" opacity=".42"/></pattern>
+        <pattern id="shade" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".9" fill="#356959" opacity=".5"/></pattern>
+        <pattern id="ripples" width="74" height="30" patternUnits="userSpaceOnUse">
+          <path d="M2 3h27m6 0h4m-18 4h4m21 8h18M14 23h16m24 4h11" fill="none" stroke="#d8f8e1" stroke-width="1.25" opacity=".4"/>
+        </pattern>
+        <pattern id="ticks" width="15" height="20" patternUnits="userSpaceOnUse" y="129"><path d="M0 .5H8M0 10.5h4" stroke="#345b52" stroke-width="1.5"/></pattern>
+        <pattern id="rungs" width="25" height="20" patternUnits="userSpaceOnUse"><rect y="7" width="25" height="3" fill="#dbe2d2" stroke="#1b4b40"/></pattern>
+        <g id="band" stroke="#204d43" stroke-width="1.4" fill="url(#steel)">
+          <path d="M87 0 116 8V18L87 10ZM367 8 397 0V10L367 18Z"/>
+          <path d="M87 10 116 18V23L87 15ZM367 18 397 10V15L367 23Z" fill="#5d8377" stroke="none"/>
+          <circle cx="96" cy="8" r="2"/><circle cx="109" cy="11" r="2"/><circle cx="375" cy="11" r="2"/>
+        </g>
+        <g id="valve" stroke="#204d43" stroke-width="1.5">
+          <rect x="-13" y="0" width="26" height="6" rx="1" fill="url(#steel)"/><path d="M-12 6H12V10H-12Z" fill="url(#engrave)"/>
+          <path d="M-9 0V-2m18 2V-2"/>
+        </g>
+        <path id="pulseShape" d="M-10 0Q0 7 10 0M-7-5Q0-1 7-5" stroke-linecap="round" stroke-width="3.2" fill="none"/>
+      </defs>
+      <!-- Plinth, shadow and external pipework -->
+      <path d="M46 482q46-26 188-17 169-14 249 12 76 25-206 33-304-4-231-28" fill="url(#engrave)"/>
+      <g stroke="#1a4a3d" stroke-width="1.8" stroke-linejoin="round">
+        <path d="M76 455H408V472C407 513 76 513 76 472Z" fill="url(#steel)"/>
+        <path d="M78 462C80 501 405 501 407 462V472C407 513 76 513 76 472Z" fill="url(#shade)"/>
+        <ellipse cx="242" cy="455" rx="166" ry="32" fill="#e2e6d4"/>
+        <path d="M56 468V159Q56 140 78 140H117V157H82Q73 157 73 167V468Z" fill="url(#pipe)"/>
+        <path d="M63 460V165Q63 148 84 148H98" stroke="#e0edda" stroke-width="2.3" fill="none"/>
+        <use href="#valve" x="64" y="201"/><use href="#valve" x="64" y="354"/>
+        <use href="#valve" x="64" y="395"/><use href="#valve" x="64" y="457"/>
+        <path d="M46 375H59V382H46Z" fill="url(#steel)"/>
+        <circle cx="64" cy="379" r="12" fill="#95b4a5"/>
+        <ellipse cx="40" cy="379" rx="7" ry="23" fill="none" stroke="#a53d16" stroke-width="4"/>
+        <path d="M40 357v44M33 379h15" stroke="#a53d16" stroke-width="2.5"/>
+        <!-- Riveted shell and roof -->
+        <path d="M89 106H395V450C395 497 89 497 89 450Z" fill="url(#steel)"/>
+        <path d="M89 106H395V450C395 497 89 497 89 450Z" fill="url(#shade)" opacity=".6" stroke="none"/>
+        <path d="M88 108C95 85 158 62 242 62S388 85 396 108V119C376 150 111 150 88 119Z" fill="url(#steel)"/>
+        <path d="M89 105C136 85 352 85 395 105M89 111C119 144 369 144 395 111M88 116C119 150 370 150 396 116" fill="none" stroke-width="1.3"/>
+        <path d="M155 125Q160 101 222 66M306 127Q301 106 255 65M106 119Q121 91 200 67M378 118Q359 91 284 67" fill="none" stroke="#5b7a69" stroke-width="1"/>
+        <path d="M299 74Q368 78 395 105V115Q377 130 324 135Z" fill="url(#engrave)" stroke="none"/>
+        <path d="M137 90V72H173V90Q155 97 137 90Z" fill="url(#steel)"/>
+        <ellipse cx="155" cy="72" rx="20" ry="5" fill="#e6ece0"/>
+        <path d="M147 71v-6h13v6" fill="none"/>
+        <use href="#band" y="192"/><use href="#band" y="281"/><use href="#band" y="370"/><use href="#band" y="441"/>
+        <rect x="114" y="122" width="256" height="334" fill="#fcfaec"/>
+        <rect x="114" y="122" width="256" height="334" fill="url(#engrave)"/>
+        <rect x="120" y="129" width="244" height="320" fill="url(#air)"/>
+        <!-- Service ladder -->
+        <rect x="379" y="103" width="21" height="349" fill="url(#rungs)" stroke="none"/>
+        <path d="M379 458V89Q379 67 357 81V92M400 453V83Q400 61 379 75V87" stroke-width="5" fill="none"/>
+        <path d="M379 458V89Q379 67 357 81V92M400 453V83Q400 61 379 75V87" stroke="#dae3d4" stroke-width="1.8" fill="none"/>
+      </g>
+      <!-- Sensor and signal path -->
+      <g stroke="#123f39" stroke-width="1.6" stroke-linejoin="round">
+        <path d="M239 68V41H278L290 29H324" fill="none" stroke-width="1.3"/>
+        <path d="M241 80Q275 82 276 100V108Q275 115 287 114H298" fill="none" stroke-width="4"/>
+        <path d="M231 82h22v41h-22z" fill="url(#pipe)"/>
+        <path d="M222 109h40v12h-40Z" fill="url(#steel)"/>
+        <rect x="225" y="119" width="34" height="11" rx="1" fill="#16493d"/>
+        <path d="M229 127h26" stroke="#72e8cc" stroke-width="2"/>
+        <rect x="216" y="52" width="52" height="38" rx="7" fill="#e9a331"/>
+        <rect x="216" y="58" width="52" height="28" fill="#ffca50"/>
+        <rect x="258" y="58" width="10" height="28" fill="url(#knurl)"/>
+        <rect x="223" y="64" width="28" height="14" rx="2" fill="#163f38"/>
+        <path d="M227 71h5l3-4 4 8 3-4h5" fill="none" stroke="#a4efc7"/>
+      </g>
+      <g font-family="Helvetica Neue,Arial,sans-serif" fill="#123f39" font-size="16" font-weight="600">
+        <text x="332" y="34">Echo sensor</text>
+        <g id="airLabel" text-anchor="middle" transform="translate(171 232)">
+          <text y="-7" font-size="14">Air gap</text>
+          <text id="gap" y="14" font-size="19">2.06 m</text>
+        </g>
+        <g fill="none" stroke="#226f61" stroke-width="1.8">
+          <path id="down" d="M227 134V287"/>
+          <path id="up" d="M257 287V134"/>
+          <path d="m251 142 6-8 6 8" stroke-width="2.5"/>
+          <path id="tip" d="M221 279l6 8 6-8" stroke-width="2.5"/>
+        </g>
+        <g id="pulse" stroke="#07443f" transform="translate(227 190)"><use href="#pulseShape"/></g>
+        <rect id="water" x="121" y="293.64" width="242" height="154.36" fill="url(#liquid)"/>
+        <rect id="glints" x="121" y="293.64" width="242" height="154.36" fill="url(#ripples)"/>
+        <g id="surface" transform="translate(0 293.64)">
+          <path d="M121 0H363" stroke="#00645b" stroke-width="2.5"/>
+          <path d="M125 4h77m10 0h8m30 0h62m18 0h28" stroke="#c8f9e5" stroke-width="2.4"/>
+          <path d="M119 0l-16-8v16Z" fill="#073e36"/>
+        </g>
+        <text id="level" x="242" y="400" text-anchor="middle" fill="#062f2e" font-size="17" stroke="#83d8c2" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Water</text>
+        <path d="M121 329H424" stroke="#fff6df" stroke-width="4" stroke-dasharray="8 5"/>
+        <path d="M121 329H424" stroke="#b33e0b" stroke-width="2.5" stroke-dasharray="8 5"/>
+        <rect x="420" y="129" width="15" height="320" fill="url(#ticks)"/>
+        <path d="M420 129V449M420 129h15M420 209h15M420 289h15M420 369h15M420 449h15" fill="none" stroke="#244e44" stroke-width="1.6"/>
+        <text x="445" y="135">4 m</text><text x="445" y="215">3 m</text><text x="445" y="295">2 m</text><text x="445" y="375">1 m</text><text x="445" y="455">0 m</text>
+        <path d="M416 329l17-10v20Z" fill="#ac390d"/>
+        <g fill="#9b330e"><text x="441" y="325" font-size="13" letter-spacing="1">REFILL</text><text x="441" y="344" font-size="17">1.50 m</text></g>
+      </g>
+      <g font-family="Menlo,Consolas,monospace" font-size="13" text-anchor="middle" fill="#33594f" letter-spacing="1.1">
+        <text x="264" y="539">TANK 07  /  SENSOR HEIGHT 4.00 m</text>
+      </g>
+    </svg>
+  </figure>
+</div>
+
+<div class="analysis">
+  <section>
+    <h2>From echo to depth</h2>
+    <p>Sound travels about 343 metres per second in this example. The clock counts the trip down <em>and</em> back. Halve the distance to get the air gap, then subtract it from 4.00 m.</p>
+    <dl id="math">
+      <div><dt>Round trip</dt><dd id="trip"></dd></div>
+      <div><dt>Air gap</dt><dd id="half"></dd></div>
+      <div><dt>Water depth</dt><dd id="subtract"></dd></div>
+    </dl>
+  </section>
+  <section>
+    <h2>Across one shift</h2>
+    <p>By evening the wait has doubled. That means the <b>air gap</b> has doubled. The water has fallen by 1.37 m, enough to trigger an order under this policy.</p>
+    <table>
+      <thead><tr><th>Reading</th><th>Delay</th><th>Depth</th><th>Decision</th></tr></thead>
+      <tbody>
+        <tr><td>Morning</td><td>8 ms</td><td>2.63 m</td><td>Hold</td></tr>
+        <tr><td>Evening</td><td>16 ms</td><td>1.26 m</td><td>Order</td></tr>
+      </tbody>
+    </table>
+  </section>
+</div>
+<footer><b>Before placing an order</b><p>Confirm the reading against the sight gauge. Foam can scatter the sound, and a pipe can return an early echo. If the readings disagree, check the level on site before acting.</p></footer>
 </main>
 <script>
-const round=v=>(Math.round(v*100+1e-9)/100).toFixed(2)
-const get=id=>document.getElementById(id),delay=get('delay')
-let frame
-function draw(){
- const t=+delay.value,g=Math.round(t*10)*343/20000,h=4-g,y=46+68*g,low=h<=1.5
- get('water').setAttribute('y',y);get('water').setAttribute('height',318-y)
- get('down').setAttribute('d','M165 50V'+(y-3));get('up').setAttribute('d','M193 '+(y-3)+'V50')
- get('gap').setAttribute('y',(46+y)/2+5);get('gap').textContent='Air '+round(g)+' m'
- get('level').setAttribute('y',(y+318)/2+5);get('level').textContent='Water'
- if(Math.abs((y+318)/2-216)<15)get('level').setAttribute('y',246)
- if(Math.abs((46+y)/2-216)<15)get('gap').setAttribute('y',180)
- get('depth').textContent=round(h)+' m'
- get('decision').className=low?'low':''
- get('decision').textContent=(low?'Order refill · ':'Hold · ')+round(Math.abs(h-1.5))+(low?' m below line':' m above line')
- get('ms').textContent=t.toFixed(1)+' ms'
- get('math').textContent='4.00 m − (343 m/s × '+(t/1000).toFixed(4)+' s ÷ 2) ≈ '+round(h)+' m'
- cancelAnimationFrame(frame)
- const start=performance.now()
- function ping(now){
- const p=(now-start)/(t*125)%1
- get('pulse').setAttribute('transform','translate('+(p<.5?165:193)+' '+(54+(y-62)*(1-Math.abs(2*p-1)))+') scale(1 '+(p<.5?1:-1)+')')
- if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&now-start<4500)frame=requestAnimationFrame(ping)
- }
- ping(start)
-}
-delay.oninput=draw
-get('full').onclick=()=>{delay.value=8;draw()}
-get('empty').onclick=()=>{delay.value=16;draw()}
-draw()
-</script></body></html>
+(() => {
+  const get = id => document.getElementById(id)
+  const set = (id, key, value) => get(id).setAttribute(key, value)
+  const slider = get('delay')
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+  let frame
+
+  function ping(t, surface) {
+    cancelAnimationFrame(frame)
+    const start = performance.now()
+    const period = t * 135
+    function draw(now) {
+      const p = (now - start) / period
+      const back = p > .5
+      const y = 137 + (surface - 14 - 137) * (1 - Math.abs(2 * p - 1))
+      set('pulse', 'transform', 'translate(' + (back ? 257 : 227) + ' ' + y + ') scale(1 ' + (back ? -1 : 1) + ')')
+      if (p < 1 && !reduced.matches) frame = requestAnimationFrame(draw)
+      else set('pulse', 'transform', 'translate(227 ' + (129 + surface) / 2 + ')')
+    }
+    draw(start)
+  }
+
+  function update() {
+    const tenths = Math.round(slider.valueAsNumber * 10)
+    const t = tenths / 10
+    // Work in micrometres so the policy never depends on display rounding.
+    const air = 17150 * tenths
+    const depth = 4000000 - air
+    const delta = Math.abs(depth - 1500000)
+    const order = depth <= 1500000
+    const digits = delta < 10000 ? 3 : 2
+    const metres = (um, decimals = digits) =>
+      (Math.round(um / 10 ** (6 - decimals)) / 10 ** decimals).toFixed(decimals)
+    const margin = delta < 100000 ? Math.round(delta / 1000) + ' mm' : Math.round(delta / 10000) + ' cm'
+    const surface = 129 + air * 80 / 1000000
+    const line = 329
+    const gapY = (129 + surface) / 2
+    const levelY = (449 + surface) / 2
+    for (const id of ['water', 'glints']) {
+      set(id, 'y', surface)
+      set(id, 'height', 448 - surface)
+    }
+    set('surface', 'transform', 'translate(0 ' + surface + ')')
+    set('airLabel', 'transform', 'translate(171 ' + gapY + ')')
+    set('level', 'y', (Math.abs(levelY - line) < 18 ? line + 32 : levelY) + 5)
+    set('down', 'd', 'M227 134V' + (surface - 5))
+    set('up', 'd', 'M257 ' + (surface - 5) + 'V134')
+    set('tip', 'd', 'M221 ' + (surface - 13) + 'l6 8 6-8')
+    get('gap').textContent = metres(air) + ' m'
+    get('tankDesc').textContent = 'A pulse travels down ' + metres(air) + ' metres to the water and back to the roof sensor. The water is ' + metres(depth) + ' metres deep.'
+    get('depth').innerHTML = metres(depth) + ' <span>m</span>'
+    get('decision').classList.toggle('low', order)
+    get('action').textContent = order ? 'Order refill' : 'Hold'
+    get('margin').textContent = delta === 0 ? 'At the refill line' : margin + (order ? ' below' : ' above') + ' the line'
+    get('ms').textContent = t.toFixed(1) + ' ms'
+    set('delay', 'aria-valuetext', t.toFixed(1) + ' milliseconds')
+    set('full', 'aria-pressed', t === 8)
+    set('empty', 'aria-pressed', t === 16)
+    const exact = um => String(um / 1000000)
+    get('trip').textContent = '343 m/s × ' + (tenths / 10000) + ' s = ' + exact(air * 2) + ' m'
+    get('half').textContent = exact(air * 2) + ' m ÷ 2 = ' + exact(air) + ' m'
+    get('subtract').textContent = '4 m − ' + exact(air) + ' m ≈ ' + metres(depth) + ' m'
+    ping(t, surface)
+  }
+  slider.oninput = update
+  get('full').onclick = () => { slider.value = 8; update() }
+  get('empty').onclick = () => { slider.value = 16; update() }
+  update()
+})()
+</script>
+</body>
+</html>

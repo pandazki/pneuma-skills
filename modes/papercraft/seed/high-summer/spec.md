@@ -1,15 +1,15 @@
-BRIEF      One clear July noon on an invented Italian coast. A red funicular climbs through lemons to a striped campanile above the sea.
-SUBJECT    Car 2 carries the harvest uphill. Its three stepped window bays rhyme with the three terraces.
-STOCK      2 px cream-core construction card, 1 px tissue appliqués, grain and short fibres fixed to each print.
-PALETTE    Shallows #83d6cd deep #167fa2, grove #276452 shade #143f40 light #91ab48, fruit #ffda34, car #ed3828, masonry #fff0ca, terracotta #cc6440, ink #193b46, shadow #133947, haze #bce6d6
-LIGHT      Upper left 58 degrees off axis, 50 degrees up, 30% fill, marine blue and burnt sienna occlusion.
-LENS       Long lens 28 degree equivalent, 40 degree pitch, sharp central 45% plus tower and car, foreground blur 6 px at 1080.
-FORMAT     16:9 1920x1080, 30 fps, 12 s single shot, 5% inset for focal details.
-GROUND     1 continuous sea sheet, ribbons of current, clustered broken sun flecks and wakes.
-LAYOUT     From lower left through 7 arches to the upper right. Rails, sleepers, cable, cabin, passengers, citrus, blossoms, cypress, orchard walls, villas, shutters, awning, bell, clock, lantern roof, sailboats, gulls and offshore rocks.
-MOTION     Far to near in 1.4 s plus spring settling, reverse on fold. Locked shot. Ascent eases into the station, then a return trip in live playback.
-LIFE       3 gulls on the breeze, sailboats bob, branches move under 2 degrees.
-TYPES      Projected relief theatre on harness decks, folded box returns for buildings and car, layered crowns, open arch spans and 2 rails, upright sail card.
-SOUND      Harness flap sounds on interaction, 0 music tracks.
-BANNED     0 horizon lines, glossy surfaces, captions or floating controls.
-QA         0.8 s first ridges, 3.2 s red car clear of water, 7 s mid-climb, 11.8 s summit. Check 1920x1080 and replay after seeking.
+BRIEF      High Summer. One July noon on an invented Italian coast. From the earlier miniature, the turquoise bay, stepped red car and striped campanile. Six open arches carry the eye from the water to the square.
+SUBJECT    Car 2 takes a basket of lemons and five passengers up to the square. As the car pulls in, the clock strikes 12. A cat waits beside the next basket.
+STOCK      2 px ivory-core cover stock, 1 px appliqués, ochre backs block-printed with lemons and rosettes. Two scales of pulp mottling and short cotton fibres fixed to each print.
+PALETTE    Deep water #126c98, shoal #64d5cb, stone #edbd84, plaster #fff1cc, grove #246653, new leaf #8eac40, citron #ffdb25, car #eb3029, roof tile #cf6341, ink #193747, shadow #173451, distance #adddcc
+LIGHT      Upper left key, 58° off axis and 52° up, fill 0.28. Marine shadows on the page, plum in the arch reveals, olive under fruit.
+LENS       Long-lens perspective, pitch 40°, central 44% sharp with the car and belfry kept clear. Up to 8 px blur at 1080 on the water and 4.5 px on the closest lemon sprays.
+FORMAT     16:9 1920x1080, 30 fps, 12 s. Single landscape shot, with a 5% inset for the car and bell.
+GROUND     1 continuous saltwater sheet. Layered ribbons of depth, broken sun paths, short dashes of foam under the limestone stacks and 2 little boats in the bay.
+LAYOUT     A 3-bay car rises from lower left to upper right. Sea stacks, skiffs, gulls, cliff fins, arch spans, sleepers, pulleys, bogies, passengers, crates, campanile, clock, bell, shutters, balconies, awnings, cypresses, steps, retaining walls, pergola, bougainvillea, lemon trees and close branches.
+MOTION     The 2 sail cards and 82 linked hinges open from far to near over 1.35 s plus settling. Reverse to close. A gentle push follows the car, which eases to a stop at 10.75 s. In live playback the return trip begins after the cut at 12.45 s.
+LIFE       2 boats bob, 3 gulls bank above the bay, branches move through about 1°, a passenger waves and the cat flicks its tail.
+TYPES      Projected 2D theatre. Folded boxes with side returns, overlapping rock cards, pierced arch reveals, a sloped deck, pinned wheels and bell, layered foliage with 3 depths of leaves. Majolica dome, clock and brass trim.
+SOUND      Harness paper flaps on interaction, 0 music tracks. The bell stroke is visual.
+BANNED     0 horizon lines, table edges, floating labels, glossy surfaces or independent clocks.
+QA         1920x1080. At 0.8 s check the unfolding terraces, at 3.2 s the full car above the water, at 6.5 s the wheel contact, at 11.8 s the summit. Compare repeated seeks, then fold and reopen.

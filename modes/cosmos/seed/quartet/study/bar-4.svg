@@ -1,1 +1,112 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="640" viewBox="0 0 900 640"><rect width="900" height="640" fill="#101924"/><text x="42" y="52" font-family="Helvetica, sans-serif" font-size="19" fill="#ff867a" letter-spacing="3">AFTER YOU    /    STRING QUARTET</text><text x="714" y="52" font-family="Helvetica, sans-serif" font-size="20" fill="#ff867a" letter-spacing="3">04   /   04</text><text x="40" y="119" font-family="Georgia, serif" font-size="58" fill="#f7f2e6" >The release</text><path d="M158 171v338" stroke="#455260" stroke-dasharray="5 6"/><text x="158" y="158" font-family="Helvetica, sans-serif" font-size="19" fill="#a7b4be" >1</text><path d="M332 171v338" stroke="#455260" stroke-dasharray="5 6"/><text x="332" y="158" font-family="Helvetica, sans-serif" font-size="19" fill="#a7b4be" >2</text><path d="M506 171v338" stroke="#455260" stroke-dasharray="5 6"/><text x="506" y="158" font-family="Helvetica, sans-serif" font-size="19" fill="#a7b4be" >3</text><path d="M680 171v338" stroke="#455260" stroke-dasharray="5 6"/><text x="680" y="158" font-family="Helvetica, sans-serif" font-size="19" fill="#a7b4be" >4</text><path d="M854 171v338" stroke="#455260" stroke-dasharray="5 6"/><text x="42" y="223" font-family="Georgia, serif" font-size="26" fill="#ffc46b" >Vln I</text><rect x="158" y="215" width="690.0" height="36" rx="18" fill="#ffc46b" fill-opacity=".15" stroke="#ffc46b" stroke-width="1.6"/><text x="171" y="240" font-family="Helvetica, sans-serif" font-size="21" fill="#ffc46b" >D5</text><text x="42" y="307" font-family="Georgia, serif" font-size="26" fill="#58e1cb" >Vln II</text><rect x="158" y="299" width="690.0" height="36" rx="18" fill="#58e1cb" fill-opacity=".15" stroke="#58e1cb" stroke-width="1.6"/><text x="171" y="324" font-family="Helvetica, sans-serif" font-size="21" fill="#58e1cb" >F4</text><text x="42" y="391" font-family="Georgia, serif" font-size="26" fill="#c3a0ff" >Vla</text><rect x="158" y="401" width="690.0" height="36" rx="18" fill="#c3a0ff" fill-opacity=".15" stroke="#c3a0ff" stroke-width="1.6"/><text x="171" y="426" font-family="Helvetica, sans-serif" font-size="21" fill="#c3a0ff" >A3</text><text x="42" y="475" font-family="Georgia, serif" font-size="26" fill="#ff867a" >Vc</text><rect x="158" y="461" width="690.0" height="36" rx="18" fill="#ff867a" fill-opacity=".15" stroke="#ff867a" stroke-width="1.6"/><text x="171" y="486" font-family="Helvetica, sans-serif" font-size="21" fill="#ff867a" >D3</text><text x="42" y="558" font-family="Georgia, serif" font-size="29" fill="#f7f2e6" >Let the chord go on the same breath.</text><text x="42" y="603" font-family="Helvetica, sans-serif" font-size="16" fill="#a7b4be" letter-spacing="1">4/4     ·     72 BPM     /     WIDTH = DURATION     /     PITCH WITHIN EACH PART</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="662" viewBox="0 0 880 662" role="img">
+<title>After You · Bar 4 · The lift</title>
+<desc>Violin I, violin II, viola and cello play D5, F4, A3 and D3 for four beats. All four fade and release together.</desc>
+<path d="M0 0h880v662h-880Z" fill="#FFF3D9"/>
+<defs><clipPath id="engraving-4"><rect x="486" y="0" width="394" height="179"/>
+</clipPath></defs>
+<g clip-path="url(#engraving-4)"><circle cx="695" cy="85" r="132" fill="#2EB5A5"/>
+<path d="M627 -20L737 244" fill="none" stroke="#151D29" stroke-width="2.25"/>
+<path d="M660 -20L781 244" fill="none" stroke="#151D29" stroke-width="2.55"/>
+<path d="M693 -20L825 244" fill="none" stroke="#151D29" stroke-width="2.85"/>
+<path d="M726 -20L869 244" fill="none" stroke="#151D29" stroke-width="3.15"/>
+<g transform="translate(739 85) rotate(-23) scale(1.02)" >
+<path d="M-162 -37 H224 L236 -17 H-162Z" fill="#151D29"/>
+<path d="M-193 -39h38v23h-38Z" fill="#151D29"/>
+<path d="M-176 -38h3v21h-3Z" fill="#FFF3D9"/>
+<path d="M-160 -38h3v21h-3Z" fill="#FFF3D9"/>
+<path d="M-145 -31 H196 M-134 -24 H55" fill="none" stroke="#FFF3D9" stroke-width="1.7"/>
+<path d="M-128 -12 H30 V1 H-2 Q-31 16 -13 32 H37 V57 H-113 L-128 42Z" fill="#151D29"/>
+<path d="M-123 37 L-112 51 H9 L-8 45 H-109Z" fill="#2EB5A5"/>
+<circle cx="-78" cy="17" r="22" fill="#FFF3D9"/>
+<circle cx="-78" cy="17" r="17" fill="#151D29"/>
+<circle cx="-78" cy="17" r="10" fill="#2EB5A5"/>
+<path d="M-121 -4 H-6" fill="none" stroke="#FFF3D9" stroke-width="2"/>
+<path d="M27 31h230v23h-230Z" fill="#151D29"/>
+<path d="M37 35 H250" fill="none" stroke="#FFF3D9" stroke-width="1.55"/>
+<path d="M37 39 H250" fill="none" stroke="#FFF3D9" stroke-width="1.55"/>
+<path d="M37 43 H250" fill="none" stroke="#FFF3D9" stroke-width="1.55"/>
+<path d="M37 47 H250" fill="none" stroke="#FFF3D9" stroke-width="1.55"/>
+<path d="M37 51 H250" fill="none" stroke="#FFF3D9" stroke-width="1.55"/>
+<path d="M10 32h21v24h-21Z" fill="#FFF3D9"/>
+<path d="M14 32h13v24h-13Z" fill="#151D29"/>
+<path d="M48 -42h99v30h-99Z" fill="#151D29"/>
+<path d="M49 -40 l3 27" fill="none" stroke="#FFF3D9" stroke-width="1.5"/>
+<path d="M55 -40 l3 27" fill="none" stroke="#FFF3D9" stroke-width="1.5"/>
+<path d="M61 -40 l3 27" fill="none" stroke="#FFF3D9" stroke-width="1.5"/>
+<path d="M67 -40 l3 27" fill="none" stroke="#FFF3D9" stroke-width="1.5"/>
+<path d="M73 -40 l3 27" fill="none" stroke="#FFF3D9" stroke-width="1.5"/>
+<path d="M79 -40 l3 27" fill="none" stroke="#FFF3D9" stroke-width="1.5"/>
+<path d="M85 -40 l3 27" fill="none" stroke="#FFF3D9" stroke-width="1.5"/>
+<path d="M91 -40 l3 27" fill="none" stroke="#FFF3D9" stroke-width="1.5"/>
+<path d="M97 -40 l3 27" fill="none" stroke="#FFF3D9" stroke-width="1.5"/>
+<path d="M103 -40 l3 27" fill="none" stroke="#FFF3D9" stroke-width="1.5"/>
+<path d="M109 -40 l3 27" fill="none" stroke="#FFF3D9" stroke-width="1.5"/>
+<path d="M115 -40 l3 27" fill="none" stroke="#FFF3D9" stroke-width="1.5"/>
+<path d="M121 -40 l3 27" fill="none" stroke="#FFF3D9" stroke-width="1.5"/>
+<path d="M127 -40 l3 27" fill="none" stroke="#FFF3D9" stroke-width="1.5"/>
+<path d="M133 -40 l3 27" fill="none" stroke="#FFF3D9" stroke-width="1.5"/>
+<path d="M139 -40 l3 27" fill="none" stroke="#FFF3D9" stroke-width="1.5"/>
+</g><g transform="translate(527 65) scale(20)" >
+<path d="M0 -1 Q.05 -.06 .85 0 Q.05 .07 0 1 Q-.05 .07 -.85 0 Q-.05 -.06 0 -1" fill="#151D29"/>
+</g></g><text x="36" y="48" fill="#151D29" font-family="Helvetica, Arial, sans-serif" font-size="23" font-weight="bold" letter-spacing="4.4">AFTER YOU</text>
+<path d="M222 40 H280" fill="none" stroke="#151D29" stroke-width="2.6"/>
+<text x="304" y="48" fill="#151D29" font-family="Helvetica, Arial, sans-serif" font-size="23" font-weight="bold" letter-spacing="3.5">BAR 04</text>
+<text x="31" y="143" fill="#151D29" font-family="'Times New Roman', Times, serif" font-size="101" font-style="italic" letter-spacing="-3">The lift</text>
+<path d="M0 177 H880 V181 H0Z" fill="#151D29"/>
+<path d="M0 181 H880 V662 H0Z" fill="#FFF3D9"/>
+<text x="36" y="215" fill="#151D29" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="bold" letter-spacing="4">BEAT</text>
+<path d="M198 225 V588" fill="none" stroke="#D3C5A8" stroke-width="1.45" stroke-dasharray="5 5"/>
+<path d="M198 221 v12" fill="none" stroke="#151D29" stroke-width="2.2"/>
+<path d="M359 225 V588" fill="none" stroke="#D3C5A8" stroke-width="1.45" stroke-dasharray="5 5"/>
+<path d="M359 221 v12" fill="none" stroke="#151D29" stroke-width="2.2"/>
+<path d="M520 225 V588" fill="none" stroke="#D3C5A8" stroke-width="1.45" stroke-dasharray="5 5"/>
+<path d="M520 221 v12" fill="none" stroke="#151D29" stroke-width="2.2"/>
+<path d="M681 225 V588" fill="none" stroke="#D3C5A8" stroke-width="1.45" stroke-dasharray="5 5"/>
+<path d="M681 221 v12" fill="none" stroke="#151D29" stroke-width="2.2"/>
+<path d="M842 225 V588" fill="none" stroke="#D3C5A8" stroke-width="1.45" stroke-dasharray="5 5"/>
+<path d="M842 221 v12" fill="none" stroke="#151D29" stroke-width="2.2"/>
+<text x="203" y="215" fill="#151D29" font-family="Helvetica, Arial, sans-serif" font-size="27" font-weight="bold">1</text>
+<path d="M278.5 224 v7" fill="none" stroke="#9B917D" stroke-width="1.5"/>
+<text x="364" y="215" fill="#151D29" font-family="Helvetica, Arial, sans-serif" font-size="27" font-weight="bold">2</text>
+<path d="M439.5 224 v7" fill="none" stroke="#9B917D" stroke-width="1.5"/>
+<text x="525" y="215" fill="#151D29" font-family="Helvetica, Arial, sans-serif" font-size="27" font-weight="bold">3</text>
+<path d="M600.5 224 v7" fill="none" stroke="#9B917D" stroke-width="1.5"/>
+<text x="686" y="215" fill="#151D29" font-family="Helvetica, Arial, sans-serif" font-size="27" font-weight="bold">4</text>
+<path d="M761.5 224 v7" fill="none" stroke="#9B917D" stroke-width="1.5"/>
+<g aria-label="Violin I · D5"><text x="34" y="304" fill="#151D29" font-family="Georgia, 'Times New Roman', serif" font-size="34" >Violin I</text>
+<path d="M211.5 287.75 q143.41 -2.36 355.4 3.75 L835 292 L835 294 Q348.67 299.62 211.5 298.25Z" fill="#A2450A"/>
+<path d="M211.5 292.5 Q323.73 291.85 710.3 293" fill="none" stroke="#FFF3D9" stroke-width="1.15"/>
+<g transform="translate(211 293)" >
+<ellipse cx="0" cy="0" rx="14.6" ry="10" fill="#A2450A" transform="rotate(-23 0 0)"/>
+<ellipse cx="0" cy="0" rx="5.5" ry="8.1" fill="#FFF3D9" transform="rotate(-33 0 0)"/>
+</g><text x="229" y="281" fill="#A2450A" font-family="Helvetica, Arial, sans-serif" font-size="30" font-weight="bold">D5</text>
+</g>
+<g aria-label="Violin II · F4"><text x="34" y="386" fill="#151D29" font-family="Georgia, 'Times New Roman', serif" font-size="34" >Violin II</text>
+<path d="M211.5 369.75 q143.41 -2.36 355.4 3.75 L835 374 L835 376 Q348.67 381.62 211.5 380.25Z" fill="#00756F"/>
+<path d="M211.5 374.5 Q323.73 373.85 710.3 375" fill="none" stroke="#FFF3D9" stroke-width="1.15"/>
+<g transform="translate(211 375)" >
+<ellipse cx="0" cy="0" rx="14.6" ry="10" fill="#00756F" transform="rotate(-23 0 0)"/>
+<ellipse cx="0" cy="0" rx="5.5" ry="8.1" fill="#FFF3D9" transform="rotate(-33 0 0)"/>
+</g><text x="229" y="363" fill="#00756F" font-family="Helvetica, Arial, sans-serif" font-size="30" font-weight="bold">F4</text>
+</g>
+<g aria-label="Viola · A3"><text x="34" y="489" fill="#151D29" font-family="Georgia, 'Times New Roman', serif" font-size="34" >Viola</text>
+<path d="M211.5 472.75 q143.41 -2.36 355.4 3.75 L835 477 L835 479 Q348.67 484.62 211.5 483.25Z" fill="#6C49A2"/>
+<path d="M211.5 477.5 Q323.73 476.85 710.3 478" fill="none" stroke="#FFF3D9" stroke-width="1.15"/>
+<g transform="translate(211 478)" >
+<ellipse cx="0" cy="0" rx="14.6" ry="10" fill="#6C49A2" transform="rotate(-23 0 0)"/>
+<ellipse cx="0" cy="0" rx="5.5" ry="8.1" fill="#FFF3D9" transform="rotate(-33 0 0)"/>
+</g><text x="229" y="466" fill="#6C49A2" font-family="Helvetica, Arial, sans-serif" font-size="30" font-weight="bold">A3</text>
+</g>
+<g aria-label="Cello · D3"><text x="34" y="552" fill="#151D29" font-family="Georgia, 'Times New Roman', serif" font-size="34" >Cello</text>
+<path d="M211.5 535.75 q143.41 -2.36 355.4 3.75 L835 540 L835 542 Q348.67 547.62 211.5 546.25Z" fill="#C03926"/>
+<path d="M211.5 540.5 Q323.73 539.85 710.3 541" fill="none" stroke="#FFF3D9" stroke-width="1.15"/>
+<g transform="translate(211 541)" >
+<ellipse cx="0" cy="0" rx="14.6" ry="10" fill="#C03926" transform="rotate(-23 0 0)"/>
+<ellipse cx="0" cy="0" rx="5.5" ry="8.1" fill="#FFF3D9" transform="rotate(-33 0 0)"/>
+</g><text x="229" y="529" fill="#C03926" font-family="Helvetica, Arial, sans-serif" font-size="30" font-weight="bold">D3</text>
+</g>
+<path d="M34 600 H846" fill="none" stroke="#151D29" stroke-width="2.2"/>
+<text x="34" y="644" fill="#151D29" font-family="'Times New Roman', Times, serif" font-size="35" font-style="italic">Four beats to let the sound go.</text>
+<text x="847" y="644" fill="#151D29" font-family="Helvetica, Arial, sans-serif" font-size="28" font-weight="bold" text-anchor="end" letter-spacing="1">0:10.45</text>
+
+</svg>

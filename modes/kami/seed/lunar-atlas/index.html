@@ -1,73 +1,156 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<title>Lunar Moths — Museum of Imaginary Nature</title>
-<link rel="stylesheet" href="../_shared/styles.css">
-<style>
-:root { --serif: Charter, Georgia, "Times New Roman", serif }
-body { letter-spacing: 0 }
-header,footer { display:flex; justify-content:space-between; color:var(--brand); align-items:center; font-size:9pt }
-header,small { font-size:8.5pt; text-transform:uppercase; letter-spacing:1.35pt }
-header { height:8mm; padding-bottom:3mm; border-bottom:.28mm solid }
-footer { height:9mm; padding-top:3mm; border-top:.2mm solid var(--warm-silver) }
-main { text-align:center }
-.intro { height:37mm; padding-top:4mm }
-h1,h2,figure,p { margin:0; font-weight:400 }
-h1 { font-size:44pt; line-height:1.16; color:var(--brand); font-weight:500 }
-.intro p { font-size:12pt; color:var(--olive); margin-top:1mm }
-img { display:block; width:100%; height:100mm; object-fit:contain }
-figcaption { padding-top:2mm }
-small { display:block; color:var(--brand); line-height:1.4 }
-h2 { font-size:18pt; line-height:1.25; margin: .7mm 0 1mm; font-weight:500 }
-figcaption p { font-size:10.5pt; line-height:1.42; color:var(--dark-warm) }
-.major { height:128mm }
-.pair { display:grid; grid-template-columns:1fr 1fr; gap:8mm; height:78mm }
-.pair img { height:45mm }
-.pair figure:last-child img { width:79mm; margin:auto }
-.pair figcaption { padding-top:3mm }
-footer svg { width:37mm; height:5mm }
-</style>
+  <meta charset="utf-8">
+  <title>Lunar Moths — Museum of Imaginary Nature</title>
+  <link rel="stylesheet" href="../_shared/styles.css">
+  <style>
+    :root { --serif: Charter, Georgia, Palatino, "Times New Roman", serif }
+    body { letter-spacing: 0 }
+    h1, h2, p, figure { margin: 0 }
+    h1, h2 { font-weight: 500 }
+    header, footer {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      height: 10mm;
+      color: var(--brand);
+    }
+    header > :last-child, footer > :last-child { text-align: right }
+    header, small {
+      line-height: 1.35;
+      text-transform: uppercase;
+      font-variant-numeric: lining-nums;
+    }
+    header {
+      padding-bottom: 3mm;
+      border-bottom: .26mm solid;
+      font-size: 8.5pt;
+      letter-spacing: 1.05pt;
+    }
+    header svg { width: 37mm; height: 6mm }
+    main { text-align: center }
+    .intro { height: 37mm; padding-top: 4mm }
+    h1 { color: var(--brand); font-size: 46pt; line-height: 1.12 }
+    .intro p { color: var(--olive); font-size: 12.5pt; line-height: 1.42; margin-top: 1mm }
+
+    img { display: block; margin-inline: auto; object-fit: contain }
+    small { display: block; color: var(--brand); font-size: 9pt; letter-spacing: 1.2pt }
+    h2 { font-size: 18pt; line-height: 1.2; margin: .7mm 0 1.1mm }
+    figcaption p { font-size: 10.75pt; line-height: 1.42; color: var(--dark-warm) }
+
+    /* The lower corners of the first engraving contain the two enlarged studies. */
+    .major { height: 123.5mm; position: relative }
+    .major img { width: 176mm; height: 103.6mm }
+    .details {
+      position: absolute;
+      inset: 88mm 0 auto;
+      display: flex;
+      justify-content: space-between;
+      color: var(--olive);
+      font-size: 9.5pt;
+      line-height: 1.4;
+    }
+    .details span { width: 58mm }
+    .details b { font-weight: 500; color: var(--brand); margin-right: 1mm }
+    .major figcaption { margin-top: -10mm }
+    .major h2 { font-size: 20pt }
+    .pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      column-gap: 8mm;
+      height: 80mm;
+    }
+    .pair img { height: 46.5mm; width: 83mm }
+    .pair figure:last-child img { width: 78mm }
+    .pair figcaption { padding-top: 3.2mm }
+
+    footer {
+      padding-top: 3mm;
+      border-top: .2mm solid var(--warm-silver);
+      font-size: 9.5pt;
+      line-height: 1.4;
+    }
+    .scale { display: flex; gap: 2mm; align-items: center; font-variant-numeric: lining-nums }
+    .scale svg { width: 20mm; height: 3mm }
+  </style>
 </head>
 <body>
 <div class="page">
-<header><span>Museum of Imaginary Nature</span><span>Field Guide &nbsp; / &nbsp; Plate VII</span></header>
-<main>
-<div class="intro">
-<h1>Lunar Moths</h1>
-<p>Three fictional species of the lunar highlands</p>
-</div>
-<figure class="major">
-<img src="assets/streamer.svg" alt="Broad, pale moth with crescent eyespots and long, curling hindwing tails.">
-<figcaption><small>Fig. 01 &nbsp; · &nbsp; 148 mm</small>
-<h2>Silver Streamer</h2>
-<p>Two ribbon tails trail over the crater rim. Each ends in a dark spoon.</p>
-</figcaption>
-</figure>
-<div class="pair">
-<figure>
-<img src="assets/eclipse.svg" alt="Round, dark scalloped wings with a pale ring on each hindwing.">
-<figcaption><small>Fig. 02 &nbsp; · &nbsp; 82 mm</small>
-<h2>Eclipse Owlet</h2>
-<p>Look for a pair of pale rings when it<br> spreads its wings on black basalt.</p>
-</figcaption>
-</figure>
-<figure>
-<img src="assets/lance.svg" alt="Narrow, pointed forewings crossed by three dark stripes on each side.">
-<figcaption><small>Fig. 03 &nbsp; · &nbsp; 76 mm</small>
-<h2>Rille Hawk</h2>
-<p>Three slanting bars cross each forewing.<br> At rest they meet in a row of chevrons.</p>
-</figcaption>
-</figure>
-</div>
-</main>
-<footer><span>Order Lepidoptera</span>
-<svg viewBox="0 0 140 18" aria-hidden="true" fill="currentColor" stroke="currentColor" stroke-width=".8">
-<circle cx="10" cy="9" r="7"/><circle cx="30" cy="9" r="7"/><circle cx="50" cy="9" r="7"/><circle cx="90" cy="9" r="7"/><circle cx="110" cy="9" r="7"/><circle cx="130" cy="9" r="7"/>
-<circle cx="70" cy="9" r="7" fill="none"/>
-<g fill="var(--parchment)" stroke="none"><path id="wax" d="M10 2.5a6.5 6.5 0 0 1 0 13Q18 9 10 2.5M30 2.5a6.5 6.5 0 0 1 0 13ZM50 2.5a6.5 6.5 0 0 1 0 13Q42 9 50 2.5"/><use href="#wax" transform="translate(140) scale(-1 1)"/></g>
-</svg>
-<span>Wingspans in mm</span></footer>
+  <header>
+    <span>Museum of Imaginary Nature</span>
+    <svg viewBox="0 0 370 60" aria-hidden="true" fill="currentColor" stroke="currentColor" stroke-width="2">
+      <g id="waxing">
+        <circle cx="18" cy="30" r="16" fill="none"/>
+        <circle cx="66" cy="30" r="17.5" fill="none"/>
+        <circle cx="118" cy="30" r="19" fill="none"/>
+        <path d="M18 14a16 16 0 0 0 0 32c12-3 12-29 0-32Z
+                 M66 12.5a17.5 17.5 0 0 0 0 35Z
+                 M118 11a19 19 0 0 0 0 38c-14-5-14-33 0-38Z"/>
+      </g>
+      <use href="#waxing" transform="translate(370 0) scale(-1 1)"/>
+      <g transform="translate(185 30)" stroke-linejoin="round">
+        <circle r="27" fill="none" stroke-width="2.2"/>
+        <path stroke="none" d="M-23-6Q-20-19-7-22L-5-16-1-17 4-11 0-6-4-7-9-4-16-7-14-1-12 1-18 9-21 7Z
+          M5-15L9-17 13-13 11-10 18-9 21-5 15-3 15 3 9 3 6-2 2-4 6-8Z
+          M-9 0L-4 1 0 5-4 9-9 7-11 3Z M9 9L12 7 16 11 13 15 8 12Z"/>
+        <path fill="none" stroke-width="1.2" d="M-16 17Q-3 28 14 17M-24 3Q-24 12-12 20M-13-13L-8-10M10 1L18 0M-4 16L-2 11 2 15 0 18Z"/>
+        <circle cx="5" cy="8" r="1.5"/><circle cx="19" cy="5" r="1.1"/><circle cx="-11" cy="13" r="1"/>
+      </g>
+    </svg>
+    <span>Field Guide &ensp; · &ensp; Plate VII</span>
+  </header>
+
+  <main>
+    <div class="intro">
+      <h1>Lunar Moths</h1>
+      <p>Three fictional species of the lunar highlands</p>
+    </div>
+
+    <figure class="major">
+      <img src="assets/streamer.svg" alt="Silver Streamer, seen from above. A pale crescent gleams in each of four eyespots. Its hindwings taper into curling ribbons.">
+      <figcaption>
+        <div class="details">
+          <span><b>1a.</b> Feathered antenna</span>
+          <span><b>1b.</b> Ribbed wing scales</span>
+        </div>
+        <small>Fig. 1 &ensp; · &ensp; 148 mm</small>
+        <h2>Silver Streamer</h2>
+        <p>Above the crater rim, each twist of a ribbon tail brings a dark spoon into view.</p>
+      </figcaption>
+    </figure>
+
+    <div class="pair">
+      <figure>
+        <img src="assets/eclipse.svg" alt="Eclipse Owlet, seen from above. The wings are dark and scalloped, with one ivory ring on each hindwing.">
+        <figcaption>
+          <small>Fig. 2 &ensp; · &ensp; 82 mm</small>
+          <h2>Eclipse Owlet</h2>
+          <p>At the first footfall on the basalt, it lifts<br>its forewings and flashes two pale rings.</p>
+        </figcaption>
+      </figure>
+      <figure>
+        <img src="assets/lance.svg" alt="Rille Hawk, seen from above. Each pointed forewing bears three oblique bars above a long, striped abdomen.">
+        <figcaption>
+          <small>Fig. 3 &ensp; · &ensp; 76 mm</small>
+          <h2>Rille Hawk</h2>
+          <p>When it settles in a rille, it folds its wings.<br>Six slanting bars meet in three chevrons.</p>
+        </figcaption>
+      </figure>
+    </div>
+  </main>
+
+  <footer>
+    <span>Order Lepidoptera</span>
+    <span class="scale" aria-label="Scale bar, 20 millimetres">
+      <svg viewBox="0 0 200 30" aria-hidden="true" stroke="currentColor" stroke-width="1.8">
+        <path fill="none" d="M1 3V25H199V3M1 15H199M100 9V25"/>
+        <path fill="currentColor" d="M1 15H50V25H1ZM100 15H150V25H100Z"/>
+      </svg>
+      20 mm
+    </span>
+    <span>Details 1a and 1b enlarged</span>
+  </footer>
 </div>
 </body>
 </html>

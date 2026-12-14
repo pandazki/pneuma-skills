@@ -9,7 +9,7 @@
         {
           "file": "images/velora.png",
           "title": "Velora",
-          "prompt": "Local artwork imported from source/velora.svg. A lighthouse sweeps the Beacon Coast above curling breakers and a lone sail.",
+          "prompt": "Local artwork imported from source/velora.svg. On the Beacon Coast, a cutter slips between two breakers as the lighthouse beam crosses a vermilion moon.",
           "aspectRatio": "5:7",
           "style": "screen print",
           "tags": [
@@ -22,7 +22,7 @@
         {
           "file": "images/nivara.png",
           "title": "Nivara",
-          "prompt": "Local artwork imported from source/nivara.svg. Two passengers ride the Glacier Line past a moonlit summit.",
+          "prompt": "Local artwork imported from source/nivara.svg. Two passengers ride the Glacier Line above a village in the snow. Far below, a steam train crosses the viaduct.",
           "aspectRatio": "5:7",
           "style": "screen print",
           "tags": [
@@ -35,7 +35,7 @@
         {
           "file": "images/solune.png",
           "title": "Solune",
-          "prompt": "Local artwork imported from source/solune.svg. A late sail passes the Tidal Palace beneath an arch hung with lanterns.",
+          "prompt": "Local artwork imported from source/solune.svg. Framed by lanterns, a boatman guides a lateen sail past the Tidal Palace. The last light from its arcades ripples across the canal.",
           "aspectRatio": "5:7",
           "style": "screen print",
           "tags": [
