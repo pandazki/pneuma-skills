@@ -174,6 +174,7 @@ describe("[5] bun run dev bansho — boot smoke", () => {
         };
         expect(seeds.modeName).toBe("bansho");
         expect(seeds.seeds.map((s) => s.id).sort()).toEqual([
+          "folds-en",
           "pitch-en",
           "pitch-zh",
           "tech-en",

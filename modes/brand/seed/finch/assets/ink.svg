@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="480" height="400" viewBox="0 0 480 400" role="img" aria-labelledby="title desc">
+  <title id="title">Finch • One ink stamp</title>
+  <desc id="desc">A single ink silhouette with open paper showing through the eye and both wing bars.</desc>
+<g transform="translate(35 31) scale(1)">
+<g id="finch">
+<path fill="#171D19" d="M200 237H215L194 302H179ZM248 237H263L242 302H227Z"/>
+<rect x="124" y="298" width="208" height="13" fill="#171D19"/>
+<path fill="#171D19" d="M0 317L196.8 37.1A87 87 0 0 1 345.8 48L410 56L355 94V121C355 203 290 264 208 264C178.3 264 153.2 258.9 132.2 248.4L58 338L57 301Z M281 59A22 22 0 1 0 325 59A22 22 0 1 0 281 59Z M101 209L160 125C177 102 219 97 253 109L237 131C215 123 191 125 179 136L168 152C185 141 205 140 226 146L210 168C191 162 166 166 153 179C137 197 124 205 101 209Z M117 230C168 228 203 209 230 177L287 103C270 161 217 260 117 230Z" fill-rule="evenodd"/>
+<circle cx="306" cy="58" r="12" fill="#171D19"/>
+</g>
+</g>
+
+</svg>

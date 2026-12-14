@@ -71,6 +71,7 @@ The user just opened the workspace. You are ready to assist with diagram creatio
     contentCheckPattern: "**/*.excalidraw",
     seedFiles: {
       "modes/draw/seed/drawing.excalidraw": "drawing.excalidraw",
+      "modes/draw/seed/orchard.excalidraw": "orchard.excalidraw",
     },
     seeds: [
       {
@@ -87,6 +88,14 @@ The user just opened the workspace. You are ready to assist with diagram creatio
           "zh-CN": "一张带提示语的 Excalidraw 起点画布,先口述你想要的图,再原地反复改。",
         },
         tags: ["Whiteboard"],
+      },
+      {
+        id: "orchard",
+        sourceKey: "modes/draw/seed/orchard.excalidraw",
+        thumbnail: "orchard.png",
+        displayName: { en: "An apple begins", "zh-CN": "苹果的起点" },
+        description: { en: "Follow a bee between blossoms and explore the parts of an apple in an editable sketch.", "zh-CN": "跟着蜜蜂穿过花丛，在可编辑的手绘画布上拆解一颗苹果。" },
+        tags: ["Field notes"],
       },
     ],
   },

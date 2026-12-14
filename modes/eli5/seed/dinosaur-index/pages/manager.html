@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When is an index worth it? · Order history</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#142f29;--copy:#364c46;--green:#066951;--ochre:#9a4d19;--line:#ccdad2;--soft:#eff5ef}
+body{margin:0;background:#f7f8f4;color:var(--ink);font:17px/1.53 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:1030px;padding:clamp(24px,4.2vw,52px) clamp(21px,5.4vw,66px) 44px;margin:auto}
+header,.head,.line,.compare,.forecast,.decision{display:flex;align-items:center}
+header{gap:11px;border-bottom:1px solid #91aa9d;padding-bottom:13px;font-size:13px;font-weight:670;letter-spacing:.105em;text-transform:uppercase}
+header svg{color:var(--green);width:29px;height:26px}header span{margin-left:auto;font-size:14px;letter-spacing:0;text-transform:none;font-weight:500;color:#4c645c}
+h1,h2,h3,p,figure,fieldset{margin:0}
+h1{font:500 clamp(39px,6.05vw,66px)/1.05 "Iowan Old Style","Palatino Linotype",Georgia,serif;letter-spacing:-.048em;margin:clamp(20px,3vw,34px) 0 15px;text-wrap:balance}
+p{color:var(--copy);text-wrap:pretty}
+.lead{max-width:78ch;font-size:clamp(17px,2.05vw,20px);letter-spacing:-.014em}
+strong{color:var(--ink)}
+.decision{border-left:4px solid var(--green);padding:2px 0 2px 18px;margin:24px 0 28px;max-width:84ch;align-items:baseline}
+.decision strong{color:var(--green)}
+.case{background:white;border-block:1px solid #bfd1c6;padding:23px clamp(16px,3.2vw,34px) 24px;font-variant-numeric:tabular-nums}
+.head{justify-content:space-between;gap:10px 18px;flex-wrap:wrap}
+h2{font-size:clamp(21px,2.6vw,26px);letter-spacing:-.032em;line-height:1.24}
+.note{font-size:13px;font-weight:560;color:#55685f}
+.inputs{font-size:16px;margin:10px 0 21px;max-width:80ch;line-height:1.53}
+fieldset{padding:0;border:0;min-width:0}
+legend{float:left;font-size:15px;line-height:40px;margin-right:20px;padding:0;color:var(--ink);font-weight:650}
+.options{display:inline-flex;flex-wrap:wrap;gap:4px;background:var(--soft);padding:4px;border-radius:7px;max-width:100%}
+label{position:relative;cursor:pointer;flex:1;text-align:center}
+label input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
+label span{font-size:15px;display:block;font-weight:600;line-height:32px;padding:0 clamp(10px,2vw,22px);border-radius:4px}
+label:hover span{background:#dae9df}
+label input:checked+span{background:#0a5947;color:#fff}
+label input:focus-visible+span{outline:3px solid #295db1;outline-offset:2px}
+.forecast{gap:clamp(20px,5.4vw,60px);margin:25px 0 21px}
+.compare{display:grid;gap:16px;flex:1}
+.line{justify-content:space-between;gap:12px;font-size:15px;font-weight:530;line-height:1.18;margin-bottom:8px}
+.line b{white-space:nowrap}
+.track{height:13px;background:#edf1ee;border-radius:1px;overflow:hidden}
+.bar{height:100%;width:var(--read,100%);background:#128365}
+.write .bar{width:25%;background:repeating-linear-gradient(-52deg,#af5e2a 0 3px,#cf8349 3px 6px)}
+.result{width:35%;padding-left:clamp(16px,3vw,32px);border-left:1px solid var(--line)}
+.result b{font:500 clamp(42px,6vw,62px)/1.05 "Iowan Old Style",Georgia,serif;letter-spacing:-.045em;display:block;color:var(--green)}
+.result small{font-size:15px;letter-spacing:-.015em;display:block;line-height:1.4;color:var(--copy);margin-top:6px}
+.low,.even{display:none}
+.case:has(#low:checked){--read:5%}.case:has(#even:checked){--read:25%}
+.case:has(#low:checked) .low,.case:has(#even:checked) .even{display:inline}
+.case:has(#low:checked) .high,.case:has(#even:checked) .high{display:none}
+.case:has(#low:checked) .result b{color:var(--ochre)}.case:has(#even:checked) .result b{color:var(--ink)}
+figcaption{font-size:15px;line-height:1.5;color:var(--copy);border-top:1px solid var(--line);padding-top:15px}
+figcaption b{color:var(--ink)}
+footer{display:grid;grid-template-columns:1fr 1fr;gap:19px 36px;padding:25px 0 0}
+h3{font-size:18px;letter-spacing:-.02em;margin-bottom:5px}
+footer p{font-size:16px}
+@media(max-width:620px){
+ body{font-size:16px}header{font-size:11.5px;gap:6px}header span{font-size:13px}
+ .forecast{display:block;margin:21px 0 16px}.result{margin-top:19px;display:flex;width:100%;border:0;padding:0;gap:15px;align-items:center}
+ .result b{white-space:nowrap}.result small{margin:0}.inputs{margin:9px 0 14px}
+ .note{font-weight:500}legend{float:none;line-height:30px}
+ .line{font-size:14px}.head{gap:4px}.options{display:flex}
+ .case{margin:0 -12px}footer{grid-template-columns:1fr}.decision{margin:20px 0 22px;padding-left:14px}
+}
+@media(max-width:365px){header svg{display:none}label span{padding:0 6px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<svg viewBox="0 0 32 28" fill="none" aria-hidden="true">
+ <g stroke="currentColor" stroke-width="2.1"><path d="M2 2H23V25H2Z"/><path d="M6 8H18M6 13H14M6 18H12"/><path d="M24 6H29V13H24M24 16H27V22H24"/></g>
+</svg>
+Decision brief <span>Order history</span>
+</header>
+<h1>When is an index worth it?</h1>
+<p class="lead">A database index maps a search value, like a customer number, to the records that match. It can save a search through every order, but it takes storage and adds work when orders change.</p>
+<div class="decision" id="recommendation">
+<p><strong>Pilot an index for customer lookups.</strong> Support staff often need just a few orders while a caller waits. Skip it for a monthly export that reads nearly every order anyway.</p>
+</div>
+
+<figure class="case" id="cost">
+ <div class="head">
+  <h2>How many lookups justify the work?</h2>
+  <span class="note">Illustrative daily workload</span>
+ </div>
+ <p class="inputs">Suppose each lookup saves <strong>40 ms</strong> of database CPU time. Updating the index adds <strong>2 ms</strong> to each of <strong>100,000</strong> new orders a day. Change the lookup volume to see the trade-off.</p>
+ <fieldset>
+  <legend>Lookups per day</legend>
+  <div class="options">
+   <label><input type="radio" id="low" name="volume" value="1000"><span>1,000</span></label>
+   <label><input type="radio" id="even" name="volume" value="5000"><span>5,000</span></label>
+   <label><input type="radio" id="high" name="volume" value="20000" checked><span>20,000</span></label>
+  </div>
+ </fieldset>
+ <div class="forecast" aria-live="polite" aria-atomic="true">
+  <div class="compare">
+   <div>
+    <p class="line">CPU saved on lookups <b><span class="low">40</span><span class="even">200</span><span class="high">800</span> s</b></p>
+    <div class="track" aria-hidden="true"><div class="bar"></div></div>
+   </div>
+   <div class="write">
+    <p class="line">CPU added on writes <b>200 s</b></p>
+    <div class="track" aria-hidden="true"><div class="bar"></div></div>
+   </div>
+  </div>
+  <div class="result">
+   <b><span class="low">160 s</span><span class="even">0 s</span><span class="high">600 s</span></b>
+   <small><span class="low">extra CPU time per day</span><span class="even">net change in daily CPU time</span><span class="high">of CPU time saved per day</span></small>
+  </div>
+ </div>
+ <figcaption><b>CPU breaks even at 5,000 lookups a day.</b> One lookup pays for 20 index updates. This calculation excludes storage, the initial build and time customers spend waiting.</figcaption>
+</figure>
+<footer id="rollout">
+ <section>
+  <h3>Measure the customer benefit</h3>
+  <p>Replay peak traffic with and without the index. Compare the time it takes for 95% of lookups to finish. A small CPU saving alone may leave callers waiting just as long.</p>
+ </section>
+ <section>
+  <h3>Set a rollout rule</h3>
+  <p>Keep the index if lookups meet the response target, checkout stays within its time limit and the extra disk space fits the budget. Schedule the build away from peak hours.</p>
+ </section>
+</footer>
+</main>
+</body>
+</html>

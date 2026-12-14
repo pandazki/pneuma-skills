@@ -135,19 +135,17 @@ describe("registration and the viewer contract", () => {
     });
   });
 
-  test("the seed card points at its seedFiles entry, in three languages", () => {
+  test("the seed cards point at their seedFiles entry, in three languages", () => {
     const init = manifest.init!;
-    expect(init.seedFiles).toEqual({ "modes/sticker/seed/niuma/": "./" });
-    const seed = init.seeds!.find((s) => s.id === "niuma")!;
-    expect(seed.sourceKey).toBe("modes/sticker/seed/niuma/");
-    for (const text of [seed.displayName, seed.description!]) {
-      expect(Object.keys(text as Record<string, string>).sort()).toEqual(["en", "ja", "zh-CN"]);
+    expect(init.seedFiles).toEqual({ "modes/sticker/seed/niuma/": "./", "modes/sticker/seed/ink-cat/": "./" });
+    expect(init.seeds!.map(seed => seed.id)).toEqual(["niuma", "ink-cat"]);
+    for (const seed of init.seeds!) {
+      expect(seed.sourceKey).toBe(`modes/sticker/seed/${seed.id}/`);
+      expect(existsSync(join(MODE_DIR, "seed", seed.id, init.contentCheckPattern!))).toBe(true);
+      for (const text of [seed.displayName, seed.description!]) {
+        expect(Object.keys(text as Record<string, string>).sort()).toEqual(["en", "ja", "zh-CN"]);
+      }
     }
-  });
-
-  const seedDir = join(MODE_DIR, "seed", "niuma");
-  test.skipIf(!existsSync(seedDir))("the seed directory holds a pack (lands with TASK-3)", () => {
-    expect(existsSync(join(seedDir, manifest.init!.contentCheckPattern!))).toBe(true);
   });
 
   test("greeting and evolution are this mode's", () => {

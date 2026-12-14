@@ -189,6 +189,7 @@ The user just opened the sticker workspace. Greet them briefly (1-2 sentences) i
     // about half a minute, byte-identical to the run's own.
     seedFiles: {
       "modes/sticker/seed/niuma/": "./",
+      "modes/sticker/seed/ink-cat/": "./",
     },
     seeds: [
       {
@@ -205,6 +206,14 @@ The user just opened the sticker workspace. Greet them briefly (1-2 sentences) i
           ja: "会社にうんざりしたフラットな線画の牛、仕事の日常で使えるスタンプ 8 枚。実際の制作をそのまま収録：キャラクター、作って選び終えた 8 枚（撮り直した分も残しています）、カバー・アイコン・バナーのアート。各プラットフォーム向けのファイルはまだ書き出していません —— エージェントに書き出しを頼めば（無料、30 秒ほど）、WeChat・Telegram・LINE のチェックリストが見られます。",
         },
         tags: ["sticker", "gif", "wechat", "telegram", "line"],
+      },
+      {
+        id: "ink-cat",
+        sourceKey: "modes/sticker/seed/ink-cat/",
+        thumbnail: "ink-cat.png",
+        displayName: { en: "Ink cat", "zh-CN": "墨团猫", ja: "墨ねこ" },
+        description: { en: "Try three animated cat reactions against light and dark chat backgrounds.", "zh-CN": "切换深浅聊天背景，试放三枚会动的墨团猫表情。", ja: "明るい背景と暗い背景で、動く猫のスタンプを3つ試せます。" },
+        tags: ["GIF"],
       },
     ],
     params: [

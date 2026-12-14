@@ -69,24 +69,27 @@ Files arrive through a Source, not as a raw array. Subscribe to the `files` sour
 (the default source every mode gets unless it declares its own sources):
 
 ```tsx
-import { useSource } from "../../../src/hooks/useSource.js";
-import type { Source } from "../../../core/types/source.js";
-import type { ViewerPreviewProps, ViewerFileContent } from "../../../core/types/viewer-contract.js";
+import { useSource } from "pneuma-skills/src/hooks/useSource.js";
+import type { Source } from "pneuma-skills/core/types/source.js";
+import type { ViewerPreviewProps, ViewerFileContent } from "pneuma-skills/core/types/viewer-contract.js";
 
 export default function Preview({ sources }: ViewerPreviewProps) {
   const filesSource = sources.files as Source<ViewerFileContent[]>;
   const { value, status } = useSource(filesSource);
   const files = value ?? [];
 
-  if (status === "loading") return <p>Loading…</p>;
+  if (status.lastError) return <p>{status.lastError.message}</p>;
+  if (value === null) return <p>Loading…</p>;
   if (files.length === 0) return <p>No files yet.</p>;
 
   return <pre>{files[0].content}</pre>;
 }
 ```
 
-`useSource` re-renders on every source event (server-originated change,
-write ack, etc.) and returns `{ value, status, error }`.
+The host resolves `pneuma-skills/` imports in both Play and packaged viewers.
+`useSource` returns `{ value, status, write }`. It handles the initial render
+before sources attach. Read `status.lastOrigin` and `status.lastError` for
+the latest event details.
 
 ## Writing files
 

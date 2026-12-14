@@ -89,7 +89,7 @@
 | **diagram** | 专业级 [draw.io](https://www.drawio.com) 图 —— 流程图、架构、UML、ER，支持流式渲染与手绘风格 |
 | **illustrate** | AI 插画工坊 —— 在分行画布上生成和整理图像，也可以用相同构图对比一组吉祥物候选图 |
 | **brand** | 品牌视觉系统 —— 定义品牌规范、核心资产（包括可任意缩放的 SVG 图标组和简单标志图形）与应用示例，导出分页 PDF 或 PNG 品牌手册，支持分享与部署，供后续使用方二次加工 |
-| **remotion** | 基于 [Remotion](https://www.remotion.dev) 的代码驱动视频合成 —— 实时预览、逐帧精准动画、WebCodecs 路线导出 MP4/WebM |
+| **remotion** | 用 Codex 或 Claude Code 编写 [Remotion](https://www.remotion.dev) 动画，实时预览、逐帧检查，通过 WebCodecs 导出 MP4/WebM |
 | **gridboard** | 交互式仪表盘 —— 固定画布上的可拖拽磁贴网格，通过 `defineTile()` 协议定义 React 磁贴，浏览器端 JIT 编译 |
 | **cosmos** | 把任何内容——代码、小说、研究、商业流程——投影成一张结构化的星图：让内在脉络以可交互图谱的方式显形。schema 与 dashboard 技术借鉴自 [Lum1104/Understand-Anything](https://github.com/Lum1104/Understand-Anything)（MIT） |
 | **wordtaste** | 人机协作的中文长文写作 —— 计划落成逐字校验的 JSON，所有提示词由代码拼装、写手读到的中文全部出自人手（默认 OpenRouter sonnet 执笔，无 key 回落本机 CLI），逐段续写成文，换一个模型家族交叉检查，有限轮修复后由你把关收尾 |

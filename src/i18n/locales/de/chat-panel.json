@@ -12,7 +12,7 @@
   "reconnect": "Neu verbinden",
   "no_model": "kein Modell",
   "empty_send_message": "Nachricht senden, um mit der Bearbeitung zu beginnen",
-  "empty_connecting": "Verbindung zu Claude wird hergestellt…",
+  "empty_connecting": "Kein Agent verbunden",
   "jump_to_bottom": "Zum Ende scrollen",
   "system_error": "Fehler: {{detail}}",
   "auth_error": "Authentifizierungsfehler: {{detail}}",

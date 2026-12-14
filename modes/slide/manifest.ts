@@ -149,6 +149,7 @@ The user just opened the workspace. You are ready to assist with presentation cr
       "modes/slide/seed/en-light/": "en-light/",
       "modes/slide/seed/zh-dark/": "zh-dark/",
       "modes/slide/seed/zh-light/": "zh-light/",
+      "modes/slide/seed/in-orbit/": "in-orbit/",
     },
     seeds: [
       {
@@ -226,6 +227,14 @@ The user just opened the workspace. You are ready to assist with presentation cr
           "zh-CN": "Paper 浅色：暖纸白底、墨色正文、深一档的朱砂，同一套 12 页中文稿和配图。打印出来也干净。",
         },
         tags: ["中文", "Light"],
+      },
+      {
+        id: "in-orbit",
+        sourceKey: "modes/slide/seed/in-orbit/",
+        thumbnail: "in-orbit.png",
+        displayName: { en: "In orbit", "zh-CN": "在轨道上" },
+        description: { en: "Four illustrated slides explain how a ball can fall all the way around Earth.", "zh-CN": "四页图解，看看一颗球怎样一边下落一边绕地球一周。" },
+        tags: ["Physics"],
       },
     ],
     params: [

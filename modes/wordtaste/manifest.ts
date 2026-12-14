@@ -384,6 +384,7 @@ The user opened WordTaste with a concrete Chinese writing goal. Run the bundled 
     seedFiles: {
       "modes/wordtaste/seed/from-idea/": "from-idea/",
       "modes/wordtaste/seed/from-draft/": "from-draft/",
+      "modes/wordtaste/seed/night-shift/": "night-shift/",
     },
     seeds: [
       {
@@ -411,6 +412,14 @@ The user opened WordTaste with a concrete Chinese writing goal. Run the bundled 
           "zh-CN": "贴入草稿。WordTaste 先冻结原意、重整论证，只把真正需要你拍板的地方摆出来。",
         },
         tags: ["Chinese long-form", "Rewrite"],
+      },
+      {
+        id: "night-shift",
+        sourceKey: "modes/wordtaste/seed/night-shift/",
+        thumbnail: "night-shift.png",
+        displayName: { en: "Night Shift · Chinese", "zh-CN": "夜班车" },
+        description: { en: "Should the story end on the clockmaker’s question or his child’s memory? Try both endings.", "zh-CN": "收在父亲的问话，还是留住母亲的最后一句？用这篇短篇小说试改两种结尾。" },
+        tags: ["中文"],
       },
     ],
   },

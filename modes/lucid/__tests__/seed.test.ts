@@ -6,8 +6,8 @@
  * properties a user depends on the moment they click the seed card — the
  * manifest parses clean, every capture the rail shows is on disk, the scene
  * carries the SAME bridge the skill ships, and the vendored three.js is the
- * complete six-file set — plus a size guard, because the launcher ships every
- * seed inside the npm package.
+ * complete six-file set — plus a size guard, to bound the size of the local
+ * example shipped in the Lucid catalog archive.
  */
 
 import { describe, expect, test } from "bun:test";
@@ -28,16 +28,63 @@ function walk(dir: string): string[] {
 }
 
 describe("seed registration", () => {
-  test("the manifest maps the seed directory and offers one gallery card for it", () => {
-    expect(lucidManifest.init?.seedFiles).toEqual({ [SEED_KEY]: "ember-abbey/" });
+  test("the manifest maps the projects to gallery cards", () => {
+    const orrery = "modes/lucid/seed/orrery/";
+    const vendor = SEED_KEY + "scene/vendor/";
+    const rain = "modes/lucid/seed/abbey-rain/";
+    const media = "modes/lucid/seed/abbey-rain-media/";
+    expect(lucidManifest.init?.seedFiles).toEqual({
+      [SEED_KEY]: "ember-abbey/",
+      [orrery]: "orrery/",
+      [vendor]: "orrery/scene/vendor/",
+      [rain]: "abbey-rain/",
+      [media]: "abbey-rain/",
+    });
+    expect(lucidManifest.init?.remoteSeeds?.[media]?.sha256).toMatch(/^[a-f0-9]{64}$/);
     const seeds = lucidManifest.init?.seeds ?? [];
-    expect(seeds).toHaveLength(1);
-    expect(seeds[0].sourceKey).toBe(SEED_KEY);
-    expect(existsSync(join(REPO_ROOT, "modes/lucid/seed-gallery", seeds[0].thumbnail!))).toBe(true);
-    for (const key of ["en", "zh-CN", "ja"]) {
-      expect(typeof (seeds[0].displayName as Record<string, string>)[key]).toBe("string");
-      expect(typeof (seeds[0].description as Record<string, string>)[key]).toBe("string");
+    expect(seeds.map((s) => s.sourceKey)).toEqual([SEED_KEY, [orrery, vendor], [rain, media]]);
+    for (const seed of seeds) {
+      expect(existsSync(join(REPO_ROOT, "modes/lucid/seed-gallery", seed.thumbnail!))).toBe(true);
+      for (const key of ["en", "zh-CN", "ja"]) {
+        expect(typeof (seed.displayName as Record<string, string>)[key]).toBe("string");
+        expect(typeof (seed.description as Record<string, string>)[key]).toBe("string");
+      }
     }
+  });
+
+  test("the rainy abbey keeps its own judged rounds and clears the original session clock", () => {
+    const dir = join(REPO_ROOT, "modes/lucid/seed/abbey-rain");
+    const loop = parseLoop("abbey-rain", readFileSync(join(dir, "lucid.json"), "utf-8"))!;
+    expect(loop.warnings).toEqual([]);
+    expect(loop.budget).toBeNull();
+    expect(loop.target.path).toBe("target.png");
+    expect(loop.rounds.map((round) => round.capture)).toEqual(
+      ["01", "02", "03", "04"].map((id) => `rounds/${id}/capture.png`),
+    );
+    expect(loop.evaluation?.best?.index).toBe(3);
+    expect(loop.status).toBe("stalled");
+    for (const file of loop.assets.flatMap((asset) => asset.files)) {
+      // Only the binary assets come from the pinned media archive.
+      if (file.startsWith("scene/models/") || file.startsWith("scene/textures/")) continue;
+      expect(existsSync(join(dir, file))).toBe(true);
+    }
+    expect(readFileSync(join(dir, "scene/lucid-bridge.js"))).toEqual(
+      readFileSync(join(REPO_ROOT, "modes/lucid/skill/scripts/lucid-bridge.js")),
+    );
+  });
+
+  test("the orrery starts at its first comparison with a target and all declared assets", () => {
+    const dir = join(REPO_ROOT, "modes/lucid/seed/orrery");
+    const loop = parseLoop("orrery", readFileSync(join(dir, "lucid.json"), "utf-8"))!;
+    expect(loop.warnings).toEqual([]);
+    expect(loop.rounds).toHaveLength(0);
+    expect(existsSync(join(dir, loop.target.path!))).toBe(true);
+    for (const asset of loop.assets) {
+      for (const file of asset.files) expect(existsSync(join(dir, file))).toBe(true);
+    }
+    expect(readFileSync(join(dir, "scene/lucid-bridge.js"))).toEqual(
+      readFileSync(join(REPO_ROOT, "modes/lucid/skill/scripts/lucid-bridge.js")),
+    );
   });
 });
 

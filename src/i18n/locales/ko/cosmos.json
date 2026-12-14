@@ -165,7 +165,7 @@
   "onboarding": {
     "eyebrow": "Cosmos · Get started · {{current}} / {{total}}",
     "step1_title": "Welcome to Cosmos",
-    "step1_body": "Cosmos projects any content into a structured graph — code, prose, research, business workflows. This first screen is a *bootstrap*: pneuma-skills projecting itself.",
+    "step1_body": "Cosmos는 자료를 그래프로 정리합니다. 레이어를 선택해 노드를 살펴보고 연결선을 따라가 보세요.",
     "step2_title": "Project ↔ Detail",
     "step2_body": "Two navigation levels share the same canvas. Project shows one card per layer; click a card to drop into Detail, which renders every node inside that layer. Toggle with P or the LEVEL switch in the sidebar.",
     "step3_title": "INFO · FILES · TOUR",

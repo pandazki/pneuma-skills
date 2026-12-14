@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "rights": {
+    "basis": "original",
+    "note": "Provisional draft for review. Nib and the lettering are original drawings made locally in source/nib.mjs. No human likeness or third-party artwork. No approval or release granted.",
+    "confirmedAt": "2026-12-14"
+  },
+  "platforms": [
+    "telegram"
+  ],
+  "character": {
+    "description": "Nib is a round black ink cat with coral ear folds, three wet glints over the left eye and a hooked tail tipped with a bead of ink on the right. Nib has warm ivory eyes, a tiny pink nose, striped rosy cheeks and pink paw pads.",
+    "style": "Black lacquer with indigo reflections, rounded brush strokes and a white cut edge. Glossy hand lettering arches above the ears.",
+    "anchor": "character-1"
+  },
+  "motion": {
+    "frames": 32,
+    "frameMs": 60,
+    "size": 512
+  },
+  "listing": {
+    "telegram": {
+      "title": "Nib the Ink Cat",
+      "shortName": "NibInkCatReacts"
+    }
+  },
+  "stickers": [
+    {
+      "id": "s01",
+      "word": "Yep",
+      "caption": "YEP!",
+      "emoji": "😸",
+      "action": "Nib flashes a paw, squeezes both eyes shut and nods twice under mint sparks. The paw dips as Nib peeks up, then pops back up for another nod.",
+      "take": "s01-take-1"
+    },
+    {
+      "id": "s02",
+      "word": "What",
+      "caption": "WHAT?",
+      "emoji": "🙀",
+      "action": "Nib springs up wide-eyed with paws pressed to cheeks and feet kicking. Gold bolts flash. Nib lands, glances both ways and crouches for another jump.",
+      "take": "s02-take-1"
+    },
+    {
+      "id": "s03",
+      "word": "Oof",
+      "caption": "OOF",
+      "emoji": "😵",
+      "action": "Nib flops into a puddle with X eyes and a dangling tongue. Ink flies and three gold stars whirl overhead. Nib slowly sits up, sways and splats again.",
+      "take": "s03-take-1"
+    }
+  ]
+}

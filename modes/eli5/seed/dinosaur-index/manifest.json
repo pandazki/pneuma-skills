@@ -1,0 +1,10 @@
+{
+  "title": "Find the red dinosaur",
+  "topic": "dinosaur-index",
+  "language": "en",
+  "audiences": [
+    { "id": "age-5", "label": "Age 5", "file": "pages/age-5.html", "tone": "A picture-book hunt for a red dinosaur, with picture labels a child can match." },
+    { "id": "manager", "label": "Manager", "file": "pages/manager.html", "tone": "A decision brief on read savings, write costs and a measured rollout." },
+    { "id": "engineer", "label": "Engineer", "file": "pages/engineer.html", "tone": "A B+ tree range walk and a reproducible PostgreSQL query plan." }
+  ]
+}

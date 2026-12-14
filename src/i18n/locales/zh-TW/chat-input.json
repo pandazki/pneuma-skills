@@ -36,7 +36,7 @@
     "waiting": "等待 CLI 連線中…",
     "busy": "輸入以排入下一則訊息…",
     "annotations": "新增備註（選填）…",
-    "selection": "告訴 Claude 要修改什麼…",
+    "selection": "描述想修改的地方…",
     "annotate_mode": "點選元素以標註，再送出…",
     "default": "傳送訊息…（可拖放檔案、貼上圖片、輸入 / 呼叫指令）"
   }

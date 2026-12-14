@@ -167,6 +167,7 @@ The user just opened the workspace. You are ready to assist with dashboard creat
     contentCheckPattern: "board.json",
     seedFiles: {
       "modes/gridboard/seed/default/": "./",
+      "modes/gridboard/seed/offshore/": "./",
     },
     seeds: [
       {
@@ -182,6 +183,14 @@ The user just opened the workspace. You are ready to assist with dashboard creat
           en: "An 8×8 grid with a welcome tile and a weather card — start dragging tiles around or ask the agent for more.",
           "zh-CN": "8×8 网格上一张欢迎卡 + 一块天气磁贴。可以直接拖拽,或让 agent 继续塞磁贴。",
         },
+        tags: ["Dashboard"],
+      },
+      {
+        id: "offshore",
+        sourceKey: "modes/gridboard/seed/offshore/",
+        thumbnail: "offshore.png",
+        displayName: { en: "Offshore wind farm", "zh-CN": "海上风电场" },
+        description: { en: "Explore a simulated wind farm and rearrange the map and output charts.", "zh-CN": "查看模拟风场，拖动地图和发电曲线，重新安排监控面板。" },
         tags: ["Dashboard"],
       },
     ],

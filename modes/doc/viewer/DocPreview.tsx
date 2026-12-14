@@ -212,6 +212,7 @@ function buildNearbyText(el: HTMLElement): string {
 }
 
 export default function DocPreview({
+  theme: shellTheme,
   sources,
   fileChannel,
   selection,
@@ -371,13 +372,15 @@ export default function DocPreview({
   const containerRef = useRef<HTMLDivElement>(null);
   const selectedElRef = useRef<HTMLElement | null>(null);
 
-  const [theme, setTheme] = useState<PreviewTheme>(() => {
-    return (localStorage.getItem("pneuma-preview-theme") as PreviewTheme) || "dark";
+  const [override, setOverride] = useState<PreviewTheme | null>(() => {
+    const saved = localStorage.getItem("pneuma-preview-theme");
+    return saved === "light" || saved === "dark" ? saved : null;
   });
+  const theme = override ?? shellTheme;
 
   const toggleTheme = () => {
     const next = theme === "dark" ? "light" : "dark";
-    setTheme(next);
+    setOverride(next);
     localStorage.setItem("pneuma-preview-theme", next);
   };
 
@@ -710,7 +713,7 @@ export default function DocPreview({
           ref={containerRef}
           onClick={handleClick}
           onMouseUp={handleMouseUp}
-          className={`flex-1 overflow-y-auto p-6 transition-colors duration-200 relative bg-cc-bg text-cc-fg ${isSelectMode ? "select-mode" : ""}`}
+          className={`flex-1 overflow-y-auto p-6 transition-colors duration-200 relative ${theme === shellTheme ? "bg-cc-bg text-cc-fg" : "bg-cc-fg text-cc-bg"} ${isSelectMode ? "select-mode" : ""}`}
         >
           {activeFiles.map((file) => (
             <div key={file.path} className="mb-8" data-file={file.path}>

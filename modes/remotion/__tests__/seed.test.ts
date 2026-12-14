@@ -1,8 +1,8 @@
 /**
- * The remotion gallery seeds are compound: `seed/shared/` (project, assets, scenes) plus
+ * The localized Remotion intro seeds are compound: `seed/shared/` (project, assets, scenes) plus
  * one `seed/<locale>/` overlay that contributes only `src/locale.ts`. These tests pin the
  * invariants that make that composition a working project:
- *  - the manifest's two seeds resolve and point at real directories and thumbnails;
+ *  - the manifest's seeds resolve and point at real directories and thumbnails;
  *  - every asset a scene references ships in shared/public, and nothing else does;
  *  - each composed project compiles in the live-preview compiler (with the viewer's
  *    Babel transpiler), and Root.tsx's literal duration matches the scene timeline;
@@ -27,6 +27,7 @@ const REPO = join(import.meta.dir, "../../..");
 const MODE = join(import.meta.dir, "..");
 const SHARED = join(MODE, "seed/shared");
 const LOCALES = ["en", "zh"] as const;
+const seeds = resolveSeedCatalog(manifest.init?.seedFiles, manifest.init?.seeds);
 
 const walk = (dir: string, prefix = ""): string[] =>
   readdirSync(dir).flatMap((name) => {
@@ -35,29 +36,25 @@ const walk = (dir: string, prefix = ""): string[] =>
     return statSync(abs).isDirectory() ? walk(abs, rel) : [rel];
   });
 
-/** shared + locale overlay, as the gallery applies them (later keys win). */
-const compose = (locale: string) => {
+/** Load each card's registered sources in gallery order (later keys win). */
+const compile = (id: string) => {
+  const { sourceKey } = seeds.find((seed) => seed.id === id)!;
   const files = new Map<string, string>();
-  for (const root of [SHARED, join(MODE, "seed", locale)]) {
-    for (const rel of walk(join(root, "src"))) files.set(`src/${rel}`, readFileSync(join(root, "src", rel), "utf-8"));
+  for (const key of Array.isArray(sourceKey) ? sourceKey : [sourceKey]) {
+    const root = join(REPO, key, "src");
+    for (const rel of walk(root)) files.set(`src/${rel}`, readFileSync(join(root, rel), "utf-8"));
   }
-  return files;
-};
-
-const compile = (locale: string) => {
-  const files = compose(locale);
   const src = [...files].filter(([p]) => !p.endsWith("index.ts")).map(([path, content]) => ({ path, content }));
   const map = buildModuleMap(src, { remotion, react: React, "react/jsx-runtime": jsxRuntime });
   return { files, map };
 };
 
 describe("remotion seed gallery", () => {
-  test("two compound seeds resolve, English first, with real sources and thumbnails", () => {
-    const seeds = resolveSeedCatalog(manifest.init?.seedFiles, manifest.init?.seeds);
-    expect(seeds.map((s) => s.id)).toEqual(["pneuma-intro-en", "pneuma-intro-zh"]);
+  test("the intros and standalone poster resolve, English first, with real sources and thumbnails", () => {
+    expect(seeds.map((s) => s.id)).toEqual(["pneuma-intro-en", "pneuma-intro-zh", "bass"]);
     for (const seed of seeds) {
       const keys = Array.isArray(seed.sourceKey) ? seed.sourceKey : [seed.sourceKey];
-      expect(keys[0]).toBe("modes/remotion/seed/shared/");
+      expect(keys[0]).toBe(seed.id === "bass" ? "modes/remotion/seed/bass/" : "modes/remotion/seed/shared/");
       for (const k of keys) expect(statSync(join(REPO, k)).isDirectory()).toBe(true);
       expect(existsSync(join(MODE, "seed-gallery", seed.thumbnail!))).toBe(true);
     }
@@ -92,9 +89,24 @@ describe("composed projects in the live-preview compiler", () => {
     setTranspiler(null as unknown as Parameters<typeof setTranspiler>[0]);
   });
 
+  test("both supported backends can open the project without a Claude-specific greeting", () => {
+    expect(manifest.supportedBackends).toContain("claude-code");
+    expect(manifest.supportedBackends).toContain("codex");
+    expect(manifest.agent?.greeting).not.toContain('backend="claude-code"');
+  });
+
+  test("the standalone poster plays without the intro scaffold", () => {
+    const { files, map } = compile("bass");
+    expect([...map].filter(([, exp]) => exp.__error)).toEqual([]);
+    expect(typeof map.get("src/BassInRegister.tsx")?.BassInRegister).toBe("function");
+    expect(parseCompositions(files.get("src/Root.tsx")!)).toMatchObject([
+      { id: "BassInRegister", componentName: "BassInRegister", durationInFrames: 240, fps: 30 },
+    ]);
+  });
+
   for (const locale of LOCALES) {
     test(`${locale}: compiles without errors and Root's duration matches the timeline`, () => {
-      const { files, map } = compile(locale);
+      const { files, map } = compile(`pneuma-intro-${locale}`);
       const errors = [...map].filter(([, exp]) => exp.__error).map(([p, exp]) => `${p}: ${exp.__error}`);
       expect(errors).toEqual([]);
       const intro = map.get("src/PneumaIntro.tsx")!;
@@ -105,7 +117,7 @@ describe("composed projects in the live-preview compiler", () => {
     });
 
     test(`${locale}: every mode tile has a label`, () => {
-      const { map } = compile(locale);
+      const { map } = compile(`pneuma-intro-${locale}`);
       const tiles = map.get("src/SceneModes.tsx")!.TILES as { id: string; kind?: string }[];
       const labels = (map.get("src/locale.ts")!.T as { modes: { labels: Record<string, string> } }).modes.labels;
       expect(tiles.filter((t) => t.kind !== "yours" && !labels[t.id]).map((t) => t.id)).toEqual([]);
@@ -115,12 +127,12 @@ describe("composed projects in the live-preview compiler", () => {
   test("locales carry the same copy keys", () => {
     const shape = (v: unknown): unknown =>
       Array.isArray(v) ? v.map(shape) : v && typeof v === "object" ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, shape(x)])) : typeof v;
-    const [en, zh] = LOCALES.map((l) => shape(compile(l).map.get("src/locale.ts")!.T));
+    const [en, zh] = LOCALES.map((l) => shape(compile(`pneuma-intro-${l}`).map.get("src/locale.ts")!.T));
     expect(zh).toEqual(en);
   });
 
   test("the mode-catalog pile is deterministic, stays in bounds and comes to rest", () => {
-    const spec = compile("en").map.get("src/SceneModes.tsx")!.SPEC as SimSpec;
+    const spec = compile("pneuma-intro-en").map.get("src/SceneModes.tsx")!.SPEC as SimSpec;
     const a = simulate(spec);
     const b = simulate(spec);
     expect(JSON.stringify(a)).toBe(JSON.stringify(b));

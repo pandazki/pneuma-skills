@@ -118,15 +118,13 @@ Rules:
 - **New site → new content set.** When the user asks for a fresh site, or imports external content (uploaded files, pasted HTML, a URL to convert), create a new directory with a short descriptive name (e.g. `portfolio/`, `landing-page/`) and a `manifest.json`, then edit inside it.
 - **Don't cross sets in one edit.** A single turn should operate on the active set unless the user explicitly says otherwise.
 
-For multi-page sites, drop a `manifest.json` at the content set root so the viewer renders page tabs at the bottom:
+The viewer discovers a site by `<directory>/manifest.json`. Even a single self-contained `index.html` needs this sibling file or the preview can show “No HTML files in workspace”. Start with one entry and add a page for each extra tab.
 
 ```json
 {
   "title": "My Project",
   "pages": [
-    { "file": "index.html", "title": "Home" },
-    { "file": "about.html", "title": "About" },
-    { "file": "contact.html", "title": "Contact" }
+    { "file": "index.html", "title": "Home" }
   ]
 }
 ```

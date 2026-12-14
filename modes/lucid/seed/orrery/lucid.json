@@ -1,0 +1,69 @@
+{
+  "format": "pneuma-lucid/v1",
+  "title": "The Meridian Engine",
+  "brief": "A lavish art deco brass tabletop orrery in an atmospheric teal room",
+  "status": "looping",
+  "createdAt": "2026-12-13T18:14:28.484Z",
+  "updatedAt": "2026-12-13T18:20:01.803Z",
+  "fpsTarget": 60,
+  "budget": null,
+  "target": {
+    "path": "target.png",
+    "version": 1,
+    "lockedAt": "2026-12-13T18:16:12.734Z",
+    "history": []
+  },
+  "rounds": [],
+  "assets": [
+    {
+      "id": "meridian-engine",
+      "role": "hero",
+      "source": "procedural",
+      "state": "placed",
+      "files": [
+        "scene/engine.js",
+        "scene/light.js"
+      ],
+      "note": "Turned brass and enamel, degree circle, wheel train, solar corona and compass.",
+      "updatedAt": "2026-12-13T18:20:01.634Z"
+    },
+    {
+      "id": "wandering-stars",
+      "role": "prop",
+      "source": "procedural",
+      "state": "placed",
+      "files": [
+        "scene/engine.js",
+        "scene/light.js"
+      ],
+      "note": "Five mineral globes with individual bearings, arms and hoops.",
+      "updatedAt": "2026-12-13T18:20:01.718Z"
+    },
+    {
+      "id": "teal-salon",
+      "role": "environment",
+      "source": "procedural",
+      "state": "placed",
+      "files": [
+        "scene/light.js",
+        "scene/main.js"
+      ],
+      "note": "Fluted panels, paired fan sconces, dust and a reflective tabletop.",
+      "updatedAt": "2026-12-13T18:20:01.803Z"
+    }
+  ],
+  "evaluation": {
+    "exit": "continue",
+    "reasons": [
+      "the target is locked but no round has been judged yet"
+    ],
+    "targetVersion": 1,
+    "best": null,
+    "last": null,
+    "trend": [],
+    "repeatedGaps": [],
+    "stubbornGaps": [],
+    "fpsOk": null,
+    "computedAt": "2026-12-13T18:20:01.803Z"
+  }
+}

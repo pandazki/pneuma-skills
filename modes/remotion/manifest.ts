@@ -7,8 +7,9 @@ import type { ModeManifest } from "../../core/types/mode-manifest.js";
 
 const remotionManifest: ModeManifest = {
   name: "remotion",
-  version: "0.3.1",
+  version: "0.3.2",
   changelog: {
+    "0.3.2": ["Codex can open and edit Remotion projects alongside Claude Code"],
     "0.3.1": [
       "Composition guidance distinguishes the built-in player and browser export from standalone Remotion Studio and CLI workflows",
       "Animation examples use local frame subscriptions and frame-rate-aware timing",
@@ -48,7 +49,7 @@ const remotionManifest: ModeManifest = {
     de: "Programmatische Videoerstellung mit React —— Live-Vorschau mit benutzerdefiniertem Player",
   },
   icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/><line x1="12" y1="3" x2="12" y2="21" opacity="0.3"/></svg>`,
-  supportedBackends: ["claude-code"],
+  supportedBackends: ["claude-code", "codex"],
   inspiredBy: {
     name: "troyhua/claude-code-remotion",
     url: "https://github.com/troyhua/claude-code-remotion",
@@ -154,7 +155,7 @@ const remotionManifest: ModeManifest = {
 
   agent: {
     permissionMode: "bypassPermissions",
-    greeting: `<system-info pneuma-mode="Remotion" backend="claude-code">New Remotion session started. The viewer is ready — your compositions will preview live as you write them.</system-info>`,
+    greeting: `<system-info pneuma-mode="Remotion">New Remotion session started. The viewer is ready — your compositions will preview live as you write them.</system-info>`,
   },
 
   init: {
@@ -166,6 +167,7 @@ const remotionManifest: ModeManifest = {
       "modes/remotion/seed/shared/": "./",
       "modes/remotion/seed/en/": "./",
       "modes/remotion/seed/zh/": "./",
+      "modes/remotion/seed/bass/": "./",
     },
     seeds: [
       {
@@ -203,6 +205,14 @@ const remotionManifest: ModeManifest = {
           ja: "同じ 63 秒の映像の中国語版。書体は霞鹜文楷（LXGW WenKai）と Fraunces。フォントはレンダリング時に CDN から読み込むため、プロジェクト自体は軽量です。",
         },
         tags: ["Video", "中文"],
+      },
+      {
+        id: "bass",
+        sourceKey: "modes/remotion/seed/bass/",
+        thumbnail: "bass.png",
+        displayName: { en: "Bass in print", "zh-CN": "低音套印" },
+        description: { en: "Play an eight-second poster animation or step through the ink passes frame by frame.", "zh-CN": "播放八秒的爵士海报动画，逐帧查看各色油墨如何套印。" },
+        tags: ["Motion graphics"],
       },
     ],
     params: [

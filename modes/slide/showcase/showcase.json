@@ -47,6 +47,20 @@
       },
       "media": "export.png",
       "mediaType": "image"
+    },
+    {
+      "title": {
+        "en": "In Orbit",
+        "zh-CN": "在轨道上",
+        "ja": "軌道に乗るまで"
+      },
+      "description": {
+        "en": "Open the four-slide physics example. Follow the ball from the first throw to a full orbit, then edit the paths and labels directly in each slide’s HTML.",
+        "zh-CN": "打开四页的物理演示，从抛球一路看到绕地球一周。每页的轨迹和标注都能直接在 HTML 里修改。",
+        "ja": "全4枚の物理スライドで、投げたボールが地球を一周するまでを追います。軌道や注釈は各スライドのHTMLで編集できます。"
+      },
+      "media": "highlight-in-orbit.png",
+      "mediaType": "image"
     }
   ]
 }

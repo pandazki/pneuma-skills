@@ -496,6 +496,7 @@ The user opened Bansho to have something explained on a board. Write the lecture
       "modes/bansho/seed/pitch-zh/": "pitch-zh/",
       "modes/bansho/seed/tech-en/": "tech-en/",
       "modes/bansho/seed/pitch-en/": "pitch-en/",
+      "modes/bansho/seed/folds-en/": "folds-en/",
     },
     // Two boards, each in both languages. The pairs are lectures on the
     // same subject written natively in each language, not translations of
@@ -582,6 +583,14 @@ The user opened Bansho to have something explained on a board. Write the lecture
             "同一份提案的英文板：流水线画成方框和箭头，月发与日发对照，半年里恢复时间一路下降，最后把诉求圈出来。",
         },
         tags: ["English", "Proposal"],
+      },
+      {
+        id: "folds-en",
+        sourceKey: "modes/bansho/seed/folds-en/",
+        thumbnail: "folds-en.png",
+        displayName: { en: "Ten folds · English", "zh-CN": "折十次纸 · 英文", "zh-TW": "摺十次紙 · 英文", ja: "紙を10回折る · 英語", ko: "종이 열 번 접기 · 영어", es: "Diez dobleces · Inglés", de: "Zehn Faltungen · Englisch" },
+        description: { en: "A board lesson on doubling, from one sheet of paper to 1,024 layers.", "zh-CN": "从一张纸到 1,024 层，用板书一步步讲清每次翻倍的过程。" },
+        tags: ["English"],
       },
     ],
     params: [

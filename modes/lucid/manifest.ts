@@ -235,13 +235,24 @@ The user just opened the lucid workspace. Greet them briefly (1-2 sentences): sa
 
   init: {
     contentCheckPattern: "**/lucid.json",
-    // The seed is the output of the mode's own zero-leak blind trial
+    // The original Ember Abbey is the output of the mode's own zero-leak blind trial
     // (2026-09-16): a real dreamed target, three judged rounds and the scene
     // a cold-start agent built toward it. An invented seed would teach the
     // mode's own workflow wrong. Images are downscaled and quantized; the
     // budget is cleared so the demo does not open on "budget exhausted".
     seedFiles: {
       "modes/lucid/seed/ember-abbey/": "ember-abbey/",
+      "modes/lucid/seed/orrery/": "orrery/",
+      "modes/lucid/seed/ember-abbey/scene/vendor/": "orrery/scene/vendor/",
+      "modes/lucid/seed/abbey-rain/": "abbey-rain/",
+      "modes/lucid/seed/abbey-rain-media/": "abbey-rain/",
+    },
+    remoteSeeds: {
+      "modes/lucid/seed/abbey-rain-media/": {
+        url: "https://pneuma-storage.vibecoding.icu/official/seeds/lucid/abbey-rain-media-238d91a1f2f049a63e0f12b6df8170750af02f783738a9914975de8881eda4e9.tar.gz",
+        size: 27142099,
+        sha256: "238d91a1f2f049a63e0f12b6df8170750af02f783738a9914975de8881eda4e9",
+      },
     },
     seeds: [
       {
@@ -259,6 +270,22 @@ The user just opened the lucid workspace. Greet them briefly (1-2 sentences): sa
           ja: "雨に濡れたアイソメトリックなボクセル修道院。夢に見た目標画像、採点済みの 3 ラウンド（3.35 → 4.0 → 4.25）と審査役が挙げた全ギャップ、クリック移動と遅延カメラ、濡れた石の反射を持つ実動の Three.js シーン。",
         },
         tags: ["voxel", "three.js"],
+      },
+      {
+        id: "orrery",
+        sourceKey: ["modes/lucid/seed/orrery/", "modes/lucid/seed/ember-abbey/scene/vendor/"],
+        thumbnail: "orrery.png",
+        displayName: { en: "Brass orrery", "zh-CN": "黄铜星仪", ja: "真鍮の太陽系儀" },
+        description: { en: "Compare an illustrated target with a live 3D model of a tabletop planetarium.", "zh-CN": "把插画目标和实时三维星仪叠在一起，对照构图与光影。", ja: "卓上の太陽系儀のイラストとリアルタイムの3Dモデルを重ねて比較できます。" },
+        tags: ["Three.js"],
+      },
+      {
+        id: "abbey-rain",
+        sourceKey: ["modes/lucid/seed/abbey-rain/", "modes/lucid/seed/abbey-rain-media/"],
+        thumbnail: "abbey-rain.png",
+        displayName: { en: "Ember Abbey · In the rain", "zh-CN": "余烬修道院 · 雨中", ja: "エンバー・アビー · 雨の中" },
+        description: { en: "Guide a knight across wet stone to a firelit gate. Compare four rounds with the target image.", "zh-CN": "带骑士穿过雨中的石庭，走向火光映照的大门。对照目标图，回看四轮实测。", ja: "雨に濡れた石畳を歩き、炎が照らす門へ。目標画像と4回の制作過程を見比べられます。" },
+        tags: ["Three.js"],
       },
     ],
     params: [

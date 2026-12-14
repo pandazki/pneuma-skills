@@ -1,0 +1,361 @@
+{
+  "version": 1,
+  "title": "Finch",
+  "description": "Urban Birding Club  /  A field guide to looking up.",
+  "brief": {
+    "audience": "New Yorkers who hear a bird on the walk to work and wish they had someone to ask about it.",
+    "promise": "Meet at the park gate. By breakfast you’ll know a bird by its song and a neighbour by name.",
+    "personality": [
+      "Observant",
+      "Sociable",
+      "Precise"
+    ],
+    "rules": [
+      "Keep the bill pointing right and leave half a head of clear space around the signature. At 180 px wide and up, use the bird with the outlined name. Below that, use the bird alone down to 48 px.",
+      "Set small type in Rook ink on Oat paper. Reserve Vermilion for plumage, rooflines and invitations. Use Plane leaf for foliage and stationery. Reverse the stamp in paper on ink.",
+      "Set field headings in Times New Roman and scientific names in italic at half size. Use italic for written entries. Track Courier New capitals by 0.08 em for time and place.",
+      "Keep the club bird flat. Draw rooftops in silhouette and use tapered strokes for a field study. In a photograph, show the perch and its surroundings. Caption in the margin.",
+      "Give newcomers a time, a landmark and a reason to pause. Try “Listen for a second voice.” Say what the club can lend."
+    ]
+  },
+  "contexts": [
+    {
+      "id": "pocket",
+      "title": "In the pocket",
+      "purpose": "Welcome a walker and give them a place to keep their first sighting.",
+      "guidance": "Match the walk number on pass and log. Change the member and date at issue. Leave the writing spaces clear and test them with a pencil."
+    },
+    {
+      "id": "street",
+      "title": "On the street",
+      "purpose": "Bring a first-time birder from the pavement to the park gate.",
+      "guidance": "Keep the invitation, time and landmark legible at a distance. Adapt the skyline to the neighbourhood and reserve room for the club signature."
+    }
+  ],
+  "items": [
+    {
+      "id": "signature",
+      "title": "Finch Urban Birding Club",
+      "stage": "identity",
+      "width": 1300,
+      "height": 830,
+      "file": "identity/signature.svg",
+      "status": "ready",
+      "kind": "image",
+      "contexts": [
+        "street",
+        "pocket"
+      ],
+      "description": "The wing carries a small F. The larger F curls into the dot of the i. On a new cover, keep the signature intact and redraw the rooftops for the neighbourhood.",
+      "referenceIds": [
+        "lockup"
+      ],
+      "regions": [
+        {
+          "id": "bird",
+          "label": "Perching finch",
+          "x": 0.056154,
+          "y": 0.210843,
+          "width": 0.276154,
+          "height": 0.360241
+        },
+        {
+          "id": "name",
+          "label": "Drawn serif lettering",
+          "x": 0.349231,
+          "y": 0.210843,
+          "width": 0.596154,
+          "height": 0.339759
+        },
+        {
+          "id": "skyline",
+          "label": "Manhattan roofline",
+          "x": 0.0,
+          "y": 0.618072,
+          "width": 1.0,
+          "height": 0.381928
+        }
+      ],
+      "prompt": "Draw a horizontal field guide cover on Oat paper. Set the signature above Manhattan rooflines and put a small pair of binoculars beside the club name."
+    },
+    {
+      "id": "field-type",
+      "title": "Field typography and colour",
+      "stage": "identity",
+      "width": 1300,
+      "height": 830,
+      "file": "identity/field-type.svg",
+      "status": "ready",
+      "kind": "image",
+      "contexts": [
+        "street",
+        "pocket"
+      ],
+      "description": "Read down from the common name to the Latin name and the sighting. The wave suggests a song. Each swatch tests the stamp in one ink. Proof the colours on the chosen stock.",
+      "referenceIds": [
+        "perch",
+        "ink"
+      ],
+      "regions": [
+        {
+          "id": "species",
+          "label": "Common and scientific names",
+          "x": 0.042308,
+          "y": 0.2,
+          "width": 0.509231,
+          "height": 0.284337
+        },
+        {
+          "id": "study",
+          "label": "House Finch study",
+          "x": 0.545385,
+          "y": 0.043373,
+          "width": 0.450769,
+          "height": 0.674699
+        },
+        {
+          "id": "colours",
+          "label": "Colour and contrast proofs",
+          "x": 0.0,
+          "y": 0.740964,
+          "width": 1.0,
+          "height": 0.259036
+        }
+      ],
+      "prompt": "Pair a House Finch study with Times New Roman, its italic and Courier New. Let the branch frame the observation. Show all four digital colours and the stamp in positive and reverse."
+    },
+    {
+      "id": "perch",
+      "title": "Perching finch",
+      "stage": "assets",
+      "width": 480,
+      "height": 400,
+      "file": "assets/perch.svg",
+      "status": "ready",
+      "kind": "image",
+      "contexts": [
+        "street",
+        "pocket"
+      ],
+      "description": "Two pale wing bars form an F. Keep the eye ring, forked tail and short wire together on a light ground. To run the wire off the page, extend it at the same weight.",
+      "referenceIds": [],
+      "regions": [
+        {
+          "id": "wing",
+          "label": "F in the folded wing",
+          "x": 0.275,
+          "y": 0.315,
+          "width": 0.3375,
+          "height": 0.3
+        }
+      ],
+      "prompt": "Draw a right-facing finch with a conical bill, a red breast and an initial folded into its wing. Keep the space around the bird transparent."
+    },
+    {
+      "id": "lockup",
+      "title": "Club signature",
+      "stage": "assets",
+      "width": 1180,
+      "height": 400,
+      "file": "assets/lockup.svg",
+      "status": "ready",
+      "kind": "image",
+      "contexts": [
+        "street",
+        "pocket"
+      ],
+      "description": "The wire sits on the baseline of the name. Scale the outlines as a unit. On vermilion, swap the red breast for paper and use red for the wing bars and eye ring.",
+      "referenceIds": [
+        "perch"
+      ],
+      "regions": [
+        {
+          "id": "ligature",
+          "label": "Joined F and i",
+          "x": 0.340678,
+          "y": 0.145,
+          "width": 0.20678,
+          "height": 0.64
+        }
+      ],
+      "prompt": "Pair the colour bird with an original serif wordmark. Join the F and i in one stroke. Match the curve of the wing to the terminal of the F."
+    },
+    {
+      "id": "ink",
+      "title": "One ink stamp",
+      "stage": "assets",
+      "width": 480,
+      "height": 400,
+      "file": "assets/ink.svg",
+      "status": "ready",
+      "kind": "image",
+      "contexts": [
+        "street",
+        "pocket"
+      ],
+      "description": "A third cut separates wing and breast. The eye and wing openings let the stock show through. Recolour all the ink together and check the narrow cuts with a test impression.",
+      "referenceIds": [
+        "perch"
+      ],
+      "regions": [
+        {
+          "id": "cut",
+          "label": "Open wing and feather bars",
+          "x": 0.275,
+          "y": 0.315,
+          "width": 0.4125,
+          "height": 0.3775
+        }
+      ],
+      "prompt": "Cut a single-colour version of the bird for stamps and reverse printing. Preserve its silhouette and open the wing against the breast."
+    },
+    {
+      "id": "pass",
+      "title": "Spring field pass",
+      "stage": "applications",
+      "width": 1300,
+      "height": 830,
+      "file": "applications/pass.svg",
+      "status": "ready",
+      "kind": "image",
+      "contexts": [
+        "pocket"
+      ],
+      "description": "Robin Lee’s number appears on both halves. The gate stamp names the park and the stub carries the bird. Update the issue details together and test the tear line before printing.",
+      "referenceIds": [
+        "lockup",
+        "perch",
+        "ink"
+      ],
+      "regions": [
+        {
+          "id": "stub",
+          "label": "Admission stub",
+          "x": 0.675385,
+          "y": 0.106024,
+          "width": 0.289231,
+          "height": 0.708434
+        },
+        {
+          "id": "park",
+          "label": "Central Park stamp",
+          "x": 0.53,
+          "y": 0.371084,
+          "width": 0.117692,
+          "height": 0.185542
+        },
+        {
+          "id": "issue",
+          "label": "Member and meeting details",
+          "x": 0.104615,
+          "y": 0.63012,
+          "width": 0.562308,
+          "height": 0.196386
+        }
+      ],
+      "prompt": "Make a spring ticket for walk 01. Give member 0048 a dated pass with a Central Park stamp, a matching admission stub and a fine engraved rosette."
+    },
+    {
+      "id": "early-birds",
+      "title": "Early birds",
+      "stage": "applications",
+      "width": 1000,
+      "height": 1400,
+      "file": "applications/early-birds.svg",
+      "status": "ready",
+      "kind": "image",
+      "contexts": [
+        "street"
+      ],
+      "description": "The tiny binoculars from the cover fill the street poster. One lens finds the flock and the other picks out a single bird. Confirm the gate, time and loan equipment before posting.",
+      "referenceIds": [
+        "perch",
+        "field-type",
+        "signature"
+      ],
+      "regions": [
+        {
+          "id": "sunrise",
+          "label": "Perch and sunrise",
+          "x": 0.031,
+          "y": 0.363571,
+          "width": 0.938,
+          "height": 0.335714
+        },
+        {
+          "id": "headline",
+          "label": "Early birds lettering",
+          "x": 0.042,
+          "y": 0.127143,
+          "width": 0.916,
+          "height": 0.136429
+        },
+        {
+          "id": "meeting",
+          "label": "Time, gate and invitation",
+          "x": 0.048,
+          "y": 0.738571,
+          "width": 0.904,
+          "height": 0.226429
+        }
+      ],
+      "prompt": "Letter “Early birds.” on a Vermilion poster. Frame a Manhattan sunrise and the perching bird in binoculars. Invite first-time walkers to West 72nd Street at 06:15."
+    },
+    {
+      "id": "log",
+      "title": "Pocket observation card",
+      "stage": "applications",
+      "width": 1300,
+      "height": 830,
+      "file": "applications/log.svg",
+      "status": "ready",
+      "kind": "image",
+      "contexts": [
+        "pocket"
+      ],
+      "description": "Eight minutes into the walk, Robin counts three finches. A specimen stamp links the card to the guide. Swap the stamp for the next bird and clear the sample entries before use.",
+      "referenceIds": [
+        "field-type",
+        "perch",
+        "pass"
+      ],
+      "regions": [
+        {
+          "id": "specimen",
+          "label": "Specimen stamp",
+          "x": 0.105385,
+          "y": 0.271084,
+          "width": 0.294615,
+          "height": 0.548193
+        },
+        {
+          "id": "record",
+          "label": "Three at the gate",
+          "x": 0.407692,
+          "y": 0.3,
+          "width": 0.483077,
+          "height": 0.520482
+        }
+      ],
+      "prompt": "Carry the specimen from plate 01 onto a pocket card. Pair a collectible stamp with space for a name, a tally, a location, the time and one detail worth remembering."
+    }
+  ],
+  "palette": [
+    {
+      "name": "Oat paper",
+      "value": "#F7EFD9"
+    },
+    {
+      "name": "Vermilion",
+      "value": "#F44320"
+    },
+    {
+      "name": "Rook ink",
+      "value": "#171D19"
+    },
+    {
+      "name": "Plane leaf",
+      "value": "#B9C4AB"
+    }
+  ]
+}

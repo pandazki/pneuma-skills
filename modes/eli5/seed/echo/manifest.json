@@ -1,0 +1,25 @@
+{
+  "title": "How does an echo measure distance?",
+  "topic": "echo",
+  "language": "en",
+  "audiences": [
+    {
+      "id": "age-5",
+      "label": "Age 5",
+      "file": "pages/age-5.html",
+      "tone": "Read-aloud Alpine picture book. Follow Pip’s yip, then find a hidden cliff by ear."
+    },
+    {
+      "id": "manager",
+      "label": "Manager",
+      "file": "pages/manager.html",
+      "tone": "Water operations brief. Read a tank cutaway, compare two shifts and decide whether to order a refill."
+    },
+    {
+      "id": "engineer",
+      "label": "Engineer",
+      "file": "pages/engineer.html",
+      "tone": "Acoustics bench notebook. Inspect a synthetic trace, break a peak detector and quantify the resulting range error."
+    }
+  ]
+}

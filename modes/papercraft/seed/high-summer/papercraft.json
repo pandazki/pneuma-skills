@@ -1,0 +1,6 @@
+{
+  "title": "High Summer",
+  "kind": "2d",
+  "formats": ["16:9"],
+  "film": { "duration": 12, "fps": 30 }
+}

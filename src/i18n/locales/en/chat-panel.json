@@ -12,7 +12,7 @@
   "reconnect": "Reconnect",
   "no_model": "no model",
   "empty_send_message": "Send a message to start editing",
-  "empty_connecting": "Connecting to Claude...",
+  "empty_connecting": "No agent connected",
   "jump_to_bottom": "Scroll to bottom",
   "system_error": "Error: {{detail}}",
   "auth_error": "Authentication error: {{detail}}",

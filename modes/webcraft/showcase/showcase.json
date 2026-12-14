@@ -8,9 +8,9 @@
   "highlights": [
     {
       "title": {
-        "en": "17 Design Commands",
-        "zh-CN": "17 条设计命令",
-        "ja": "17 個のデザインコマンド"
+        "en": "22 Design Commands",
+        "zh-CN": "22 条设计命令",
+        "ja": "22 個のデザインコマンド"
       },
       "description": {
         "en": "Audit, critique, polish, animate, colorize, distill — a full design toolkit built into the agent. Each command follows Impeccable.style principles.",
@@ -41,9 +41,9 @@
         "ja": "レスポンシブ&アダプティブ"
       },
       "description": {
-        "en": "Mobile-first fluid design with container queries. Live preview updates as you edit — see changes on every breakpoint instantly.",
-        "zh-CN": "采用容器查询的移动优先流体设计。预览随编辑实时更新 —— 每个断点的变化都能即刻看到。",
-        "ja": "コンテナクエリを活用したモバイルファーストの流体デザイン。編集と同時にライブプレビューが更新され、あらゆるブレークポイントの変化を即座に確認できる。"
+        "en": "Open Night Mail and switch routes to change the light over the Alps. Narrow the preview to see the timetable fold into a mobile ticket.",
+        "zh-CN": "打开夜邮列车，切换线路，看看阿尔卑斯山的光线如何变化。缩窄预览窗口，时刻表就会折成一张手机车票。",
+        "ja": "Night Mail の路線を切り替えるとアルプスの光が変わります。プレビュー幅を狭めると時刻表がモバイル乗車券に変わります。"
       },
       "media": "responsive.png",
       "mediaType": "image"

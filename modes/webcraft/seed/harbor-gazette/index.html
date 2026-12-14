@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f0dc">
+  <meta name="description" content="The illustrated morning edition of The Gazette, a fictional newspaper from Harbor City. Wednesday, September 23, 2026.">
+  <title>The Gazette — Harbor City, September 23, 2026</title>
+  <link rel="stylesheet" href="paper.css">
+  <script defer src="stories.js"></script>
+  <script defer src="edition.js"></script>
+</head>
+<body>
+  <svg aria-hidden="true" width="0" height="0" class="cuts" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <symbol id="arrow" viewBox="0 0 30 12">
+        <path d="M0 5.25H22L18 1L19 .5Q24 4.5 30 6Q24 7.5 19 11.5L18 11L22 6.75H0Z" fill="currentColor"/>
+      </symbol>
+      <symbol id="loupe" viewBox="0 0 24 24">
+        <circle cx="9" cy="9" r="7.2" fill="none" stroke="currentColor" stroke-width="1.8"/>
+        <path d="M14 14L22 22" stroke="currentColor" stroke-width="3"/>
+      </symbol>
+    </defs>
+  </svg>
+  <div class="sheet">
+    <header class="mast">
+      <div class="nameplate">
+        <a class="prev read" href="#front"><svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg> Front page</a>
+        <img class="sidecut" src="art/packet.webp" width="360" height="180" alt="">
+        <h1><a href="#front" aria-label="The Gazette, front page"><img src="art/gazette.webp" alt="The Gazette" width="728" height="145"></a></h1>
+        <img class="sidecut" src="art/beacon.webp" width="360" height="180" alt="">
+        <a class="next read" href="#night-ferry">Next story <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+      <div class="dateline">
+        <span class="number">Vol. CLXXIV. &nbsp; No. 231</span>
+        <span class="date">Harbor City, <time datetime="2026-09-23">Wednesday, September 23, 2026</time></span>
+        <span class="price">Price Two Cents</span>
+      </div>
+    </header>
+    <main id="paper">
+      <div class="front">
+        <article class="lead">
+          <h2><a href="#drafting-table">Humans and Code Agents Begin Sharing One Drafting Table</a></h2>
+          <div class="credit">
+            <span class="byline">By <b>Eleanor Marsh</b></span>
+            <i aria-hidden="true"></i>
+            <a href="#drafting-table" class="read">Read full story <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg></a>
+          </div>
+          <figure>
+            <a href="#drafting-table" aria-label="Open the story about the shared drafting table" class="plate">
+              <img src="art/table.webp" alt="A draftsman in spectacles and a brass automaton bend over the same ferry drawing, with Harbor City beyond the window." width="1817" height="866" fetchpriority="high">
+            </a>
+            <figcaption>At the West Loft, naval draftsman Julian Pike and the code agent Finch work on plans for the night ferry.</figcaption>
+          </figure>
+          <div class="opening">
+            <div>
+              <p><span class="initial">T</span>he first disagreement at the new drafting table in the West Loft concerned a bicycle.</p>
+              <p>Julian Pike, a draftsman of sixteen years’ standing, had left what he considered ample room for a passenger to wheel one aboard the <em>Kestrel</em>.</p>
+            </div>
+            <div>
+              <p>Across the table, a brass hand drew a small, precise circle around the end of a bench.</p>
+              <p>It was here, according to the newest member of the municipal drawing office, that the handlebars would catch.</p>
+              <a href="#drafting-table" class="read continuation">Continue reading <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg></a>
+            </div>
+          </div>
+        </article>
+        <section class="local" aria-labelledby="local-title">
+          <h2 id="local-title">Local Dispatches</h2>
+          <article>
+            <a href="#night-ferry" class="plate" aria-label="Open the night ferry report">
+              <img src="art/ferry.webp" alt="A steam ferry leaving a bright wake on the moonlit harbor." width="1706" height="922">
+            </a>
+            <h3><a href="#night-ferry">Night Ferry Adds a Midnight Crossing</a></h3>
+            <p>The <em>Kestrel</em> left North Quay at ten past twelve this morning with <span class="count">thirty-seven</span> passengers, six bicycles and a crate of hot bread.</p>
+            <a href="#night-ferry" class="read">Read story <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg></a>
+          </article>
+          <article>
+            <a href="#printing-press" class="plate" aria-label="Open the printing press report">
+              <img src="art/press.webp" alt="The cast-iron platen press and its great spoked wheel in the Gazette print room." width="1706" height="922">
+            </a>
+            <h3><a href="#printing-press">The Old Platen Press Rolls Again</a></h3>
+            <p>After eleven years under a canvas cover, the little press at the foot of Ink Lane has a job again. Its first order was for 800 ferry timetables.</p>
+            <a href="#printing-press" class="read">Read story <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg></a>
+          </article>
+        </section>
+      </div>
+      <article class="story" hidden aria-labelledby="headline">
+        <h2 id="headline" tabindex="-1"></h2>
+        <div class="credit"><span class="byline">By <b></b></span><i aria-hidden="true"></i><em></em></div>
+        <figure>
+          <button type="button" class="plate" aria-label="Enlarge engraving" aria-haspopup="dialog"><img alt=""></button>
+          <figcaption><span></span> <button type="button" class="enlarge read" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#loupe"/></svg> Enlarge</button></figcaption>
+        </figure>
+        <div class="copy"></div>
+        <nav aria-label="More in this edition">
+          <a class="prev read" href="#front"><svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg> Front page</a>
+          <a class="next read" href="#night-ferry">Next story <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg></a>
+        </nav>
+      </article>
+    </main>
+    <footer>
+      <span>Printed at 7 Ink Lane, Harbor City</span>
+      <a href="#top" class="top">Back to top <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg></a>
+    </footer>
+  </div>
+  <dialog aria-label="Enlarged engraving">
+    <div class="tools">
+      <button type="button" class="zoom">Fit to page</button>
+      <button type="button" class="close">Close <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 2L18 18M2 18L18 2" stroke="currentColor" stroke-width="2"/></svg></button>
+    </div>
+    <div class="pan" tabindex="0" aria-label="Scroll to inspect the illustration"><img alt="" draggable="false"></div>
+  </dialog>
+</body>
+</html>

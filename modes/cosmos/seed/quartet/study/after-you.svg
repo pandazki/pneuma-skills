@@ -1,0 +1,608 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1820" height="1924" viewBox="0 0 1820 1924" role="img">
+<title>After You · Inside a String Quartet</title>
+<desc>A graphic score for two violins, viola and cello in D minor, 4/4 at 72 beats per minute. Violin I plays D5 E5 F5 A5 over eight strokes of A4, F4 on viola and D3 on cello. The cello plays D3 E3 F3 A3. Violin I plays F5 for two beats, then E5 and D5, tied into bar three. Violin II plays eight As and viola sustains D4. Violin I holds D5 through beat two, then drops to C sharp 5. G4, E4 and A2 sound throughout. Violin I, violin II, viola and cello play D5, F4, A3 and D3 for four beats. All four fade and release together.</desc>
+<path d="M0 0h1820v1924h-1820Z" fill="#151D29"/>
+<path d="M0 0h1820v354h-1820Z" fill="#151D29"/>
+<text x="53" y="68" fill="#FFF3D9" font-family="Helvetica, Arial, sans-serif" font-size="26" font-weight="bold" letter-spacing="5.3">INSIDE A STRING QUARTET</text>
+<text x="38" y="245" fill="#FFF3D9" font-family="'Times New Roman', Times, serif" font-size="194" font-style="italic" letter-spacing="-9">After You</text>
+<text x="54" y="312" fill="#FFBD3F" font-family="Helvetica, Arial, sans-serif" font-size="25" font-weight="bold" letter-spacing="3.2">D MINOR</text>
+<text x="259" y="312" fill="#FFBD3F" font-family="Helvetica, Arial, sans-serif" font-size="25" font-weight="bold" letter-spacing="2">4 / 4</text>
+<text x="390" y="312" fill="#FFBD3F" font-family="Helvetica, Arial, sans-serif" font-size="25" font-weight="bold" letter-spacing="3.2">72 BPM</text>
+<path d="M210 289 l-10 27 M350 289 l-10 27" fill="none" stroke="#FFF3D9" stroke-width="1.7"/>
+<path d="M878 38 v275" fill="none" stroke="#4E5351" stroke-width="1.8" stroke-dasharray="4 10"/>
+<path d="M1098 38 v275" fill="none" stroke="#4E5351" stroke-width="1.8" stroke-dasharray="4 10"/>
+<path d="M1318 38 v275" fill="none" stroke="#4E5351" stroke-width="1.8" stroke-dasharray="4 10"/>
+<path d="M1538 38 v275" fill="none" stroke="#4E5351" stroke-width="1.8" stroke-dasharray="4 10"/>
+<path d="M1758 38 v275" fill="none" stroke="#4E5351" stroke-width="1.8" stroke-dasharray="4 10"/>
+<g transform="translate(878 96)" >
+<ellipse cx="0" cy="0" rx="10" ry="7.8" fill="#FFBD3F" transform="rotate(-24 0 0)"/>
+</g><g transform="translate(933 85.9)" >
+<ellipse cx="0" cy="0" rx="10" ry="7.8" fill="#FFBD3F" transform="rotate(-24 0 0)"/>
+</g><g transform="translate(988 80.85)" >
+<ellipse cx="0" cy="0" rx="10" ry="7.8" fill="#FFBD3F" transform="rotate(-24 0 0)"/>
+</g><g transform="translate(1043 60.65)" >
+<ellipse cx="0" cy="0" rx="10" ry="7.8" fill="#FFBD3F" transform="rotate(-24 0 0)"/>
+</g><g transform="translate(1098 80.85)" >
+<ellipse cx="0" cy="0" rx="10" ry="7.8" fill="#FFBD3F" transform="rotate(-24 0 0)"/>
+</g><g transform="translate(1208 85.9)" >
+<ellipse cx="0" cy="0" rx="10" ry="7.8" fill="#FFBD3F" transform="rotate(-24 0 0)"/>
+</g><g transform="translate(1263 96)" >
+<ellipse cx="0" cy="0" rx="10" ry="7.8" fill="#FFBD3F" transform="rotate(-24 0 0)"/>
+</g><g transform="translate(1428 101.05)" >
+<ellipse cx="0" cy="0" rx="10" ry="7.8" fill="#FFBD3F" transform="rotate(-24 0 0)"/>
+</g><g transform="translate(1538 96)" >
+<ellipse cx="0" cy="0" rx="10" ry="7.8" fill="#FFBD3F" transform="rotate(-24 0 0)"/>
+</g><path d="M836 96 H907.15 C928.05 96 922 85.9 933 85.9 H962.15 C983.05 85.9 977 80.85 988 80.85 H1017.15 C1038.05 80.85 1032 60.65 1043 60.65 H1072.15 C1093.05 60.65 1087 80.85 1098 80.85 H1156.3 C1198.1 80.85 1186 85.9 1208 85.9 H1237.15 C1258.05 85.9 1252 96 1263 96 H1350.45 C1413.15 96 1395 101.05 1428 101.05 H1486.3 C1528.1 101.05 1516 96 1538 96 H1654.6 C1738.2 96 1714 96 1758 96" fill="none" stroke="#FFBD3F" stroke-width="4.5"/>
+<g transform="translate(878 150)" >
+<ellipse cx="0" cy="0" rx="10" ry="7.8" fill="#2EB5A5" transform="rotate(-24 0 0)"/>
+</g><g transform="translate(905.5 150)" >
+<ellipse cx="0" cy="0" rx="10" ry="7.8" fill="#2EB5A5" transform="rotate(-24 0 0)"/>
+</g><g transform="translate(933 150)" >
+<ellipse cx="0" cy="0" rx="10" ry="7.8" fill="#2EB5A5" transform="rotate(-24 0 0)"/>
+</g><g transform="translate(960.5 150)" >
+<ellipse cx="0" cy="0" rx="10" ry="7.8" fill="#2EB5A5" transform="rotate(-24 0 0)"/>
+</g><g transform="translate(988 150)" >
+<ellipse cx="0" cy="0" rx="10" ry="7.8" fill="#2EB5A5" transform="rotate(-24 0 0)"/>
+</g><g transform="translate(1015.5 150)" >
+<ellipse cx="0" cy="0" rx="10" ry="7.8" fill="#2EB5A5" transform="rotate(-24 0 0)"/>
+</g><g transform="translate(1043 150)" >
+<ellipse cx="0" cy="0" rx="10" ry="7.8" fill="#2EB5A5" transform="rotate(-24 0 0)"/>
+</g><g transform="translate(1070.5 150)" >
+<ellipse cx="0" cy="0" rx="10" ry="7.8" fill="#2EB5A5" transform="rotate(-24 0 0)"/>
+</g><g transform="translate(1098 150)" >
+<ellipse cx="0" cy="0" rx="10" ry="7.8" fill="#2EB5A5" transform="rotate(-24 0 0)"/>
+</g><g transform="translate(1125.5 150)" >
+<ellipse cx="0" cy="0" rx="10" ry="7.8" fill="#2EB5A5" transform="rotate(-24 0 0)"/>
+</g><g transform="translate(1153 150)" >
+<ellipse cx="0" cy="0" rx="10" ry="7.8" fill="#2EB5A5" transform="rotate(-24 0 0)"/>
+</g><g transform="translate(1180.5 150)" >
+<ellipse cx="0" cy="0" rx="10" ry="7.8" fill="#2EB5A5" transform="rotate(-24 0 0)"/>
+</g><g transform="translate(1208 150)" >
+<ellipse cx="0" cy="0" rx="10" ry="7.8" fill="#2EB5A5" transform="rotate(-24 0 0)"/>
+</g><g transform="translate(1235.5 150)" >
+<ellipse cx="0" cy="0" rx="10" ry="7.8" fill="#2EB5A5" transform="rotate(-24 0 0)"/>
+</g><g transform="translate(1263 150)" >
+<ellipse cx="0" cy="0" rx="10" ry="7.8" fill="#2EB5A5" transform="rotate(-24 0 0)"/>
+</g><g transform="translate(1290.5 150)" >
+<ellipse cx="0" cy="0" rx="10" ry="7.8" fill="#2EB5A5" transform="rotate(-24 0 0)"/>
+</g><g transform="translate(1318 160.1)" >
+<ellipse cx="0" cy="0" rx="10" ry="7.8" fill="#2EB5A5" transform="rotate(-24 0 0)"/>
+</g><g transform="translate(1538 170.2)" >
+<ellipse cx="0" cy="0" rx="10" ry="7.8" fill="#2EB5A5" transform="rotate(-24 0 0)"/>
+</g><path d="M836 150 H892.575 C903.025 150 900 150 905.5 150 H920.075 C930.525 150 927.5 150 933 150 H947.575 C958.025 150 955 150 960.5 150 H975.075 C985.525 150 982.5 150 988 150 H1002.575 C1013.025 150 1010 150 1015.5 150 H1030.075 C1040.525 150 1037.5 150 1043 150 H1057.575 C1068.025 150 1065 150 1070.5 150 H1085.075 C1095.525 150 1092.5 150 1098 150 H1112.575 C1123.025 150 1120 150 1125.5 150 H1140.075 C1150.525 150 1147.5 150 1153 150 H1167.575 C1178.025 150 1175 150 1180.5 150 H1195.075 C1205.525 150 1202.5 150 1208 150 H1222.575 C1233.025 150 1230 150 1235.5 150 H1250.075 C1260.525 150 1257.5 150 1263 150 H1277.575 C1288.025 150 1285 150 1290.5 150 H1305.075 C1315.525 150 1312.5 160.1 1318 160.1 H1434.6 C1518.2 160.1 1494 170.2 1538 170.2 H1654.6 C1738.2 170.2 1714 170.2 1758 170.2" fill="none" stroke="#2EB5A5" stroke-width="4.5"/>
+<g transform="translate(878 201)" >
+<ellipse cx="0" cy="0" rx="10" ry="7.8" fill="#B79CEF" transform="rotate(-24 0 0)"/>
+</g><g transform="translate(1098 216.15)" >
+<ellipse cx="0" cy="0" rx="10" ry="7.8" fill="#B79CEF" transform="rotate(-24 0 0)"/>
+</g><g transform="translate(1318 206.05)" >
+<ellipse cx="0" cy="0" rx="10" ry="7.8" fill="#B79CEF" transform="rotate(-24 0 0)"/>
+</g><g transform="translate(1538 241.4)" >
+<ellipse cx="0" cy="0" rx="10" ry="7.8" fill="#B79CEF" transform="rotate(-24 0 0)"/>
+</g><path d="M836 201 H994.6 C1078.2 201 1054 216.15 1098 216.15 H1214.6 C1298.2 216.15 1274 206.05 1318 206.05 H1434.6 C1518.2 206.05 1494 241.4 1538 241.4 H1654.6 C1738.2 241.4 1714 241.4 1758 241.4" fill="none" stroke="#B79CEF" stroke-width="4.5"/>
+<g transform="translate(878 273)" >
+<ellipse cx="0" cy="0" rx="10" ry="7.8" fill="#F3633E" transform="rotate(-24 0 0)"/>
+</g><g transform="translate(1098 273)" >
+<ellipse cx="0" cy="0" rx="10" ry="7.8" fill="#F3633E" transform="rotate(-24 0 0)"/>
+</g><g transform="translate(1153 262.9)" >
+<ellipse cx="0" cy="0" rx="10" ry="7.8" fill="#F3633E" transform="rotate(-24 0 0)"/>
+</g><g transform="translate(1208 257.85)" >
+<ellipse cx="0" cy="0" rx="10" ry="7.8" fill="#F3633E" transform="rotate(-24 0 0)"/>
+</g><g transform="translate(1263 237.65)" >
+<ellipse cx="0" cy="0" rx="10" ry="7.8" fill="#F3633E" transform="rotate(-24 0 0)"/>
+</g><g transform="translate(1318 298.25)" >
+<ellipse cx="0" cy="0" rx="10" ry="7.8" fill="#F3633E" transform="rotate(-24 0 0)"/>
+</g><g transform="translate(1538 273)" >
+<ellipse cx="0" cy="0" rx="10" ry="7.8" fill="#F3633E" transform="rotate(-24 0 0)"/>
+</g><path d="M836 273 H994.6 C1078.2 273 1054 273 1098 273 H1127.15 C1148.05 273 1142 262.9 1153 262.9 H1182.15 C1203.05 262.9 1197 257.85 1208 257.85 H1237.15 C1258.05 257.85 1252 237.65 1263 237.65 H1292.15 C1313.05 237.65 1307 298.25 1318 298.25 H1434.6 C1518.2 298.25 1494 273 1538 273 H1654.6 C1738.2 273 1714 273 1758 273" fill="none" stroke="#F3633E" stroke-width="4.5"/>
+<g transform="translate(20 350)" >
+<path d="M0 0h880v662h-880Z" fill="#FFF3D9"/>
+<defs><clipPath id="engraving-1"><rect x="486" y="0" width="394" height="179"/>
+</clipPath></defs>
+<g clip-path="url(#engraving-1)"><circle cx="686" cy="131" r="139" fill="#FFBD3F"/>
+<g transform="translate(751 64) rotate(32) scale(0.98)" >
+<path d="M-9 -62 C-55 -60 -78 -27 -65 4 C-59 23 -49 33 -47 52 L-41 136 Q-39 181 -55 194 L-53 278 L9 278 L10 191 Q-3 180 2 145 L18 61 Q20 48 41 32 C85 -3 53 -65 -9 -62Z" fill="#151D29"/>
+<path d="M-49 192 Q-33 174 -37 121 L-41 40 C-55 -2 -59 -28 -28 -47 M-46 193 Q-29 177 -33 130 L-35 55" fill="none" stroke="#FFF3D9" stroke-width="1.3"/>
+<path d="M-30 32 L-19 158 L-9 167 L10 41 Q-11 53 -30 32" fill="#FFBD3F"/>
+<path d="M-24 64 L-17 153 M-18 65 L-14 155 M-12 62 L-12 155 M-5 63 L-9 153" fill="none" stroke="#151D29" stroke-width="1.2"/>
+<g transform="translate(-37 60) rotate(-8)" >
+<path d="M-6 -9 Q-19 -5 -28 -10 Q-39 -24 -50 -24 C-70 -24 -84 -15 -83 1 C-82 18 -62 26 -45 23 Q-37 22 -28 10 L-3 8Z" fill="#151D29"/>
+<path d="M-38 -13h4v26h-4Z" fill="#151D29"/>
+<ellipse cx="-83" cy="0" rx="4" ry="6" fill="#151D29" transform="rotate(0 -83 0)"/>
+<path d="M-74 -6 Q-66 -19 -48 -19 M-68 -5 Q-59 -15 -45 -16 M-39 -12 L-39 12 M-34 -9 L-34 9" fill="none" stroke="#FFF3D9" stroke-width="1.6"/>
+</g><g transform="translate(9 76) rotate(-2) scale(-1 1)" >
+<path d="M-6 -9 Q-19 -5 -28 -10 Q-39 -24 -50 -24 C-70 -24 -84 -15 -83 1 C-82 18 -62 26 -45 23 Q-37 22 -28 10 L-3 8Z" fill="#151D29"/>
+<path d="M-38 -13h4v26h-4Z" fill="#151D29"/>
+<ellipse cx="-83" cy="0" rx="4" ry="6" fill="#151D29" transform="rotate(0 -83 0)"/>
+<path d="M-74 -6 Q-66 -19 -48 -19 M-68 -5 Q-59 -15 -45 -16 M-39 -12 L-39 12 M-34 -9 L-34 9" fill="none" stroke="#FFF3D9" stroke-width="1.6"/>
+</g><g transform="translate(-32 114) rotate(-1) scale(0.95)" >
+<path d="M-6 -9 Q-19 -5 -28 -10 Q-39 -24 -50 -24 C-70 -24 -84 -15 -83 1 C-82 18 -62 26 -45 23 Q-37 22 -28 10 L-3 8Z" fill="#151D29"/>
+<path d="M-38 -13h4v26h-4Z" fill="#151D29"/>
+<ellipse cx="-83" cy="0" rx="4" ry="6" fill="#151D29" transform="rotate(0 -83 0)"/>
+<path d="M-74 -6 Q-66 -19 -48 -19 M-68 -5 Q-59 -15 -45 -16 M-39 -12 L-39 12 M-34 -9 L-34 9" fill="none" stroke="#FFF3D9" stroke-width="1.6"/>
+</g><g transform="translate(1 133) rotate(3) scale(-.94 .94)" >
+<path d="M-6 -9 Q-19 -5 -28 -10 Q-39 -24 -50 -24 C-70 -24 -84 -15 -83 1 C-82 18 -62 26 -45 23 Q-37 22 -28 10 L-3 8Z" fill="#151D29"/>
+<path d="M-38 -13h4v26h-4Z" fill="#151D29"/>
+<ellipse cx="-83" cy="0" rx="4" ry="6" fill="#151D29" transform="rotate(0 -83 0)"/>
+<path d="M-74 -6 Q-66 -19 -48 -19 M-68 -5 Q-59 -15 -45 -16 M-39 -12 L-39 12 M-34 -9 L-34 9" fill="none" stroke="#FFF3D9" stroke-width="1.6"/>
+</g><circle cx="-32" cy="60" r="5" fill="#151D29"/>
+<circle cx="-32" cy="60" r="2.4" fill="#FFF3D9"/>
+<circle cx="7" cy="76" r="5" fill="#151D29"/>
+<circle cx="7" cy="76" r="2.4" fill="#FFF3D9"/>
+<circle cx="-31" cy="114" r="5" fill="#151D29"/>
+<circle cx="-31" cy="114" r="2.4" fill="#FFF3D9"/>
+<circle cx="0" cy="133" r="5" fill="#151D29"/>
+<circle cx="0" cy="133" r="2.4" fill="#FFF3D9"/>
+<path d="M22 52 C-9 72 -51 46 -48 4 C-43 -48 31 -62 51 -16 C68 24 18 52 -3 29 C-23 7 -7 -17 8 -13 C27 -11 25 10 14 11 C24 0 9 -15 1 -2 C-13 18 25 35 38 11 C54 -18 19 -45 -12 -29 C-63 -1 -17 70 22 52" fill="#FFF3D9"/>
+<path d="M41 32 C12 58 -38 36 -30 -2 C-28 -17 -8 -26 6 -24 M-59 -2 C-66 -28 -40 -55 -10 -56 C21 -59 50 -42 55 -24" fill="none" stroke="#FFF3D9" stroke-width="1.6"/>
+<circle cx="10" cy="1" r="8" fill="#FFF3D9"/>
+<circle cx="10" cy="1" r="5.3" fill="#151D29"/>
+<path d="M-61 -12 l6 -4" fill="none" stroke="#FFF3D9" stroke-width="1.4"/>
+<path d="M-59.7 -8 l6 -4" fill="none" stroke="#FFF3D9" stroke-width="1.4"/>
+<path d="M-58.4 -4 l6 -4" fill="none" stroke="#FFF3D9" stroke-width="1.4"/>
+<path d="M-57.1 0 l6 -4" fill="none" stroke="#FFF3D9" stroke-width="1.4"/>
+<path d="M-55.8 4 l6 -4" fill="none" stroke="#FFF3D9" stroke-width="1.4"/>
+<path d="M-54.5 8 l6 -4" fill="none" stroke="#FFF3D9" stroke-width="1.4"/>
+<path d="M-53.2 12 l6 -4" fill="none" stroke="#FFF3D9" stroke-width="1.4"/>
+<path d="M-51.9 16 l6 -4" fill="none" stroke="#FFF3D9" stroke-width="1.4"/>
+<path d="M-50.6 20 l6 -4" fill="none" stroke="#FFF3D9" stroke-width="1.4"/>
+<path d="M-49.3 24 l6 -4" fill="none" stroke="#FFF3D9" stroke-width="1.4"/>
+<path d="M-48 28 l6 -4" fill="none" stroke="#FFF3D9" stroke-width="1.4"/>
+<path d="M-52 198 H9 M-52 202 H9 M-50 185 L4 185" fill="none" stroke="#FFF3D9" stroke-width="2.7"/>
+</g><g transform="translate(522 57) scale(26)" >
+<path d="M0 -1 Q.05 -.06 .85 0 Q.05 .07 0 1 Q-.05 .07 -.85 0 Q-.05 -.06 0 -1" fill="#F3633E"/>
+</g></g><text x="36" y="48" fill="#151D29" font-family="Helvetica, Arial, sans-serif" font-size="23" font-weight="bold" letter-spacing="4.4">AFTER YOU</text>
+<path d="M222 40 H280" fill="none" stroke="#151D29" stroke-width="2.6"/>
+<text x="304" y="48" fill="#151D29" font-family="Helvetica, Arial, sans-serif" font-size="23" font-weight="bold" letter-spacing="3.5">BAR 01</text>
+<text x="31" y="143" fill="#151D29" font-family="'Times New Roman', Times, serif" font-size="101" font-style="italic" letter-spacing="-3">The call</text>
+<path d="M0 177 H880 V181 H0Z" fill="#151D29"/>
+<path d="M0 181 H880 V662 H0Z" fill="#FFF3D9"/>
+<text x="36" y="215" fill="#151D29" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="bold" letter-spacing="4">BEAT</text>
+<path d="M198 225 V588" fill="none" stroke="#D3C5A8" stroke-width="1.45" stroke-dasharray="5 5"/>
+<path d="M198 221 v12" fill="none" stroke="#151D29" stroke-width="2.2"/>
+<path d="M359 225 V588" fill="none" stroke="#D3C5A8" stroke-width="1.45" stroke-dasharray="5 5"/>
+<path d="M359 221 v12" fill="none" stroke="#151D29" stroke-width="2.2"/>
+<path d="M520 225 V588" fill="none" stroke="#D3C5A8" stroke-width="1.45" stroke-dasharray="5 5"/>
+<path d="M520 221 v12" fill="none" stroke="#151D29" stroke-width="2.2"/>
+<path d="M681 225 V588" fill="none" stroke="#D3C5A8" stroke-width="1.45" stroke-dasharray="5 5"/>
+<path d="M681 221 v12" fill="none" stroke="#151D29" stroke-width="2.2"/>
+<path d="M842 225 V588" fill="none" stroke="#D3C5A8" stroke-width="1.45" stroke-dasharray="5 5"/>
+<path d="M842 221 v12" fill="none" stroke="#151D29" stroke-width="2.2"/>
+<text x="203" y="215" fill="#151D29" font-family="Helvetica, Arial, sans-serif" font-size="27" font-weight="bold">1</text>
+<path d="M278.5 224 v7" fill="none" stroke="#9B917D" stroke-width="1.5"/>
+<text x="364" y="215" fill="#151D29" font-family="Helvetica, Arial, sans-serif" font-size="27" font-weight="bold">2</text>
+<path d="M439.5 224 v7" fill="none" stroke="#9B917D" stroke-width="1.5"/>
+<text x="525" y="215" fill="#151D29" font-family="Helvetica, Arial, sans-serif" font-size="27" font-weight="bold">3</text>
+<path d="M600.5 224 v7" fill="none" stroke="#9B917D" stroke-width="1.5"/>
+<text x="686" y="215" fill="#151D29" font-family="Helvetica, Arial, sans-serif" font-size="27" font-weight="bold">4</text>
+<path d="M761.5 224 v7" fill="none" stroke="#9B917D" stroke-width="1.5"/>
+<g aria-label="Violin I · D5 E5 F5 A5"><text x="34" y="283" fill="#151D29" font-family="Georgia, 'Times New Roman', serif" font-size="34" >Violin I</text>
+<path d="M211.5 286 q32.32 -3.15 80.08 3.3 L352 289.8 L352 296.2 Q242.41 301.82 211.5 300Z" fill="#A2450A"/>
+<path d="M211.5 292.5 Q236.79 291.46 323.9 293" fill="none" stroke="#FFF3D9" stroke-width="1.15"/>
+<g transform="translate(211 293)" >
+<ellipse cx="0" cy="0" rx="14.6" ry="10" fill="#A2450A" transform="rotate(-23 0 0)"/>
+</g><text x="229" y="281" fill="#A2450A" font-family="Helvetica, Arial, sans-serif" font-size="30" font-weight="bold">D5</text>
+<path d="M372.5 274 q32.32 -3.15 80.08 3.3 L513 277.8 L513 284.2 Q403.41 289.82 372.5 288Z" fill="#A2450A"/>
+<path d="M372.5 280.5 Q397.79 279.46 484.9 281" fill="none" stroke="#FFF3D9" stroke-width="1.15"/>
+<g transform="translate(372 281)" >
+<ellipse cx="0" cy="0" rx="14.6" ry="10" fill="#A2450A" transform="rotate(-23 0 0)"/>
+</g><text x="390" y="269" fill="#A2450A" font-family="Helvetica, Arial, sans-serif" font-size="30" font-weight="bold">E5</text>
+<path d="M533.5 268 q32.32 -3.15 80.08 3.3 L674 271.8 L674 278.2 Q564.41 283.82 533.5 282Z" fill="#A2450A"/>
+<path d="M533.5 274.5 Q558.79 273.46 645.9 275" fill="none" stroke="#FFF3D9" stroke-width="1.15"/>
+<g transform="translate(533 275)" >
+<ellipse cx="0" cy="0" rx="14.6" ry="10" fill="#A2450A" transform="rotate(-23 0 0)"/>
+</g><text x="551" y="263" fill="#A2450A" font-family="Helvetica, Arial, sans-serif" font-size="30" font-weight="bold">F5</text>
+<path d="M694.5 244 q32.32 -3.15 80.08 3.3 L835 247.8 L835 254.2 Q725.41 259.82 694.5 258Z" fill="#A2450A"/>
+<path d="M694.5 250.5 Q719.79 249.46 806.9 251" fill="none" stroke="#FFF3D9" stroke-width="1.15"/>
+<g transform="translate(694 251)" >
+<ellipse cx="0" cy="0" rx="14.6" ry="10" fill="#A2450A" transform="rotate(-23 0 0)"/>
+</g><text x="712" y="239" fill="#A2450A" font-family="Helvetica, Arial, sans-serif" font-size="30" font-weight="bold">A5</text>
+</g>
+<g aria-label="Violin II · A4 A4 A4 A4 A4 A4 A4 A4"><text x="34" y="362" fill="#151D29" font-family="Georgia, 'Times New Roman', serif" font-size="34" >Violin II</text>
+<path d="M211.5 347.6 q10.12 -1.53 25.08 1 L255.5 349.1 L255.5 352.9 Q221.18 355.28 211.5 354.4Z" fill="#00756F"/>
+<g transform="translate(211 351)" >
+<ellipse cx="0" cy="0" rx="14.6" ry="10" fill="#00756F" transform="rotate(-23 0 0)"/>
+</g><text x="229" y="339" fill="#00756F" font-family="Helvetica, Arial, sans-serif" font-size="30" font-weight="bold">A4</text>
+<path d="M292 347.6 q10.12 -1.53 25.08 1 L336 349.1 L336 352.9 Q301.68 355.28 292 354.4Z" fill="#00756F"/>
+<g transform="translate(291.5 351)" >
+<ellipse cx="0" cy="0" rx="14.6" ry="10" fill="#00756F" transform="rotate(-23 0 0)"/>
+</g><path d="M372.5 347.6 q10.12 -1.53 25.08 1 L416.5 349.1 L416.5 352.9 Q382.18 355.28 372.5 354.4Z" fill="#00756F"/>
+<g transform="translate(372 351)" >
+<ellipse cx="0" cy="0" rx="14.6" ry="10" fill="#00756F" transform="rotate(-23 0 0)"/>
+</g><path d="M453 347.6 q10.12 -1.53 25.08 1 L497 349.1 L497 352.9 Q462.68 355.28 453 354.4Z" fill="#00756F"/>
+<g transform="translate(452.5 351)" >
+<ellipse cx="0" cy="0" rx="14.6" ry="10" fill="#00756F" transform="rotate(-23 0 0)"/>
+</g><path d="M533.5 347.6 q10.12 -1.53 25.08 1 L577.5 349.1 L577.5 352.9 Q543.18 355.28 533.5 354.4Z" fill="#00756F"/>
+<g transform="translate(533 351)" >
+<ellipse cx="0" cy="0" rx="14.6" ry="10" fill="#00756F" transform="rotate(-23 0 0)"/>
+</g><path d="M614 347.6 q10.12 -1.53 25.08 1 L658 349.1 L658 352.9 Q623.68 355.28 614 354.4Z" fill="#00756F"/>
+<g transform="translate(613.5 351)" >
+<ellipse cx="0" cy="0" rx="14.6" ry="10" fill="#00756F" transform="rotate(-23 0 0)"/>
+</g><path d="M694.5 347.6 q10.12 -1.53 25.08 1 L738.5 349.1 L738.5 352.9 Q704.18 355.28 694.5 354.4Z" fill="#00756F"/>
+<g transform="translate(694 351)" >
+<ellipse cx="0" cy="0" rx="14.6" ry="10" fill="#00756F" transform="rotate(-23 0 0)"/>
+</g><path d="M775 347.6 q10.12 -1.53 25.08 1 L819 349.1 L819 352.9 Q784.68 355.28 775 354.4Z" fill="#00756F"/>
+<g transform="translate(774.5 351)" >
+<ellipse cx="0" cy="0" rx="14.6" ry="10" fill="#00756F" transform="rotate(-23 0 0)"/>
+</g></g>
+<g aria-label="Viola · F4"><text x="34" y="441" fill="#151D29" font-family="Georgia, 'Times New Roman', serif" font-size="34" >Viola</text>
+<path d="M211.5 424.75 q143.41 -2.36 355.4 1.55 L835 426.8 L835 433.2 Q348.67 436.62 211.5 435.25Z" fill="#6C49A2"/>
+<path d="M211.5 429.5 Q323.73 428.85 710.3 430" fill="none" stroke="#FFF3D9" stroke-width="1.15"/>
+<g transform="translate(211 430)" >
+<ellipse cx="0" cy="0" rx="14.6" ry="10" fill="#6C49A2" transform="rotate(-23 0 0)"/>
+<ellipse cx="0" cy="0" rx="5.5" ry="8.1" fill="#FFF3D9" transform="rotate(-33 0 0)"/>
+</g><text x="229" y="418" fill="#6C49A2" font-family="Helvetica, Arial, sans-serif" font-size="30" font-weight="bold">F4</text>
+</g>
+<g aria-label="Cello · D3"><text x="34" y="552" fill="#151D29" font-family="Georgia, 'Times New Roman', serif" font-size="34" >Cello</text>
+<path d="M211.5 535.75 q143.41 -2.36 355.4 1.55 L835 537.8 L835 544.2 Q348.67 547.62 211.5 546.25Z" fill="#C03926"/>
+<path d="M211.5 540.5 Q323.73 539.85 710.3 541" fill="none" stroke="#FFF3D9" stroke-width="1.15"/>
+<g transform="translate(211 541)" >
+<ellipse cx="0" cy="0" rx="14.6" ry="10" fill="#C03926" transform="rotate(-23 0 0)"/>
+<ellipse cx="0" cy="0" rx="5.5" ry="8.1" fill="#FFF3D9" transform="rotate(-33 0 0)"/>
+</g><text x="229" y="529" fill="#C03926" font-family="Helvetica, Arial, sans-serif" font-size="30" font-weight="bold">D3</text>
+</g>
+<path d="M34 600 H846" fill="none" stroke="#151D29" stroke-width="2.2"/>
+<text x="34" y="644" fill="#151D29" font-family="'Times New Roman', Times, serif" font-size="35" font-style="italic">One breath brings in four bows.</text>
+<text x="847" y="644" fill="#151D29" font-family="Helvetica, Arial, sans-serif" font-size="28" font-weight="bold" text-anchor="end" letter-spacing="1">0:00.45</text>
+
+</g>
+<g transform="translate(920 350)" >
+<path d="M0 0h880v662h-880Z" fill="#FFF3D9"/>
+<defs><clipPath id="engraving-2"><rect x="486" y="0" width="394" height="179"/>
+</clipPath></defs>
+<g clip-path="url(#engraving-2)"><circle cx="673" cy="107" r="133" fill="#F3633E"/>
+<g transform="translate(854 45) rotate(20) scale(1.12)" >
+<path d="M-245 290 C-295 208 -245 134 -164 82 Q-150 71 -154 42 Q-95 54 -83 5 Q-71 -31 -113 -66 C-120 -71 -126 -70 -135 -70 Q-121 -81 -123 -94 C-116 -217 113 -243 133 -94 Q132 -80 145 -70 Q79 -53 93 9 C101 43 136 51 168 42 Q163 60 176 81 Q275 146 242 290Z" fill="#151D29"/>
+<path d="M-218 257 C-227 192 -195 145 -135 100 Q-115 86 -119 68 Q-62 53 -58 5 Q-51 -53 -105 -80 C-103 -212 106 -211 108 -84 C52 -43 59 61 139 66 C130 118 219 128 220 259Z" fill="#F3633E"/>
+<path d="M-230 213 Q-229 139 -147 92 Q-136 86 -136 62 Q-46 42 -78 -26" fill="none" stroke="#FFF3D9" stroke-width="1.35"/>
+<path d="M-227 213 Q-225 139 -144 92 Q-133 86 -133 64 Q-43 42 -75 -26" fill="none" stroke="#FFF3D9" stroke-width="1.35"/>
+<path d="M-224 213 Q-221 139 -141 92 Q-130 86 -130 66 Q-40 42 -72 -26" fill="none" stroke="#FFF3D9" stroke-width="1.35"/>
+<path d="M-221 213 Q-217 139 -138 92 Q-127 86 -127 68 Q-37 42 -69 -26" fill="none" stroke="#FFF3D9" stroke-width="1.35"/>
+<path d="M-218 213 Q-213 139 -135 92 Q-124 86 -124 70 Q-34 42 -66 -26" fill="none" stroke="#151D29" stroke-width="1.35"/>
+<path d="M-215 213 Q-209 139 -132 92 Q-121 86 -121 72 Q-31 42 -63 -26" fill="none" stroke="#151D29" stroke-width="1.35"/>
+<path d="M-212 213 Q-205 139 -129 92 Q-118 86 -118 74 Q-28 42 -60 -26" fill="none" stroke="#151D29" stroke-width="1.35"/>
+<path d="M-125 -66 Q-49 -22 -87 40 M-151 52 Q-96 61 -81 13 M-120 -70 Q-75 -43 -74 -7" fill="none" stroke="#FFF3D9" stroke-width="2.3"/>
+<g transform="translate(-50 86) rotate(9) scale(0.55)" >
+<path d="M-10 -86 C-34 -75 -27 -50 -9 -53 C6 -56 3 -77 -10 -75 C-5 -83 16 -80 16 -60 C17 -40 6 -22 0 -10 L-14 -16 L-6 -1 Q-16 16 -26 51 C-36 89 3 103 21 82 C36 64 14 43 2 57 C-6 66 1 81 11 77 C-2 95 -34 76 -17 49 Q-2 27 9 8 L22 15 L14 0 Q30 -29 26 -63 C24 -83 7 -94 -10 -86Z" fill="#151D29"/>
+<path d="M15 -40 Q14 -66 -9 -43 L-17 -30 L-8 -28 Q5 -39 15 -40 M-17 40 Q-10 59 18 34 L7 29 Q-1 41 -17 40" fill="#151D29"/>
+</g><path d="M-21 -204 L-44 -4 Q0 6 45 -4 L22 -204Z" fill="#151D29"/>
+<path d="M-20 -134 L-36 -8 L-5 -3 M-34 -12 L-22 -94" fill="none" stroke="#FFF3D9" stroke-width="1.25"/>
+<path d="M-12 -160L-29 265" fill="none" stroke="#151D29" stroke-width="4"/>
+<path d="M-4 -160L-9 265" fill="none" stroke="#151D29" stroke-width="4.3"/>
+<path d="M4 -160L11 265" fill="none" stroke="#151D29" stroke-width="4.6"/>
+<path d="M12 -160L31 265" fill="none" stroke="#151D29" stroke-width="4.9"/>
+<path d="M-12 -160L-29 265" fill="none" stroke="#FFF3D9" stroke-width="1.8"/>
+<path d="M-4 -160L-9 265" fill="none" stroke="#FFF3D9" stroke-width="2.1"/>
+<path d="M4 -160L11 265" fill="none" stroke="#FFF3D9" stroke-width="2.4"/>
+<path d="M12 -160L31 265" fill="none" stroke="#FFF3D9" stroke-width="2.7"/>
+<path d="M-30 70 Q0 63 30 70 L32 78 Q0 71 -32 78Z" fill="#151D29"/>
+</g><g transform="translate(516 53) scale(22)" >
+<path d="M0 -1 Q.05 -.06 .85 0 Q.05 .07 0 1 Q-.05 .07 -.85 0 Q-.05 -.06 0 -1" fill="#151D29"/>
+</g></g><text x="36" y="48" fill="#151D29" font-family="Helvetica, Arial, sans-serif" font-size="23" font-weight="bold" letter-spacing="4.4">AFTER YOU</text>
+<path d="M222 40 H280" fill="none" stroke="#151D29" stroke-width="2.6"/>
+<text x="304" y="48" fill="#151D29" font-family="Helvetica, Arial, sans-serif" font-size="23" font-weight="bold" letter-spacing="3.5">BAR 02</text>
+<text x="31" y="143" fill="#151D29" font-family="'Times New Roman', Times, serif" font-size="101" font-style="italic" letter-spacing="-3">The reply</text>
+<path d="M0 177 H880 V181 H0Z" fill="#151D29"/>
+<path d="M0 181 H880 V662 H0Z" fill="#FFF3D9"/>
+<text x="36" y="215" fill="#151D29" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="bold" letter-spacing="4">BEAT</text>
+<path d="M198 225 V588" fill="none" stroke="#D3C5A8" stroke-width="1.45" stroke-dasharray="5 5"/>
+<path d="M198 221 v12" fill="none" stroke="#151D29" stroke-width="2.2"/>
+<path d="M359 225 V588" fill="none" stroke="#D3C5A8" stroke-width="1.45" stroke-dasharray="5 5"/>
+<path d="M359 221 v12" fill="none" stroke="#151D29" stroke-width="2.2"/>
+<path d="M520 225 V588" fill="none" stroke="#D3C5A8" stroke-width="1.45" stroke-dasharray="5 5"/>
+<path d="M520 221 v12" fill="none" stroke="#151D29" stroke-width="2.2"/>
+<path d="M681 225 V588" fill="none" stroke="#D3C5A8" stroke-width="1.45" stroke-dasharray="5 5"/>
+<path d="M681 221 v12" fill="none" stroke="#151D29" stroke-width="2.2"/>
+<path d="M842 225 V588" fill="none" stroke="#D3C5A8" stroke-width="1.45" stroke-dasharray="5 5"/>
+<path d="M842 221 v12" fill="none" stroke="#151D29" stroke-width="2.2"/>
+<text x="203" y="215" fill="#151D29" font-family="Helvetica, Arial, sans-serif" font-size="27" font-weight="bold">1</text>
+<path d="M278.5 224 v7" fill="none" stroke="#9B917D" stroke-width="1.5"/>
+<text x="364" y="215" fill="#151D29" font-family="Helvetica, Arial, sans-serif" font-size="27" font-weight="bold">2</text>
+<path d="M439.5 224 v7" fill="none" stroke="#9B917D" stroke-width="1.5"/>
+<text x="525" y="215" fill="#151D29" font-family="Helvetica, Arial, sans-serif" font-size="27" font-weight="bold">3</text>
+<path d="M600.5 224 v7" fill="none" stroke="#9B917D" stroke-width="1.5"/>
+<text x="686" y="215" fill="#151D29" font-family="Helvetica, Arial, sans-serif" font-size="27" font-weight="bold">4</text>
+<path d="M761.5 224 v7" fill="none" stroke="#9B917D" stroke-width="1.5"/>
+<g aria-label="Violin I · F5 E5 D5"><text x="34" y="295" fill="#151D29" font-family="Georgia, 'Times New Roman', serif" font-size="34" >Violin I</text>
+<path d="M211.5 269.75 q69.35 -2.36 171.86 1.55 L513 271.8 L513 278.2 Q277.83 281.62 211.5 280.25Z" fill="#A2450A"/>
+<path d="M211.5 274.5 Q265.77 273.85 452.7 275" fill="none" stroke="#FFF3D9" stroke-width="1.15"/>
+<g transform="translate(211 275)" >
+<ellipse cx="0" cy="0" rx="14.6" ry="10" fill="#A2450A" transform="rotate(-23 0 0)"/>
+<ellipse cx="0" cy="0" rx="5.5" ry="8.1" fill="#FFF3D9" transform="rotate(-33 0 0)"/>
+</g><text x="229" y="263" fill="#A2450A" font-family="Helvetica, Arial, sans-serif" font-size="30" font-weight="bold">F5</text>
+<path d="M533.5 275.75 q32.32 -2.36 80.08 1.55 L674 277.8 L674 284.2 Q564.41 287.62 533.5 286.25Z" fill="#A2450A"/>
+<path d="M533.5 280.5 Q558.79 279.85 645.9 281" fill="none" stroke="#FFF3D9" stroke-width="1.15"/>
+<g transform="translate(533 281)" >
+<ellipse cx="0" cy="0" rx="14.6" ry="10" fill="#A2450A" transform="rotate(-23 0 0)"/>
+</g><text x="551" y="269" fill="#A2450A" font-family="Helvetica, Arial, sans-serif" font-size="30" font-weight="bold">E5</text>
+<path d="M694.5 287.75 q33.93 -2.36 84.07 0.95 L842 289.2 L842 296.8 Q726.95 299.62 694.5 298.25Z" fill="#A2450A"/>
+<path d="M694.5 292.5 Q721.05 291.85 812.5 293" fill="none" stroke="#FFF3D9" stroke-width="1.15"/>
+<g transform="translate(694 293)" >
+<ellipse cx="0" cy="0" rx="14.6" ry="10" fill="#A2450A" transform="rotate(-23 0 0)"/>
+</g><text x="712" y="281" fill="#A2450A" font-family="Helvetica, Arial, sans-serif" font-size="30" font-weight="bold">D5</text>
+<path d="M694 303 Q761 336 842 310 L842 315 Q757 346 694 303Z" fill="#A2450A"/>
+<text x="764" y="281" fill="#A2450A" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="bold" letter-spacing="2">TIE</text>
+</g>
+<g aria-label="Violin II · A4 A4 A4 A4 A4 A4 A4 A4"><text x="34" y="362" fill="#151D29" font-family="Georgia, 'Times New Roman', serif" font-size="34" >Violin II</text>
+<path d="M211.5 347.6 q10.12 -1.53 25.08 1 L255.5 349.1 L255.5 352.9 Q221.18 355.28 211.5 354.4Z" fill="#00756F"/>
+<g transform="translate(211 351)" >
+<ellipse cx="0" cy="0" rx="14.6" ry="10" fill="#00756F" transform="rotate(-23 0 0)"/>
+</g><text x="229" y="339" fill="#00756F" font-family="Helvetica, Arial, sans-serif" font-size="30" font-weight="bold">A4</text>
+<path d="M292 347.6 q10.12 -1.53 25.08 1 L336 349.1 L336 352.9 Q301.68 355.28 292 354.4Z" fill="#00756F"/>
+<g transform="translate(291.5 351)" >
+<ellipse cx="0" cy="0" rx="14.6" ry="10" fill="#00756F" transform="rotate(-23 0 0)"/>
+</g><path d="M372.5 347.6 q10.12 -1.53 25.08 1 L416.5 349.1 L416.5 352.9 Q382.18 355.28 372.5 354.4Z" fill="#00756F"/>
+<g transform="translate(372 351)" >
+<ellipse cx="0" cy="0" rx="14.6" ry="10" fill="#00756F" transform="rotate(-23 0 0)"/>
+</g><path d="M453 347.6 q10.12 -1.53 25.08 1 L497 349.1 L497 352.9 Q462.68 355.28 453 354.4Z" fill="#00756F"/>
+<g transform="translate(452.5 351)" >
+<ellipse cx="0" cy="0" rx="14.6" ry="10" fill="#00756F" transform="rotate(-23 0 0)"/>
+</g><path d="M533.5 347.6 q10.12 -1.53 25.08 1 L577.5 349.1 L577.5 352.9 Q543.18 355.28 533.5 354.4Z" fill="#00756F"/>
+<g transform="translate(533 351)" >
+<ellipse cx="0" cy="0" rx="14.6" ry="10" fill="#00756F" transform="rotate(-23 0 0)"/>
+</g><path d="M614 347.6 q10.12 -1.53 25.08 1 L658 349.1 L658 352.9 Q623.68 355.28 614 354.4Z" fill="#00756F"/>
+<g transform="translate(613.5 351)" >
+<ellipse cx="0" cy="0" rx="14.6" ry="10" fill="#00756F" transform="rotate(-23 0 0)"/>
+</g><path d="M694.5 347.6 q10.12 -1.53 25.08 1 L738.5 349.1 L738.5 352.9 Q704.18 355.28 694.5 354.4Z" fill="#00756F"/>
+<g transform="translate(694 351)" >
+<ellipse cx="0" cy="0" rx="14.6" ry="10" fill="#00756F" transform="rotate(-23 0 0)"/>
+</g><path d="M775 347.6 q10.12 -1.53 25.08 1 L819 349.1 L819 352.9 Q784.68 355.28 775 354.4Z" fill="#00756F"/>
+<g transform="translate(774.5 351)" >
+<ellipse cx="0" cy="0" rx="14.6" ry="10" fill="#00756F" transform="rotate(-23 0 0)"/>
+</g></g>
+<g aria-label="Viola · D4"><text x="34" y="459" fill="#151D29" font-family="Georgia, 'Times New Roman', serif" font-size="34" >Viola</text>
+<path d="M211.5 442.75 q143.41 -2.36 355.4 1.55 L835 444.8 L835 451.2 Q348.67 454.62 211.5 453.25Z" fill="#6C49A2"/>
+<path d="M211.5 447.5 Q323.73 446.85 710.3 448" fill="none" stroke="#FFF3D9" stroke-width="1.15"/>
+<g transform="translate(211 448)" >
+<ellipse cx="0" cy="0" rx="14.6" ry="10" fill="#6C49A2" transform="rotate(-23 0 0)"/>
+<ellipse cx="0" cy="0" rx="5.5" ry="8.1" fill="#FFF3D9" transform="rotate(-33 0 0)"/>
+</g><text x="229" y="436" fill="#6C49A2" font-family="Helvetica, Arial, sans-serif" font-size="30" font-weight="bold">D4</text>
+</g>
+<g aria-label="Cello · D3 E3 F3 A3"><text x="34" y="531" fill="#151D29" font-family="Georgia, 'Times New Roman', serif" font-size="34" >Cello</text>
+<path d="M211.5 534 q32.32 -3.15 80.08 3.3 L352 537.8 L352 544.2 Q242.41 549.82 211.5 548Z" fill="#C03926"/>
+<path d="M211.5 540.5 Q236.79 539.46 323.9 541" fill="none" stroke="#FFF3D9" stroke-width="1.15"/>
+<g transform="translate(211 541)" >
+<ellipse cx="0" cy="0" rx="14.6" ry="10" fill="#C03926" transform="rotate(-23 0 0)"/>
+</g><text x="229" y="529" fill="#C03926" font-family="Helvetica, Arial, sans-serif" font-size="30" font-weight="bold">D3</text>
+<path d="M372.5 522 q32.32 -3.15 80.08 3.3 L513 525.8 L513 532.2 Q403.41 537.82 372.5 536Z" fill="#C03926"/>
+<path d="M372.5 528.5 Q397.79 527.46 484.9 529" fill="none" stroke="#FFF3D9" stroke-width="1.15"/>
+<g transform="translate(372 529)" >
+<ellipse cx="0" cy="0" rx="14.6" ry="10" fill="#C03926" transform="rotate(-23 0 0)"/>
+</g><text x="390" y="517" fill="#C03926" font-family="Helvetica, Arial, sans-serif" font-size="30" font-weight="bold">E3</text>
+<path d="M533.5 516 q32.32 -3.15 80.08 3.3 L674 519.8 L674 526.2 Q564.41 531.82 533.5 530Z" fill="#C03926"/>
+<path d="M533.5 522.5 Q558.79 521.46 645.9 523" fill="none" stroke="#FFF3D9" stroke-width="1.15"/>
+<g transform="translate(533 523)" >
+<ellipse cx="0" cy="0" rx="14.6" ry="10" fill="#C03926" transform="rotate(-23 0 0)"/>
+</g><text x="551" y="511" fill="#C03926" font-family="Helvetica, Arial, sans-serif" font-size="30" font-weight="bold">F3</text>
+<path d="M694.5 492 q32.32 -3.15 80.08 3.3 L835 495.8 L835 502.2 Q725.41 507.82 694.5 506Z" fill="#C03926"/>
+<path d="M694.5 498.5 Q719.79 497.46 806.9 499" fill="none" stroke="#FFF3D9" stroke-width="1.15"/>
+<g transform="translate(694 499)" >
+<ellipse cx="0" cy="0" rx="14.6" ry="10" fill="#C03926" transform="rotate(-23 0 0)"/>
+</g><text x="712" y="487" fill="#C03926" font-family="Helvetica, Arial, sans-serif" font-size="30" font-weight="bold">A3</text>
+</g>
+<path d="M34 600 H846" fill="none" stroke="#151D29" stroke-width="2.2"/>
+<text x="34" y="644" fill="#151D29" font-family="'Times New Roman', Times, serif" font-size="35" font-style="italic">The same call, two octaves lower.</text>
+<text x="847" y="644" fill="#151D29" font-family="Helvetica, Arial, sans-serif" font-size="28" font-weight="bold" text-anchor="end" letter-spacing="1">0:03.78</text>
+
+</g>
+<g transform="translate(20 1032)" >
+<path d="M0 0h880v662h-880Z" fill="#FFF3D9"/>
+<defs><clipPath id="engraving-3"><rect x="486" y="0" width="394" height="179"/>
+</clipPath></defs>
+<g clip-path="url(#engraving-3)"><circle cx="729" cy="119" r="127" fill="#B79CEF"/>
+<path d="M624 -30L570 265" fill="none" stroke="#151D29" stroke-width="2.2"/>
+<path d="M692 -30L652 265" fill="none" stroke="#151D29" stroke-width="2.5"/>
+<path d="M760 -30L734 265" fill="none" stroke="#151D29" stroke-width="2.8000000000000003"/>
+<path d="M828 -30L816 265" fill="none" stroke="#151D29" stroke-width="3.1"/>
+<g transform="translate(714 118) rotate(-8) scale(0.86)" >
+<path d="M-154 -88 Q0 -161 154 -88 L148 -33 Q123 -68 107 -47 Q100 -34 117 -34 Q110 -24 95 -34 Q83 -54 65 -30 C50 -3 81 11 115 -1 C130 -3 132 -9 134 -10 Q128 6 118 10 Q113 28 126 66 L142 75 L143 90 Q103 87 65 81 L68 67 L91 62 Q109 57 92 27 C76 -2 -76 -2 -92 27 Q-109 57 -91 62 L-68 67 L-65 81 Q-103 87 -143 90 L-142 75 L-126 66 Q-113 28 -118 10 Q-128 6 -134 -10 Q-132 -3 -115 -1 C-81 11 -50 -3 -65 -30 Q-83 -54 -95 -34 Q-110 -24 -117 -34 Q-100 -34 -107 -47 Q-123 -68 -148 -33Z" fill="#151D29"/>
+<path d="M-4 -24 C-36 -31 -56 -61 -35 -75 C-18 -85 -8 -65 0 -71 C8 -65 18 -85 35 -75 C56 -61 36 -31 4 -24 L0 -47Z" fill="#B79CEF"/>
+<circle cx="0" cy="-74" r="9" fill="#151D29"/>
+<path d="M-149 -84 Q0 -151 149 -84" fill="none" stroke="#FFF3D9" stroke-width="1.35"/>
+<path d="M-149 -80 Q0 -147 149 -80" fill="none" stroke="#FFF3D9" stroke-width="1.35"/>
+<path d="M-149 -76 Q0 -143 149 -76" fill="none" stroke="#FFF3D9" stroke-width="1.35"/>
+<path d="M-149 -72 Q0 -139 149 -72" fill="none" stroke="#FFF3D9" stroke-width="1.35"/>
+<path d="M-134 82 L-76 76 M134 82 L76 76 M-113 1 Q-58 15 -54 -24 M113 1 Q58 15 54 -24" fill="none" stroke="#FFF3D9" stroke-width="1.7"/>
+<path d="M-53 -5 l12 -12" fill="none" stroke="#FFF3D9" stroke-width="1.1"/>
+<path d="M-42 -5 l12 -12" fill="none" stroke="#FFF3D9" stroke-width="1.1"/>
+<path d="M-31 -5 l12 -12" fill="none" stroke="#FFF3D9" stroke-width="1.1"/>
+<path d="M-20 -5 l12 -12" fill="none" stroke="#FFF3D9" stroke-width="1.1"/>
+<path d="M-9 -5 l12 -12" fill="none" stroke="#FFF3D9" stroke-width="1.1"/>
+<path d="M2 -5 l12 -12" fill="none" stroke="#FFF3D9" stroke-width="1.1"/>
+<path d="M13 -5 l12 -12" fill="none" stroke="#FFF3D9" stroke-width="1.1"/>
+<path d="M24 -5 l12 -12" fill="none" stroke="#FFF3D9" stroke-width="1.1"/>
+<path d="M35 -5 l12 -12" fill="none" stroke="#FFF3D9" stroke-width="1.1"/>
+<path d="M46 -5 l12 -12" fill="none" stroke="#FFF3D9" stroke-width="1.1"/>
+</g><g transform="translate(520 52) scale(25)" >
+<path d="M0 -1 Q.05 -.06 .85 0 Q.05 .07 0 1 Q-.05 .07 -.85 0 Q-.05 -.06 0 -1" fill="#F3633E"/>
+</g></g><text x="36" y="48" fill="#151D29" font-family="Helvetica, Arial, sans-serif" font-size="23" font-weight="bold" letter-spacing="4.4">AFTER YOU</text>
+<path d="M222 40 H280" fill="none" stroke="#151D29" stroke-width="2.6"/>
+<text x="304" y="48" fill="#151D29" font-family="Helvetica, Arial, sans-serif" font-size="23" font-weight="bold" letter-spacing="3.5">BAR 03</text>
+<text x="31" y="143" fill="#151D29" font-family="'Times New Roman', Times, serif" font-size="101" font-style="italic" letter-spacing="-3">The wait</text>
+<path d="M0 177 H880 V181 H0Z" fill="#151D29"/>
+<path d="M0 181 H880 V662 H0Z" fill="#FFF3D9"/>
+<text x="36" y="215" fill="#151D29" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="bold" letter-spacing="4">BEAT</text>
+<path d="M198 225 V588" fill="none" stroke="#D3C5A8" stroke-width="1.45" stroke-dasharray="5 5"/>
+<path d="M198 221 v12" fill="none" stroke="#151D29" stroke-width="2.2"/>
+<path d="M359 225 V588" fill="none" stroke="#D3C5A8" stroke-width="1.45" stroke-dasharray="5 5"/>
+<path d="M359 221 v12" fill="none" stroke="#151D29" stroke-width="2.2"/>
+<path d="M520 225 V588" fill="none" stroke="#D3C5A8" stroke-width="1.45" stroke-dasharray="5 5"/>
+<path d="M520 221 v12" fill="none" stroke="#151D29" stroke-width="2.2"/>
+<path d="M681 225 V588" fill="none" stroke="#D3C5A8" stroke-width="1.45" stroke-dasharray="5 5"/>
+<path d="M681 221 v12" fill="none" stroke="#151D29" stroke-width="2.2"/>
+<path d="M842 225 V588" fill="none" stroke="#D3C5A8" stroke-width="1.45" stroke-dasharray="5 5"/>
+<path d="M842 221 v12" fill="none" stroke="#151D29" stroke-width="2.2"/>
+<text x="203" y="215" fill="#151D29" font-family="Helvetica, Arial, sans-serif" font-size="27" font-weight="bold">1</text>
+<path d="M278.5 224 v7" fill="none" stroke="#9B917D" stroke-width="1.5"/>
+<text x="364" y="215" fill="#151D29" font-family="Helvetica, Arial, sans-serif" font-size="27" font-weight="bold">2</text>
+<path d="M439.5 224 v7" fill="none" stroke="#9B917D" stroke-width="1.5"/>
+<text x="525" y="215" fill="#151D29" font-family="Helvetica, Arial, sans-serif" font-size="27" font-weight="bold">3</text>
+<path d="M600.5 224 v7" fill="none" stroke="#9B917D" stroke-width="1.5"/>
+<text x="686" y="215" fill="#151D29" font-family="Helvetica, Arial, sans-serif" font-size="27" font-weight="bold">4</text>
+<path d="M761.5 224 v7" fill="none" stroke="#9B917D" stroke-width="1.5"/>
+<g aria-label="Violin I · D5 C♯5"><text x="34" y="307" fill="#151D29" font-family="Georgia, 'Times New Roman', serif" font-size="34" >Violin I</text>
+<path d="M198 287.75 q72.45 -2.36 179.55 1.55 L513 289.8 L513 296.2 Q267.3 299.62 198 298.25Z" fill="#A2450A"/>
+<path d="M198 292.5 Q254.7 291.85 450 293" fill="none" stroke="#FFF3D9" stroke-width="1.15"/>
+<text x="217" y="281" fill="#A2450A" font-family="Helvetica, Arial, sans-serif" font-size="30" font-weight="bold">D5</text>
+<path d="M198 310 Q360 338 481 303 Q368 350 198 315Z" fill="#A2450A"/>
+<text x="290" y="281" fill="#A2450A" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="bold" letter-spacing="2">HELD</text>
+<path d="M533.5 293.75 q69.35 -2.36 171.86 1.55 L835 295.8 L835 302.2 Q599.83 305.62 533.5 304.25Z" fill="#A2450A"/>
+<path d="M533.5 298.5 Q587.77 297.85 774.7 299" fill="none" stroke="#FFF3D9" stroke-width="1.15"/>
+<g transform="translate(533 299)" >
+<ellipse cx="0" cy="0" rx="14.6" ry="10" fill="#A2450A" transform="rotate(-23 0 0)"/>
+<ellipse cx="0" cy="0" rx="5.5" ry="8.1" fill="#FFF3D9" transform="rotate(-33 0 0)"/>
+</g><text x="551" y="287" fill="#A2450A" font-family="Helvetica, Arial, sans-serif" font-size="30" font-weight="bold">C♯5</text>
+</g>
+<g aria-label="Violin II · G4"><text x="34" y="374" fill="#151D29" font-family="Georgia, 'Times New Roman', serif" font-size="34" >Violin II</text>
+<path d="M211.5 357.75 q143.41 -2.36 355.4 1.55 L835 359.8 L835 366.2 Q348.67 369.62 211.5 368.25Z" fill="#00756F"/>
+<path d="M211.5 362.5 Q323.73 361.85 710.3 363" fill="none" stroke="#FFF3D9" stroke-width="1.15"/>
+<g transform="translate(211 363)" >
+<ellipse cx="0" cy="0" rx="14.6" ry="10" fill="#00756F" transform="rotate(-23 0 0)"/>
+<ellipse cx="0" cy="0" rx="5.5" ry="8.1" fill="#FFF3D9" transform="rotate(-33 0 0)"/>
+</g><text x="229" y="351" fill="#00756F" font-family="Helvetica, Arial, sans-serif" font-size="30" font-weight="bold">G4</text>
+</g>
+<g aria-label="Viola · E4"><text x="34" y="447" fill="#151D29" font-family="Georgia, 'Times New Roman', serif" font-size="34" >Viola</text>
+<path d="M211.5 430.75 q143.41 -2.36 355.4 1.55 L835 432.8 L835 439.2 Q348.67 442.62 211.5 441.25Z" fill="#6C49A2"/>
+<path d="M211.5 435.5 Q323.73 434.85 710.3 436" fill="none" stroke="#FFF3D9" stroke-width="1.15"/>
+<g transform="translate(211 436)" >
+<ellipse cx="0" cy="0" rx="14.6" ry="10" fill="#6C49A2" transform="rotate(-23 0 0)"/>
+<ellipse cx="0" cy="0" rx="5.5" ry="8.1" fill="#FFF3D9" transform="rotate(-33 0 0)"/>
+</g><text x="229" y="424" fill="#6C49A2" font-family="Helvetica, Arial, sans-serif" font-size="30" font-weight="bold">E4</text>
+</g>
+<g aria-label="Cello · A2"><text x="34" y="582" fill="#151D29" font-family="Georgia, 'Times New Roman', serif" font-size="34" >Cello</text>
+<path d="M211.5 565.75 q143.41 -2.36 355.4 1.55 L835 567.8 L835 574.2 Q348.67 577.62 211.5 576.25Z" fill="#C03926"/>
+<path d="M211.5 570.5 Q323.73 569.85 710.3 571" fill="none" stroke="#FFF3D9" stroke-width="1.15"/>
+<g transform="translate(211 571)" >
+<ellipse cx="0" cy="0" rx="14.6" ry="10" fill="#C03926" transform="rotate(-23 0 0)"/>
+<ellipse cx="0" cy="0" rx="5.5" ry="8.1" fill="#FFF3D9" transform="rotate(-33 0 0)"/>
+</g><text x="229" y="559" fill="#C03926" font-family="Helvetica, Arial, sans-serif" font-size="30" font-weight="bold">A2</text>
+</g>
+<path d="M34 600 H846" fill="none" stroke="#151D29" stroke-width="2.2"/>
+<text x="34" y="644" fill="#151D29" font-family="'Times New Roman', Times, serif" font-size="35" font-style="italic">On beat three, slip down to C♯.</text>
+<text x="847" y="644" fill="#151D29" font-family="Helvetica, Arial, sans-serif" font-size="28" font-weight="bold" text-anchor="end" letter-spacing="1">0:07.12</text>
+
+</g>
+<g transform="translate(920 1032)" >
+<path d="M0 0h880v662h-880Z" fill="#FFF3D9"/>
+<defs><clipPath id="engraving-4"><rect x="486" y="0" width="394" height="179"/>
+</clipPath></defs>
+<g clip-path="url(#engraving-4)"><circle cx="695" cy="85" r="132" fill="#2EB5A5"/>
+<path d="M627 -20L737 244" fill="none" stroke="#151D29" stroke-width="2.25"/>
+<path d="M660 -20L781 244" fill="none" stroke="#151D29" stroke-width="2.55"/>
+<path d="M693 -20L825 244" fill="none" stroke="#151D29" stroke-width="2.85"/>
+<path d="M726 -20L869 244" fill="none" stroke="#151D29" stroke-width="3.15"/>
+<g transform="translate(739 85) rotate(-23) scale(1.02)" >
+<path d="M-162 -37 H224 L236 -17 H-162Z" fill="#151D29"/>
+<path d="M-193 -39h38v23h-38Z" fill="#151D29"/>
+<path d="M-176 -38h3v21h-3Z" fill="#FFF3D9"/>
+<path d="M-160 -38h3v21h-3Z" fill="#FFF3D9"/>
+<path d="M-145 -31 H196 M-134 -24 H55" fill="none" stroke="#FFF3D9" stroke-width="1.7"/>
+<path d="M-128 -12 H30 V1 H-2 Q-31 16 -13 32 H37 V57 H-113 L-128 42Z" fill="#151D29"/>
+<path d="M-123 37 L-112 51 H9 L-8 45 H-109Z" fill="#2EB5A5"/>
+<circle cx="-78" cy="17" r="22" fill="#FFF3D9"/>
+<circle cx="-78" cy="17" r="17" fill="#151D29"/>
+<circle cx="-78" cy="17" r="10" fill="#2EB5A5"/>
+<path d="M-121 -4 H-6" fill="none" stroke="#FFF3D9" stroke-width="2"/>
+<path d="M27 31h230v23h-230Z" fill="#151D29"/>
+<path d="M37 35 H250" fill="none" stroke="#FFF3D9" stroke-width="1.55"/>
+<path d="M37 39 H250" fill="none" stroke="#FFF3D9" stroke-width="1.55"/>
+<path d="M37 43 H250" fill="none" stroke="#FFF3D9" stroke-width="1.55"/>
+<path d="M37 47 H250" fill="none" stroke="#FFF3D9" stroke-width="1.55"/>
+<path d="M37 51 H250" fill="none" stroke="#FFF3D9" stroke-width="1.55"/>
+<path d="M10 32h21v24h-21Z" fill="#FFF3D9"/>
+<path d="M14 32h13v24h-13Z" fill="#151D29"/>
+<path d="M48 -42h99v30h-99Z" fill="#151D29"/>
+<path d="M49 -40 l3 27" fill="none" stroke="#FFF3D9" stroke-width="1.5"/>
+<path d="M55 -40 l3 27" fill="none" stroke="#FFF3D9" stroke-width="1.5"/>
+<path d="M61 -40 l3 27" fill="none" stroke="#FFF3D9" stroke-width="1.5"/>
+<path d="M67 -40 l3 27" fill="none" stroke="#FFF3D9" stroke-width="1.5"/>
+<path d="M73 -40 l3 27" fill="none" stroke="#FFF3D9" stroke-width="1.5"/>
+<path d="M79 -40 l3 27" fill="none" stroke="#FFF3D9" stroke-width="1.5"/>
+<path d="M85 -40 l3 27" fill="none" stroke="#FFF3D9" stroke-width="1.5"/>
+<path d="M91 -40 l3 27" fill="none" stroke="#FFF3D9" stroke-width="1.5"/>
+<path d="M97 -40 l3 27" fill="none" stroke="#FFF3D9" stroke-width="1.5"/>
+<path d="M103 -40 l3 27" fill="none" stroke="#FFF3D9" stroke-width="1.5"/>
+<path d="M109 -40 l3 27" fill="none" stroke="#FFF3D9" stroke-width="1.5"/>
+<path d="M115 -40 l3 27" fill="none" stroke="#FFF3D9" stroke-width="1.5"/>
+<path d="M121 -40 l3 27" fill="none" stroke="#FFF3D9" stroke-width="1.5"/>
+<path d="M127 -40 l3 27" fill="none" stroke="#FFF3D9" stroke-width="1.5"/>
+<path d="M133 -40 l3 27" fill="none" stroke="#FFF3D9" stroke-width="1.5"/>
+<path d="M139 -40 l3 27" fill="none" stroke="#FFF3D9" stroke-width="1.5"/>
+</g><g transform="translate(527 65) scale(20)" >
+<path d="M0 -1 Q.05 -.06 .85 0 Q.05 .07 0 1 Q-.05 .07 -.85 0 Q-.05 -.06 0 -1" fill="#151D29"/>
+</g></g><text x="36" y="48" fill="#151D29" font-family="Helvetica, Arial, sans-serif" font-size="23" font-weight="bold" letter-spacing="4.4">AFTER YOU</text>
+<path d="M222 40 H280" fill="none" stroke="#151D29" stroke-width="2.6"/>
+<text x="304" y="48" fill="#151D29" font-family="Helvetica, Arial, sans-serif" font-size="23" font-weight="bold" letter-spacing="3.5">BAR 04</text>
+<text x="31" y="143" fill="#151D29" font-family="'Times New Roman', Times, serif" font-size="101" font-style="italic" letter-spacing="-3">The lift</text>
+<path d="M0 177 H880 V181 H0Z" fill="#151D29"/>
+<path d="M0 181 H880 V662 H0Z" fill="#FFF3D9"/>
+<text x="36" y="215" fill="#151D29" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="bold" letter-spacing="4">BEAT</text>
+<path d="M198 225 V588" fill="none" stroke="#D3C5A8" stroke-width="1.45" stroke-dasharray="5 5"/>
+<path d="M198 221 v12" fill="none" stroke="#151D29" stroke-width="2.2"/>
+<path d="M359 225 V588" fill="none" stroke="#D3C5A8" stroke-width="1.45" stroke-dasharray="5 5"/>
+<path d="M359 221 v12" fill="none" stroke="#151D29" stroke-width="2.2"/>
+<path d="M520 225 V588" fill="none" stroke="#D3C5A8" stroke-width="1.45" stroke-dasharray="5 5"/>
+<path d="M520 221 v12" fill="none" stroke="#151D29" stroke-width="2.2"/>
+<path d="M681 225 V588" fill="none" stroke="#D3C5A8" stroke-width="1.45" stroke-dasharray="5 5"/>
+<path d="M681 221 v12" fill="none" stroke="#151D29" stroke-width="2.2"/>
+<path d="M842 225 V588" fill="none" stroke="#D3C5A8" stroke-width="1.45" stroke-dasharray="5 5"/>
+<path d="M842 221 v12" fill="none" stroke="#151D29" stroke-width="2.2"/>
+<text x="203" y="215" fill="#151D29" font-family="Helvetica, Arial, sans-serif" font-size="27" font-weight="bold">1</text>
+<path d="M278.5 224 v7" fill="none" stroke="#9B917D" stroke-width="1.5"/>
+<text x="364" y="215" fill="#151D29" font-family="Helvetica, Arial, sans-serif" font-size="27" font-weight="bold">2</text>
+<path d="M439.5 224 v7" fill="none" stroke="#9B917D" stroke-width="1.5"/>
+<text x="525" y="215" fill="#151D29" font-family="Helvetica, Arial, sans-serif" font-size="27" font-weight="bold">3</text>
+<path d="M600.5 224 v7" fill="none" stroke="#9B917D" stroke-width="1.5"/>
+<text x="686" y="215" fill="#151D29" font-family="Helvetica, Arial, sans-serif" font-size="27" font-weight="bold">4</text>
+<path d="M761.5 224 v7" fill="none" stroke="#9B917D" stroke-width="1.5"/>
+<g aria-label="Violin I · D5"><text x="34" y="304" fill="#151D29" font-family="Georgia, 'Times New Roman', serif" font-size="34" >Violin I</text>
+<path d="M211.5 287.75 q143.41 -2.36 355.4 3.75 L835 292 L835 294 Q348.67 299.62 211.5 298.25Z" fill="#A2450A"/>
+<path d="M211.5 292.5 Q323.73 291.85 710.3 293" fill="none" stroke="#FFF3D9" stroke-width="1.15"/>
+<g transform="translate(211 293)" >
+<ellipse cx="0" cy="0" rx="14.6" ry="10" fill="#A2450A" transform="rotate(-23 0 0)"/>
+<ellipse cx="0" cy="0" rx="5.5" ry="8.1" fill="#FFF3D9" transform="rotate(-33 0 0)"/>
+</g><text x="229" y="281" fill="#A2450A" font-family="Helvetica, Arial, sans-serif" font-size="30" font-weight="bold">D5</text>
+</g>
+<g aria-label="Violin II · F4"><text x="34" y="386" fill="#151D29" font-family="Georgia, 'Times New Roman', serif" font-size="34" >Violin II</text>
+<path d="M211.5 369.75 q143.41 -2.36 355.4 3.75 L835 374 L835 376 Q348.67 381.62 211.5 380.25Z" fill="#00756F"/>
+<path d="M211.5 374.5 Q323.73 373.85 710.3 375" fill="none" stroke="#FFF3D9" stroke-width="1.15"/>
+<g transform="translate(211 375)" >
+<ellipse cx="0" cy="0" rx="14.6" ry="10" fill="#00756F" transform="rotate(-23 0 0)"/>
+<ellipse cx="0" cy="0" rx="5.5" ry="8.1" fill="#FFF3D9" transform="rotate(-33 0 0)"/>
+</g><text x="229" y="363" fill="#00756F" font-family="Helvetica, Arial, sans-serif" font-size="30" font-weight="bold">F4</text>
+</g>
+<g aria-label="Viola · A3"><text x="34" y="489" fill="#151D29" font-family="Georgia, 'Times New Roman', serif" font-size="34" >Viola</text>
+<path d="M211.5 472.75 q143.41 -2.36 355.4 3.75 L835 477 L835 479 Q348.67 484.62 211.5 483.25Z" fill="#6C49A2"/>
+<path d="M211.5 477.5 Q323.73 476.85 710.3 478" fill="none" stroke="#FFF3D9" stroke-width="1.15"/>
+<g transform="translate(211 478)" >
+<ellipse cx="0" cy="0" rx="14.6" ry="10" fill="#6C49A2" transform="rotate(-23 0 0)"/>
+<ellipse cx="0" cy="0" rx="5.5" ry="8.1" fill="#FFF3D9" transform="rotate(-33 0 0)"/>
+</g><text x="229" y="466" fill="#6C49A2" font-family="Helvetica, Arial, sans-serif" font-size="30" font-weight="bold">A3</text>
+</g>
+<g aria-label="Cello · D3"><text x="34" y="552" fill="#151D29" font-family="Georgia, 'Times New Roman', serif" font-size="34" >Cello</text>
+<path d="M211.5 535.75 q143.41 -2.36 355.4 3.75 L835 540 L835 542 Q348.67 547.62 211.5 546.25Z" fill="#C03926"/>
+<path d="M211.5 540.5 Q323.73 539.85 710.3 541" fill="none" stroke="#FFF3D9" stroke-width="1.15"/>
+<g transform="translate(211 541)" >
+<ellipse cx="0" cy="0" rx="14.6" ry="10" fill="#C03926" transform="rotate(-23 0 0)"/>
+<ellipse cx="0" cy="0" rx="5.5" ry="8.1" fill="#FFF3D9" transform="rotate(-33 0 0)"/>
+</g><text x="229" y="529" fill="#C03926" font-family="Helvetica, Arial, sans-serif" font-size="30" font-weight="bold">D3</text>
+</g>
+<path d="M34 600 H846" fill="none" stroke="#151D29" stroke-width="2.2"/>
+<text x="34" y="644" fill="#151D29" font-family="'Times New Roman', Times, serif" font-size="35" font-style="italic">Four beats to let the sound go.</text>
+<text x="847" y="644" fill="#151D29" font-family="Helvetica, Arial, sans-serif" font-size="28" font-weight="bold" text-anchor="end" letter-spacing="1">0:10.45</text>
+
+</g><text x="42" y="1752" fill="#FFF3D9" font-family="'Times New Roman', Times, serif" font-size="32" font-style="italic">Read across each bar. The grid marks beats. Height follows pitch within each part. Each new stroke has a notehead.</text>
+<path d="M40 1786 H1780" fill="none" stroke="#68717C" stroke-width="1.7"/>
+<text x="43" y="1844" fill="#FFF3D9" font-family="Helvetica, Arial, sans-serif" font-size="25" font-weight="bold" letter-spacing="3">LISTEN</text>
+<text x="43" y="1882" fill="#FFF3D9" font-family="Helvetica, Arial, sans-serif" font-size="25" font-weight="bold" letter-spacing="3">AGAIN</text>
+<text x="296" y="1840" fill="#FFBD3F" font-family="Helvetica, Arial, sans-serif" font-size="24" font-weight="bold" letter-spacing="2">0:17</text>
+<text x="296" y="1887" fill="#FFF3D9" font-family="'Times New Roman', Times, serif" font-size="37" >Two soloists</text>
+<text x="604" y="1840" fill="#F3633E" font-family="Helvetica, Arial, sans-serif" font-size="24" font-weight="bold" letter-spacing="2">0:26</text>
+<text x="604" y="1887" fill="#FFF3D9" font-family="'Times New Roman', Times, serif" font-size="37" >Balance</text>
+<text x="912" y="1840" fill="#2EB5A5" font-family="Helvetica, Arial, sans-serif" font-size="24" font-weight="bold" letter-spacing="2">0:36</text>
+<text x="912" y="1887" fill="#FFF3D9" font-family="'Times New Roman', Times, serif" font-size="37" >Violin duet</text>
+<text x="1220" y="1840" fill="#B79CEF" font-family="Helvetica, Arial, sans-serif" font-size="24" font-weight="bold" letter-spacing="2">0:49</text>
+<text x="1220" y="1887" fill="#FFF3D9" font-family="'Times New Roman', Times, serif" font-size="37" >When to move</text>
+<text x="1528" y="1840" fill="#FFBD3F" font-family="Helvetica, Arial, sans-serif" font-size="24" font-weight="bold" letter-spacing="2">1:04</text>
+<text x="1528" y="1887" fill="#FFF3D9" font-family="'Times New Roman', Times, serif" font-size="37" >Add one F</text>
+
+</svg>

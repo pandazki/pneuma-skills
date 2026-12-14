@@ -165,7 +165,7 @@
   "onboarding": {
     "eyebrow": "星图 · 上手指引 · {{current}} / {{total}}",
     "step1_title": "欢迎来到星图",
-    "step1_body": "Cosmos 把任意内容投影成结构化的图 — 代码、散文、研究、业务流程。这第一屏是个*自举*：pneuma-skills 在投影自己。",
+    "step1_body": "Cosmos 把內容整理成圖譜。選一層查看其中的節點，再沿著連線探索它們的關係。",
     "step2_title": "项目 ↔ 详情",
     "step2_body": "两个视图层级共用同一张画布。项目视图每个分层只显示一张卡片；点卡片进入详情视图，展开该分层内的所有节点。用 P 键或侧栏 LEVEL 切换。",
     "step3_title": "信息 · 文件 · 导览",

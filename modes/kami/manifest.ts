@@ -210,6 +210,7 @@ const kamiManifest: ModeManifest = {
       "modes/kami/seed/pneuma-one-pager/":   "pneuma-one-pager/",
       "modes/kami/seed/kaku-portfolio/":     "kaku-portfolio/",
       "modes/kami/seed/nvda-equity-report/": "nvda-equity-report/",
+      "modes/kami/seed/lunar-atlas/": "lunar-atlas/",
     },
     seeds: [
       {
@@ -256,6 +257,14 @@ const kamiManifest: ModeManifest = {
           "zh-CN": "两页研报,带内嵌图表与财务表格。换上你的标的就能用。",
         },
         tags: ["Research", "Finance"],
+      },
+      {
+        id: "lunar-atlas",
+        sourceKey: "modes/kami/seed/lunar-atlas/",
+        thumbnail: "lunar-atlas.png",
+        displayName: { en: "Lunar moth atlas", "zh-CN": "月蛾图鉴" },
+        description: { en: "A single A4 natural history plate of three imaginary moths. Zoom in on the wing patterns.", "zh-CN": "一页 A4 博物图谱，放大细看三种虚构月蛾的翅纹。" },
+        tags: ["A4"],
       },
     ],
     params: [

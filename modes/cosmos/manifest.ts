@@ -12,8 +12,9 @@ import { normalizeCosmos, type Cosmos } from "./types.js";
 
 const cosmosManifest: ModeManifest = {
   name: "cosmos",
-  version: "0.5.3",
+  version: "0.5.4",
   changelog: {
+    "0.5.4": ["Explain how portable seeds can keep bundled scores, recordings and excerpts working after installation"],
     "0.5.3": ["Guided tours introduce prerequisites before the steps that use them and ground each stop in its source material"],
     "0.5.2": ["Perspective lens catalog rewritten to the steps[] shape, schema reference gains locator and excerpt on every source ref kind, visual-anchoring prose in present tense"],
     "0.5.1": ["Make skill discovery and guidance portable across Claude Code and Codex"],
@@ -91,6 +92,7 @@ const cosmosManifest: ModeManifest = {
     //   modes/cosmos/seed/<locale>/{cosmos.json, README.md}
     seedFiles: {
       "modes/cosmos/seed/{{_locale}}/": "",
+      "modes/cosmos/seed/quartet/": "./",
     },
     seeds: [
       {
@@ -107,6 +109,14 @@ const cosmosManifest: ModeManifest = {
           "zh-CN": "Pneuma Skills 项目投影到它自己的一张星图 —— 56 个节点,覆盖契约、运行时、后端、模式、外壳、参考。",
         },
         tags: ["Graph"],
+      },
+      {
+        id: "quartet",
+        sourceKey: "modes/cosmos/seed/quartet/",
+        thumbnail: "quartet.png",
+        displayName: { en: "Inside a string quartet", "zh-CN": "走进弦乐四重奏" },
+        description: { en: "Follow a guided tour of the cues and conversations that keep four players together.", "zh-CN": "沿导览路线探索四位乐手如何用声音和动作互相提示。" },
+        tags: ["Music"],
       },
     ],
     params: [],
