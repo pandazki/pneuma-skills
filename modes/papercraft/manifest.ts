@@ -211,7 +211,7 @@ The user just opened the papercraft workspace. Greet them briefly (1-2 sentences
         sourceKey: "modes/papercraft/seed/harbour-festival/",
         thumbnail: "harbour-festival.png",
         displayName: { en: "Lantern Harbour · Festival", "zh-CN": "灯火港湾 · 庆典", ja: "ランタンの港 · 祭り" },
-        description: { en: "Replay the 12-second harbour film with folding awnings, pennants and a sweeping lighthouse beam.", "zh-CN": "重放 12 秒纸艺短片，看店篷展开、彩旗飘动和灯塔扫过水面。", ja: "屋根や旗、灯台の光を加えた港の12秒のフィルムを再生します。" },
+        description: { en: "Watch a paper boat unfurl its sails as the harbour rises and the lighthouse sweeps the quay.", "zh-CN": "纸船扬帆，港口从纸面立起，灯塔的光掠过码头。", ja: "港が立ち上がり、紙の船が帆を広げ、灯台の光が岸壁を照らします。" },
         tags: ["film", "three.js"],
       },
     ],

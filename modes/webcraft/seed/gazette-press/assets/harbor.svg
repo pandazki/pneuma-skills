@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 200 145" fill="#181511">
+  <title>Under sail in Harbor City</title>
+  <defs>
+    <pattern id="wash" width="5" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(-17)">
+      <path d="M0 1H5" stroke="#181511" stroke-width="1.2"/>
+    </pattern>
+    <g id="course">
+      <path d="M1 2Q-4 11 -1 25Q19 19 42 28Q36 16 42 2Z" fill="#fff7df" stroke="#181511" stroke-width="2"/>
+      <path d="M2 4C-3 13 3 16 1 23Q22 17 40 26Q24 16 12 18Q1 19 2 4Z" fill="url(#wash)"/>
+      <path d="M-5 2L47 1M37 3Q31 15 38 22M30 4Q24 13 30 19M5 5L27 4M3 15Q15 12 23 15" fill="none" stroke="#181511" stroke-width="1.25"/>
+      <path d="M-3 0L48 0V2L-3 3Z"/>
+    </g>
+    <g id="bird"><path d="M0 1Q10 0 14 6Q19 -1 28 1Q20 3 14 11Q8 3 0 1Z"/></g>
+  </defs>
+  <path stroke="#d7300c" stroke-width="1.8" d="M56 31H135M44 35H142M38 39H148M29 43H155M26 47H165M22 51H169M16 55H170M10 59H184M6 63H180M19 67H189M8 71H193M4 75H197M12 79H191M3 83H198M9 87H196M4 91H191M1 95H199M9 99H193M2 103H195M4 107H189M9 111H195"/>
+  <path d="M107 97A38 38 0 0 1 183 97Z" fill="#e3380e"/>
+  <path d="M131 87H183M147 83H183M157 80H192M133 91H168M136 94H181" stroke="#fff4d9" stroke-width="1.4"/>
+  <use xlink:href="#bird" transform="translate(13 23) rotate(8) scale(.88)"/>
+  <use xlink:href="#bird" transform="translate(32 16) rotate(-17) scale(.57)"/>
+  <use xlink:href="#bird" transform="translate(161 25) rotate(-12) scale(.83)"/>
+  <use xlink:href="#bird" transform="translate(170 40) rotate(3) scale(.46)"/>
+  <path d="M153 108L161 99L164 99L168 76L166 75L165 72L168 71L168 65L166 64L172 59L173 53L174 59L180 64L178 65L178 71L181 72L180 75L178 76L181 98L186 96L192 103L198 104L198 109Z"/>
+  <path d="M170 66H174V71H170ZM170 76H175L176 84L169 87ZM169 92L177 88L178 96L166 101Z" fill="#fff7df"/>
+  <path d="M167 74H179M159 105L173 100M175 104L180 101" stroke="#fff7df"/>
+  <!-- Mastheads, pennants and standing rigging -->
+  <path d="M63 24Q57 16 86 20Q95 21 104 16Q100 25 85 25Q66 24 63 30ZM104 5C117 -5 126 10 149 3Q143 10 133 10L140 14Q122 14 118 10Q112 8 104 14Z" fill="#d6300b"/>
+  <path d="M6 92L63 23L109 50L105 5L162 103M16 96L63 35L106 17L156 106M61 40L28 103M64 62L47 106M103 35L77 105M107 62L147 108M105 6L53 61M104 21L125 52M134 65L165 107" stroke="#181511" stroke-width="1.45" fill="none"/>
+  <path d="M62 20L65 21L69 110H64ZM102 4L105 3L111 110H105ZM54 45H72L69 50H58ZM95 32H115L112 38H99Z"/>
+  <use xlink:href="#course" transform="translate(53 34) scale(.54 .55)"/>
+  <use xlink:href="#course" transform="translate(49 51) scale(.76 .79)"/>
+  <use xlink:href="#course" transform="translate(45 74) scale(.98 1.04)"/>
+  <use xlink:href="#course" transform="translate(95 18) scale(.52 .56)"/>
+  <use xlink:href="#course" transform="translate(91 36) scale(.74 .77)"/>
+  <use xlink:href="#course" transform="translate(86 56) scale(.99 .87)"/>
+  <use xlink:href="#course" transform="translate(84 81) scale(1.21 .88)"/>
+  <path d="M52 39Q21 73 11 89Q24 84 34 90ZM128 52L148 92L137 100L134 78Z" stroke="#181511" stroke-width="1.9" fill="#fff7df"/>
+  <path d="M17 85L43 56L30 85ZM134 69L145 90L138 95Z" fill="url(#wash)"/>
+  <path d="M0 86L42 101Q88 111 141 102L148 100L140 118L123 127L58 124L36 118L26 104L16 100L25 99L0 89Z"/>
+  <path d="M29 103Q81 118 145 106M36 111Q86 122 134 112" stroke="#fff7df" stroke-width="1.7" fill="none"/>
+  <path d="M43 110Q84 119 140 111" stroke="#fff7df" stroke-dasharray="3 5" stroke-width="2.5" fill="none"/>
+  <path d="M42 115Q95 125 141 114L133 119L95 127L58 124Z" fill="#d92e0c"/>
+  <!-- Broken sea -->
+  <path d="M2 111Q16 115 21 109Q23 115 35 114Q46 121 61 121Q56 124 79 125Q92 124 95 119Q96 125 111 123L107 120Q123 125 132 117L132 114Q144 117 151 110Q163 119 183 113L176 117Q186 118 200 113Q195 121 172 121L177 124Q148 122 141 127L180 126L164 130Q146 129 130 134L154 134Q127 138 110 137L120 140L84 139L95 136L53 137L64 134L30 132L44 129L13 128L40 125Q18 126 6 120L20 121Z"/>
+  <path fill="none" stroke="#fff7df" stroke-width="1.8" d="M16 114Q30 121 36 118Q48 125 59 124M64 127L82 129L105 126L96 129M117 126Q129 125 135 119L139 122Q156 110 171 119M49 129L71 131M79 134L125 130"/>
+  <path fill="none" stroke="#181511" stroke-width="1.4" d="M2 132L25 131M14 135L42 135M171 132L193 130M180 125L198 124M44 141H72M130 140L159 138M72 143H108"/>
+</svg>

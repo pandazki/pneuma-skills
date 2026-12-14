@@ -211,7 +211,7 @@ const kamiManifest: ModeManifest = {
       "modes/kami/seed/kaku-portfolio/":     "kaku-portfolio/",
       "modes/kami/seed/nvda-equity-report/": "nvda-equity-report/",
       "modes/kami/seed/lunar-atlas/": "lunar-atlas/",
-      "modes/kami/seed/pneuma-blueprint/": "pneuma-blueprint/",
+      "modes/kami/seed/kaku-ink/": "kaku-ink/",
     },
     seeds: [
       {
@@ -268,12 +268,12 @@ const kamiManifest: ModeManifest = {
         tags: ["A4"],
       },
       {
-        id: "pneuma-blueprint",
-        sourceKey: "modes/kami/seed/pneuma-blueprint/",
-        thumbnail: "pneuma-blueprint.png",
-        displayName: { en: "Pneuma · Exploded view", "zh-CN": "Pneuma · 爆炸图" },
-        description: { en: "A new A4 layout for the April 2026 product brief, with a four-layer cutaway.", "zh-CN": "用四层分解图重排 2026 年 4 月的 A4 产品简报。" },
-        tags: ["A4", "Brief"],
+        id: "kaku-ink",
+        sourceKey: "modes/kami/seed/kaku-ink/",
+        thumbnail: "kaku-ink.png",
+        displayName: { en: "Kaku · Ink edition", "zh-CN": "Kaku · 墨印本" },
+        description: { en: "Flip through seven A4 sheets about Kaku, from an engraved pen nib to the terminal it represents.", "zh-CN": "翻阅七页 A4 作品集，从封面的钢笔尖版画读到 Kaku 终端的设计。" },
+        tags: ["A4", "Portfolio"],
       },
     ],
     params: [

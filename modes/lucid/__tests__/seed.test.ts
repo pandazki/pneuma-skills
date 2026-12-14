@@ -31,19 +31,19 @@ describe("seed registration", () => {
   test("the manifest maps the projects to gallery cards", () => {
     const orrery = "modes/lucid/seed/orrery/";
     const vendor = SEED_KEY + "scene/vendor/";
-    const rose = "modes/lucid/seed/ember-rose/";
+    const vault = "modes/lucid/seed/ember-vault/";
     const scene = SEED_KEY + "scene/";
     const target = SEED_KEY + "target.png";
     expect(lucidManifest.init?.seedFiles).toEqual({
       [SEED_KEY]: "ember-abbey/",
       [orrery]: "orrery/",
       [vendor]: "orrery/scene/vendor/",
-      [rose]: "ember-rose/",
-      [scene]: "ember-rose/scene/",
-      [target]: "ember-rose/target.png",
+      [vault]: "ember-vault/",
+      [scene]: "ember-vault/scene/",
+      [target]: "ember-vault/target.png",
     });
     const seeds = lucidManifest.init?.seeds ?? [];
-    expect(seeds.map((s) => s.sourceKey)).toEqual([SEED_KEY, [orrery, vendor], [scene, target, rose]]);
+    expect(seeds.map((s) => s.sourceKey)).toEqual([SEED_KEY, [orrery, vendor], [scene, target, vault]]);
     for (const seed of seeds) {
       expect(existsSync(join(REPO_ROOT, "modes/lucid/seed-gallery", seed.thumbnail!))).toBe(true);
       for (const key of ["en", "zh-CN", "ja"]) {
@@ -53,17 +53,17 @@ describe("seed registration", () => {
     }
   });
 
-  test("the rose window reuses the target without inheriting verdicts on the original scene", () => {
-    const dir = join(REPO_ROOT, "modes/lucid/seed/ember-rose");
-    const loop = parseLoop("ember-rose", readFileSync(join(dir, "lucid.json"), "utf-8"))!;
+  test("the vaulted courtyard reuses the target without inheriting verdicts on the original scene", () => {
+    const dir = join(REPO_ROOT, "modes/lucid/seed/ember-vault");
+    const loop = parseLoop("ember-vault", readFileSync(join(dir, "lucid.json"), "utf-8"))!;
     expect(loop.warnings).toEqual([]);
     expect(loop.rounds).toEqual([]);
     expect(loop.evaluation?.trend).toEqual([]);
     expect(loop.target.path).toBe("target.png");
-    const main = readFileSync(join(dir, "scene/main.js"), "utf-8");
-    for (const file of ["reliquary.js", "weather.js"]) {
-      expect(main).toContain("./" + file);
-      expect(existsSync(join(dir, "scene", file))).toBe(true);
+    const modules = loop.assets.find((asset) => asset.id === "vault")?.files ?? [];
+    expect(modules.length).toBeGreaterThan(0);
+    for (const file of modules) {
+      expect(existsSync(join(dir, file))).toBe(true);
     }
   });
 

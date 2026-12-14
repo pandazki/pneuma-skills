@@ -1,10 +1,10 @@
 {
   "format": "pneuma-lucid/v1",
-  "title": "Ember Abbey · Rose window",
-  "brief": "Revisit the locked Ember Abbey target with a gilded rose window, stained glass, heraldic cloth and moving reflections.",
+  "title": "Ember Abbey · The vault",
+  "brief": "Walk the original pilgrim route beneath vaulted stonework. Compare the firelight on wet stone, distant arches and the figure against the locked target.",
   "status": "looping",
-  "createdAt": "2026-12-14T03:25:44.967Z",
-  "updatedAt": "2026-12-14T03:25:44.967Z",
+  "createdAt": "2026-12-14T05:09:30.888Z",
+  "updatedAt": "2026-12-14T05:09:30.888Z",
   "fpsTarget": 60,
   "budget": null,
   "target": {
@@ -25,7 +25,7 @@
         "scene/textures/slate.png"
       ],
       "note": "Repeated voxel masonry, locally authored gothic arches, towers and distant city; alignment by block course height.",
-      "updatedAt": "2026-12-14T03:25:44.967Z"
+      "updatedAt": "2026-12-14T05:09:30.888Z"
     },
     {
       "id": "knight",
@@ -37,7 +37,7 @@
         "scene/textures/heraldic-cloth.png"
       ],
       "note": "Articulated voxel knight, height 1.85 scene units, forward +Z; block construction matches style and enables independent gait.",
-      "updatedAt": "2026-12-14T03:25:44.967Z"
+      "updatedAt": "2026-12-14T05:09:30.888Z"
     },
     {
       "id": "wet-floor",
@@ -49,7 +49,7 @@
         "scene/textures/slate.png"
       ],
       "note": "Image-generated stone texture plus real planar reflected scene and animated rain ripples.",
-      "updatedAt": "2026-12-14T03:25:44.967Z"
+      "updatedAt": "2026-12-14T05:09:30.888Z"
     },
     {
       "id": "atmosphere",
@@ -63,19 +63,25 @@
         "scene/textures/heraldic-cloth.png"
       ],
       "note": "Local rain, embers, cloth flags, fog and fire geometry; no imported assets.",
-      "updatedAt": "2026-12-14T03:25:44.967Z"
+      "updatedAt": "2026-12-14T05:09:30.888Z"
     },
     {
-      "id": "rose-window",
+      "id": "vault",
       "role": "environment",
       "source": "procedural",
       "state": "placed",
       "files": [
-        "scene/reliquary.js",
-        "scene/weather.js"
+        "scene/carving.js",
+        "scene/chasm.js",
+        "scene/courtyard.js",
+        "scene/lens.js",
+        "scene/patina.js",
+        "scene/pilgrim.js",
+        "scene/tempest.js",
+        "scene/transept.js"
       ],
-      "note": "Leaded glass, gilded ribs, embroidered cloth and moving storm effects.",
-      "updatedAt": "2026-12-14T03:25:44.967Z"
+      "note": "Procedural stonework, storm light and the pilgrim on the abbey steps.",
+      "updatedAt": "2026-12-14T05:09:30.888Z"
     }
   ],
   "evaluation": {
@@ -90,6 +96,6 @@
     "repeatedGaps": [],
     "stubbornGaps": [],
     "fpsOk": null,
-    "computedAt": "2026-12-14T03:25:44.967Z"
+    "computedAt": "2026-12-14T05:09:30.888Z"
   }
 }

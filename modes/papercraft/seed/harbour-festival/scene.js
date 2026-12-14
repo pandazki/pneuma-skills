@@ -1,10 +1,13 @@
-// Lantern Harbour: an original seed world for the Pneuma papercraft mode. A twelve-second, hero-less film of a
-// northern fishing harbour at the turn from golden hour to dusk: the page lies flat, the harbour folds up in rows
-// (the boats nearest the camera first, the hills last), the camera glides along the quay toward the lighthouse, the
-// light falls from gold to violet and a string of paper lanterns comes on, one post at a time.
-// Written against the fixed harness (harness.js) and the kit (kit/lib); the paper spec is in spec.md.
-import { moorings, boatPrint, canopy, facade, harbourWall, lanternPrint, rig } from './festival.js';
-import { current, tide } from './tide.js';
+// Lantern Harbour • North Star
+// A twelve second clockwork harbour. A signal travels from sail to quay
+// and back again via the lighthouse.
+import { workshop } from './paper.js';
+import { cutter } from './cutter.js';
+import { shop } from './shops.js';
+import { keeper, stringLights } from './lamplighters.js';
+import { channels, tides } from './sound.js';
+import { beacon } from './beacon.js';
+import { gull } from './gulls.js';
 import * as P2 from 'papercraft/lib/paperkit-2d.js';
 import { makeCard, layeredCard, boxFold, prismFold, platform } from 'papercraft/lib/paperkit-3d.js';
 import { createLife } from 'papercraft/lib/paper-life.js';
@@ -15,14 +18,14 @@ import { createHarness, MOODS } from './harness.js';
 // ---- 1. palette: this harbour's own (painted timber houses, granite quay, tarred wood, a cold sea, paper lanterns) --
 const C = {
   ground: '#d3cbb7', groundB: '#c5bda7', groundC: '#ddd4c0', grass: '#a3a27a', grassB: '#8e9268', lane: '#e6dcc4',
-  sea: '#00add2', seaDeep: '#142593', foam: '#c1ffff', shingle: '#c9bea6',
-  stone: '#86849c', stoneB: '#596482', stoneC: '#f5c686', mortar: '#ddd2bb', weed: '#556339',
-  cobble: '#c5a494', wood: '#9a6a46', woodDark: '#6a4a33', woodPale: '#bd9165', tar: '#142142',
-  falu: '#e82935', ochre: '#ffb222', mint: '#00b6a6', cream: '#fff0bc', blue: '#207ecb', salmon: '#ff7753',
-  trim: '#f2e9d6', slate: '#21589c', tarRoof: '#116374', tile: '#f45325',
-  pane: '#ff8e25', glass: '#ffd384', lantern: '#ff2526', lanternB: '#ff5a15', lanternC: '#d80e38',
-  hullRed: '#f82838', hullBlue: '#077ed8', hullGreen: '#04c7ac', hullCream: '#fff5cb', sail: '#eee1c3',
-  rope: '#c8a46c', net: '#277b89', oil: '#ffc323', ink: '#2f221a',
+  sea: '#498da0', seaDeep: '#20375b', foam: '#efe7d3', shingle: '#c9bea6',
+  stone: '#b4a68c', stoneB: '#a09278', stoneC: '#c8bca1', mortar: '#ddd2bb', weed: '#556339',
+  cobble: '#ada496', wood: '#9a6a46', woodDark: '#6a4a33', woodPale: '#bd9165', tar: '#3d3734',
+  falu: '#b43f32', ochre: '#dfa450', mint: '#518779', cream: '#f6e7cf', blue: '#487497', salmon: '#cb7153',
+  trim: '#f2e9d6', slate: '#374e68', tarRoof: '#35434d', tile: '#b05d3f',
+  pane: '#eeb25a', glass: '#ffd384', lantern: '#e2533a', lanternB: '#f0a03b', lanternC: '#c94640',
+  hullRed: '#b0463a', hullBlue: '#2e5a7c', hullGreen: '#4e7a5e', hullCream: '#e8dcc2', sail: '#eee1c3',
+  rope: '#c8a46c', net: '#7d7258', oil: '#e6b53a', ink: '#2f221a',
   pine: '#4d6a4c', pineB: '#3e5843', birch: '#8f9f58', birchB: '#b4a54a', bark: '#ebe3d1',
   hill: '#7b8a70', hillB: '#95a081', heather: '#8a6e8e', gull: '#f4efe5', gullWing: '#a9b1b9',
 };
@@ -31,20 +34,24 @@ const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), lerp = (a, b, t) => a + 
 
 // ---- 2. light: the film starts golden and ends at dusk; this world's own haze, vignette and shadow tint ----------
 const moods = {
-  golden: { ...MOODS.golden, fill: '#b0dcff', fi: 1.2, dir: [-0.86, 0.5, 0.46], post: { ...MOODS.golden.post, haze: '#e2c39c' } },
-  dusk: { ...MOODS.dusk, key: '#ffc398', fill: '#8bbaff', sky: '#8ab6ff', glow: 1.36, dir: [-0.88, 0.4, 0.42], fi: 1.56, post: { ...MOODS.dusk.post, saturation: 1.09, exposure: 1.07, haze: '#9a8db6', hazeStart: 30, hazeEnd: 90, vignetteColor: '#191832', shadowTint: '#1b2350' } },
+  golden: { ...MOODS.golden, key: '#ffdab0', fi: .94, fill:'#c2d2ef', dir: [-0.86, 0.58, 0.46],
+    leak:'#85565a', glow:.1, post: { ...MOODS.golden.post, tint:[1,.995,1], saturation:.94, haze: '#ead4b3' } },
+  dusk: { ...MOODS.dusk, key:'#c6d6ff', ki:1.51, dir: [-0.88, 0.54, 0.42], fill:'#839fd7', fi:1.03,
+    sky:'#879fdd', skyG:'#514872', si:.69, leak:'#394370', lamp:6.5, wrap:.36, glow:1.16,
+    post: { ...MOODS.dusk.post, exposure:.87, tint:[.96,.986,1.04], saturation:.94, haze: '#686f9b', hazeStart: 9, hazeEnd: 47, vignette:.155, vignetteColor: '#111832', shadowTint: '#192c59', shadowLift:.048 } },
   night: { ...MOODS.night },
 };
 const URL_MOOD = new URLSearchParams(location.search).get('mood');   // a mood picked in the URL holds: no light change
 const H = createHarness({
-  ground: C.ground, stock: '#fffaf1', bounds: { x0: -64, x1: 64, z0: -60, z1: 36 },
+  ground: C.ground, stock: '#f5eedf', bounds: { x0: -64, x1: 64, z0: -60, z1: 36 },
   view: { pitch: 46, dist: 54, target: [0, 1.5, -3] }, testView: { dist: 38, target: [-1.5, 3, -2.5] },
   autoOpen: false, roam: true, crossTurn: 32, mood: 'golden', moods, subject: [2, -3],
   light: { shadowExtent: 60, distance: 120, maxPenumbra: 0.9 },
-  lens: { greenDesat: 0.08, focusBand: 0.36, ramp: 0.32, maxBlur: 14 },
+  lens: { greenDesat: 0.08, focusBand: 0.412, ramp: 0.362, maxBlur: 13, depthWeight: .49, nearGain: 1.14, highlightBoost: .31 },
 });
 const { THREE, flags } = H;
 const TEST = flags.TEST;
+const W = workshop(H,C,URL_MOOD);
 
 // ---- 3. the timeline: every piece rises once, by rows from the camera back, a little stagger across each row -----
 const queue = [];
@@ -84,16 +91,6 @@ const roofPaint = (col, kind) => (P) => {
     P.layer((gg) => { for (let x = box.x0 + 0.1; x < box.x1; x += 0.62) gg.fillRect(x, box.y0, 0.5, box.h); }, col, { depth: 0.6, lip: 0.6 });
     P.draw(() => { g.fillStyle = A(S(col, -0.5), 0.6); for (let x = box.x0 + 0.6; x < box.x1; x += 0.62) g.fillRect(x - 0.05, box.y0, 0.1, box.h); });
   } else P2.scallopTiles(P, { x0: box.x0, x1: box.x1, y0: box.y0, y1: box.y1 }, { color: col, rows: Math.max(4, Math.round(box.h / 0.5)) });
-  P.draw(()=>{
-    const r=P2.rng(Math.round(box.w*1123));
-    for(let i=0;i<66;i++){
-      g.fillStyle=i%3?'#ffedbc35':'#061d444d';
-      D.ell(g,box.x0+r()*box.w,box.y0+r()*box.h,.04+r()*.093,.04+r()*.16,-.17);
-    }
-    for(const [dy,c] of [[.03,'#09244b'],[.115,'#ffb04a'],[.18,'#ffe4a2']]){
-      g.fillStyle=c;g.fillRect(box.x0,box.y0+dy,box.w,.07);
-    }
-  });
   P.innerShade(S(col, -0.6), { alpha: 0.3, blurPx: 8 });
 };
 const brick = (P) => { sheet(P, '#a6533f', 0.08, 0.3); P.marks('brick', { color: '#e3d2b8', alpha: 0.5, size: 0.12 }); P.layer((g) => g.fillRect(P.box.x0 - 0.1, P.box.y1 - 0.2, P.box.w + 0.2, 0.3), C.tar, { depth: 0.6 }); };
@@ -117,7 +114,6 @@ function quayFace(w, h) {
       g.strokeStyle = A('#3a2f28', 0.8); g.lineWidth = 0.05;
       for (let x = box.x0 + 3 + r() * 2; x < box.x1 - 1; x += 5 + r() * 3) { g.beginPath(); g.arc(x, h * 0.62, 0.13, 0, 7); g.stroke(); }
     });
-    harbourWall(P,w,h);
     P.innerShade('#3a2e24', { alpha: 0.3, blurPx: 6 });
   };
 }
@@ -132,7 +128,6 @@ function cobbles(w, d) {
       }
     }, C.cobble, { depth: 0.45, lip: 0.6, shade: 0.5 });
     P.layer((gg) => gg.fillRect(box.x0 - 0.1, -0.1, box.w + 0.2, 0.78), C.stoneC, { depth: 0.8, rim: 0.5 });   // the coping seen from above
-    moorings(P,w);
     P.draw(() => {   // puddles (dark, with a warm dash of reflected light) and a worn cart track
       for (let k = 0; k < Math.round(w * d / 30); k++) { const x = box.x0 + r() * box.w, y = 1.4 + r() * (d - 3); g.fillStyle = A('#5d6670', 0.28); D.ell(g, x, y, 0.5 + r() * 0.5, 0.22 + r() * 0.12); g.fillStyle = A(C.glass, 0.35); D.ell(g, x + 0.1, y, 0.16, 0.05); }
       g.fillStyle = A(S(C.cobble, -0.3), 0.18); g.fillRect(box.x0, 3.6, box.w, 0.5); g.fillRect(box.x0, 4.6, box.w, 0.5);
@@ -170,10 +165,8 @@ function house(seg, lx, { w, d = 3.6, wallH, roofH, base, roof, roofKind = 'slat
   for (let f = 0; f < floors; f++) for (let c = 0; c < cols; c++) {
     const x = -w / 2 + (c + 0.5) * w / cols, y = 1.75 + f * 2.15;
     if (f === 0 && Math.abs(x - doorX) < 0.85) continue;
-    list.push([x, y, f || ground ? 0.74 : 1.04, f || ground ? 1.02 : 1.16]);
+    list.push([x, y, 0.74, 1.02]);
   }
-  const accent = base===C.salmon ? '#224bb3' : base===C.ochre ? '#157160'
-    : base===C.falu ? '#00bac6' : base===C.blue ? '#ff9624' : '#fa3035';
   const front = (P) => {
     cladding(P, base);
     P.layer((g) => { g.fillRect(P.box.x0, 0.5, 0.24, P.box.h); g.fillRect(P.box.x1 - 0.24, 0.5, 0.24, P.box.h); g.fillRect(P.box.x0, P.box.y1 - 0.22, P.box.w, 0.22); }, C.trim, { depth: 0.75 });
@@ -184,8 +177,7 @@ function house(seg, lx, { w, d = 3.6, wallH, roofH, base, roof, roofKind = 'slat
       P.draw((g) => { g.fillStyle = A(C.trim, 0.9); D.ell(g, doorX - 0.05, 2.96, 0.38, 0.14); D.poly(g, [[doorX + 0.3, 2.96], [doorX + 0.5, 3.12], [doorX + 0.5, 2.8]]); g.fillStyle = C.ink; D.ell(g, doorX - 0.3, 2.99, 0.03, 0.03); });
     }
     const fb = list.find(([, y]) => y < 2);   // one flower box under a ground-floor window
-    if (ground && fb) { P.layer((g) => g.fillRect(fb[0] - 0.48, fb[1] - 0.86, 0.96, 0.22), C.woodDark, { depth: 0.7 }); P.layer((g) => { for (let k = 0; k < 7; k++) { g.fillStyle = k % 2 ? '#d9584a' : '#f1e3c4'; D.ell(g, fb[0] - 0.4 + k * 0.13, fb[1] - 0.6 + (k % 3) * 0.04, 0.09, 0.09); } }, '#d9584a', { depth: 0.5 }); }
-    if (!ground) facade(P,w,wallH,doorX,accent,sign);
+    if (fb) { P.layer((g) => g.fillRect(fb[0] - 0.48, fb[1] - 0.86, 0.96, 0.22), C.woodDark, { depth: 0.7 }); P.layer((g) => { for (let k = 0; k < 7; k++) { g.fillStyle = k % 2 ? '#d9584a' : '#f1e3c4'; D.ell(g, fb[0] - 0.4 + k * 0.13, fb[1] - 0.6 + (k % 3) * 0.04, 0.09, 0.09); } }, '#d9584a', { depth: 0.5 }); }
     P.innerShade(S(base, -0.6), { alpha: 0.32, blurPx: 10 });
   };
   const gable = (P) => {
@@ -194,8 +186,9 @@ function house(seg, lx, { w, d = 3.6, wallH, roofH, base, roof, roofKind = 'slat
     windows(P, [[cx, wallH + roofH * 0.32, 0.56, 0.7]].concat(floors > 1 ? [[cx, 3.9, 0.7, 0.98]] : []), {});
     P.innerShade(S(base, -0.6), { alpha: 0.36, blurPx: 10 });
   };
-  const node = boxFold({ w, d, wallH, roofH, overhang: 0.28, paper: H.paper, seed: Math.floor(rnd() * 1e4), paints: { front, gable, roof: roofPaint(roof, roofKind) }, print: opts });
-  if (!ground) canopy(node,w,doorX,accent,opts);
+  const store = ground ? null : shop(W, {w,wallH,base,doorX,wx,shutter,cladding});
+  const node = boxFold({ w, d, wallH, roofH, overhang: 0.28, paper: H.paper, seed: Math.floor(rnd() * 1e4),
+    holes:store?{front:store.holes}:{}, paints: { front:store?.facade ?? front, gable, roof: roofPaint(roof, roofKind) }, print: opts });
   if (rnd() < 0.8) {
     const ch = makeCard(P2.shape.rect(0.6, 1.9), { paint: brick, ...opts, seed: Math.floor(rnd() * 1e4) });
     ch.position.set((rnd() < 0.5 ? -1 : 1) * w * 0.27, -0.55, 0.02); node.userData.ridge.add(ch); chimneys.push(ch);
@@ -203,7 +196,9 @@ function house(seg, lx, { w, d = 3.6, wallH, roofH, base, roof, roofKind = 'slat
   H.glowing(node);
   node.name = 'house';
   if (ground) return popup(null, null, { node, height: wallH + roofH, x: wx, z: wz, yaw: seg.yaw, level: true });
-  return onDeck(seg, lx, lz, null, null, { node, height: wallH + roofH });
+  const hinge = onDeck(seg, lx, lz, null, null, { node, height: wallH + roofH });
+  store.fit(node,hinge);
+  return hinge;
 }
 
 // ---- 7. pieces drawn and printed in one go (drawnPiece: every fill its own cut layer) -----------------------------
@@ -247,7 +242,6 @@ const K = {
   }, { w: 2.2, h: 2.6, name: 'woman' }),
   cat: () => piece((g, ink) => { g.fillStyle = ink('#3d3533'); D.ell(g, 0, 0.4, 0.5, 0.32); D.ell(g, 0.48, 0.72, 0.24, 0.22); D.poly(g, [[0.32, 0.86], [0.38, 1.1], [0.48, 0.9]]); D.poly(g, [[0.52, 0.9], [0.64, 1.1], [0.68, 0.86]]); D.rect(g, -0.62, 0.32, 0.18, 0.62, 0.08); g.fillStyle = ink('#f2e8d4', 'print'); D.ell(g, 0.5, 0.62, 0.1, 0.06); g.fillStyle = ink('#e8c14a', 'print'); D.ell(g, 0.56, 0.76, 0.04, 0.04); }, { w: 1.5, h: 1.2, name: 'cat' }),
   pile: () => piece((g, ink) => { g.fillStyle = ink(C.woodDark); D.rect(g, -0.2, 0, 0.4, 2.0, 0.08); g.fillStyle = ink(A(C.weed, 1)); D.rect(g, -0.22, 0, 0.44, 0.45, 0.04); g.fillStyle = ink(S(C.woodDark, 0.3), 'print'); D.rect(g, -0.1, 0.5, 0.04, 1.4); g.fillStyle = ink(C.rope); D.rect(g, -0.24, 1.3, 0.48, 0.12); }, { w: 0.6, h: 2.1, name: 'pile' }),
-  pileGull: () => piece((g, ink) => { g.fillStyle = ink(C.woodDark); D.rect(g, -0.2, 0, 0.4, 2.0, 0.08); g.fillStyle = ink(C.weed); D.rect(g, -0.22, 0, 0.44, 0.45, 0.04); g.fillStyle = ink(C.rope); D.rect(g, -0.24, 1.3, 0.48, 0.12); g.fillStyle = ink(C.gullWing); D.poly(g, [[-0.5, 2.38], [0.1, 2.56], [0.24, 2.36], [-0.28, 2.27]]); g.fillStyle = ink(C.gull); D.ell(g, 0, 2.36, 0.38, 0.18); D.ell(g, 0.32, 2.55, 0.15, 0.14); g.fillStyle = ink(C.oil); D.poly(g, [[0.44, 2.57], [0.66, 2.53], [0.44, 2.5]]); D.rect(g, -0.06, 1.98, 0.05, 0.22); D.rect(g, 0.06, 1.98, 0.05, 0.22); g.fillStyle = ink(C.ink, 'print'); D.ell(g, 0.36, 2.59, 0.028, 0.028); }, { w: 1.4, h: 2.8, name: 'pile and gull' }),
   buoy: (c) => piece((g, ink) => { g.fillStyle = ink(c); D.ell(g, 0, 0.42, 0.4, 0.42); g.fillStyle = ink(C.trim); D.rect(g, -0.4, 0.34, 0.8, 0.18); g.fillStyle = ink(C.tar); D.rect(g, -0.05, 0.8, 0.1, 0.45); D.ell(g, 0, 1.28, 0.12, 0.08); }, { w: 1.0, h: 1.45, name: 'buoy' }),
   upturned: () => piece((g, ink) => {   // a dinghy upturned on two trestles for tarring
     g.fillStyle = ink(C.woodDark); for (const x of [-0.9, 0.9]) { D.poly(g, [[x - 0.4, 0], [x - 0.28, 0], [x, 0.75], [x + 0.28, 0], [x + 0.4, 0], [x + 0.06, 0.85], [x - 0.06, 0.85]]); }
@@ -266,7 +260,7 @@ const K = {
     pts.push([0, hgt]);
     return [pts.map(([x, y]) => [x - (n * run + 0.4) / 2, y]), (P) => { sheet(P, C.stone, 0.06, 0.3); P.layer((g) => { for (let k = 1; k <= n; k++) g.fillRect(-(n * run + 0.4) / 2 + (n - k) * run + 0.4 - 0.05, k * rise - 0.09, run * k + 0.1, 0.09); }, C.stoneC, { depth: 0.6, rim: 0.4 }); P.draw((g) => { g.fillStyle = A(C.weed, 0.55); g.fillRect(P.box.x0, 0, P.box.w, 0.14); }); P.innerShade('#3a2e24', { alpha: 0.3, blurPx: 5 }); }];
   },
-  tuft: () => [P2.roughen(P2.shape.mound(rnd, { w: 2.2, h: 1.3, lobes: 9, depth: 0.45 }), rnd), (P) => { sheet(P, C.grassB, 0.1, 0.4); P.layer((g) => { for (let k = 0; k < 9; k++) { const x = P.box.x0 + 0.2 + k * 0.22, hh = 0.7 + rnd() * 0.5; D.poly(g, [[x - 0.07, 0], [x + 0.07, 0], [x + 0.18 * (rnd() - 0.5), hh]]); } }, MX(C.grass, C.trim, 0.25), { depth: 0.5 }); P.innerShade(S(C.grassB, -0.6), { alpha: 0.4, blurPx: 6 }); }],
+  tuft: () => [P2.roughen(P2.shape.mound(rnd, { w: 2.2, h: 1.3, lobes: 9, depth: 0.45 }), rnd, {amp:.001,step:.042}), (P) => { sheet(P, C.grassB, 0.1, 0.4); P.layer((g) => { for (let k = 0; k < 9; k++) { const x = P.box.x0 + 0.2 + k * 0.22, hh = 0.7 + rnd() * 0.5; D.poly(g, [[x - 0.07, 0], [x + 0.07, 0], [x + 0.18 * (rnd() - 0.5), hh]]); } }, MX(C.grass, C.trim, 0.25), { depth: 0.5 }); P.innerShade(S(C.grassB, -0.6), { alpha: 0.4, blurPx: 6 }); }],
 };
 // boats: a hull with a gunwale stripe, a wheelhouse with lit windows, a mast; seen from the side, a beam view behind
 function trawler(hull, cabin, roofC, scale = 1) {
@@ -292,52 +286,10 @@ const rowboat = (hull, coat = C.oil) => piece((g, ink) => {   // a skiff with hi
   g.fillStyle = ink(C.hullCream); D.poly(g, [[-1.35, 0.82], [1.42, 0.96], [1.38, 0.78], [-1.3, 0.66]]);
   g.fillStyle = ink(S(hull, -0.3), 'print'); D.rect(g, -0.9, 0.32, 1.85, 0.04);
 }, { w: 3.2, h: 2.0, name: 'skiff' });
-const sailboat = () => piece((g, ink) => {
-  g.fillStyle = ink(C.woodDark); D.rect(g, -0.06, 0.6, 0.12, 4.0);
-  g.fillStyle = ink(C.sail); D.poly(g, [[0.08, 4.4], [0.08, 0.95], [1.9, 0.95]]); g.fillStyle = ink(MX(C.sail, C.salmon, 0.35)); D.poly(g, [[-0.03, 3.9], [-0.03, 1.1], [-1.5, 1.05]]);
-  g.fillStyle = ink(C.hullGreen); D.poly(g, [[-1.8, 0.85], [2.0, 0.95], [1.5, 0], [-1.4, 0]]);
-  g.fillStyle = ink(C.hullCream); D.poly(g, [[-1.78, 0.85], [1.98, 0.95], [1.93, 0.75], [-1.72, 0.66]]);
-  g.fillStyle = ink(C.lantern); D.poly(g, [[0, 4.6], [0.55, 4.45], [0, 4.3]]);
-}, { w: 4.2, h: 4.8, name: 'sailboat' });
-
-// lantern string: one post (a lamp on top) and the rope sagging to the next post, paper lanterns hanging from it
-function lanternUnit(span, postH, seed, endPost = false) {
-  const lr = P2.rng(seed), n = Math.round(span / 1.15), sag = 0.55, cols = [C.lantern, C.lanternB, C.lanternC, C.lanternB];
-  const ropeY = (x) => postH - 0.3 - sag * (1 - ((2 * x) / span) ** 2);
-  const L = [];
-  for (let k = 0; k < n; k++) { const x = -span / 2 + (k + 0.5) * span / n; L.push([x, ropeY(x) - 0.52 - lr() * 0.12, cols[(k + seed) % cols.length]]); }
-  const post = (x) => (g, ink) => { g.fillStyle = ink(C.tar); D.rect(g, x - 0.08, 0, 0.16, postH); D.rect(g, x - 0.2, 0, 0.4, 0.22, 0.04); D.rect(g, x - 0.22, postH - 0.04, 0.44, 0.1); g.fillStyle = ink(C.glass); D.rect(g, x - 0.16, postH + 0.06, 0.32, 0.4, 0.04); g.fillStyle = ink(C.tar); D.poly(g, [[x - 0.26, postH + 0.44], [x, postH + 0.7], [x + 0.26, postH + 0.44]]); };
-  const [pts, paint] = piece((g, ink) => {
-    post(-span / 2)(g, ink); if (endPost) post(span / 2)(g, ink);
-    g.fillStyle = ink(C.rope); g.beginPath();   // the rope as a thin filled band (so it is part of the cut)
-    for (let x = -span / 2; x <= span / 2 + 1e-6; x += span / 24) g.lineTo(x, ropeY(x) + 0.04);
-    for (let x = span / 2; x >= -span / 2 - 1e-6; x -= span / 24) g.lineTo(x, ropeY(x) - 0.04);
-    g.fill();
-    for (const [x, y, c] of L) {
-      g.fillStyle=ink(C.tar);D.rect(g,x-.038,y+.31,.076,ropeY(x)-y-.27);
-      g.fillStyle=ink(c);D.ell(g,x,y,.42,.48);
-      g.fillStyle=ink(C.tar);D.rect(g,x-.22,y+.38,.44,.12);D.rect(g,x-.22,y-.5,.44,.12);
-      g.fillStyle=ink(C.lantern);D.poly(g,[[x-.063,y-.46],[x+.063,y-.46],[x+.115,y-.83],[x-.115,y-.83]]);
-    }
-  }, { w: span + 0.8, h: postH + 0.8, res: 70, name: 'lanterns' });
-  const glow = (g) => { for (const [x, y] of L) D.ell(g, x, y, 0.165, 0.29); g.fillRect(-span / 2 - 0.12, postH + 0.1, 0.24, 0.32); if (endPost) g.fillRect(span / 2 - 0.12, postH + 0.1, 0.24, 0.32); };
-  return [pts, (P) => { paint(P); lanternPrint(P,L); P.glow(glow); },L];
-}
-const lanterns = [];   // A span shares a light cue with its pennants and gilded water marks.
 let lampN = 0;
-const addLamp = (x, y, z, k, d) => { H.lamp(x, y, z, k, d); return lampN++; };
-function lanternString(seg, lx0, lx1, lz, t0) {
-  const n = Math.max(1, Math.round((lx1 - lx0) / 5.2)), span = (lx1 - lx0) / n, postH = 3.5;
-  for (let k = 0; k < n; k++) {
-    const lx = lx0 + (k + 0.5) * span, [wx, wz] = seg.toWorld(lx, lz), [pts, paint, lights] = lanternUnit(span, postH, 7 + seg.i * 11 + k, k === n - 1);
-    const mesh = makeCard(pts, { paint, ...H.cardOpts(wx, wz, 1, seg.deck), edgeWidth:.035, glowColor: '#ffb432', glow: 0.1 });
-    onDeck(seg, lx, lz, null, null, { node: mesh, height: postH });
-    const [px, pz] = seg.toWorld(lx - span / 2, lz + 0.3);
-    const lamp = k % 2 === 0 ? addLamp(px, seg.h + postH + 0.3, pz, 0.6, 9) : -1;
-    const flutter=rig(mesh,span,H,7+seg.i*11+k,lights,k===n-1);
-    lanterns.push({mesh,tl:t0+(wx+30)*.075,li:lamp,seg,lx,lights,flutter,on:0});
-  }
-}
+const addLamp = (x,y,z,k,d) => { H.lamp(x,y,z,k,d); return lampN++; };
+const lanternString = (seg,left,right,z,first=6.06) =>
+  stringLights(W,seg,left,right,z,first,onDeck,addLamp);
 
 // a crane on the quay: an A-frame mast, a boom that luffs slowly, a crate hanging from it that swings like a pendulum
 const movers = [];
@@ -382,30 +334,36 @@ const rockPaint = (P) => {
   P.innerShade('#2e2a26', { alpha: 0.4, blurPx: 8 });
 };
 function rock(x, z, w = 3.6, h = 2.0, later = 0) { return popup(rockOutline(w, h), rockPaint, { x, z, cross: 'quarter', angle: 126, later }); }
-let beacon;
 const LH = [19.8, -0.8];
 function lighthouse() {
   const [x, z] = LH, opts = H.cardOpts(x, z), hT = 8.2;
-  const band = (P) => { const { box } = P; sheet(P, C.cream, 0.06, 0.4); P.layer((g) => { g.fillRect(box.x0 - 0.1, 2.0, box.w + 0.2, 1.7); g.fillRect(box.x0 - 0.1, 5.4, box.w + 0.2, 1.7); }, C.falu, { depth: 0.8, rim: 0.4 }); P.layer((g) => g.fillRect(box.x0 - 0.1, -0.1, box.w + 0.2, 0.7), C.stone, { depth: 0.8 }); P.layer((g) => g.fillRect(box.x0 - 0.1, hT - 0.35, box.w + 0.2, 0.4), C.tar, { depth: 0.6 }); P.draw(g=>{
-    for(const y of [1.86,3.71,5.26,7.12,7.67]) {
-      g.fillStyle='#183059';g.fillRect(box.x0,y,box.w,.11);
-      g.fillStyle='#ffc24a';g.fillRect(box.x0,y+.1,box.w,.056);
-    }
-    const x=box.x0+box.w/2;
-    g.fillStyle='#162954';D.ell(g,x,2.88,.22,.28);
-    g.fillStyle='#ffd368';D.ell(g,x,2.88,.129,.182);
-  }); P.innerShade('#4a2b20', { alpha: 0.35, blurPx: 8 }); };
-  const door = (P) => { band(P); const cx = (P.box.x0 + P.box.x1) / 2; doorAt(P, cx, 0.62, 1.2, C.woodDark); windows(P, [[cx, 4.6, 0.4, 0.6]]); };
-  const tower = prismFold(P2.shape.ngon(10, 1.55), { h: hT, roof: 'flat', center: true, paper: H.paper, seed: 777, paints: { wall: [door, band, band, band, band, band, band, band, band, band], roof: (P) => sheet(P, C.stoneB, 0.05, 0.3) }, print: opts });
+  const band = (P) => { const { box } = P; sheet(P, C.cream, 0.06, 0.4); P.layer((g) => { g.fillRect(box.x0 - 0.1, 2.0, box.w + 0.2, 1.7); g.fillRect(box.x0 - 0.1, 5.4, box.w + 0.2, 1.7); }, C.falu, { depth: 0.8, rim: 0.4 }); P.layer((g) => g.fillRect(box.x0 - 0.1, -0.1, box.w + 0.2, 0.7), C.stone, { depth: 0.8 }); P.layer((g) => g.fillRect(box.x0 - 0.1, hT - 0.35, box.w + 0.2, 0.4), C.tar, { depth: 0.6 }); P.innerShade('#4a2b20', { alpha: 0.35, blurPx: 8 }); };
+  function lampWindow(y,entry=false) {
+    return P=>{
+      band(P);
+      const x=P.box.w/2;
+      if(entry)doorAt(P,x,.72,1.3,'#284657');
+      P.layer(g=>D.ell(g,x,y,.346,.346),'#193048',{depth:.62});
+      P.layer(g=>D.ell(g,x,y,.274,.274),'#d89f47',{depth:.34});
+      P.draw(g=>{
+        g.fillStyle='#3e5970'; D.ell(g,x,y,.202,.202);
+        for(let k=0;k<8;k++){
+          g.fillStyle=C.trim; D.ell(g,x+.287*Math.cos(k*Math.PI/4),y+.287*Math.sin(k*Math.PI/4),.024,.024);
+        }
+      });
+      P.glow(g=>D.ell(g,x,y,.173,.173));
+    };
+  }
+  const tower = prismFold(P2.shape.ngon(10, 1.55), { h: hT, roof: 'flat', center: true, paper: H.paper, seed: 777, paints: { wall: [lampWindow(4.6,true), band, lampWindow(2.76), band, band, lampWindow(6.24), band, band, lampWindow(4.57), lampWindow(6.23)], roof: (P) => sheet(P, C.stoneB, 0.05, 0.3) }, print: opts });
+  H.glowing(tower);
   tower.name = 'lighthouse';
   const th = popup(null, null, { node: tower, height: hT, x, z, level: true, yaw: 0.2 });
-  const glass = (P) => { const { box } = P; P.fill(C.tar); P.layer((g) => g.fillRect(box.x0 + 0.08, 0.15, box.w - 0.16, box.h - 0.3), C.glass, { depth: 0.5 }); P.draw((g) => { g.fillStyle = A(C.tar, 0.8); g.fillRect((box.x0 + box.x1) / 2 - 0.03, 0, 0.06, box.h); }); P.glow((g) => g.fillRect(box.x0 + 0.1, 0.18, box.w - 0.2, box.h - 0.36)); };
+  const glass = (P) => { const { box } = P; P.fill('#193048'); P.layer((g) => g.fillRect(box.x0 + 0.08, 0.15, box.w - 0.16, box.h - 0.3), '#637489', { depth: 0.5 }); P.draw((g) => { g.fillStyle = A(C.tar, 0.8); g.fillRect((box.x0 + box.x1) / 2 - 0.03, 0, 0.06, box.h); }); P.glow((g) => g.fillRect(box.x0 + 0.1, 0.18, box.w - 0.2, box.h - 0.36)); };
   const room = prismFold(P2.shape.ngon(8, 0.95), { h: 1.25, roof: 'pyramid', roofH: 1.0, center: true, paper: H.paper, seed: 778, paints: { wall: glass, roof: (P) => { sheet(P, C.falu, 0.08, 0.3); P.innerShade('#3a1a10', { alpha: 0.3, blurPx: 6 }); } }, print: H.cardOpts(x, z, 1, tower.userData.top) });
   H.glowing(room);
   const rh = H.popup(null, null, { node: room, height: 2.2, parent: tower.userData.top, x: 0, z: 0, order: th.order + 0.5 });
   rise(rh, riseAt(x, z) + 0.5);
-  beacon=rh;
-  addLamp(x, hT + 1.4, z, 1.2, 14);
+  beacon(W,tower,room,th,rh,x,z,addLamp(x,hT+1.4,z,1.2,14));
   for (const [dx, dz, w, h] of [[-2.6, 0.6, 3.8, 2.0], [2.4, 1.0, 3.4, 1.8], [-0.4, 2.4, 4.2, 1.7], [-3.0, -2.6, 3.4, 2.2]]) rock(x + dx, z + dz, w, h, -0.1);
 }
 function church(x, z) {
@@ -428,6 +386,10 @@ const pine = (h) => {
 const birch = (h) => {
   const w = h * 0.62;
   const crown = P2.shape.radial(rnd, { cx: 0, cy: h * 0.62, rx: w / 2, ry: h * 0.38, lobes: 7, depth: 0.16, stalk: { w: 0.4, base: 0 } });
+  // Bring the two stalk edges straight down from the last lobes. The kit's
+  // default shoulder can turn back inside the crown on a narrow birch.
+  crown.splice(-4);
+  crown.push([crown.at(-1)[0],0],[crown[0][0],0]);
   return [crown, (P) => {
     const { box, g } = P;
     P.gradient(S(C.birch, 0.12), S(C.birch, -0.12), 0.5); P.felt(0.5);
@@ -453,38 +415,26 @@ H.printGround(({ g, ppu, X, Z, rnd: r, washes, torn, water, bandOf, drifts }) =>
   for (let x = -60; x <= 17.5; x += 0.5) shore.push([x, quayLine(x) + 0.12]);
   const sea = [...shore, [24, -12], [70, -22], [70, 40], [-70, 40]];
   water(sea, { colors: [C.sea, null], rim: null, edge: 'cut', marks: 'none' });
-  torn([[-70, 22], [-20, 12], [4, 7], [26, 9], [70, -6], [70, 40], [-70, 40]], A(C.seaDeep, 0.5), 'rgba(0,0,0,0)');
-  current(g,X,Z,ppu,sea,quayLine);
+  channels(g,X,Z,ppu,sea,quayLine);
   // the breakwater: a strip of shingle from the quay's end out to the lighthouse rock
   torn([...bandOf(BREAK, 1.8)], C.shingle);
   for (let k = 0; k < 160; k++) { const i = Math.floor(r() * (BREAK.length - 1)), t = r(), x = lerp(BREAK[i][0], BREAK[i + 1][0], t) + (r() - 0.5) * 3, z = lerp(BREAK[i][1], BREAK[i + 1][1], t) + (r() - 0.5) * 3; g.fillStyle = A(r() < 0.5 ? '#8f887c' : '#eee6d4', 0.55); g.beginPath(); g.ellipse(X(x), Z(z), 0.12 * ppu, 0.08 * ppu, r() * 3, 0, 7); g.fill(); }
   // ripples: long pale lens slivers in staggered rows along the swell, sparse near the quay; foam where the sea meets rock
   g.lineCap = 'round';
-  for (let k = 0; k < 1500; k++) {
+  for (let k = 0; k < 780; k++) {
     const x = -50 + r() * 110, z = -20 + r() * 55; if (z < quayLine(Math.min(x, 17.5)) + 1.2 || (x > 15 && Math.hypot(x - 19.6, z + 2) < 6)) continue;
-    const l = (0.6 + r() * 1.3) * ppu, pale = r() < 0.7;
-    g.strokeStyle = pale ? A(C.foam, 0.26 + r() * 0.25) : A(C.seaDeep, 0.6); g.lineWidth = (pale ? 0.1 : 0.08) * ppu;
+    const l = (0.18 + r() * .85) * ppu, pale = r() < 0.52;
+    g.strokeStyle = pale ? A(C.foam, 0.55 + r() * 0.25) : A(C.seaDeep, 0.6); g.lineWidth = (pale ? 0.1 : 0.08) * ppu;
     g.beginPath(); g.moveTo(X(x) - l / 2, Z(z)); g.quadraticCurveTo(X(x), Z(z) - 0.1 * ppu, X(x) + l / 2, Z(z)); g.stroke();
   }
   for (const [x, z, rr] of [[LH[0], LH[1], 4.0], [19.0, -5.2, 2.4], [20.0, 1.6, 2.8]]) for (let k = 0; k < 26; k++) { const a = r() * 6.28, d = rr * (1 + r() * 0.25); g.strokeStyle = A(C.foam, 0.7); g.lineWidth = 0.12 * ppu; g.beginPath(); g.arc(X(x + Math.cos(a) * d), Z(z + Math.sin(a) * d * 0.8), 0.35 * ppu, a, a + 1.2); g.stroke(); }
-  // the lanterns' light printed on the water: warm dashes below the quay, broken by the swell
-  for (let k = 0; k < 120; k++) { const x = -26 + r() * 40, z = quayLine(x) + 1 + r() * 4.5; g.fillStyle = A(k % 3 ? C.foam : C.glass, 0.25 + r() * 0.25); g.fillRect(X(x), Z(z), (0.25 + r() * 0.5) * ppu, 0.09 * ppu); }
   // the ground's own marks: grass ticks and sea-pinks in drifts on the land only
   drifts((x, y) => { const wz = y / ppu + H.bounds.z0; if (wz > quayLine(x / ppu + H.bounds.x0) - 1) return; g.strokeStyle = A(r() < 0.5 ? C.grassB : '#7f8a5c', 0.7); g.lineWidth = 1.4; g.beginPath(); g.moveTo(x, y); g.lineTo(x + (r() - 0.5) * 3, y - 4 - r() * 4); g.stroke(); if (r() < 0.2) { g.fillStyle = '#e3a3b0'; g.beginPath(); g.arc(x + 2, y - 2, 1.5, 0, 7); g.fill(); } });
 });
 
 // ---- 10. build ------------------------------------------------------------------------------------------------
-const wakes=[];
 const boats = [];   // [handle, phase, roll amplitude]
-const boat = (b, x, z, o = {}) => {
-  const kind=b.second?'trawler':P2.bbox(b.pts).h>3?'sail':'skiff';
-  const h=popup(b.pts,P=>{b.paint(P);boatPrint(P,kind)},{
-    x,z,cross:b.second?'half':false,second:b.second,scale:b.scale??1,...o
-  });
-  wakes.push({h,x,z,size:({trawler:2.28,sail:1.78,skiff:1.24})[kind]*(b.scale??1)});
-  boats.push([h, between(0, 6.28), o.roll ?? 0.05]);
-  return h;
-};
+const boat = (b, x, z, o = {}) => { const h = popup(b.pts, b.paint, { x, z, cross: b.second ? 'half' : false, second: b.second, scale: b.scale ?? 1, ...o }); boats.push([h, between(0, 6.28), o.roll ?? 0.05]); return h; };
 function buildTest() {
   const seg = buildQuay({ ...segs[1], w: 12, d: 9, toWorld: segs[1].toWorld });
   house(seg, -1.5, { w: 4.6, wallH: 5.4, roofH: 2.5, base: C.falu, roof: C.slate, shutter: C.trim, sign: C.blue });
@@ -513,7 +463,7 @@ function buildFilm() {
   for (const [seg, from, to] of [[sa, 0, sa.w / 2], [sb, -sb.w / 2, sb.w / 2], [sc, -sc.w / 2, sc.w / 2 - 2]]) { let x = from + between(0.5, 2); while (x < to - 2.5) { const w = between(3.4, 4.2); house(seg, x + w / 2, { w, d: 3.2, wallH: pick([3.6, 4.0, 4.4]), roofH: between(2.0, 2.5), ...backLooks[bi++ % backLooks.length], lz: -15.6, ground: true }); x += w + between(1.2, 3.0); } }
   // the promenade: bollards on the edge, the lantern string, a crane, the fish stall, nets, crates and people
   for (const seg of segs) for (let lx = -seg.w / 2 + 1.5 + (seg.i === 0 ? 8 : 0); lx < seg.w / 2 - 0.8; lx += 4.6) onDeck(seg, lx, -0.65, ...K.bollard(), { yaw: faceCam(seg), scale: 0.9 });
-  lanternString(sa, 0, sa.w / 2 - 0.2, -1.6, 6.4); lanternString(sb, -sb.w / 2 + 1.0, sb.w / 2 - 0.2, -1.6, 6.4); lanternString(sc, -sc.w / 2 + 1.0, sc.w / 2 - 2.6, -1.6, 6.4);
+  lanternString(sa, 0, sa.w / 2 - 0.2, -1.6); lanternString(sb, -sb.w / 2 + 1.0, sb.w / 2 - 0.2, -1.6); lanternString(sc, -sc.w / 2 + 1.0, sc.w / 2 - 2.6, -1.6);
   crane(sb, 2.4, -3.6);
   for (const [seg, lx] of [[sb, -5.6], [sc, 3.4], [sa, 12.0]]) { const [x, z] = seg.toWorld(lx, 0.16); popup(...K.stairs(seg.h), { x, z, yaw: seg.yaw, level: true, later: 0.15 }); }
   onDeck(sb, -7.8, -3.2, ...K.upturned(), { yaw: faceCam(sb, 0.5) });
@@ -551,15 +501,23 @@ function buildFilm() {
   const [b1x, b1z] = sa.toWorld(5.4, 7.3), [b2x, b2z] = sb.toWorld(-1.4, 7.6), [b3x, b3z] = sb.toWorld(4.2, 7.0), [b4x, b4z] = sc.toWorld(1.6, 3.4), [b5x, b5z] = sa.toWorld(10.6, 2.2);
   boat(trawler(C.hullBlue, C.cream, C.falu, 1.05), b1x, b1z, { roll: 0.05, yaw: sa.yaw });
   boat(trawler(C.hullRed, C.trim, C.slate, 1.0), b2x, b2z, { roll: 0.06, yaw: sb.yaw });
-  const sail = sailboat(), rowG = rowboat(C.hullGreen), rowB = rowboat(C.hullBlue, C.falu);
-  boat({ pts: sail[0], paint: sail[1], scale: 1.05 }, b3x, b3z, { roll: 0.07 });
+  const rowG = rowboat(C.hullGreen), rowB = rowboat(C.hullBlue, C.falu);
+  // One layer on the same seeded mounting as the original cutout. Setting
+  // its final bearing afterwards keeps the turns of all the distant rows.
+  const star = cutter(W,between(0,6.28));
+  const [mount] = H.stack(b3x,b3z,[{d:0}],{node:star.node,height:5.04});
+  mount.group.rotation.y=.275;
+  star.attach(rise(mount,riseAt(b3x,b3z)));
   boat({ pts: rowG[0], paint: rowG[1], scale: 1.15 }, b4x, b4z, { roll: 0.05, yaw: sc.yaw - 0.2 });
   boat({ pts: rowB[0], paint: rowB[1], scale: 1.1 }, b5x, b5z, { roll: 0.06 });
   boat(trawler(C.hullGreen, C.cream, C.tile, 0.95), 12.5, 7.4, { roll: 0.05 });
   { const [x, z] = sc.toWorld(-3.4, 1.9); boat(trawler(C.hullCream, C.blue, C.falu, 0.9), x, z, { roll: 0.04, yaw: sc.yaw }); }
   { const [x, z] = sb.toWorld(-5.4, 1.5); const r2 = rowboat(C.hullRed, C.blue); boat({ pts: r2[0], paint: r2[1], scale: 1.1 }, x, z, { roll: 0.06, yaw: sb.yaw - 0.15 }); }
   for (const [x, z, c] of [[-2, 11.5, C.lantern], [8.5, 11, C.trim], [15.5, 3.4, C.lantern], [-12, 15.5, C.oil]]) boats.push([popup(...K.buoy(c), { x, z, sway: 0.3 }), between(0, 6.28), 0.12]);
-  for (const [x, z, gull] of [[9.8, 3.6, true], [10.8, 4.2, false], [14.6, 0.2, true], [-6.5, 9.8, false]]) popup(...(gull ? K.pileGull() : K.pile()), { x, z });
+  for(const [x,z,flight] of [[9.8,3.6,5.23],[10.8,4.2,5.49],[14.6,.2,9.92],[-6.5,9.8,4.63]]){
+    const post=popup(...K.pile(),{x,z});
+    gull(W,post,1.99,flight,x===9.8?1:0,x<0?-1:x===10.8?1:-1);
+  }
   // the lighthouse on the breakwater, rocks along it and at the quay's end
   lighthouse();
   for (const [x, z, w, h] of [[18.6, -6.4, 4.0, 2.4], [20.9, -4.2, 3.2, 1.8], [19.6, -9.6, 4.4, 2.8], [23.5, -7.6, 4.0, 2.4], [24.6, -2.0, 3.6, 2.0]]) rock(x, z, w, h);
@@ -576,24 +534,35 @@ function buildFilm() {
     const layers = []; for (let k = 0; k < n; k++) layers.push({ pts: ridge(w0 - k * 4, 12 - k * 2.2, between(-0.25, 0.25)), paint: hillPaint(S(k % 2 ? C.hillB : C.hill, -0.12 + k * 0.08)), d: k * 2.2 });
     for (const h of H.stack(x, z, layers, { res: 0.8 })) rise(h, riseAt(x, z) + 0.2);
   }
-  return {};
+  // The two original residents watch from the market side. Their neighbours
+  // operate the lamps from the seaward side of the cable.
+  for (const [seg,starX,coat] of [[sa,11.224,2],[sb,-1.911,0],[sb,7.333,1],[sc,2.216,3]])
+    keeper(W,seg,starX,-.97,coat,onDeck);
+  tides(W,popup);
 }
 
 // ---- 11. life: gulls crossing, smoke from the chimneys, perched gulls turning, boats rolling on the swell -----------
-const built = TEST ? (buildTest(), {}) : buildFilm();
-const shimmer = !TEST && tide(H,wakes,lanterns,LH,beacon);
+if (TEST) buildTest(); else buildFilm();
 const life = createLife({ scene: H.scene, camera: H.camera, heroHeight: 3.6, seed: 23, wind: [0.9, -0.35], box: { w: 18, d: 14, h: 6 } });
 if (!TEST) {
-  life.flock({ size: 5, every: 6.5, cross: 7.5, height: 2.5, span: 22, wing: 0.3, flap: 4.2, colors: ['#e9e4d8', '#d6d3cb'], night: 1 });
   life.puffs({ at: chimneys.filter((ch, i) => i % 2 === 0).map((ch) => ({ object: ch, offset: [0, 1.9, 0] })), perEmitter: 2, life: 3.6, rise: 0.36, size: [0.15, 0.28], colors: ['#efe6d6', '#e1d7c6'], night: 1 });
 }
 const filmTarget = new THREE.Vector3();
 H.onStep((t, dt) => {
   life.update(dt, filmTarget.copy(H.target));
-  for (const [h, ph, amp] of boats) { const card = h.pivot.children[0]; card.rotation.z = amp * Math.sin(t * 1.15 + ph); h.group.position.y = 0.02 + 0.035 * (1 + Math.sin(t * 1.3 + ph * 1.7)); }
-  for (const fn of movers) fn(t);
+  rockBoats(t);
+  if (TEST) W.tick(t);
 });
-H.onRestart(() => life.reset(H.target));
+function rockBoats(t) {
+  for (const [h,ph,amp] of boats) {
+    const up=smootherstep(0,.98,h.p);
+    h.pivot.children[0].rotation.z=up*amp*Math.sin(t*1.72+ph);
+    h.group.position.y=.055+up*.061*(1+Math.sin(t*1.73+ph*1.7));
+  }
+  for(const fn of movers)fn(t);
+}
+H.onRestart(()=>{life.reset(H.target);rockBoats(0);W.tick(0);});
+rockBoats(0); W.tick(0);
 
 // ---- 12. the film: one committed glide along the quay, the light falling from gold to dusk, the lanterns coming on --
 const FILM = 12;
@@ -613,15 +582,7 @@ if (!TEST) {
     ctx.setFocus(c.tgt[0], c.tgt[1], c.tgt[2]);
     const k = URL_MOOD ? (URL_MOOD === 'golden' ? 0 : 1) : smootherstep(4.0, 9.6, t);
     if (!URL_MOOD) H.mixMood('golden', 'dusk', k);
-    // the lanterns: each string post lights in turn as the dusk comes, with a short flicker; the lamp pools follow
-    for (const string of lanterns) {
-      const {mesh,tl,li}=string;
-      const on = URL_MOOD ? (URL_MOOD === 'golden' ? 0 : 1) : clamp((t - tl) / 0.35, 0, 1), flick = on > 0 && on < 1 ? 0.6 + 0.4 * Math.sin(t * 60 + tl * 9) : 1;
-      string.on=on*flick; string.flutter(t,string.on);
-      mesh.userData.setGlow(0.1 + 0.8 * on * flick);
-      if (li >= 0 && H.lampLights[li]) H.lampLights[li].intensity *= on;
-    }
-    shimmer(t,k);
+    W.tick(t);
     ctx.fitShadow(ctx.lights, ctx.target);
   });
 }
@@ -637,7 +598,7 @@ const SCORE = {
     { beats: 4, bass: broken([38, 45, 50, 54]), melody: [[0.5, 66, 0.22], [2, 64, 0.18], [3, 62, 0.16]] },
   ],
   flourishes: [{ t: 1.0, notes: [67, 71, 74, 79], step: 0.08, vel: 0.09 }],
-  bells: [{ t: 6.5, midi: 79, vel: 0.06, dur: 3 }, { t: 8.9, midi: 74, vel: 0.05, dur: 3 }],
+  bells: [{ t: 4.96, midi: 74, vel: .047, dur: 2 }, { t: 6.5, midi: 79, vel: .06, dur: 3 }, { t: 8.32, midi: 76, vel: .05, dur: 2 }, { t: 9.53, midi: 71, vel: .07, dur: 3 }, { t: 10.94, midi: 83, vel: .052, dur: 1.1 }],
 };
 H.setMusicRenderer((sec, sr, from) => renderScoreOffline(SCORE, sec, { sampleRate: sr, from }));
 H.start();

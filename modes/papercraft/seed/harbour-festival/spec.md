@@ -1,9 +1,5 @@
 # Lantern Harbour · Festival
 
-A twelve-second alternative print of Lantern Harbour. The original houses, quay, boats, camera glide, hinge order and piano score stay in place. The paper opens at 0.9 seconds. At dusk the lanterns switch on from left to right and the beam sweeps over the water.
+A twelve-second pop-up of the original fishing port at dusk. The waterfront rises in rows. Watch the cutter open its sails in front of the quay and the paper town light up around it.
 
-- `scene.js` places the folds, sets the palette, and schedules the performance.
-- `festival.js` draws the shop fronts, awnings, pennants, lanterns and boat details.
-- `tide.js` paints the currents and animates the wakes, reflected light and lighthouse beam.
-
-Keep animated details tied to the film clock so scrubbing and repeat exports agree. Check the folded page, the moving boats, and the beam at dusk in both landscape and portrait.
+The harness and kit match Lantern Harbour. Keep motion on the film timeline so replay, scrubbing and export agree. Check the flat page, sail folds, water and lighthouse in both landscape and portrait.

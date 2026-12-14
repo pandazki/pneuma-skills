@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 200 145" fill="#181511">
+  <title>Water Street printing press</title>
+  <defs>
+    <pattern id="hatch" width="4" height="3" patternUnits="userSpaceOnUse">
+      <path d="M0 1H4" stroke="#181511" stroke-width="1.2"/>
+    </pattern>
+    <pattern id="turn" width="5" height="5" patternTransform="rotate(-32)" patternUnits="userSpaceOnUse">
+      <path d="M0 1H5M0 3H5" stroke="#181511" stroke-width=".85"/>
+    </pattern>
+    <g id="roll">
+      <path d="M-33 -9H30V10H-33A10 10 0 0 1 -33 -9"/>
+      <path d="M-34 -6H26M-36 -3H27M-36 -1H27M-32 7H21" stroke="#fff6dd" fill="none"/>
+      <ellipse cx="30" cy=".5" rx="9" ry="10.3" stroke="#fff6dd" stroke-width="1.3"/>
+      <circle cx="30" cy="0" r="4" fill="#fff6dd"/>
+      <circle cx="31" r="2.5"/>
+    </g>
+    <g id="spoke">
+      <path d="M-6 -6C-2 -19 -7 -33 -16 -34L3 -38C-3 -30 9 -20 5 -5Z" fill="#ce2b0c" stroke="#181511" stroke-width="1.5"/>
+      <path d="M-4 -10Q-1 -26 -9 -34" stroke="#fff6dd" stroke-width="1.4" fill="none"/>
+      <path d="M-1 -32L5 -33M4 -30L9 -31M10 -29L15 -30" stroke="#181511"/>
+    </g>
+    <g id="foot">
+      <path d="M-7 0H8L7 13L14 18V22H-14V18L-8 13Z"/>
+      <path d="M-4 1L-5 14L-10 18H11M-5 12H6" fill="none" stroke="#fff6dd" stroke-width="1.25"/>
+    </g>
+  </defs>
+  <!-- Parallel tint strokes in the sky behind the frame -->
+  <path stroke="#dc3411" stroke-width="1.6" d="M118 24H146M83 28H157M72 32H166M47 36H171M34 40H175M26 44H177M18 48H180M13 52H185M12 56H189M8 60H192M5 64H194M8 68H191M2 72H197M6 76H194M1 80H198M4 84H190M10 88H194M22 92H181M33 96H184M45 100H176"/>
+  <path d="M16 136L43 133L33 130L64 121L173 124L187 134L173 135L197 138L139 140L154 143L31 140L6 138L39 136"/>
+  <path fill="none" stroke="#fef4da" d="M44 136L106 138M76 134H137M134 134L177 136M87 139H114"/>
+  <use xlink:href="#foot" x="60" y="113"/><use xlink:href="#foot" x="110" y="112"/><use xlink:href="#foot" x="151" y="113"/>
+  <path d="M35 55L87 48L135 59L161 111V121L111 125L38 118V109L44 106L40 77Z"/>
+  <path fill="url(#turn)" stroke="#fffae9" d="M46 76L104 82L110 117L51 111Z"/>
+  <path d="M46 79L99 84L103 113L53 109Z" fill="#d73513"/>
+  <path d="M54 86L92 89L96 108L58 105Z"/>
+  <path d="M37 113L106 120L157 116M53 93L94 97M55 96L96 100M55 99L97 103" fill="none" stroke="#fffae9" stroke-width="1.4"/>
+  <path d="M39 53V40L46 38V26H44V22H59V26H56V38L101 34L106 21H104V16H121V20H118V32L137 36L142 55L128 69L37 63Z"/>
+  <use xlink:href="#roll" x="83" y="62"/><use xlink:href="#roll" x="83" y="40"/>
+  <path d="M38 71L102 76L127 70V76L102 84L37 78Z" stroke="#181511" stroke-width="2" fill="#fff6dd"/>
+  <path fill="none" stroke-width="2" stroke="#181511" d="M38 75L101 80M50 76L52 79M56 76L57 80M63 77L63 80M68 77V81M75 77V81M83 77V81M91 78V81"/>
+  <!-- Paper web -->
+  <path d="M41 66C30 43 67 42 68 28C70 14 50 19 55 3L111 8C104 18 125 17 120 33C115 49 86 42 90 69Z" fill="#fff6dd" stroke="#181511" stroke-width="2.3"/>
+  <path d="M57 7L109 12L111 16L60 11ZM66 15L96 18L102 23L71 20Z" fill="#d72b0d"/>
+  <path d="M72 23L93 25L91 36L69 34ZM54 46L67 46L59 51L48 51Z" fill="url(#turn)"/>
+  <path d="M77 32L80 26L85 30L89 29L87 35ZM61 43L70 38L106 40L95 45Z"/>
+  <path d="M110 18L117 25L117 34L110 39L103 42C121 28 105 21 99 17ZM42 64Q68 60 90 68L89 71L42 68Z" fill="url(#hatch)"/>
+  <g fill="none" stroke="#181511" stroke-width="1.2">
+    <path d="M95 26L112 27M95 29L112 30M95 32L111 33M93 35L108 36M71 47L90 48M68 50L87 51M66 53L86 54M63 56L85 57M46 54L59 54M45 57H56M44 60L84 62"/>
+    <path d="M48 17Q42 7 47 1M40 20L29 6M35 25L19 18M32 31L8 30M32 37L16 40" stroke-width="2"/>
+  </g>
+  <path d="M6 109L22 100L28 86L41 86L41 93L34 106L54 105L60 112L43 117L5 115Z"/>
+  <path d="M6 103L28 90L44 91L25 105L6 111ZM9 114L30 106L47 107L35 113Z" fill="#fff6dd"/>
+  <path d="M4 113V102L24 88H44L43 93L26 108L5 115M6 106L27 91M7 110L31 92M20 105L36 93M5 118L54 115" fill="none" stroke="#181511" stroke-width="1.8"/>
+  <path d="M12 118L18 128L14 133H28L25 125L33 117"/>
+  <!-- Flywheel -->
+  <g transform="translate(137 81)">
+    <circle r="50" fill="#fff6dd"/>
+    <circle r="48"/>
+    <circle r="45" fill="#d83210" stroke="#fff6dd"/>
+    <circle r="39" fill="#fff6dd" stroke="#181511" stroke-width="3.2"/>
+    <path d="M-42 5A42 42 0 0 1 28 -31M-41 13L-40 16M42 0A42 42 0 0 1 -15 39" fill="none" stroke="#fff6dd" stroke-width="1.3"/>
+    <use xlink:href="#spoke"/><use xlink:href="#spoke" transform="rotate(60)"/><use xlink:href="#spoke" transform="rotate(120)"/>
+    <use xlink:href="#spoke" transform="rotate(180)"/><use xlink:href="#spoke" transform="rotate(240)"/><use xlink:href="#spoke" transform="rotate(300)"/>
+    <circle r="13"/><circle r="10" stroke="#fff6dd" stroke-width="1.4"/><circle r="7" fill="#d83210"/>
+    <path d="M-5 0L-3 -5H3L6 0L3 5H-3Z"/><path d="M-4 1L-2 -3H2" fill="none" stroke="#fff6dd"/>
+  </g>
+  <path d="M177 35L189 20M184 39L199 35M170 30L174 17" fill="none" stroke="#181511" stroke-width="1.6"/>
+</svg>

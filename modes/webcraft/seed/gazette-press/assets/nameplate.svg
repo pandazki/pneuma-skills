@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 739 112">
+  <title>The Gazette</title>
+  <defs>
+    <!-- The six sorts of the flag. The broad stems and cupped serifs share a common cut. -->
+    <path id="T" d="M0 4Q34 5 68 4L69 39H63C60 18 56 11 47 11V85Q47 94 59 94V100H9V94Q21 94 21 85V11C12 11 8 18 5 39H-1Z"/>
+    <path id="H" d="M0 4H40V10Q33 10 33 18V47H52V18Q52 10 45 10V4H85V10Q76 10 76 18V86Q76 94 85 94V100H45V94Q52 94 52 86V54H33V86Q33 94 40 94V100H0V94Q9 94 9 86V18Q9 10 0 10Z"/>
+    <path id="E" d="M0 4H62L63 36H57C54 16 48 11 36 11H34V47C43 47 45 42 46 30H51V71H46C45 59 43 54 34 54V89Q34 94 39 94C53 94 57 78 59 65H65L64 100H0V94Q9 94 9 86V18Q9 10 0 10Z"/>
+    <path id="G" d="M68 4L69 41H63C59 21 53 9 43 9C31 9 29 25 29 53C29 86 33 96 42 96Q49 96 49 85V64Q49 57 39 57V51H79V57Q72 57 72 64V101H67L60 95Q52 102 39 102C17 102 1 85 1 53C1 25 17 2 41 2Q51 2 59 9L64 4Z"/>
+    <path id="A" fill-rule="evenodd" d="M-1 100V94C6 93 8 88 11 78L31 4H48L70 85Q72 94 79 94V100H35V94Q45 94 43 86L40 73H20L18 82Q15 94 27 94V100ZM22 66H38L30 33Z"/>
+    <path id="Z" d="M3 4H65V10L29 93H36C51 93 56 81 60 62H66L64 100H0V94L36 11H31C17 11 12 21 8 40H2Z"/>
+    <g id="flag">
+      <use xlink:href="#T" x="2"/><use xlink:href="#H" x="75"/><use xlink:href="#E" x="165"/>
+      <use xlink:href="#G" x="249"/><use xlink:href="#A" x="326"/><use xlink:href="#Z" x="408"/>
+      <use xlink:href="#E" x="478"/><use xlink:href="#T" x="549"/><use xlink:href="#T" x="623"/>
+      <use xlink:href="#E" x="697"/>
+    </g>
+    <path id="t-cut" d="M4 33L5 8H63M24 13V87Q24 96 14 96M51 14Q60 17 62 35"/>
+    <path id="e-cut" d="M4 8H58M10 10Q13 11 13 19V86Q13 96 5 96M41 14Q52 16 55 33M48 42V59M47 94Q57 91 60 79"/>
+    <pattern id="etch" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M-1 1L1 -1M0 4L4 0M3 5L5 3" fill="none" stroke="#ffeccb" stroke-width=".78"/></pattern>
+  </defs>
+  <g transform="translate(0 1) scale(.957 1)">
+    <use xlink:href="#flag" x="5.7" y="6.6" fill="#d63715" stroke="#d63715" stroke-width="1.8"/>
+    <use xlink:href="#flag" x="4" y="5" fill="url(#etch)"/>
+    <use xlink:href="#flag" fill="#181511" stroke="#fff9e8" stroke-width="3.4" paint-order="stroke"/>
+    <g fill="none" stroke="#fffae9" stroke-width="1.15" opacity=".84">
+      <use xlink:href="#t-cut" x="2"/>
+      <path d="M80 8H110M125 8H155M85 10Q88 12 88 18V86Q88 96 80 96M128 10Q131 12 131 18V86Q131 96 125 96M110 51H125"/>
+      <use xlink:href="#e-cut" x="165"/>
+      <path d="M290 5C268 5 254 26 254 53Q254 89 279 97M296 55H323M297 10Q308 15 312 34M299 59Q302 60 302 65V82Q302 95 295 96"/>
+      <path d="M340 80L360 8H370M348 69H367M358 30L372 86Q374 96 366 96"/>
+      <path d="M415 32L415 8H467M448 12L413 94M449 95Q463 90 467 72"/>
+      <use xlink:href="#e-cut" x="478"/><use xlink:href="#t-cut" x="549"/><use xlink:href="#t-cut" x="623"/><use xlink:href="#e-cut" x="697"/>
+    </g>
+  </g>
+</svg>
