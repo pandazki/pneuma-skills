@@ -45,6 +45,7 @@ import {
 // A breathe's default rate — the rate `add-motion --source breathe` records
 // until the run lands with its own (one authority, shared with sprite-sheet.mjs).
 import { BREATHE_FPS } from "./breathe.mjs";
+import { NB3_FACING, nb3RowPlan } from "./nb3-row.mjs";
 import { probeGifDelays } from "./gif-frames.mjs";
 // The colourway rules — one authority, shared with sprite-sheet.mjs (which
 // bakes them) and the viewer's loader (which reads them back).
@@ -454,6 +455,9 @@ object on stdout; --at <ms> pins every timestamp (tests and replays).
       offGridFrames?, offPaletteFrames? } travel with the rest of the
       inspect summary (the palette's path does not: the character's pixel
       spec names the pinned palette).
+      A 'from-nb3' summary keeps the row's compass direction, camera,
+      action and archetype in motion.nb3. Frames cite the supplied image
+      assets or the corresponding frame of the canonical facing.
       A 'from-video' summary (source: "video") derives every frame from the
       CLIP instead of a sheet, with params.frameIndex and params.t seconds,
       and sets motion.source = "video". The clip must already be a registered
@@ -577,7 +581,7 @@ function loadProject(dir) {
 const ASSET_KEYS = ["id", "type", "uri", "name", "metadata", "createdAt", "status", "tags"];
 const MOTION_KEYS = [
   "id", "label", "direction", "prompt", "promptParts", "kind", "brief", "grid", "fps", "loop", "anchor", "status",
-  "notes", "source", "mirrorOf", "breathe",
+  "notes", "source", "mirrorOf", "breathe", "nb3",
   "keyframe", "keyframeAlpha", "gifRaw", "sheetRaw", "sheetAlpha", "sheet", "atlas", "frames",
   "gif", "webp", "exports", "variants", "videos", "inspect",
 ];
@@ -1939,7 +1943,9 @@ function mirrorSource(doc, motion, run) {
   if (asymmetric && run.force !== true) {
     fail(`--run: ${doc.sprite.character.name} is asymmetric ("${asymmetric}") — a mirror would put that on the wrong side. Generate ${motion.id} instead, or mirror with --force if the flip is acceptable (the summary then carries force: true)`);
   }
-  const facing = MIRRORED[source.direction];
+  // A native row has already matched the canonical action, camera and
+  // direction in nb3RowPlan, including diagonal pairs.
+  const facing = run.nb3 ? NB3_FACING[run.nb3.direction] : MIRRORED[source.direction];
   if (!facing) {
     fail(source.direction
       ? `--run: mirrorOf '${id}' faces ${source.direction} — a mirror flips one side into the other; a ${source.direction} view flipped is still ${source.direction} with its hands swapped`
@@ -1998,6 +2004,9 @@ function staleMirrors(doc) {
  */
 function mirrorAgain(doc, mirrorId, sourceId) {
   if (!doc.sprite.motions.some((m) => m.id === sourceId)) return "there is nothing to mirror it from again";
+  if (doc.sprite.motions.find(m => m.id === mirrorId)?.nb3) {
+    return `rebuild the mirrored row from ${sourceId} and register it with from-nb3 --mirrored-from ${sourceId}`;
+  }
   const from = `<character>/motions/${sourceId}`;
   return `mirror it again from ${from} ('sprite-sheet.mjs mirror ${from} --name ${mirrorId}') and register it`;
 }
@@ -2482,6 +2491,7 @@ function compactMotion(motion) {
     ...(motion.kind ? { kind: motion.kind } : {}),
     // The 0.5.0 fields follow the same rule: only when the motion has them.
     ...(motion.direction ? { direction: motion.direction } : {}),
+    ...(motion.nb3 ? { nb3: motion.nb3 } : {}),
     ...(motion.source === "breathe" || motion.source === "mirror" || motion.source === "gif" ? { source: motion.source } : {}),
     ...(motion.source === "mirror" && motion.mirrorOf ? { mirrorOf: motion.mirrorOf } : {}),
     ...(motion.variants && Object.keys(motion.variants).length ? { variants: Object.keys(motion.variants) } : {}),
@@ -3398,6 +3408,9 @@ function main() {
       const directionNotes = [];
       const direction = directionFlag(values);
       if (direction !== undefined) {
+        if (motion.nb3 && direction !== NB3_FACING[motion.nb3.direction]) {
+          fail(`--direction: '${motion.id}' is a native ${motion.nb3.direction} row. Import a new row to change its facing.`);
+        }
         // A mirror faces the other side from its source, by construction.
         const source = motion.source === "mirror" ? doc.sprite.motions.find((m) => m.id === motion.mirrorOf) : null;
         if (source && MIRRORED[source.direction] && MIRRORED[source.direction] !== direction) {
@@ -3883,6 +3896,26 @@ function main() {
       const motion = findMotion(doc, requireFlag(values.motion, "--motion"));
       const run = readRunSummary(requireFlag(values.run, "--run"));
       const owner = `motion '${motion.id}'`;
+      let nb3;
+      if (run.nb3 !== undefined) {
+        let plan;
+        try {
+          plan = nb3RowPlan(doc, motion.id, run.nb3, run.inputs, run.fps);
+        } catch (error) {
+          fail("--run: " + error.message);
+        }
+        nb3 = plan.nb3;
+        if (plan.source && plan.sourceStamps.some((stamp, i) => stamp !== run.sourceStamps?.[i])) {
+          fail("--run: the mirror source changed. Rebuild the reflected row from the latest frames.");
+        }
+        if (run.kind !== undefined || run.name !== motion.id || run.source !== (plan.source ? "mirror" : "sheet")
+            || run.mirrorOf !== nb3.mirroredFrom || run.grid?.rows !== 1 || run.grid?.cols !== plan.count
+            || run.cell?.width !== plan.cell || run.cell?.height !== plan.cell || run.frames.length !== plan.count
+            || run.loop !== true || run.anchor !== "bottom" || run.inspect?.anchorPoint?.x !== plan.cell / 2
+            || run.inspect?.anchorPoint?.y !== plan.footY || run.inspect?.pixel?.held !== true) {
+          fail("--run: native row geometry, timing or source does not match this motion. Run from-nb3 again.");
+        }
+      }
       // A transition's cut goes onto a transition, and only there: its frames
       // are the clip between two loops, and the ends it claims are checked.
       const transitionRun = run.kind === "transition";
@@ -4085,6 +4118,12 @@ function main() {
           })));
           return id;
         }
+        if (nb3) {
+          setEdge(doc, edge(id, run.inputs, operation("derive", now, {
+            tool: TOOL, step: "from-nb3", frameIndex: index,
+          }, run.inputs)));
+          return id;
+        }
         if (gifRun) {
           // Frame i IS the GIF's frame i.
           setEdge(doc, edge(id, [gifAssetId], operation("derive", now, { tool: TOOL, step: "from-gif", frameIndex: index })));
@@ -4277,6 +4316,13 @@ function main() {
       else if (motion.source !== undefined && motion.source !== "sheet") motion.source = "sheet";
       // Each source's record goes with the frames it describes: a run of any
       // other shape drops it, as it drops a loop's clip record.
+      if (nb3) {
+        motion.nb3 = nb3;
+        motion.direction = NB3_FACING[nb3.direction];
+        motion.source = run.source;
+        motion.loop = true;
+        motion.anchor = "bottom";
+      } else delete motion.nb3;
       if (breathe) motion.breathe = breathe;
       else delete motion.breathe;
       // A sheet sliced by its poses' ink; a run cut on the fixed grid, or
@@ -4296,7 +4342,7 @@ function main() {
       // context would otherwise carry a sheet prompt for frames no sheet
       // made. A prompt written by hand (no parts) stays: it is the agent's
       // words, not a record of how the frames were made.
-      if ((breatheRun || mirrorRun) && motion.promptParts) {
+      if ((breatheRun || mirrorRun || nb3) && motion.promptParts) {
         delete motion.promptParts;
         motion.prompt = "";
       }

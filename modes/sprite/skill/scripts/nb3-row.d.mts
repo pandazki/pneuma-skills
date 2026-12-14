@@ -18,3 +18,8 @@ export interface NB3Row {
 }
 
 export declare function validateNb3Row(value: unknown): NB3Row;
+
+export declare function nb3RowPlan(
+  doc: { sprite: { character: object; motions: Array<{ id: string }> }; assets: Array<{ id: string }> },
+  name: string, row: unknown, inputs: string[] | undefined, fps: number
+): { nb3: NB3Row; cell: number; footY: number; count: number; source?: { id: string; frames: string[] }; sourceStamps?: number[] };
