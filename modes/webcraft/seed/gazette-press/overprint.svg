@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1536 1024" fill="#ea4121">
+ <defs>
+  <clipPath id="light">
+   <path d="M81 0H388L406 388L365 410L327 404Q309 343 265 358Q229 357 207 393L198 437L80 415Z"/>
+  </clipPath>
+  <clipPath id="proof">
+   <path d="M697 129L1248 69L1192 595L621 576Z"/>
+  </clipPath>
+  <mask id="hand">
+   <rect width="1536" height="1024" fill="white"/>
+   <path fill="black" d="M809 362L913 310L997 256Q1005 228 1025 214L1075 193Q1087 191 1075 201L1051 218Q1060 224 1055 235L1062 238L1059 246L1043 254L1021 259L920 360L850 397Z"/>
+  </mask>
+  <pattern id="screen" patternUnits="userSpaceOnUse" width="7" height="7" patternTransform="rotate(30)">
+   <circle cx="3" cy="3" r="2.5"/>
+  </pattern>
+ </defs>
+ <g clip-path="url(#light)">
+  <path d="M0 0H430V370L344 361L326 298L307 275L303 230L288 273L265 296L254 349L158 360L137 226L119 326L0 335Z" fill="#f05a32"/>
+  <path fill="#fff" d="M201 304L-60 180V145ZM201 304L-25 41V0H12ZM201 304L109 0H151ZM201 304L239 0H275ZM201 304L385 0H433ZM201 304L438 104V144ZM201 304L440 235V258Z"/>
+  <circle cx="201" cy="304" r="82" fill="#fff"/>
+  <path d="M0 275H425V440H0Z" fill="url(#screen)" opacity=".55"/>
+ </g>
+ <g clip-path="url(#proof)" mask="url(#hand)">
+  <circle cx="1079" cy="195" r="157" fill="url(#screen)"/>
+  <circle cx="1079" cy="195" r="145" fill="white"/>
+  <circle cx="1079" cy="195" r="137"/>
+  <circle cx="1079" cy="195" r="105" fill="none" stroke="white" stroke-width="2"/>
+  <circle cx="1079" cy="195" r="24" fill="white"/>
+  <path d="M704 135L1068 96L1067 108L702 147ZM691 206L750 200L749 208L690 214ZM669 368L723 365L722 373L668 376ZM887 434L1162 422L1161 430L885 442Z"/>
+ </g>
+ <path d="M1141 153L1301 205L1313 229L1140 173ZM1324 222L1395 303L1381 321L1306 235ZM1377 324L1400 325L1404 433H1380ZM1280 610L1426 625L1423 683L1275 669ZM1273 701L1420 713L1417 774L1267 761ZM1266 791L1412 802L1408 861L1260 849Z"/>
+ <path d="M697 492L785 482L807 501L761 520L694 513ZM842 769L1000 780L916 810L721 793L747 782L800 786L810 763ZM0 845L163 821L261 837L63 881L0 874Z"/>
+ <path fill="url(#screen)" d="M0 890L213 834L487 871L312 968L53 1024H0ZM1323 0H1536V420L1435 431L1422 289L1315 196Z"/>
+</svg>

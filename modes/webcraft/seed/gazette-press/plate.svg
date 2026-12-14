@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 806 142">
+ <title>The Gazette — Daily</title>
+ <defs>
+  <path id="T" d="M0 0H68V34H61Q59 7 47 7V84Q47 90 57 90V96H11V90Q21 90 21 84V7Q9 7 7 34H0Z"/>
+  <path id="H" d="M0 0H37V6Q31 6 31 12V42H46V12Q46 6 40 6V0H77V6Q70 6 70 12V84Q70 90 77 90V96H40V90Q46 90 46 84V50H31V84Q31 90 37 90V96H0V90Q7 90 7 84V12Q7 6 0 6Z"/>
+  <path id="E" d="M0 0H65V31H58Q56 7 39 7H33V43Q46 43 46 28H52V66H46Q46 50 33 50V89H39Q57 89 59 62H66V96H0V90Q8 90 8 84V12Q8 6 0 6Z"/>
+  <path id="G" d="M68 0V36H61C58 18 52 5 41 5C31 5 29 15 29 49S31 91 40 91Q47 91 47 80V59Q47 53 37 53V47H76V53Q70 53 70 59V97H65L59 91Q49 98 37 98C12 98 1 80 1 48S16 -2 39 -2Q50 -2 59 5L63 0Z"/>
+  <path id="A" fill-rule="evenodd" d="M0 96V90Q8 90 10 80L29 0H50L69 82Q71 90 77 90V96H35V90Q45 90 43 83L40 69H21L18 82Q16 90 28 90V96ZM23 61H38L31 27Z"/>
+  <path id="Z" d="M2 0H66V6L29 89H38Q56 89 59 61H66V96H0V90L37 7H31Q12 7 9 33H2Z"/>
+  <g id="title">
+   <use href="#T"/><use href="#H" x="72"/><use href="#E" x="153"/>
+   <use href="#G" x="246"/><use href="#A" x="321"/><use href="#Z" x="400"/>
+   <use href="#E" x="471"/><use href="#T" x="541"/><use href="#T" x="613"/><use href="#E" x="685"/>
+  </g>
+  <g id="wing">
+   <path d="M0 5H296L300 10H10ZM30 14H302L305 18H40ZM67 22H298L295 25H79Z"/>
+   <path d="M301 4H309L319 15L309 26H301L311 15ZM314 4H322L332 15L322 26H314L324 15ZM327 4H335L345 15L335 26H327L337 15Z"/>
+  </g>
+ </defs>
+ <g fill="#c3331c">
+  <use href="#wing"/><use href="#wing" transform="translate(806) scale(-1 1)"/>
+  <text x="403" y="24" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900" font-size="26" letter-spacing="5" textLength="101" lengthAdjust="spacingAndGlyphs">DAILY</text>
+ </g>
+ <g transform="translate(2 36) scale(1.062 1.03)">
+  <use href="#title" x="3" y="4" fill="#bc321c"/>
+  <use href="#title" stroke="#f6eed8" stroke-width="3" fill="#1c1b17" paint-order="stroke"/>
+ </g>
+</svg>

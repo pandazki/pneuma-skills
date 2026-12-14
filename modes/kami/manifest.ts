@@ -211,6 +211,7 @@ const kamiManifest: ModeManifest = {
       "modes/kami/seed/kaku-portfolio/":     "kaku-portfolio/",
       "modes/kami/seed/nvda-equity-report/": "nvda-equity-report/",
       "modes/kami/seed/lunar-atlas/": "lunar-atlas/",
+      "modes/kami/seed/pneuma-blueprint/": "pneuma-blueprint/",
     },
     seeds: [
       {
@@ -265,6 +266,14 @@ const kamiManifest: ModeManifest = {
         displayName: { en: "Lunar moth atlas", "zh-CN": "月蛾图鉴" },
         description: { en: "A single A4 natural history plate of three imaginary moths. Zoom in on the wing patterns.", "zh-CN": "一页 A4 博物图谱，放大细看三种虚构月蛾的翅纹。" },
         tags: ["A4"],
+      },
+      {
+        id: "pneuma-blueprint",
+        sourceKey: "modes/kami/seed/pneuma-blueprint/",
+        thumbnail: "pneuma-blueprint.png",
+        displayName: { en: "Pneuma · Exploded view", "zh-CN": "Pneuma · 爆炸图" },
+        description: { en: "A new A4 layout for the April 2026 product brief, with a four-layer cutaway.", "zh-CN": "用四层分解图重排 2026 年 4 月的 A4 产品简报。" },
+        tags: ["A4", "Brief"],
       },
     ],
     params: [

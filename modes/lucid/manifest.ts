@@ -244,6 +244,9 @@ The user just opened the lucid workspace. Greet them briefly (1-2 sentences): sa
       "modes/lucid/seed/ember-abbey/": "ember-abbey/",
       "modes/lucid/seed/orrery/": "orrery/",
       "modes/lucid/seed/ember-abbey/scene/vendor/": "orrery/scene/vendor/",
+      "modes/lucid/seed/ember-abbey/scene/": "ember-rose/scene/",
+      "modes/lucid/seed/ember-abbey/target.png": "ember-rose/target.png",
+      "modes/lucid/seed/ember-rose/": "ember-rose/",
     },
     seeds: [
       {
@@ -268,6 +271,18 @@ The user just opened the lucid workspace. Greet them briefly (1-2 sentences): sa
         thumbnail: "orrery.png",
         displayName: { en: "Brass orrery", "zh-CN": "黄铜星仪", ja: "真鍮の太陽系儀" },
         description: { en: "Compare an illustrated target with a live 3D model of a tabletop planetarium.", "zh-CN": "把插画目标和实时三维星仪叠在一起，对照构图与光影。", ja: "卓上の太陽系儀のイラストとリアルタイムの3Dモデルを重ねて比較できます。" },
+        tags: ["Three.js"],
+      },
+      {
+        id: "ember-rose",
+        sourceKey: [
+          "modes/lucid/seed/ember-abbey/scene/",
+          "modes/lucid/seed/ember-abbey/target.png",
+          "modes/lucid/seed/ember-rose/",
+        ],
+        thumbnail: "ember-rose.png",
+        displayName: { en: "Ember Abbey · Rose window", "zh-CN": "余烬修道院 · 玫瑰窗", ja: "エンバー・アビー · バラ窓" },
+        description: { en: "Walk the original courtyard under new storm light. Look for the stained glass reflected in the stones.", "zh-CN": "沿原来的庭院走向门廊，观察雨后石砖上的彩窗倒影。", ja: "同じ中庭を歩き、雨に濡れた石畳に映るステンドグラスを確かめます。" },
         tags: ["Three.js"],
       },
     ],

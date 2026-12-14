@@ -259,6 +259,8 @@ The user just opened the workspace. You are ready to assist with web design and 
       "modes/webcraft/seed/gazette/":        "gazette/",
       "modes/webcraft/seed/pneuma-console/": "pneuma-console/",
       "modes/webcraft/seed/night-mail/": "night-mail/",
+      "modes/webcraft/seed/gazette/assets/": "gazette-press/assets/",
+      "modes/webcraft/seed/gazette-press/": "gazette-press/",
     },
     seeds: [
       {
@@ -316,6 +318,14 @@ The user just opened the workspace. You are ready to assist with web design and 
         displayName: { en: "Night Mail", "zh-CN": "夜邮列车" },
         description: { en: "Switch departures on an illustrated timetable and watch the train cross the Alps.", "zh-CN": "切换发车时刻，跟着红色邮车穿过阿尔卑斯山。" },
         tags: ["Interactive"],
+      },
+      {
+        id: "gazette-press",
+        sourceKey: ["modes/webcraft/seed/gazette/assets/", "modes/webcraft/seed/gazette-press/"],
+        thumbnail: "gazette-press.png",
+        displayName: { en: "The Gazette · Two inks", "zh-CN": "公报 · 双色版" },
+        description: { en: "Read the same issue in black and vermilion, then follow its lead engraving to page A6.", "zh-CN": "同一期报纸改用朱红与黑色套印，点击头版版画进入 A6 版。" },
+        tags: ["Editorial"],
       },
     ],
     params: [

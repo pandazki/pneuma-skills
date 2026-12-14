@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 64">
+ <defs>
+  <g id="w">
+   <path fill="#1c1b17" d="M0 6L86 18V27L12 15ZM16 19L85 30V37L28 28ZM33 32L83 40V47L45 41ZM50 45L85 51L89 57L62 53Z"/>
+   <path fill="#c3331c" d="M0 0L81 10L77 14Z"/>
+  </g>
+  <path id="spoke" d="M100 10V54M78 32H122" stroke="#1c1b17" stroke-width="3"/>
+ </defs>
+ <use href="#w"/><use href="#w" transform="translate(200) scale(-1 1)"/>
+ <circle cx="100" cy="32" r="29" fill="#f6eed8" stroke="#1c1b17" stroke-width="3"/>
+ <circle cx="100" cy="32" r="24" fill="none" stroke="#c3331c" stroke-width="5"/>
+ <use href="#spoke"/><use href="#spoke" transform="rotate(30 100 32)"/><use href="#spoke" transform="rotate(60 100 32)"/>
+ <circle cx="100" cy="32" r="10" fill="#1c1b17" stroke="#f6eed8" stroke-width="2"/>
+ <circle cx="100" cy="32" r="4" fill="#c3331c"/>
+</svg>

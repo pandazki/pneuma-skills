@@ -163,6 +163,7 @@ The user just opened the papercraft workspace. Greet them briefly (1-2 sentences
       "modes/papercraft/seed/lantern-harbour/": "lantern-harbour/",
       "modes/papercraft/seed/countryside/": "countryside/",
       "modes/papercraft/seed/high-summer/": "high-summer/",
+      "modes/papercraft/seed/harbour-festival/": "harbour-festival/",
     },
     seeds: [
       {
@@ -204,6 +205,14 @@ The user just opened the papercraft workspace. Greet them briefly (1-2 sentences
         displayName: { en: "High Summer", "zh-CN": "盛夏缆车" },
         description: { en: "Scrub through a paper hillside as a funicular climbs past lemon groves.", "zh-CN": "拖动时间轴，让缆车沿纸山坡穿过柠檬林。" },
         tags: ["2D"],
+      },
+      {
+        id: "harbour-festival",
+        sourceKey: "modes/papercraft/seed/harbour-festival/",
+        thumbnail: "harbour-festival.png",
+        displayName: { en: "Lantern Harbour · Festival", "zh-CN": "灯火港湾 · 庆典", ja: "ランタンの港 · 祭り" },
+        description: { en: "Replay the 12-second harbour film with folding awnings, pennants and a sweeping lighthouse beam.", "zh-CN": "重放 12 秒纸艺短片，看店篷展开、彩旗飘动和灯塔扫过水面。", ja: "屋根や旗、灯台の光を加えた港の12秒のフィルムを再生します。" },
+        tags: ["film", "three.js"],
       },
     ],
     params: [
