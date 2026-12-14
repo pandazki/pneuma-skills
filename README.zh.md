@@ -78,6 +78,8 @@
 
 ## 内置 Modes
 
+在空工作区里，从示例库选一个项目就能打开可编辑的副本。试试 Papercraft 的《灯火港湾 · 归航》，播放一段 12 秒的纸艺短片。也可以打开 ELI5 的《寻找红恐龙》，看看同一个数据库索引概念怎么讲给三种读者听。
+
 | Mode | 它做什么 |
 |------|------|
 | **webcraft** | 实时网页开发，搭载 [Impeccable](https://impeccable.style) 的 AI 设计能力 —— 22 条设计指令、四种访客模式、响应式预览、导出 |
@@ -219,6 +221,7 @@ Options:
   --session-name <s>   自定义会话显示名
   --viewing            观看模式（不启动 agent，不装 skill）
   --no-open            不自动打开浏览器
+  --no-prompt          跳过交互式提示
   --skip-skill         跳过 skill 安装（静默 resume）
   --debug              调试模式
   --dev                强制 dev 模式（Vite）

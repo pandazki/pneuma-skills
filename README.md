@@ -78,6 +78,8 @@ When humans and code agents co-create content, they need more than a chat window
 
 ## Built-in Modes
 
+In an empty workspace, pick an example from the gallery to open an editable copy. Try **Homecoming** in Papercraft to play a 12-second film, or **Find the red dinosaur** in ELI5 to see how one explanation changes for three audiences.
+
 | Mode | What it does |
 |------|-------------|
 | **webcraft** | Live web development with [Impeccable](https://impeccable.style) AI design intelligence — 22 design commands, four visitor modes, responsive preview, export |
@@ -219,6 +221,7 @@ Options:
   --session-name <s>   Custom session display name
   --viewing            Start in viewing mode (no agent, no skill install)
   --no-open            Don't auto-open the browser
+  --no-prompt          Run without interactive prompts
   --skip-skill         Skip skill installation (silent resume)
   --debug              Enable debug mode
   --dev                Force dev mode (Vite)

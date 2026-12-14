@@ -2,6 +2,24 @@
 
 All notable changes to this project will be documented in this file.
 
+## [3.67.0] - 2026-12-14
+
+### Added
+
+- **23 editable examples across 19 modes** — Open a gallery project to explore its source and make it your own. Guide a knight through a rainy abbey, watch a paper harbour light up, read an illustrated newspaper or explore database indexes with three different audiences.
+- **Codex in Remotion** — Start a Remotion session with Codex, edit the animation and preview it frame by frame. Try the new eight-second Bass in Print poster.
+
+### Fixed
+
+- **Document preview** — The reading pane follows the app theme until you choose your own, keeping the text and background legible when switching themes.
+- **Gridboard backgrounds** — Updating the board colour preserves the background image and grid.
+
+### Improved
+
+- **Launcher previews** — Webcraft, Slide and Remotion now feature Night Mail, In Orbit and Bass in Print.
+- **Authoring guidance** — Webcraft shows how to register a single page, Cosmos explains how to keep project files portable, and Mode Maker demonstrates the current viewer API.
+- **Chat prompts** — Selection and connection messages work across agent backends.
+
 ## [3.66.0] - 2026-12-10
 
 ### Added
