@@ -152,8 +152,13 @@ Nodes, perspective tours, and drill subgraphs are the atomic addressable units. 
   had", a `passage` ref pinpointing where in that transcript the
   inference rests beats no ref at all.
 
-- **Set `project.sourceRoot` when the cosmos has an on-disk root —
-  and make sure relative source paths resolve against it.**
+- **Choose the source root according to where the files will live.**
+  For a self-contained seed installed in a standalone workspace, omit
+  `project.sourceRoot` and use paths relative to the installed workspace
+  for bundled sources and excerpts (for example, `study/bar-1.svg`).
+  An absolute path to the author's workspace breaks when the seed moves.
+  Check an excerpt in a fresh installation.
+
   For codebase / notes-folder / manuscript-directory cosmoses, write
   the absolute path of the source root into `cosmos.project.sourceRoot`.
   Two reasons it matters:
@@ -162,18 +167,13 @@ Nodes, perspective tours, and drill subgraphs are the atomic addressable units. 
      affordance — one click opens the whole project; subsequent file
      source-chip clicks activate the file inside the open editor
      window (Cursor / VS Code behaviour).
-  2. **Relative `path` / `file` values on `CosmosSourceRef` resolve
-     against `sourceRoot`, NOT against the session directory.** The
-     session lives at `<projectRoot>/.pneuma/sessions/<id>/`, which
-     contains no source material — so a ref like `{kind: "file",
-     path: "src/main.ts"}` without `sourceRoot` set produces "Path
-     does not exist" when the user clicks the chip. Set `sourceRoot`,
-     OR write absolute paths. Don't write bare relative paths and
-     hope the viewer guesses.
+  2. Relative file and passage references resolve against `sourceRoot`.
+     Without it the viewer falls back to the project root in a project
+     session, then to the session workspace if no project root exists.
+     Check which root contains the file before writing the reference.
 
-  Leave `sourceRoot` undefined only when the cosmos genuinely has no
-  on-disk root (web URLs, transcripts, ad-hoc scattered files) — and
-  in that case use absolute paths or full URLs on every ref.
+  For scattered files or web sources with no shared root, omit
+  `sourceRoot` and use absolute paths or full URLs.
 
 ## Source references
 

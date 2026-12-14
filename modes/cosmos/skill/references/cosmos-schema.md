@@ -61,7 +61,9 @@ interface CosmosProject {
   naturally (the editor activates the file within the open
   workspace). Leave undefined for cosmoses whose sources are URLs,
   conversation transcripts, or otherwise have no single on-disk
-  root.
+  root. For a portable seed installed in a standalone workspace, omit
+  `sourceRoot` and keep bundled source and excerpt paths relative to
+  that workspace.
 
 ## `layers[]` — the grouping table
 
