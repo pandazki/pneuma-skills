@@ -2,6 +2,21 @@
 
 All notable changes to this project will be documented in this file.
 
+## [3.68.0] - 2026-12-15
+
+### Added
+
+- **Pixel characters in Sprite** — Start with your own drawing or one of 14 style starters. Review a playable direction before Nano Banana 3 draws the rest. Build four-way or eight-way walk, run and idle cycles at 32, 48, 64 or 128 pixels, plus 14 everyday gestures at 64 pixels. Use OpenRouter or bring back images from the web app.
+- **Six editable Tidepost characters** — Follow the postwoman around the island or stop at the teahouse. The five new gallery films use the same 248 frames you can open, adjust and export with Aseprite JSON.
+
+### Improved
+
+- **Compare the same step from every side** — Pause a pixel animation, turn with the compass or keyboard, and inspect each footfall against its pivot. Redraw one direction and its mirror while keeping the other drawings, timing and previews.
+
+### Fixed
+
+- **Local galleries** — Opening a first-party mode directly from its checkout directory now finds the same packaged examples as opening it by name.
+
 ## [3.67.0] - 2026-12-14
 
 ### Added
