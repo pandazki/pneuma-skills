@@ -196,6 +196,23 @@ describe("resolveMode", () => {
     expect(result.seedBase).toBe(PROJECT_ROOT);
   });
 
+  test("an explicit checkout path keeps the same seed root as the in-tree mode", async () => {
+    const doc = await resolveMode("doc", PROJECT_ROOT);
+    const direct = await resolveMode(doc.path, PROJECT_ROOT);
+    expect(direct.type).toBe("local");
+    expect(direct.seedBase).toBe(doc.seedBase);
+    // A separate copy with the same basename still owns its own seeds.
+    const root = mkdtempSync(join(tmpdir(), "pneuma-local-"));
+    try {
+      const copy = join(root, "modes", doc.name);
+      mkdirSync(copy, { recursive: true });
+      writeFileSync(join(copy, "manifest.ts"), "export default {}");
+      expect((await resolveMode(copy, PROJECT_ROOT)).seedBase).toBeUndefined();
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+
   test("resolves local path to absolute directory", async () => {
     const testModePath = resolve(dirname(import.meta.path), "fixtures/test-mode");
     const result = await resolveMode(testModePath, PROJECT_ROOT);

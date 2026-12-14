@@ -32,6 +32,7 @@ import {
 import { homedir } from "node:os";
 import {
   ensureCatalogMode,
+  inTreeModeDir,
   isSafeModeName,
   isBundledMode,
   isCatalogMode,
@@ -58,10 +59,9 @@ export interface ResolvedMode {
   /** Absolute filesystem path to the mode package directory */
   path: string;
   /**
-   * Root for resolving `init.seedFiles` keys. Present for catalog modes,
-   * whose mode directory is either in-tree (seed keys are package-relative)
-   * or an install root; absent for the sources whose rule has not changed
-   * (`PROJECT_ROOT` for builtins, the mode directory for externals).
+   * Root for resolving `init.seedFiles` keys. Catalog installs supply the
+   * install root. In-tree catalog modes and direct paths to in-tree sources
+   * supply the package root. Other local modes use their own directory.
    */
   seedBase?: string;
   /** Original specifier as provided by the user */
@@ -396,6 +396,9 @@ export async function resolveMode(
         type: "local",
         name: parsed.name,
         path: absPath,
+        // Opening ./modes/<name> must preserve package-relative seed keys.
+        // Only an exact source path qualifies, never a matching basename.
+        ...(absPath === inTreeModeDir(parsed.name, { projectRoot }) ? { seedBase: projectRoot } : {}),
         specifier,
       };
     }
