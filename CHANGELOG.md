@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [3.68.1] - 2026-12-18
+
+### Fixed
+
+- **Draw and other downloaded modes** — Pneuma now uses the viewer included in each download. An unnecessary rebuild could leave the Draw canvas unable to open on Windows ([#178](https://github.com/pandazki/pneuma-skills/issues/178)).
+
 ## [3.68.0] - 2026-12-15
 
 ### Added
