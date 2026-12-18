@@ -20,6 +20,7 @@ import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, realpathSync, rmSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
+import { MODE_PACKAGE_STAMP } from "../core/types/mode-catalog.js";
 import { HOST_STORE_EXTERNAL_SPECIFIER, HOST_ABI_VENDOR_URLS, HOST_ABI_EXTERNALS } from "./host-abi.js";
 export { HOST_STORE_EXTERNAL_SPECIFIER, HOST_ABI_VENDOR_URLS, HOST_ABI_EXTERNALS, hostAbiImportMap } from "./host-abi.js";
 
@@ -715,8 +716,7 @@ const INCOMPLETE_BUILD_FILE = ".incomplete";
  *  dependencies are not the viewer's sources; skill scripts can be (a viewer
  *  may import a script's pure module), so they count. */
 const STAMP_SOURCES = new Bun.Glob("**/*.{ts,tsx,js,jsx,mjs,cjs,css,json}");
-// Development harnesses are omitted from both npm and desktop mode packages.
-const STAMP_EXCLUDED = ["node_modules/", ".build/", "seed/", "showcase/", "__tests__/", "harness/"];
+const STAMP_EXCLUDED_ROOTS = [".build/", "seed/", "showcase/", "harness/"];
 
 /**
  * A content hash of a mode's viewer sources — path and bytes of every file a
@@ -728,7 +728,10 @@ export function modeSourceStamp(modeDir: string): string {
   const hash = createHash("sha256");
   const files = [...STAMP_SOURCES.scanSync({ cwd: modeDir, absolute: false })]
     .map((rel) => rel.split("\\").join("/"))
-    .filter((rel) => !STAMP_EXCLUDED.some((prefix) => rel.startsWith(prefix)))
+    // After compilation the catalog publisher adds metadata at the root and
+    // strips tests and dependencies at every depth before vendoring packages.
+    .filter((rel) => rel !== MODE_PACKAGE_STAMP && !/(^|\/)(__tests__|node_modules)\//.test(rel))
+    .filter((rel) => !STAMP_EXCLUDED_ROOTS.some((prefix) => rel.startsWith(prefix)))
     .sort();
   for (const rel of files) {
     hash.update(rel);

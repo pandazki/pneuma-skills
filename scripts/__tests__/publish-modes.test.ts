@@ -12,6 +12,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 import { extractArchive } from "../../snapshot/archive.js";
+import { prebuiltViewer } from "../../snapshot/mode-build.js";
 import { MODE_PACKAGE_STAMP } from "../../core/types/mode-catalog.js";
 import type { ModeCatalog, ModePackageStamp } from "../../core/types/mode-catalog.js";
 import {
@@ -189,8 +190,9 @@ describe("the version is bound to the checkout", () => {
 });
 
 describe("publishModes --dry-run", () => {
-  it("packs the mode source with a stamp and the prebuilt bundle", async () => {
+  it("ships a prebuilt viewer that stays current after extraction until its sources change", async () => {
     const modesDir = writeFixture();
+    writeFileSync(join(modesDir, "fixture", "viewer", "settings.json"), '{"theme":"light"}');
     const out = join(root, "out");
     const result = await dryRun(modesDir, out);
 
@@ -209,6 +211,12 @@ describe("publishModes --dry-run", () => {
       coreVersion: VERSION,
       builtAt: BUILT_AT,
     });
+
+    // Publishing adds the package stamp and strips even nested test directories.
+    // A released host must be able to serve this bundle without rebuilding it.
+    expect(prebuiltViewer(unpacked)).toEqual({ reuse: true, reason: "current" });
+    writeFileSync(join(unpacked, "viewer", "settings.json"), '{"theme":"dark"}');
+    expect(prebuiltViewer(unpacked)).toEqual({ reuse: false, reason: "stale" });
   });
 
   it("leaves tests, harness, showcase and a stale node_modules behind", async () => {

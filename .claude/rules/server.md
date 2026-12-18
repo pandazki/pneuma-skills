@@ -33,6 +33,8 @@ server work does not load every incident.
 
 ## Gotchas
 
+- **Catalog packaging must preserve `modeSourceStamp`** (#178). Counting generated metadata or stripped tests forced a failing rebuild of Draw. Check that extracted bundles stay `current` in `scripts/__tests__/publish-modes.test.ts` when changing either filter.
+
 - **Production viewer builds must not block or strand a session**: `server/mode-viewer-routes.ts` owns background build state and retry for the current external mode. Keep the host import map/shims present after failure and never let `/mode-assets/*` fall through to SPA HTML. `snapshot/mode-dependencies.ts` retries transient downloads with TLS verification intact and records incomplete installs; explicit retry repairs legacy partial installs too. The browser reloads only the viewer, preserving chat and the agent. Contract details: [External viewer build recovery](../../docs/reference/viewer-agent-protocol.md#external-viewer-build-recovery).
 
 - **Installed external mode resume must resolve the cached name**: sessions persist the resolved directory name (for example `owner-repo`), while the first launch may use an absolute path or `github:owner/repo`. `core/mode-resolver.ts` checks `~/.pneuma/modes/<name>` after bundled/catalog lookup so reopening does not mistake an installed mode for an unknown builtin or update its code during resume. Keep the path → persisted name → same local package regression in `core/__tests__/mode-resolver.test.ts`.
